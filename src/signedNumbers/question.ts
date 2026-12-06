@@ -16,6 +16,7 @@ import {
   eq,
   formatRational,
   isInteger,
+  isPerfectSquare,
   mul,
   neg,
   parseRational,
@@ -42,6 +43,7 @@ import {
   contains,
   type Node,
   type Op,
+  type Undefined,
 } from './exprTree';
 import { UNDEFINED_ANSWER, checkFinalAnswer, isReady, whyNotReady } from './exprSolver';
 
@@ -57,7 +59,9 @@ export type SignedUnit =
   | 'division'
   | 'fourOperations'
   | 'precedence'
-  | 'mulDivReview';
+  | 'mulDivReview'
+  | 'powers'
+  | 'roots';
 export type SignedDifficulty = 'basic' | 'intermediate' | 'advanced';
 
 // --- constraints ------------------------------------------------------------
@@ -73,6 +77,8 @@ export type Constraint =
   | { kind: 'distanceFrom'; center: Rational; distance: Rational }
   | { kind: 'integer' }
   | { kind: 'equalsOwnAbs' }
+  /** A positive rational whose numerator and denominator are both perfect squares (4, 9/16, 0.25). */
+  | { kind: 'perfectSquare' }
   | { kind: 'not'; of: Constraint }
   | { kind: 'all'; of: Constraint[] };
 
@@ -104,6 +110,8 @@ export function satisfies(value: Rational, constraint: Constraint): boolean {
       return isInteger(value);
     case 'equalsOwnAbs':
       return eq(value, abs(value));
+    case 'perfectSquare':
+      return sign(value) > 0 && isPerfectSquare(value);
     case 'not':
       return !satisfies(value, constraint.of);
     case 'all':
@@ -653,6 +661,11 @@ export type OpenProblem = 'count' | 'domain' | 'distinct' | 'negatives' | 'undef
 function conditionHolds(condition: OpenCondition, env: Record<string, Rational>): boolean | null {
   const left = evaluate(condition.left, env);
   const right = evaluate(condition.right, env);
+  if (isUndefined(left) !== isUndefined(right) && (condition.cmp === '=' || condition.cmp === '!=')) {
+    // The square root of a rational that is not a perfect square is irrational, so it can never equal a rational number.
+    const missing = isUndefined(left) ? left : (right as Undefined);
+    if (missing.reason === 'notExact') return condition.cmp === '!=';
+  }
   if (isUndefined(left) || isUndefined(right)) return null;
   const c = cmp(left, right);
   switch (condition.cmp) {
@@ -693,7 +706,7 @@ export function diagnoseTyped(spec: TypedExprResponse, answer: string): TypedPro
   const parsed = parseExpr(answer);
   if (!parsed.ok) return parsed.problem === 'number' ? 'syntax' : parsed.problem;
   const { node } = parsed;
-  if (contains(node, 'neg') || contains(node, 'var') || contains(node, 'abs') || contains(node, 'frac')) return 'notAllowed';
+  if (contains(node, 'neg') || contains(node, 'var') || contains(node, 'abs') || contains(node, 'frac') || contains(node, 'pow') || contains(node, 'sqrt')) return 'notAllowed';
   const used = literalsOf(node);
   const rest = [...spec.numbers];
   for (const value of used) {
@@ -761,6 +774,10 @@ function normaliseForTraps(spec: ResponseSpec, answer: string): string {
   return answer;
 }
 
+/** The feedback for tapping an operation that is not ready; the two reasons only powers and roots have live in the powers copy. */
+export const pickReasonKey = (reason: string): string =>
+  reason === 'powerFirst' || reason === 'radicand' ? `signedFoundation.powers.misconception.pick.${reason}` : `signedFoundation.precedence.misconception.pick.${reason}`;
+
 /**
  * The explanation key for a recognised wrong idea, or `null`. Checks the
  * question's own declared traps first, then the generic ones every question
@@ -783,7 +800,7 @@ export function findMisconception(
   if (spec.type === 'pickOp') {
     const path = parsePathKey(answer);
     if (path === null || isReady(spec.tree, path)) return null;
-    return { key: `signedFoundation.precedence.misconception.pick.${whyNotReady(spec.tree, path)}` };
+    return { key: pickReasonKey(whyNotReady(spec.tree, path)) };
   }
   if (spec.type === 'solve') {
     if (gradeAnswer(question, answer)) return null;
@@ -801,6 +818,9 @@ export function findMisconception(
     const values = decodeSet(answer);
     if (values === null || values === 'none') return { key: 'signedFoundation.signedMulDiv.open.count' };
     const problem = diagnoseOpen(spec, values);
+    if (problem === 'undefined' && spec.conditions.some((condition) => contains(condition.left, 'sqrt') || contains(condition.right, 'sqrt'))) {
+      return { key: 'signedFoundation.powers.open.undefinedRoot' };
+    }
     return problem ? { key: `signedFoundation.signedMulDiv.open.${problem}` } : null;
   }
   if (spec.type === 'typedExpr') {

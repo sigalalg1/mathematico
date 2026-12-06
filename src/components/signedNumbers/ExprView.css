@@ -100,6 +100,50 @@
   padding-inline: 0.08em;
 }
 
+/* A power: the exponent is raised and smaller. As a button it keeps a usable touch target. */
+.ev-pow {
+  display: inline-flex;
+  align-items: flex-start;
+}
+
+.ev-op-power {
+  align-self: flex-start;
+  min-width: 0.7em;
+  margin-top: -0.2em;
+  padding-inline: 0.04em;
+  font-size: 0.62em;
+}
+
+.ev-op-power.is-button {
+  min-width: 36px;
+  min-height: 36px;
+  margin-top: -0.55em;
+}
+
+/* A root: the radical sign, then a bar over the whole radicand. */
+.ev-root {
+  display: inline-flex;
+  align-items: stretch;
+}
+
+.ev-op-root {
+  padding-inline: 0.06em;
+  font-size: 1.1em;
+}
+
+.ev-op-root.is-button {
+  min-width: 36px;
+  min-height: 36px;
+}
+
+.ev-radicand {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  padding-inline: 0.12em;
+  border-top: 3px solid var(--text-h);
+}
+
 .ev-frac {
   display: inline-flex;
   flex-direction: column;

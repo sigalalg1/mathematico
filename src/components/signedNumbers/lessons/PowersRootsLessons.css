@@ -1,0 +1,14 @@
+.prl-grid {
+  display: grid;
+  gap: 2px;
+  width: min(100%, 11rem);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  direction: ltr;
+}
+
+.prl-cell {
+  background: var(--color-primary, #2563eb);
+  opacity: 0.75;
+  border-radius: 2px;
+}

@@ -5,11 +5,12 @@ import { AdditionLesson } from '../components/signedNumbers/lessons/AdditionLess
 import { SubtractionLesson } from '../components/signedNumbers/lessons/SubtractionLesson';
 import { NotationLesson } from '../components/signedNumbers/lessons/NotationLesson';
 import { DivisionLesson, MultiplicationLesson, OrderOpsLesson } from '../components/signedNumbers/lessons/MulDivLessons';
+import { PowersLesson, RootsLesson } from '../components/signedNumbers/lessons/PowersRootsLessons';
 import './SignedLessonPage.css';
 
 const SIGNED_NUMBERS_PATH = '/grade/7/signed-numbers';
 
-export type OpsLessonMode = 'addition' | 'subtraction' | 'notation' | 'multiplication' | 'division' | 'orderOps';
+export type OpsLessonMode = 'addition' | 'subtraction' | 'notation' | 'multiplication' | 'division' | 'orderOps' | 'powers' | 'roots';
 
 const PRACTICE_PATH: Record<OpsLessonMode, string> = {
   addition: `${SIGNED_NUMBERS_PATH}/addition`,
@@ -18,6 +19,8 @@ const PRACTICE_PATH: Record<OpsLessonMode, string> = {
   multiplication: `${SIGNED_NUMBERS_PATH}/multiplication`,
   division: `${SIGNED_NUMBERS_PATH}/division`,
   orderOps: `${SIGNED_NUMBERS_PATH}/order-of-operations`,
+  powers: `${SIGNED_NUMBERS_PATH}/powers`,
+  roots: `${SIGNED_NUMBERS_PATH}/square-roots`,
 };
 
 const LESSON = {
@@ -27,6 +30,8 @@ const LESSON = {
   multiplication: MultiplicationLesson,
   division: DivisionLesson,
   orderOps: OrderOpsLesson,
+  powers: PowersLesson,
+  roots: RootsLesson,
 } as const;
 
 /** "Learn and understand" for addition, subtraction and abbreviated notation: a short step-by-step lesson, then practice. */

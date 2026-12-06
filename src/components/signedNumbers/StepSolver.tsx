@@ -41,6 +41,10 @@ const LRI = '⁦';
 const PDI = '⁩';
 const ltr = (value: string): string => `${LRI}${value}${PDI}`;
 const K = (name: string): string => `signedFoundation.precedence.solver.${name}`;
+/** Messages that only powers and roots have live in the powers copy. */
+const POWER_FEEDBACK: StepFeedback[] = ['negativeRadicand', 'notExact', 'overflow', 'multipliedInstead', 'rootNotNegative', 'halvedInstead'];
+const feedbackKey = (feedback: StepFeedback): string => (POWER_FEEDBACK.includes(feedback) ? `signedFoundation.powers.solver.feedback.${feedback}` : K(`feedback.${feedback}`));
+const notReadyKey = (reason: string): string => (reason === 'powerFirst' || reason === 'radicand' ? `signedFoundation.powers.solver.notReady.${reason}` : K(`notReady.${reason}`));
 
 /**
  * The interactive step-by-step evaluator. The student taps the operation that
@@ -74,7 +78,7 @@ export function StepSolver({ tree, style, guided, onFinish, locked = false, fixe
     clearTransient();
     if (!isReady(state.current, path)) {
       setWrongPath(path);
-      setMessage({ tone: 'bad', key: K(`notReady.${whyNotReady(state.current, path)}`) });
+      setMessage({ tone: 'bad', key: notReadyKey(whyNotReady(state.current, path)) });
       return;
     }
     setChosen(path);
@@ -91,7 +95,7 @@ export function StepSolver({ tree, style, guided, onFinish, locked = false, fixe
     if (!chosen || locked) return;
     const { feedback, value } = checkStepAnswer(state.current, chosen, answer);
     if (feedback !== 'correct') {
-      setMessage({ tone: 'bad', key: K(`feedback.${feedback satisfies StepFeedback}`) });
+      setMessage({ tone: 'bad', key: feedbackKey(feedback) });
       return;
     }
     const next = applyStep(state, chosen, value);

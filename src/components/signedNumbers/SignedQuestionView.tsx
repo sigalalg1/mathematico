@@ -14,6 +14,7 @@ import {
   type NumberStyle,
   type Rational,
 } from '../../signedNumbers/rational';
+import { superscripts } from '../../signedNumbers/exprTree';
 import { intervalCount } from '../../signedNumbers/numberLineModel';
 import {
   NO_SOLUTION,
@@ -59,7 +60,7 @@ export function SignedQuestionView({
   return (
     <section className="sn-scene" data-family={question.family} data-unit={question.unit} data-testid="sn-scene">
       <p className="sn-prompt" data-testid="sn-prompt">
-        {t(question.promptKey, isolate(question.promptValues))}
+        {superscripts(t(question.promptKey, isolate(question.promptValues)))}
       </p>
       <QuestionExpression question={question} />
 
@@ -80,8 +81,8 @@ export function SignedQuestionView({
         {answered && lastAnswer && (
           <div className={`sn-feedback ${right ? 'is-correct' : 'is-wrong'}`} data-testid="sn-feedback">
             <p className="sn-feedback-title">{t(right ? 'signedFoundation.common.correct' : 'signedFoundation.common.notQuite')}</p>
-            {misconception && <p className="sn-feedback-misconception">{t(misconception.key, isolate(misconception.values))}</p>}
-            <p className="sn-feedback-explain">{t(question.explanationKey, isolate(question.explanationValues))}</p>
+            {misconception && <p className="sn-feedback-misconception">{superscripts(t(misconception.key, isolate(misconception.values)))}</p>}
+            <p className="sn-feedback-explain">{superscripts(t(question.explanationKey, isolate(question.explanationValues)))}</p>
             {question.steps && question.steps.length > 0 && (
               <ul className="sn-steps">
                 {question.steps.map((step, index) => (

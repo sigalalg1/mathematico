@@ -78,6 +78,48 @@ export function sameSet(a: Rational[], b: Rational[]): boolean {
   return left.length === right.length && left.every((value) => right.some((other) => eq(value, other)));
 }
 
+// --- powers and roots (exact, bounded) ----------------------------------------------------------
+
+/** Largest exponent the app will evaluate (natural exponents only). */
+export const MAX_EXPONENT = 12;
+/** Numerator and denominator of a power stay below this, so `cmp` (n × d) stays inside the safe-integer range. */
+const SAFE_PART = 10_000_000;
+
+/** `base ^ exp` exactly, or `null` when the exponent is not a natural number up to MAX_EXPONENT or the result would be too large. */
+export function powRational(base: Rational, exp: number): Rational | null {
+  if (!Number.isInteger(exp) || exp < 1 || exp > MAX_EXPONENT) return null;
+  let n = 1;
+  let d = 1;
+  for (let step = 0; step < exp; step += 1) {
+    n *= base.n;
+    d *= base.d;
+    if (Math.abs(n) > SAFE_PART || d > SAFE_PART) return null;
+  }
+  return rat(n, d);
+}
+
+/** The exact integer `k`-th root of a non-negative integer, or `null` when it is not a perfect `k`-th power. */
+export function integerRoot(n: number, k: number): number | null {
+  if (!Number.isInteger(n) || n < 0 || k < 1) return null;
+  const guess = Math.round(Math.pow(n, 1 / k));
+  for (const candidate of [guess - 1, guess, guess + 1]) {
+    if (candidate >= 0 && candidate ** k === n) return candidate;
+  }
+  return null;
+}
+
+/** The exact `k`-th root of a non-negative rational (numerator and denominator are each tested), or `null`. */
+export function rootExact(a: Rational, k: number): Rational | null {
+  if (a.n < 0) return null;
+  const top = integerRoot(a.n, k);
+  const bottom = integerRoot(a.d, k);
+  return top === null || bottom === null ? null : rat(top, bottom);
+}
+
+/** The principal (non-negative) square root when it is rational, else `null`. Negative numbers have none. */
+export const sqrtExact = (a: Rational): Rational | null => rootExact(a, 2);
+export const isPerfectSquare = (a: Rational): boolean => sqrtExact(a) !== null;
+
 /** Largest denominator accepted from typed input; keeps `cmp` far inside safe-integer range. */
 const MAX_DENOMINATOR = 10_000;
 const MAX_MAGNITUDE = 1_000_000;

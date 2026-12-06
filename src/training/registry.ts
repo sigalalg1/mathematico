@@ -18,6 +18,8 @@ import { divisionActivity } from '../signedNumbers/units/divisionQuestions';
 import { fourOpsActivity } from '../signedNumbers/units/fourOpsQuestions';
 import { precedenceActivity } from '../signedNumbers/units/precedenceQuestions';
 import { mulDivReviewActivity } from '../signedNumbers/units/mulDivReviewQuestions';
+import { powersActivity } from '../signedNumbers/units/powersQuestions';
+import { rootsActivity } from '../signedNumbers/units/rootsQuestions';
 import { signRulesActivity } from '../data/games/signRulesData';
 import { anglesIdentifyActivity } from '../data/games/anglesIdentifyData';
 import { anglesTypesActivity } from '../data/games/anglesTypesData';
@@ -55,6 +57,8 @@ const TRAINING_ACTIVITIES: TrainingActivityDefinition<unknown>[] = [
   fourOpsActivity,
   precedenceActivity,
   mulDivReviewActivity,
+  powersActivity,
+  rootsActivity,
   signRulesActivity,
   anglesIdentifyActivity,
   anglesTypesActivity,
