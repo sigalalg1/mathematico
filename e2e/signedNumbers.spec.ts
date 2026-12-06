@@ -178,7 +178,7 @@ for (const [name, route, title] of [
   });
 }
 
-test('Steps on the Line plays through to completion', async ({ page }) => {
+test('Adding and Subtracting Signed Numbers plays through to completion', async ({ page }) => {
   await playToCompletion(page, routes.stepsOnTheLine, he.signedAddSub.completion.title);
 });
 

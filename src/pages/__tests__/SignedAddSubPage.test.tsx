@@ -52,7 +52,7 @@ function solveFirst() {
   act(() => vi.advanceTimersByTime(1800));
 }
 
-describe('Steps on the Line — movement is the gameplay', () => {
+describe('Adding and subtracting signed numbers — movement is the gameplay', () => {
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => vi.useRealTimers());
 
@@ -81,7 +81,7 @@ describe('Steps on the Line — movement is the gameplay', () => {
   });
 });
 
-describe('Steps on the Line — wrong answers show the move that was made', () => {
+describe('Adding and subtracting signed numbers — wrong answers show the move that was made', () => {
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => vi.useRealTimers());
 
@@ -129,7 +129,7 @@ describe('Steps on the Line — wrong answers show the move that was made', () =
   });
 });
 
-describe('Steps on the Line — subtracting a negative', () => {
+describe('Adding and subtracting signed numbers — subtracting a negative', () => {
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => vi.useRealTimers());
 
@@ -155,7 +155,7 @@ describe('Steps on the Line — subtracting a negative', () => {
   });
 });
 
-describe('Steps on the Line — languages', () => {
+describe('Adding and subtracting signed numbers — languages', () => {
   afterEach(async () => {
     await resetLanguage();
   });
@@ -174,7 +174,7 @@ describe('Steps on the Line — languages', () => {
     const { container } = renderWithProviders(<SignedAddSubPage />);
     expect(container.textContent).not.toContain('signedAddSub.');
     expect(container.textContent).not.toContain('signedNumbers.');
-    expect(screen.getByText('Steps on the Line')).toBeInTheDocument();
+    expect(screen.getByText('Adding and Subtracting Signed Numbers')).toBeInTheDocument();
   });
 
   it('renders in Hebrew with no raw translation keys', async () => {
@@ -182,6 +182,6 @@ describe('Steps on the Line — languages', () => {
     const { container } = renderWithProviders(<SignedAddSubPage />);
     expect(container.textContent).not.toContain('signedAddSub.');
     expect(container.textContent).not.toContain('signedNumbers.');
-    expect(screen.getByText('צעדים על הישר')).toBeInTheDocument();
+    expect(screen.getByText('חיבור וחיסור מספרים מכוונים')).toBeInTheDocument();
   });
 });
