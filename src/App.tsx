@@ -75,6 +75,9 @@ import { AnglesComparePage } from './pages/AnglesComparePage';
 import { AnglesConstructPage } from './pages/AnglesConstructPage';
 import { AnglesMeasurePage } from './pages/AnglesMeasurePage';
 import { BasketballMonkeyPage } from './pages/BasketballMonkeyPage';
+import { NumberLineSkillsPage } from './pages/NumberLineSkillsPage';
+import { OppositeNumbersPage } from './pages/OppositeNumbersPage';
+import { SignedLessonPage } from './pages/SignedLessonPage';
 import { DevEnvironmentBanner } from './components/DevEnvironmentBanner';
 
 function App() {
@@ -124,6 +127,11 @@ function App() {
         <Route path="/grade/7/coordinate-system/draw-by-coordinates" element={<DrawByCoordinatesPage />} />
         <Route path="/grade/7/coordinate-system/coordinate-scale" element={<CoordinateScalePage />} />
         <Route path="/grade/7/signed-numbers" element={<SignedNumbersPage />} />
+        <Route path="/grade/7/signed-numbers/number-line-lesson" element={<SignedLessonPage mode="numberLine" />} />
+        <Route path="/grade/7/signed-numbers/absolute-value-lesson" element={<SignedLessonPage mode="absolute" />} />
+        <Route path="/grade/7/signed-numbers/opposite-numbers-lesson" element={<SignedLessonPage mode="opposite" />} />
+        <Route path="/grade/7/signed-numbers/number-line-skills" element={<NumberLineSkillsPage />} />
+        <Route path="/grade/7/signed-numbers/opposite-numbers" element={<OppositeNumbersPage />} />
         <Route path="/grade/7/signed-numbers/find-the-spot" element={<NumberLinePlacePage />} />
         <Route path="/grade/7/signed-numbers/which-is-greater" element={<CompareSignedPage />} />
         <Route path="/grade/7/signed-numbers/distance-from-zero" element={<AbsoluteValuePage />} />

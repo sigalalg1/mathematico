@@ -2,6 +2,10 @@ import { expect, test, type Page } from '@playwright/test';
 import { expectProgress } from './helpers';
 import he from '../src/i18n/locales/he/translation.json' with { type: 'json' };
 import en from '../src/i18n/locales/en/translation.json' with { type: 'json' };
+import heAbsolute from '../src/i18n/locales/he/fragments/signedFoundation.absolute.json' with { type: 'json' };
+import enAbsolute from '../src/i18n/locales/en/fragments/signedFoundation.absolute.json' with { type: 'json' };
+import heNumberLine from '../src/i18n/locales/he/fragments/signedFoundation.numberLine.json' with { type: 'json' };
+import heOpposite from '../src/i18n/locales/he/fragments/signedFoundation.opposite.json' with { type: 'json' };
 
 const routes = {
   home: '/',
@@ -12,6 +16,11 @@ const routes = {
   distanceFromZero: '/grade/7/signed-numbers/distance-from-zero',
   stepsOnTheLine: '/grade/7/signed-numbers/steps-on-the-line',
   theSignRule: '/grade/7/signed-numbers/the-sign-rule',
+  numberLineLesson: '/grade/7/signed-numbers/number-line-lesson',
+  absoluteValueLesson: '/grade/7/signed-numbers/absolute-value-lesson',
+  oppositeNumbersLesson: '/grade/7/signed-numbers/opposite-numbers-lesson',
+  numberLineSkills: '/grade/7/signed-numbers/number-line-skills',
+  oppositeNumbers: '/grade/7/signed-numbers/opposite-numbers',
 };
 
 /**
@@ -99,16 +108,18 @@ test('navigates home → Grade 7 → Signed Numbers → an activity', async ({ p
   await expectProgress(page, 1);
 });
 
-test('lists all five activities on the topic page and links each one', async ({ page }) => {
+test('lists the existing and the Phase 1 activities on the topic page and links each one', async ({ page }) => {
   await page.goto(routes.topic);
   for (const name of [
     he.numberLinePlace.gameName,
     he.compareSigned.gameName,
-    he.absoluteValue.gameName,
+    heAbsolute.signedFoundation.absolute.gameName,
+    heNumberLine.signedFoundation.numberLine.gameName,
+    heOpposite.signedFoundation.opposite.gameName,
     he.signedAddSub.gameName,
     he.signRules.gameName,
   ]) {
-    await expect(page.getByRole('link').filter({ hasText: name })).toBeVisible();
+    await expect(page.getByRole('link').filter({ hasText: name }).first()).toBeVisible();
   }
 });
 
@@ -122,16 +133,52 @@ test('Which Is Greater plays through to completion', async ({ page }) => {
 
 test('Absolute Value offers focused training configuration', async ({ page }) => {
   await page.goto(routes.distanceFromZero);
-  await expect(page.getByRole('heading', { level: 1, name: he.absoluteValue.gameName })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: heAbsolute.signedFoundation.absolute.gameName })).toBeVisible();
   await expect(page.getByTestId('tr-count-5')).toBeVisible();
   await expect(page.getByTestId('tr-count-10')).toBeVisible();
   await expect(page.getByTestId('tr-count-20')).toBeVisible();
   await page.getByTestId('tr-start').click();
-  await expect(page.getByText(he.absoluteValue.distancePrinciple)).toBeVisible();
-  await expect(page.locator('.absolute-expression')).toHaveAttribute('dir', 'ltr');
+  await expect(page.getByTestId('sn-scene')).toBeVisible();
+  for (const node of await page.locator('.math-text').all()) await expect(node).toHaveAttribute('dir', 'ltr');
 });
 
-test('Steps on the Line plays through to completion', async ({ page }) => {
+for (const [name, route] of [
+  ['number line', routes.numberLineLesson],
+  ['absolute value', routes.absoluteValueLesson],
+  ['opposite numbers', routes.oppositeNumbersLesson],
+] as const) {
+  test(`the ${name} lesson opens and its point can be moved from the keyboard`, async ({ page }) => {
+    await page.goto(route);
+    const handle = page.getByTestId('number-line-handle');
+    await expect(handle).toBeVisible();
+    await handle.focus();
+    const before = await handle.getAttribute('aria-valuenow');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowRight');
+    expect(await handle.getAttribute('aria-valuenow')).not.toBe(before);
+    // The number line never reverses, even in Hebrew RTL.
+    await expect(page.locator('.number-line').first()).toHaveAttribute('dir', 'ltr');
+  });
+}
+
+for (const [name, route, title] of [
+  ['number line skills', routes.numberLineSkills, heNumberLine.signedFoundation.numberLine.gameName],
+  ['opposite numbers', routes.oppositeNumbers, heOpposite.signedFoundation.opposite.gameName],
+  ['absolute value', routes.distanceFromZero, heAbsolute.signedFoundation.absolute.gameName],
+] as const) {
+  test(`${name} starts a session at every difficulty and shows a question`, async ({ page }) => {
+    for (const level of ['basic', 'intermediate', 'advanced']) {
+      await page.goto(route);
+      await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
+      await page.getByTestId(`tr-difficulty-${level}`).click();
+      await page.getByTestId('tr-start').click();
+      await expect(page.getByTestId('sn-scene')).toBeVisible();
+      await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1');
+    }
+  });
+}
+
+test('Adding and Subtracting Signed Numbers plays through to completion', async ({ page }) => {
   await playToCompletion(page, routes.stepsOnTheLine, he.signedAddSub.completion.title);
 });
 
@@ -192,7 +239,7 @@ test('the whole unit renders in Hebrew RTL and in English LTR', async ({ page })
   for (const [route, title, ltrSelector] of [
     [routes.findTheSpot, en.numberLinePlace.gameName, '.number-line'],
     [routes.whichIsGreater, en.compareSigned.gameName, '.number-line'],
-    [routes.distanceFromZero, en.absoluteValue.gameName, '.number-line'],
+    [routes.distanceFromZero, enAbsolute.signedFoundation.absolute.gameName, '.number-line'],
     [routes.stepsOnTheLine, en.signedAddSub.gameName, '.number-line'],
     // The Sign Rule has no number line — its expressions are plain math
     // notation, shown on its discovery screen before practice even starts.
@@ -203,7 +250,9 @@ test('the whole unit renders in Hebrew RTL and in English LTR', async ({ page })
     // Absolute Value now uses the shared Training setup; its number line is
     // intentionally part of the first Basic question, not the setup screen.
     if (route === routes.distanceFromZero) await page.getByTestId('tr-start').click();
-    // Math notation stays left-to-right wherever it appears.
-    await expect(page.locator(ltrSelector).first()).toHaveAttribute('dir', 'ltr');
+    // Math notation stays left-to-right wherever it appears. A generated absolute-value
+    // question may have no number line, so that route only checks the scene rendered.
+    if (route === routes.distanceFromZero) await expect(page.getByTestId('sn-scene')).toBeVisible();
+    else await expect(page.locator(ltrSelector).first()).toHaveAttribute('dir', 'ltr');
   }
 });

@@ -1,0 +1,242 @@
+{
+  "signedFoundation": {
+    "opposite": {
+      "gameName": "Opposite Numbers",
+      "gameDescription": "Find, place and compare opposite numbers: the same distance from zero, in opposite directions.",
+      "intro": "Opposite numbers are mirror images across zero. Let's practice finding them.",
+      "concept": "Opposite numbers are reflections of each other across zero: the same distance from zero, in opposite directions, with equal absolute values.",
+      "confusion": "Opposite numbers have the same distance from zero, but they are in opposite directions.",
+      "difficulty": {
+        "basic": "Find and place the opposite of whole numbers, choose pairs, and fill in a simple table.",
+        "intermediate": "Opposites of decimals and fractions, partly labelled number lines, real-life situations and distances.",
+        "advanced": "Reasoning: impossible conditions, letters for numbers, counterexamples and open-ended questions."
+      },
+      "prompt": {
+        "findOpposite": "Find the opposite number of:",
+        "placeOpposite": "Point A is marked on the number line. Mark the opposite number of A.",
+        "identifyPairs": "Which pair is a pair of opposite numbers?",
+        "identifyPairsNot": "Which pair is NOT a pair of opposite numbers?",
+        "oppositeChoose": "Which number is the opposite of the number shown?",
+        "tableComplete": "Complete the table. If no number fits a row, tick \"No such number\".",
+        "distanceOpposites": "Write two opposite numbers. The distance between them is {{distance}}.",
+        "distanceNonOpposites": "Write two numbers that are NOT opposites. The distance between them is {{distance}}.",
+        "impossible": {
+          "bothPositive": "Can two opposite numbers both be positive?",
+          "bothNegative": "Can two opposite numbers both be negative?",
+          "distanceNegative": "Are there two opposite numbers whose distance from each other is {{distance}}?",
+          "distancePositive": "Are there two opposite numbers whose distance from each other is {{distance}}?",
+          "differentAbs": "Are there two opposite numbers with different absolute values?",
+          "sameAbsNotOpp": "Are there two different numbers with the same absolute value that are not opposites?",
+          "sameAbs": "Are there two opposite numbers with the same absolute value?",
+          "oneEach": "Are there two opposite numbers, one positive and one negative?",
+          "absSet": "Find all the numbers x that fit. If there is no such number, tick \"No such number\".",
+          "posOwnOpp": "Find all the positive numbers that are equal to their own opposite. If there is no such number, tick \"No such number\"."
+        },
+        "zero": {
+          "self": "Which number is equal to its own opposite?",
+          "opposite": "What is the opposite number of 0?",
+          "set": "Find all the numbers that are equal to their own opposite. If there is no such number, tick \"No such number\".",
+          "another": "Is there a number other than 0 that is equal to its own opposite?"
+        },
+        "tf": {
+          "posNegOpp": "True or false: every positive number has a negative opposite number.",
+          "negNoOpp": "True or false: a negative number has no opposite number.",
+          "oppNegPos": "True or false: the opposite of a negative number is a positive number.",
+          "everyHasOpp": "True or false: every number has an opposite number.",
+          "oneSelfOpp": "True or false: exactly one number is equal to its own opposite.",
+          "alwaysGreater": "True or false: a number is always greater than its opposite.",
+          "minusXNeg": "True or false: if x is a number, then -x is always a negative number.",
+          "alwaysDifferent": "True or false: a number and its opposite are always two different numbers.",
+          "diffAbs": "True or false: two opposite numbers have different absolute values.",
+          "sameAbsOpp": "True or false: two different numbers with the same absolute value are always opposites.",
+          "posGreater": "True or false: of two opposite numbers (not 0), the positive one is the greater one."
+        },
+        "tfCounter": {
+          "negNoOpp": "The statement \"a negative number has no opposite number\" is false. Write a number that shows it is false.",
+          "alwaysGreater": "The statement \"a number is always greater than its opposite\" is false. Write a number that shows it is false.",
+          "minusXNeg": "The statement \"-x is always a negative number\" is false. Write a value of x that shows it is false.",
+          "alwaysDifferent": "The statement \"a number and its opposite are always different numbers\" is false. Write a number that shows it is false."
+        },
+        "compare": "Compare the number with its opposite. Choose the correct sign.",
+        "compareGreater": "Here is a number and its opposite. Which of the two is greater?",
+        "partialLine": "Which point is the opposite of point A? Look for zero first.",
+        "lettersPlain": "A and B are opposite numbers. Which statement is always true?",
+        "lettersGiven": "A and B are opposite numbers, and the statement below is true. Which other statement must also be true?",
+        "absFromOpposite": "The opposite of the number x is {{value}}. What is the absolute value of x?",
+        "xFromAbsNegative": "The absolute value of x is {{abs}}, and x is a negative number. What is x?",
+        "xFromAbsPositive": "The absolute value of x is {{abs}}, and x is a positive number. What is x?",
+        "oppositeSet": "The absolute value of x is {{abs}}. Write all the numbers that the opposite of x can be.",
+        "distanceHalf": "The distance between a number and its opposite is {{distance}}. How far is the number from zero?",
+        "context": {
+          "signed": {
+            "diver": {
+              "pos": "A diver jumps {{n}} m above the water surface. The surface is 0; above it is positive and below it is negative. Which number describes the diver's position?",
+              "neg": "A diver dives {{n}} m below the water surface. The surface is 0; above it is positive and below it is negative. Which number describes the diver's position?"
+            },
+            "floors": {
+              "pos": "The shop is {{n}} floors above the ground floor. The ground floor is 0; floors above it are positive and floors below it (the basement) are negative. Which number is the shop's floor?",
+              "neg": "The parking garage is {{n}} floors below the ground floor. The ground floor is 0; floors above it are positive and floors below it are negative. Which number is the garage's floor?"
+            },
+            "temp": {
+              "pos": "The temperature is {{n}} degrees above zero. Above zero is positive and below zero is negative. Which number describes the temperature?",
+              "neg": "The temperature is {{n}} degrees below zero. Above zero is positive and below zero is negative. Which number describes the temperature?"
+            },
+            "bank": {
+              "pos": "Noa has {{n}} shekels in her bank account. Money in the account is positive and a debt is negative. Which number describes her account?",
+              "neg": "Noa owes the bank {{n}} shekels. Money in the account is positive and a debt is negative. Which number describes her account?"
+            },
+            "walk": {
+              "pos": "Moran walks {{n}} meters east from home. Home is 0; east is positive and west is negative. Which number describes where Moran is?",
+              "neg": "Moran walks {{n}} meters west from home. Home is 0; east is positive and west is negative. Which number describes where Moran is?"
+            }
+          },
+          "opposite": {
+            "diver": "A diver is {{n}} m above the water surface, which is the number {{signedN}}. A second diver is at the opposite number. Which number describes the second diver's position?",
+            "floors": "Dana lives on floor {{signedN}}. Her friend lives on the opposite floor. Which number is the friend's floor?",
+            "temp": "On Monday the temperature was {{signedN}} degrees. On Tuesday it was the opposite number. What was the temperature on Tuesday?",
+            "bank": "Itai's account shows {{signedN}} shekels. Dani's account shows the opposite number. Which number is shown in Dani's account?",
+            "walk": "Moran is at {{signedN}} (east of home). Her brother is at the opposite number. Which number describes where he is?"
+          },
+          "distance": {
+            "diver": "A diver jumps {{n}} m above the water surface and then dives {{n}} m below it. What is the distance between the two positions?",
+            "floors": "One office is {{n}} floors above the ground floor and another office is {{n}} floors below it. How many floors apart are the two offices?",
+            "temp": "At noon it was {{n}} degrees above zero and at night {{n}} degrees below zero. What is the distance between the two temperatures on the thermometer?",
+            "bank": "One account has {{n}} shekels and another account has a debt of {{n}} shekels. What is the distance between the two numbers on the number line?",
+            "walk": "Moran walks {{n}} meters east from home and her brother walks {{n}} meters west. What is the distance between them?"
+          },
+          "pair": {
+            "diver": "A diver jumps {{n}} m above the water surface and then dives {{n}} m below it. Write the two numbers that describe the two positions (above the surface is positive).",
+            "floors": "One office is {{n}} floors above the ground floor and another office is {{n}} floors below it. Write the two floor numbers (above ground is positive).",
+            "temp": "At noon it was {{n}} degrees above zero and at night {{n}} degrees below zero. Write the two temperatures as numbers.",
+            "bank": "One account has {{n}} shekels and another account has a debt of {{n}} shekels. Write the two numbers that describe the accounts.",
+            "walk": "Moran walks {{n}} meters east from home and her brother walks {{n}} meters west. Write the two numbers that describe where they are (east is positive)."
+          }
+        },
+        "countBetween": "How many whole numbers lie strictly between the number and its opposite?",
+        "minusValue": "Here x stands for a number. Find the value of -x, the opposite of x.",
+        "minusWhich": "Which expression is equal to the opposite number of {{value}}?",
+        "minusOutside": "What does the minus sign in front of the brackets mean?",
+        "minusInside": "What does the minus sign inside the brackets mean?",
+        "open": {
+          "between": "Point P is marked. Mark any number that lies between P and its opposite.",
+          "oppGreater": "Mark any number whose opposite is greater than {{bound}}.",
+          "oppLess": "Mark any number whose opposite is less than {{bound}}.",
+          "smallerThanOpp": "Mark any number that is smaller than its opposite.",
+          "oppBetween": "Mark any number whose opposite lies between {{low}} and {{high}}.",
+          "farApart": "Mark any number whose distance from its opposite is greater than {{bound}}."
+        },
+        "doubleEval": "Find the value of the expression. Each minus sign in front of brackets means \"the opposite of\".",
+        "doubleWords": "Find the opposite of the opposite of the number shown:",
+        "doubleReverse": "The opposite of the opposite of a number is {{value}}. What is the number?"
+      },
+      "option": {
+        "minus": {
+          "opposite": "\"The opposite number of\" what is in the brackets",
+          "negative": "The number in the brackets is a negative number",
+          "absolute": "\"The absolute value of\" the number in the brackets"
+        }
+      },
+      "explain": {
+        "findOpposite": "Opposite numbers are the same distance from zero, on opposite sides. The opposite of {{value}} is {{answer}}.",
+        "placeOpposite": "Opposite numbers are reflections of each other across zero. {{value}} and {{answer}} are both {{distance}} away from zero, in opposite directions.",
+        "identifyPairs": "In a pair of opposite numbers, both are the same distance from zero but on opposite sides. The pair {{answer}} is the one.",
+        "identifyPairsNot": "Three pairs have the same distance from zero on opposite sides. The pair {{answer}} does not.",
+        "table": "The opposite number has the opposite sign, and the absolute value is the distance from zero. If only the absolute value is given, two numbers fit: a number and its opposite. An absolute value cannot be negative, because a distance is never negative, so no number fits.",
+        "distanceOpposites": "Opposite numbers are the same distance from zero, so each one is half of {{distance}} away: {{half}} and its opposite.",
+        "distanceNonOpposites": "Many answers work. For example {{a}} and {{b}} are {{distance}} apart, and they are not opposites.",
+        "impossible": {
+          "bothPositive": "No. Opposite numbers are on opposite sides of zero, so one is positive and the other is negative.",
+          "bothNegative": "No. Opposite numbers are on opposite sides of zero, so one is positive and the other is negative.",
+          "distanceNegative": "No. A distance is never negative, so no two numbers are a negative distance apart.",
+          "distancePositive": "Yes. Each number is half the distance away from zero, on opposite sides.",
+          "differentAbs": "No. Opposite numbers are always the same distance from zero, so their absolute values are equal.",
+          "sameAbsNotOpp": "No. Two different numbers with the same absolute value are the same distance from zero on opposite sides, so they are opposites.",
+          "sameAbs": "Yes. For example 3 and -3 have the same absolute value, 3.",
+          "oneEach": "Yes. Any positive number and its opposite, for example 5 and -5.",
+          "absSet": "Two numbers are the same distance {{value}} from zero: one on each side of zero.",
+          "absNone": "An absolute value is a distance from zero, and a distance is never negative. So no number fits.",
+          "posOwnOpp": "Only 0 equals its opposite, and 0 is not positive. So no number fits."
+        },
+        "zero": {
+          "self": "The opposite of every other number is on the other side of zero, so it is a different number. Only 0 is its own opposite.",
+          "opposite": "0 is zero distance from zero, so it has no other side. The opposite of 0 is 0.",
+          "set": "Only 0 is equal to its own opposite. Every other number has an opposite on the other side of zero.",
+          "another": "No. Any number other than 0 is on one side of zero, and its opposite is on the other side, so they are different. Only 0 is equal to its opposite."
+        },
+        "tf": {
+          "posNegOpp": "True. The opposite of a positive number is on the other side of zero, so it is negative.",
+          "negNoOpp": "False. Every number has an opposite. The opposite of a negative number is positive.",
+          "oppNegPos": "True. The opposite of a negative number is on the other side of zero, so it is positive.",
+          "everyHasOpp": "True. For every number there is a number the same distance from zero on the other side (the opposite of 0 is 0).",
+          "oneSelfOpp": "True. Only 0 is equal to its opposite.",
+          "alwaysGreater": "False. For a negative number the opposite is greater, and for 0 they are equal. Only a positive number is greater than its opposite.",
+          "minusXNeg": "False. The minus sign here means \"the opposite of x\". If x is negative, -x is positive, and if x is 0, -x is 0.",
+          "alwaysDifferent": "False. For 0, the number and its opposite are both 0. For every other number they are different.",
+          "diffAbs": "False. Opposite numbers are the same distance from zero, so their absolute values are equal.",
+          "sameAbsOpp": "True. Two different numbers that are the same distance from zero must be on opposite sides of zero, so they are opposites.",
+          "posGreater": "True. The positive number is to the right of zero and the negative one is to the left, so the positive one is greater."
+        },
+        "compare": {
+          "negative": "{{value}} is on the left of zero and {{opposite}} is on the right, so the negative number is the smaller one.",
+          "positive": "{{value}} is on the right of zero and {{opposite}} is on the left, so the positive number is the greater one.",
+          "zero": "The opposite of 0 is 0, so they are equal."
+        },
+        "partialLine": "Find zero first. Opposite points are the same distance from zero on opposite sides: the opposite of A is point {{point}}.",
+        "lettersGiven": "Opposite numbers are on opposite sides of zero, so one is positive and the other negative, and their absolute values are equal.",
+        "lettersPlain": "Opposite numbers are the same distance from zero, so their absolute values are equal. Which one is greater depends on which one is positive.",
+        "absFromOpposite": "If the opposite of x is {{value}}, then x is {{x}}. Its absolute value, the distance from zero, is {{answer}}.",
+        "xFromAbs": "The absolute value is the distance from zero. The sign tells us the side: x is {{answer}}.",
+        "oppositeSet": "A number with absolute value {{abs}} is either {{abs}} or its opposite, and the opposite of each of them is the other one. So the opposite of x can be either of the two.",
+        "distanceHalf": "The number and its opposite are the same distance from zero, on both sides. So the distance between them, {{distance}}, is two equal parts: each is {{answer}}.",
+        "context": {
+          "signed": "Above, east and credit are positive; below, west and debt are negative. The answer is {{answer}}.",
+          "opposite": "The opposite is the same distance from zero, in the other direction: {{answer}}.",
+          "distance": "Each position is {{n}} from zero, on opposite sides, so the distance between them is the two parts together: {{answer}}.",
+          "pair": "The two positions are opposite numbers: {{n}} on one side of zero and its opposite on the other."
+        },
+        "countBetween": "The whole numbers strictly between {{low}} and {{high}} include 0 and the whole numbers on both sides of it: {{answer}} numbers.",
+        "minus": {
+          "value": "The minus sign in -x means \"the opposite of x\", not \"a negative number\". If x is {{x}}, then -x is {{answer}}.",
+          "which": "-(+{{value}}) is the opposite of +{{value}}, which is {{answer}}. The other expressions are not the opposite of {{value}}.",
+          "outside": "The minus sign outside the brackets means \"the opposite of\" the number in the brackets.",
+          "inside": "The minus sign inside the brackets belongs to the number: it says that the number is negative."
+        },
+        "openPlace": "Many numbers work. Check the condition on the number line: for example {{example}} fits.",
+        "double": {
+          "eval": "Each minus sign in front of brackets flips the number to its opposite. Flipping twice returns to the same number. The result is {{answer}}.",
+          "words": "The opposite of {{value}} is {{opposite}}, and the opposite of {{opposite}} is {{value}}. Two reflections across zero bring you back.",
+          "reverse": "Going to the opposite twice returns to the same number, so the number is {{value}}."
+        }
+      },
+      "trap": {
+        "sameNumber": "A number and its opposite are two different numbers (unless the number is 0). They are on opposite sides of zero.",
+        "reciprocal": "This is not the opposite. Opposite numbers keep the same distance from zero and only change the side. Dividing 1 by the number gives a different distance.",
+        "digits": "Check the digits again. The opposite keeps exactly the same digits and only changes the sign.",
+        "nearMiss": "These two numbers are close, but they are not the same distance from zero.",
+        "isOpposite": "These two numbers are the same distance from zero on opposite sides, so they are opposites. Look for the pair that is not.",
+        "halfDistance": "The distance between the two numbers is the whole distance, not the distance from zero. Each number is only half of it from zero.",
+        "areOpposites": "These two numbers are opposites. Look for two numbers that are the same distance apart but are not opposites.",
+        "notSelfOpposite": "The opposite of any number other than 0 is a different number on the other side of zero. Only 0 is its own opposite.",
+        "counterFits": "This number follows the statement, so it cannot show it is false. A counterexample must break the statement.",
+        "claimTrue": "One number that breaks the statement is enough to show it is false. Try a negative number and 0.",
+        "claimFalse": "Check different numbers: positive, negative and 0. If the statement works for all of them, it is true.",
+        "negLooksBigger": "Be careful: the one further to the left on the number line is smaller. A negative number is always smaller than a positive number.",
+        "equalAbs": "The absolute values are equal, but the numbers themselves are not. Opposite numbers are different numbers, so compare their places on the number line.",
+        "sameSide": "Opposite numbers are on opposite sides of zero, so they cannot both be positive or both be negative.",
+        "confusion": "Opposite numbers have the same distance from zero, so their absolute values are equal. They are not equal numbers.",
+        "absNotNegative": "An absolute value is a distance from zero, so it is never negative.",
+        "wrongSide": "Look at the sign again: it tells you on which side of zero the number is.",
+        "contextSign": "Check which direction is positive: above, east and credit are positive. Below, west and debt are negative.",
+        "distanceHalf": "That is only the distance of one position from zero. The distance between the two positions includes both sides.",
+        "distanceWhole": "That is the distance between the two numbers. Each number is only half of it from zero.",
+        "endpoints": "\"Between\" does not include the two end numbers themselves.",
+        "zeroCounts": "Remember that 0 is also a whole number between them.",
+        "oneSide": "Count the whole numbers on both sides of zero, and 0 itself.",
+        "minusIsNegative": "The minus sign in -x means \"the opposite of x\". It does not always mean that the result is negative.",
+        "absNotOpposite": "The absolute value bars give the distance from zero, they do not give the opposite.",
+        "minusOutsideInside": "There are two different minus signs: outside the brackets it means \"the opposite of\", and inside the brackets it belongs to the number and says it is negative.",
+        "doubleFlip": "Count the minus signs. Each one flips the number to its opposite, and two flips bring you back to the start."
+      }
+    }
+  }
+}

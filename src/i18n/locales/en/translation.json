@@ -845,36 +845,8 @@
       "title": "⚖️ You finished Which Is Greater!"
     }
   },
-  "absoluteValue": {
-    "gameName": "Absolute Value",
-    "gameDescription": "Build absolute value as distance from zero, then compare and calculate with it.",
-    "intro": "Absolute value measures distance from zero. Choose a level and practise without time pressure.",
-    "distancePrinciple": "Absolute value is distance from zero",
-    "difficulty": {
-      "basic": "Visual number lines and direct values from −10 to 10.",
-      "intermediate": "Direct notation, opposites and comparisons over a wider range.",
-      "hard": "Short expressions and the scope of a minus outside the bars."
-    },
-    "prompt": {
-      "solve": "Choose the mathematically correct answer",
-      "distance": "Measure the distance from zero.",
-      "direct": "Evaluate the absolute value.",
-      "opposites": "Which expression has the same absolute value?",
-      "compare": "Choose the comparison operator.",
-      "expression": "Evaluate in steps.",
-      "scope": "The minus is outside the bars. Evaluate the bars first."
-    },
-    "feedback": {
-      "correct": "Correct — the notation and distance agree.",
-      "distance": "Measure from zero. Distance is never negative.",
-      "opposites": "Opposite numbers are equally far from zero, so their absolute values are equal.",
-      "compare": "Evaluate both distances first, then compare those non-negative values.",
-      "steps": "Work inside each pair of bars first, then perform the operation.",
-      "scope": "The outside minus is not inside the absolute-value bars: evaluate the bars, then apply it."
-    }
-  },
   "signedAddSub": {
-    "gameName": "Steps on the Line",
+    "gameName": "Adding and Subtracting Signed Numbers",
     "gameDescription": "Adding and subtracting is movement along the line. Find where you land.",
     "prompt": {
       "land": "Where do you land? Click the tick."
@@ -897,7 +869,7 @@
       "recapLabel": "What happened on the line:"
     },
     "completion": {
-      "title": "👣 You finished Steps on the Line!"
+      "title": "👣 You finished Adding and Subtracting Signed Numbers!"
     }
   },
   "signRules": {

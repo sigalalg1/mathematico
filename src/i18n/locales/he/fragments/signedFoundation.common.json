@@ -1,0 +1,53 @@
+{
+  "signedFoundation": {
+    "difficulty": {
+      "basic": "בסיסי",
+      "intermediate": "בינוני",
+      "advanced": "מתקדם"
+    },
+    "common": {
+      "true": "נכון",
+      "false": "לא נכון",
+      "yes": "כן",
+      "no": "לא",
+      "noSolution": "אין מספר כזה",
+      "check": "בדיקה",
+      "enterNumber": "התשובה שלכם",
+      "addAnswer": "הוספה",
+      "removeAnswer": "הסרת {{value}}",
+      "yourAnswers": "המספרים שלכם",
+      "tapLine": "לחצו על הציר או גררו את הנקודה, ואז לחצו על בדיקה.",
+      "typeNumber": "הקלידו מספר (אפשר גם שבר, כמו 3/2-).",
+      "order": {
+        "pick": "לחצו על המספרים לפי הסדר",
+        "undo": "החזירו את האחרון",
+        "slot": "מקום {{position}}",
+        "smallest": "הקטן ביותר",
+        "largest": "הגדול ביותר"
+      },
+      "table": {
+        "number": "המספר",
+        "opposite": "המספר הנגדי",
+        "abs": "הערך המוחלט",
+        "noneRow": "אין מספר כזה"
+      },
+      "correct": "נכון!",
+      "notQuite": "כמעט.",
+      "answerIs": "התשובה:",
+      "retryHint": "נסו שוב.",
+      "signKey": "החלפת סימן (פלוס או מינוס)",
+      "fractionKey": "קו שבר",
+      "lineLabel": "ציר המספרים",
+      "choices": "אפשרויות תשובה",
+      "firstNumber": "המספר הראשון",
+      "secondNumber": "המספר השני",
+      "placeLabel": "הנקודה שלכם על ציר המספרים"
+    },
+    "misconception": {
+      "noneButThereAre": "יש לפחות מספר אחד שמתאים. חשבו על המרחק שלו מאפס.",
+      "missingSolution": "מצאתם חלק מהמספרים, אבל לא את כולם. האם יש עוד מספר שמתאים?",
+      "impossibleCondition": "האם התנאי הזה יכול להתקיים בכלל? קראו שוב מה כתוב לפני שמחפשים מספר.",
+      "orderReversed": "סידרתם מהגדול לקטן. בדקו איזה צד של הציר הוא הקטן."
+    }
+  }
+}

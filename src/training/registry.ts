@@ -6,7 +6,9 @@ import { arithmeticFluencyActivities } from '../data/games/arithmeticFluencyData
 import { algebraExpressionsActivity } from '../data/games/algebraExpressionsData';
 import { algebraSubstitutionActivity } from '../data/games/algebraSubstitutionData';
 import { algebraLikeTermsActivity } from '../data/games/algebraLikeTermsData';
-import { absoluteValueActivity } from '../data/games/absoluteValueData';
+import { absoluteValueActivity } from '../signedNumbers/units/absoluteQuestions';
+import { numberLineActivity } from '../signedNumbers/units/numberLineQuestions';
+import { oppositeNumbersActivity } from '../signedNumbers/units/oppositeQuestions';
 import { signRulesActivity } from '../data/games/signRulesData';
 import { anglesIdentifyActivity } from '../data/games/anglesIdentifyData';
 import { anglesTypesActivity } from '../data/games/anglesTypesData';
@@ -32,7 +34,9 @@ const TRAINING_ACTIVITIES: TrainingActivityDefinition<unknown>[] = [
   algebraExpressionsActivity,
   algebraSubstitutionActivity,
   algebraLikeTermsActivity,
+  numberLineActivity,
   absoluteValueActivity,
+  oppositeNumbersActivity,
   signRulesActivity,
   anglesIdentifyActivity,
   anglesTypesActivity,

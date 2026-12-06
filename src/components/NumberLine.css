@@ -55,7 +55,7 @@
 }
 
 .number-line-tick-label {
-  font-size: 13px;
+  font-size: 14px;
   font-family: var(--sans);
   fill: var(--muted);
   font-variant-numeric: tabular-nums;
@@ -312,4 +312,106 @@
   .number-line-walker {
     transition: none;
   }
+}
+
+/* --- stage, vertical orientation, fractions ------------------------------- */
+
+.number-line-stage {
+  width: 100%;
+}
+
+.number-line-vertical {
+  width: auto;
+  max-width: 340px;
+}
+
+.number-line-vertical .number-line-svg {
+  width: 300px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.number-line-fraction-bar {
+  stroke: var(--muted);
+  stroke-width: 1.4;
+}
+
+.number-line-symmetry {
+  stroke: var(--secondary);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+  opacity: 0.8;
+}
+
+/* --- placement (tap the line, drag the handle) ---------------------------- */
+
+.number-line-placement-band {
+  fill: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.number-line-placement.is-locked .number-line-placement-band {
+  cursor: default;
+}
+
+.number-line-handle {
+  cursor: grab;
+}
+
+.number-line-handle:focus,
+.number-line-handle:focus-visible {
+  outline: none;
+}
+
+.number-line-handle-halo {
+  fill: var(--primary);
+  opacity: 0.18;
+}
+
+.number-line-handle:focus-visible .number-line-handle-halo {
+  opacity: 0.4;
+  stroke: var(--primary-dark);
+  stroke-width: 2;
+}
+
+.number-line-handle-dot {
+  fill: var(--primary);
+  stroke: var(--surface-sunken);
+  stroke-width: 2.5;
+}
+
+.number-line-handle-label {
+  font-size: 15px;
+  font-weight: 800;
+  font-family: var(--sans);
+  fill: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.number-line-placement.is-correct .number-line-handle-dot,
+.number-line-placement.is-correct .number-line-handle-halo {
+  fill: var(--success);
+}
+
+.number-line-placement.is-correct .number-line-handle-label {
+  fill: var(--success);
+}
+
+.number-line-placement.is-incorrect .number-line-handle-dot,
+.number-line-placement.is-incorrect .number-line-handle-halo {
+  fill: var(--error-border);
+}
+
+.number-line-placement.is-incorrect .number-line-handle-label {
+  fill: var(--error);
+}
+
+.number-line-handle.is-unplaced {
+  pointer-events: none;
+}
+
+.number-line-handle.is-unplaced:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 4px;
 }
