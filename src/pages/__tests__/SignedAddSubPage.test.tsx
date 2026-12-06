@@ -174,7 +174,7 @@ describe('Adding and subtracting signed numbers — languages', () => {
     const { container } = renderWithProviders(<SignedAddSubPage />);
     expect(container.textContent).not.toContain('signedAddSub.');
     expect(container.textContent).not.toContain('signedNumbers.');
-    expect(screen.getByText('Adding and Subtracting Signed Numbers')).toBeInTheDocument();
+    expect(screen.getByText('Steps on the Number Line')).toBeInTheDocument();
   });
 
   it('renders in Hebrew with no raw translation keys', async () => {
@@ -182,6 +182,6 @@ describe('Adding and subtracting signed numbers — languages', () => {
     const { container } = renderWithProviders(<SignedAddSubPage />);
     expect(container.textContent).not.toContain('signedAddSub.');
     expect(container.textContent).not.toContain('signedNumbers.');
-    expect(screen.getByText('חיבור וחיסור מספרים מכוונים')).toBeInTheDocument();
+    expect(screen.getByText('צעדים על ציר המספרים')).toBeInTheDocument();
   });
 });

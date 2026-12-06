@@ -1,0 +1,227 @@
+{
+  "signedFoundation": {
+    "subtraction": {
+      "gameName": "Subtraction",
+      "gameDescription": "Subtract signed numbers: differences, adding the opposite, and why subtracting a negative number moves right.",
+      "intro": "Subtracting a number is the same as adding its opposite. Let's practise subtraction with signed numbers.",
+      "difficulty": {
+        "basic": "Direct differences, moving on the number line, matching a subtraction to an addition, counters with zero pairs, and simple stories.",
+        "intermediate": "Fractions and decimals, missing numbers and signs, chains of several terms, comparing without computing, and why order matters.",
+        "advanced": "Reasoning: valid and invalid rearrangements, unknown numbers and letters, can-you-tell questions, error diagnosis and stories in reverse."
+      },
+      "prompt": {
+        "diffDirect": "Calculate:",
+        "diffNeg": "Calculate. Remember: subtracting a negative number means adding its opposite.",
+        "moveDirection": "A point is at {{a}} on the number line. We subtract {{b}} from it. Which way does the point move?",
+        "lineHops": "The starting point is shown. Subtract {{b}} from {{a}} and mark the result on the number line.",
+        "subToAdd": "Which addition gives the same result as this subtraction?",
+        "addToSub": "Which subtraction gives the same result as this addition?",
+        "oppositeStep": "Rewrite the subtraction as an addition. Which number goes in the box?",
+        "rewriteAsAddition": "Rewrite as an addition of signed numbers. For each term choose the sign of the number that is added.",
+        "counters": "The counters show the number {{a}}. Use them to work out the subtraction below. Add zero pairs if you need to. What is the result?",
+        "zeroPairsPositive": "The counters show {{a}}. To subtract, we must take away {{n}} positive counters. At least how many zero pairs must we add first?",
+        "zeroPairsNegative": "The counters show {{a}}. To subtract, we must take away {{n}} negative counters. At least how many zero pairs must we add first?",
+        "minusMeaning": {
+          "only": "What does the minus sign in this expression mean?",
+          "first": "What does the first minus sign in this expression mean?",
+          "second": "What does the second minus sign in this expression mean?",
+          "third": "What does the third minus sign in this expression mean?"
+        },
+        "missingTerm": "Find the missing number.",
+        "missingOperation": "Which operation sign goes in the box?",
+        "missingBracketSign": "Which sign goes inside the brackets, in the box?",
+        "chainEval": "Calculate. First rewrite every subtraction as adding the opposite.",
+        "chainGrouping": "Calculate in a smart way: rewrite as an addition, then group numbers that cancel each other out.",
+        "compareDiffs": "Compare the two differences without calculating them. Choose the correct sign.",
+        "order": {
+          "swap": "Compare these two subtractions. Choose the correct sign.",
+          "group": "Compare the two. The brackets show what is calculated first. Choose the correct sign.",
+          "afterRewrite": "Compare the subtraction with the addition on the right. Choose the correct sign."
+        },
+        "rearrangeValid": "Which of these is a correct rewriting of the expression, with the same value?",
+        "rearrangeInvalid": "Which of these is NOT a correct rewriting of the expression?",
+        "inferSign": "We know: {{facts}}. What can we say about the sign of {{expr}}?",
+        "lettersNegative": "A, B and C are numbers on the line, and 0 is marked. Only their order is known, not their exact values. Which difference is negative?",
+        "lettersPositive": "A, B and C are numbers on the line, and 0 is marked. Only their order is known, not their exact values. Which difference is positive?",
+        "directed": "On the line, A is at {{a}} and B is at {{b}}. Calculate A - B. The difference can be negative.",
+        "distance": "On the line, A is at {{a}} and B is at {{b}}. How far is A from B? Write the distance.",
+        "errorDiagnosis": "A student wrote this calculation. What mistake did the student make?",
+        "contextChange": {
+          "temp": "At noon the temperature was {{initial}} degrees. In the evening it was {{final}} degrees. What was the change in temperature? (Change = final value minus first value.)",
+          "balance": "A bank account balance was {{initial}} shekels, and later it was {{final}} shekels. What was the change in the balance? (Change = final value minus first value.)",
+          "elevation": "A hiker was at an elevation of {{initial}} metres, and later at an elevation of {{final}} metres. What was the change in elevation? (Change = final value minus first value.)"
+        },
+        "contextExpression": {
+          "temp": "The temperature was {{initial}} degrees and then became {{final}} degrees. Which expression gives the change in temperature?",
+          "balance": "A balance was {{initial}} shekels and then became {{final}} shekels. Which expression gives the change in the balance?",
+          "elevation": "A diver was at elevation {{initial}} metres and then moved to elevation {{final}} metres. Which expression gives the change in elevation?"
+        },
+        "contextInitial": {
+          "temp": "The temperature changed by {{change}} degrees and is now {{final}} degrees. What was the temperature before the change?",
+          "balance": "A balance changed by {{change}} shekels and is now {{final}} shekels. What was the balance before the change?",
+          "elevation": "A hiker's elevation changed by {{change}} metres and is now {{final}} metres. What was the elevation before the change?"
+        }
+      },
+      "option": {
+        "right": "To the right",
+        "left": "To the left",
+        "stay": "It does not move",
+        "meaning": {
+          "sign": "The sign of a negative number",
+          "subtract": "Subtraction (take away)",
+          "opposite": "The opposite of what comes after it"
+        },
+        "mistake": {
+          "added": "The student added instead of subtracting.",
+          "swapped": "The student subtracted in the wrong order: the second number minus the first.",
+          "sizes": "The student subtracted the sizes (absolute values) and ignored the signs.",
+          "sizesAdded": "The student added the sizes and wrote a minus sign in front."
+        },
+        "sign": {
+          "positive": "It is positive",
+          "negative": "It is negative",
+          "zero": "It is zero",
+          "unknown": "We cannot tell"
+        }
+      },
+      "explain": {
+        "difference": "Subtracting {{b}} is the same as adding its opposite, {{opposite}}. So the result is {{answer}}.",
+        "moveRight": "Subtracting a negative number moves the point to the right, because it is the same as adding the opposite, which is positive. {{a}} - ({{b}}) = {{a}} + {{opposite}} = {{answer}}.",
+        "moveLeft": "Subtracting a positive number moves the point to the left. {{a}} - {{b}} = {{a}} + ({{opposite}}) = {{answer}}.",
+        "moveStay": "Subtracting 0 changes nothing, so the point stays where it is.",
+        "subToAdd": "To change a subtraction into an addition, add the opposite of the number you subtract. The first number stays as it is. The opposite of {{b}} is {{opposite}}.",
+        "addToSub": "Adding {{b}} is the same as subtracting its opposite, {{opposite}}. The first number stays as it is.",
+        "rewriteAsAddition": "Every subtraction becomes adding the opposite. Then we add the signed numbers. The total is {{total}}.",
+        "counters": "To take away counters that are not there, add zero pairs (one positive and one negative counter: they are worth 0). Then take away the counters you need. {{a}} - ({{b}}) = {{answer}}.",
+        "zeroPairs": "A zero pair does not change the value. Add zero pairs until there are {{n}} counters of the kind you want to take away. You needed {{answer}}.",
+        "meaning": {
+          "sign": "This minus is part of the number: it shows that the number is negative.",
+          "subtract": "This minus is between two numbers: it is a subtraction, take away.",
+          "opposite": "This minus is in front of a bracket: it means the opposite of the number in the brackets."
+        },
+        "missingMinuend": "To undo a subtraction, add. □ = {{result}} + {{b}} = {{answer}}.",
+        "missingSubtrahend": "If {{a}} minus a number is {{result}}, the number is {{a}} - ({{result}}) = {{answer}}.",
+        "missingOperation": "Try both. {{a}} {{op}} {{b}} = {{result}}, while the other sign gives {{other}}.",
+        "missingBracketSign": "With the right sign, {{a}} - ({{inside}}{{m}}) = {{result}}. The other sign gives {{wrong}}.",
+        "chain": "Rewrite every subtraction as adding the opposite, then add all the signed numbers. The total is {{total}}.",
+        "chainGrouping": "After rewriting as an addition, a number and its opposite cancel: their sum is 0. The total is {{total}}.",
+        "compareMinuend": "Both subtractions start from the same number. Taking away more leaves less. (The values are {{left}} and {{right}}.)",
+        "compareSubtrahend": "Both take away the same number, so the larger starting number leaves more. (The values are {{left}} and {{right}}.)",
+        "compareShift": "Adding the same number to both numbers does not change the difference between them. (Both are {{left}}.)",
+        "compareCross": "The first number on the left is smaller and the number it loses is larger, so the left difference is smaller. (The values are {{left}} and {{right}}.)",
+        "orderSwap": "Swapping the numbers gives the opposite result. They are equal only when the two numbers are equal. (The values are {{left}} and {{right}}.)",
+        "orderGroup": "Moving the brackets changes the result: subtraction is not associative. (The values are {{left}} and {{right}}.)",
+        "orderRewrite": "After rewriting the subtraction as an addition, the order of the terms can change. Both are equal to {{left}}.",
+        "rearrange": "You can move a term only together with its own sign, after writing the subtraction as adding the opposite. Moving only the numbers changes the value. The value of the original is {{total}}.",
+        "inferSign": {
+          "positive": "From the facts, {{expr}} is always positive.",
+          "negative": "From the facts, {{expr}} is always negative.",
+          "zero": "From the facts, {{expr}} is always zero.",
+          "unknown": "The facts allow {{expr}} to have different signs, so we cannot tell. Try different numbers that fit the facts."
+        },
+        "lettersLine": "A difference X - Y is negative when X is to the left of Y, and positive when X is to the right of Y. Only the order matters, not the distances. {{answer}} fits.",
+        "directed": "The directed difference A - B = {{directed}}. It is negative when A is to the left of B.",
+        "distance": "The distance is the size of the difference: |{{directed}}| = {{distance}}. A distance is never negative.",
+        "errorDiagnosis": "The correct answer is {{correct}}. The student wrote {{shown}}.",
+        "changeUp": "Change = final value - first value, so {{final}} - ({{initial}}) = {{change}}. The value went up by {{size}}.",
+        "changeDown": "Change = final value - first value, so {{final}} - ({{initial}}) = {{change}}. The value went down by {{size}}, so the change is negative.",
+        "contextExpression": "The change is always the final value minus the first value. It is {{change}}.",
+        "contextInitial": "To find the first value, undo the change: first = final - change = {{final}} - ({{change}}) = {{initial}}."
+      },
+      "trap": {
+        "ignoredSubtraction": "It looks like you added instead of subtracting. To subtract a number, add its opposite.",
+        "negativeSubtrahend": "Subtracting a negative number is not the same as subtracting a positive one. It means adding its opposite, which is positive, so you move right.",
+        "swappedOrder": "It looks like you calculated in the wrong order. In subtraction the order matters: a - b is not b - a.",
+        "magnitudesOnly": "You subtracted the sizes (absolute values) and ignored the signs. Think about where each number is on the line.",
+        "wrongDirection": "Check the direction. Subtracting a positive number moves left, and subtracting a negative number moves right.",
+        "subtractZero": "Subtracting 0 does not change anything, so the point does not move.",
+        "keptSubtrahend": "You kept the number as it was. To subtract, change it to its opposite and add.",
+        "keptAddend": "You kept the number as it was. To turn an addition into a subtraction, subtract the opposite.",
+        "wrongRewrite": "That is not a correct rewrite. Only the operation changes, and the number that follows becomes its opposite. The first number stays as it is.",
+        "allNeeded": "Some of the counters you need may already be there. Count how many of that kind there are first.",
+        "minusConfusion": "A minus sign can mean three different things: the sign of a negative number, a subtraction between two numbers, or the opposite of what follows. Look at where it stands.",
+        "inverseWrong": "To undo a subtraction, add instead of subtracting again.",
+        "inverseWrongSub": "Think: the first number minus the missing number equals the result. So the missing number is the first number minus the result.",
+        "wrongOperation": "Try the other sign and check whether the result matches.",
+        "minusIgnored": "It looks like a subtraction was treated as an addition. Rewrite every subtraction as adding the opposite.",
+        "omittedTerm": "It looks like one of the terms was left out. Every term must be counted.",
+        "compareGuess": "Do not guess. Find what is the same in both differences, and what is different.",
+        "assumedCommutative": "Subtraction is not commutative. Swapping numbers or moving brackets usually changes the result.",
+        "validNotInvalid": "This one is a correct rewriting. The sign moved together with its number.",
+        "signsLeftBehind": "In this one the numbers moved but the signs stayed in place. A term must move together with its own sign.",
+        "guessedSign": "Check the facts one by one. Can the sign be different for numbers that fit the facts?",
+        "needMoreInfo": "The facts allow more than one sign. Try numbers that fit the facts and see what happens.",
+        "wrongSign": "Check the order of the two numbers. A difference is negative when the first number is smaller than the second.",
+        "lettersOrder": "Look at which letter is to the left. X - Y is negative when X is on the left of Y.",
+        "distanceNotDirected": "You gave the distance. Here a directed difference is asked for, so the sign matters.",
+        "directedNotDistance": "You gave the directed difference. A distance is never negative.",
+        "diagnosisGuess": "Calculate the correct answer first, then see how the student's answer was reached.",
+        "changeBackwards": "You found the change in the opposite direction. Change = final value minus first value.",
+        "changeAdded": "The change is a difference, not a sum. Subtract the first value from the final value.",
+        "initialAdded": "To go back to the first value, undo the change: subtract it."
+      }
+    },
+    "lesson": {
+      "subtraction": {
+        "gameName": "Learn and understand: subtraction",
+        "gameDescription": "Move on the number line, add the opposite, use counters, and see why subtracting a negative number moves right.",
+        "idea": "Subtracting a number is the same as adding its opposite: a - b = a + (-b).",
+        "lineLabel": "Number line",
+        "controls": {
+          "decrease": "Make the number smaller",
+          "increase": "Make the number larger"
+        },
+        "difference": {
+          "title": "A subtraction is a move",
+          "intro": "A is at 2. Move B along the line. The difference A - B tells you how to get from B to A.",
+          "bLabel": "Where B is",
+          "directionRight": "To get from B to A, move right: the difference is positive.",
+          "directionLeft": "To get from B to A, move left: the difference is negative.",
+          "directionNone": "A and B are in the same place: the difference is 0.",
+          "distance": "The distance between A and B is {{distance}}. A distance is never negative, but a difference can be."
+        },
+        "opposite": {
+          "title": "Subtracting is adding the opposite",
+          "intro": "Choose an example. Then change the operation and the number, one at a time, and watch the value.",
+          "examplesLabel": "Examples",
+          "flipOperation": "Change the subtraction to an addition",
+          "flipNumber": "Change the number to its opposite",
+          "original": "The original value is {{value}}.",
+          "same": "The value is the same as the original.",
+          "changed": "The value changed! Change both the operation and the number, or neither.",
+          "operationLabel": "The operation sign",
+          "numberLabel": "The sign of the number",
+          "done": "Both changes together: a - b = a + (-b). The value never changes."
+        },
+        "negative": {
+          "title": "Why subtracting a negative moves right",
+          "intro": "The point is at 1. Choose a number to subtract and see where the point goes.",
+          "choose": "Subtract {{b}}",
+          "pick": "Choose a number to subtract.",
+          "left": "Subtracting a positive number moves the point left.",
+          "right": "Subtracting a negative number moves the point right, because it is adding the opposite, which is positive.",
+          "both": "You have seen both: subtracting a positive moves left, subtracting a negative moves right."
+        },
+        "counters": {
+          "title": "Counters and zero pairs",
+          "intro": "We have 2 positive counters and we want to calculate 2 - (-3): take away 3 negative counters. There are no negative counters yet!",
+          "addPair": "Add a zero pair",
+          "takeNegative": "Take away a negative counter",
+          "reset": "Start again",
+          "noNegative": "There is no negative counter to take away. Add a zero pair first: it is worth 0, so it changes nothing.",
+          "status": "The counters show {{value}}. Negative counters taken away: {{taken}} of 3.",
+          "done": "Done! 2 - (-3) = 5. Taking away negative counters made the total larger."
+        },
+        "order": {
+          "title": "The order matters",
+          "intro": "Swap the numbers, or move the brackets, and see what happens.",
+          "swap": "Swap the numbers",
+          "regroup": "Move the brackets",
+          "different": "The results are different. Subtraction is not commutative and not associative.",
+          "same": "Back to the original.",
+          "advice": "To rearrange, first write the subtraction as an addition: 5 - 3 = 5 + (-3). Then each term can move together with its own sign."
+        }
+      }
+    }
+  }
+}

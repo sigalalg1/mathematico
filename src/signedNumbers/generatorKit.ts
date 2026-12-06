@@ -9,6 +9,7 @@
 import type {
   TrainingActivityDefinition,
   TrainingCapabilities,
+  TrainingMode,
   TrainingQuestion,
 } from '../types/training';
 import { createSeededRandom, pickRandom, randomInt } from '../utils/seededRandom';
@@ -34,8 +35,13 @@ import {
   labeledIndices,
   type LineScale,
 } from './numberLineModel';
+import { formatAbbreviated } from './expression';
 import {
+  bankSolutions,
+  encodeBank,
+  encodeCells,
   gradeAnswer,
+  puzzleSolutionKind,
   satisfies,
   satisfiesPair,
   type ChoiceOption,
@@ -227,6 +233,44 @@ export function assertQuestionIsSound(question: SignedQuestion): void {
       if (response.rows.length === 0) fail('empty table');
       break;
     }
+    case 'signs': {
+      if (response.slots.length === 0) fail('no sign slots');
+      if (!response.expected && !response.targetSum) fail('signs question has neither expected signs nor a target');
+      if (response.expected && response.expected.length !== response.slots.length) fail('expected signs do not match the slots');
+      if (response.targetSum) {
+        // At least one choice of signs must reach the target, or the puzzle is unsolvable.
+        const reachable = Array.from({ length: 1 << response.slots.length }, (_, mask) =>
+          gradeAnswer(question, response.slots.map((_s, at) => (mask & (1 << at) ? '-' : '+')).join('')),
+        ).some(Boolean);
+        if (!reachable) fail('no choice of signs reaches the target');
+      }
+      break;
+    }
+    case 'expression': {
+      if (response.terms.length === 0) fail('empty expression');
+      if (!gradeAnswer(question, formatAbbreviated(response.terms, response.style))) fail('example expression is not graded correct');
+      break;
+    }
+    case 'build': {
+      if (response.terms.length === 0) fail('nothing to build');
+      break;
+    }
+    case 'cells': {
+      const ids = response.cells.map((cell) => cell.id);
+      if (new Set(ids).size !== ids.length) fail('duplicate cell ids');
+      for (const row of response.rows) for (const item of row) if ('cell' in item && !ids.includes(item.cell)) fail('layout names an unknown cell');
+      const solution = puzzleSolutionKind(response);
+      if (solution.kind !== 'unique') return fail(`puzzle has ${solution.kind === 'none' ? 'no' : 'more than one'} solution`);
+      const typed = Object.fromEntries(Object.entries(solution.values).map(([id, value]) => [id, formatRational(value, response.style)]));
+      if (!gradeAnswer(question, encodeCells(typed))) fail('the solved puzzle is not graded correct');
+      break;
+    }
+    case 'bank': {
+      if (bankSolutions(response).length === 0) fail('no selection reaches the target');
+      const first = bankSolutions(response)[0];
+      if (!gradeAnswer(question, encodeBank(first))) fail('a legal selection is not graded correct');
+      break;
+    }
   }
 
   // The canonical answer text must itself be accepted, when it can be typed.
@@ -285,7 +329,9 @@ export interface SignedActivityOptions {
   i18nPrefix: string;
   /** Bump whenever generation rules materially change. */
   rulesVersion: number;
-  generate: (input: { difficulty: SignedDifficulty; count: number; seed?: number }) => TrainingQuestion<SignedQuestion>[];
+  generate: (input: { difficulty: SignedDifficulty; count: number; seed?: number; mode?: TrainingMode }) => TrainingQuestion<SignedQuestion>[];
+  /** Offer an optional timed fluency challenge (10 or 20 questions). The generator is told the mode. */
+  fluency?: boolean;
 }
 
 /**
@@ -303,8 +349,8 @@ export function defineSignedActivity(options: SignedActivityOptions): TrainingAc
       descriptionKey: `${options.i18nPrefix}.difficulty.${id}`,
     })),
     defaultDifficultyId: 'basic',
-    supportsChallenge: false,
-    challengeQuestionCounts: [],
+    supportsChallenge: Boolean(options.fluency),
+    challengeQuestionCounts: options.fluency ? [10, 20] : [],
     paceRecordMinAccuracy: 1,
     rulesVersion: options.rulesVersion,
   };
@@ -312,7 +358,7 @@ export function defineSignedActivity(options: SignedActivityOptions): TrainingAc
     id: options.id,
     i18nPrefix: options.i18nPrefix,
     capabilities,
-    generateQuestions: ({ difficultyId, count }) =>
-      options.generate({ difficulty: resolveDifficulty(difficultyId), count }),
+    generateQuestions: ({ difficultyId, count, mode }) =>
+      options.generate({ difficulty: resolveDifficulty(difficultyId), count, mode }),
   };
 }

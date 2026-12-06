@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { canonicalAnswer } from '../answers';
 import { abs, add, cmp, eq, formatRational, isZero, neg, parseRational, rat, sign, sub, ZERO, type Rational } from '../rational';
 import { tickValues } from '../numberLineModel';
 import {
@@ -76,6 +77,8 @@ function canonical(q: SignedQuestion): string {
           };
         }),
       );
+    default:
+      return canonicalAnswer(q);
   }
 }
 

@@ -1,0 +1,170 @@
+{
+  "signedFoundation": {
+    "notation": {
+      "prompt": {
+        "fillNumber": "Which number is missing from the box? Find the number that makes the equation true.",
+        "fillOpSign": {
+          "op": "Which operation sign is missing from the box so that the equation is true?",
+          "inner": "Which sign is missing inside the brackets so that the equation is true?"
+        },
+        "fillCompare": "Work out each side and compare. Which sign belongs in the box?",
+        "claimCompare": "Compare without working out both sides completely: what is the same on both sides and what is different? Which sign belongs in the box?",
+        "fillSet": {
+          "one": "Find all the integers n from {{lo}} to {{hi}} (including both ends) that make the condition below true. If there is no such number, tap \"No such number\".",
+          "both": "Find all the integers n from {{lo}} to {{hi}} (including both ends) that make both conditions true at the same time: {{first}} and {{second}}. If there is no such number, tap \"No such number\"."
+        },
+        "fillCount": {
+          "one": "How many integers n from {{lo}} to {{hi}} (including both ends) make the condition below true?",
+          "both": "How many integers n from {{lo}} to {{hi}} (including both ends) make both conditions true at the same time: {{first}} and {{second}}?",
+          "options": {
+            "none": "No number",
+            "one": "Exactly one number",
+            "many": "More than one number"
+          }
+        },
+        "signsTarget": "Choose plus or minus in front of each number so that the total is {{target}}.",
+        "signsPossible": "Can you write plus or minus in front of each of the numbers {{numbers}} so that the total is {{target}}? Check all the possibilities.",
+        "gridMini": "Fill in the grid. The number after = at the end of a row is the sum of that row, and the number after = under a column is the sum of that column.",
+        "pyramid": "Each brick shows the sum of the two bricks directly below it. Fill in the missing bricks.",
+        "pathForward": "Start at the number at the top. Do the operation next to each arrow and fill in the result at every step.",
+        "pathReverse": "The number at the end is known. Next to each arrow is the operation you do on the way down. Work backwards and fill in the missing numbers.",
+        "bankEasy": "Choose exactly {{count}} numbers from the bank whose sum is {{target}}. Each number may be used once.",
+        "bankMulti": {
+          "any": "Choose numbers from the bank whose sum is {{target}}. You may choose as many as you like, and each number may be used once. There may be several correct answers.",
+          "count": "Choose exactly {{count}} numbers from the bank whose sum is {{target}}. Each number may be used once. There may be several correct answers."
+        },
+        "bankZero": "Choose exactly {{count}} numbers from the bank whose sum is 0. Each number may be used once.",
+        "claimAlways": "About the numbers a and b you know: {{facts}}. Is the statement below always true, sometimes true or never true?",
+        "claimOptions": {
+          "always": "Always true",
+          "sometimes": "Sometimes true",
+          "never": "Never true"
+        },
+        "claimCounter": "Claim: if {{facts}}, then {{claim}}. Which choice of a and b is a counterexample: it fits the condition, but the claim is not true for it?",
+        "claimSignError": "Someone wrote the line below, and it is not correct. Which explanation describes the mistake?",
+        "claimSignOptions": {
+          "keptMinus": "Subtracting a negative number means adding its opposite, so a plus should have been written.",
+          "droppedInner": "The minus inside the brackets disappeared: adding a negative number is the same as subtracting its absolute value.",
+          "subtractPositive": "When you subtract a positive number you keep subtracting. A plus was written instead of a minus.",
+          "plusPositive": "When you add a positive number you keep adding. A minus was written instead of a plus.",
+          "noError": "There is no mistake: the two expressions are equal."
+        },
+        "claimOrder": "The letters A, B and C stand for unknown numbers. The line shows only their order, not their distances. What can you say about the sign of {{expression}}?",
+        "claimOrderOptions": {
+          "positive": "Positive",
+          "negative": "Negative",
+          "zero": "Zero",
+          "cannot": "Cannot be determined"
+        },
+        "storyExpr": {
+          "balance": {
+            "gg": "Noa's account balance is {{start}} shekels (a minus means she owes money). She deposits {{first}} shekels and then deposits {{second}} shekels. Which expression gives her new balance?",
+            "gl": "Noa's account balance is {{start}} shekels (a minus means she owes money). She deposits {{first}} shekels and then withdraws {{second}} shekels. Which expression gives her new balance?",
+            "lg": "Noa's account balance is {{start}} shekels (a minus means she owes money). She withdraws {{first}} shekels and then deposits {{second}} shekels. Which expression gives her new balance?",
+            "ll": "Noa's account balance is {{start}} shekels (a minus means she owes money). She withdraws {{first}} shekels and then withdraws {{second}} shekels. Which expression gives her new balance?"
+          },
+          "temp": {
+            "gg": "In the morning the temperature is {{start}} degrees. It rises by {{first}} degrees and then rises by {{second}} degrees. Which expression gives the temperature at the end?",
+            "gl": "In the morning the temperature is {{start}} degrees. It rises by {{first}} degrees and then falls by {{second}} degrees. Which expression gives the temperature at the end?",
+            "lg": "In the morning the temperature is {{start}} degrees. It falls by {{first}} degrees and then rises by {{second}} degrees. Which expression gives the temperature at the end?",
+            "ll": "In the morning the temperature is {{start}} degrees. It falls by {{first}} degrees and then falls by {{second}} degrees. Which expression gives the temperature at the end?"
+          },
+          "level": {
+            "gg": "A diver is at height {{start}} metres relative to the sea surface (a minus means below the surface). The diver goes up {{first}} metres and then goes up {{second}} metres. Which expression gives the final height?",
+            "gl": "A diver is at height {{start}} metres relative to the sea surface (a minus means below the surface). The diver goes up {{first}} metres and then goes down {{second}} metres. Which expression gives the final height?",
+            "lg": "A diver is at height {{start}} metres relative to the sea surface (a minus means below the surface). The diver goes down {{first}} metres and then goes up {{second}} metres. Which expression gives the final height?",
+            "ll": "A diver is at height {{start}} metres relative to the sea surface (a minus means below the surface). The diver goes down {{first}} metres and then goes down {{second}} metres. Which expression gives the final height?"
+          }
+        },
+        "storyResult": {
+          "balance": "Noa's account balance at the start of the month is {{start}} shekels. The changes in the account during the month: {{changes}} (plus is a deposit, minus is a withdrawal). What is the balance at the end of the month, in shekels?",
+          "temp": "At midnight the temperature is {{start}} degrees. In the following hours it changed by: {{changes}} degrees (plus means it rose, minus means it fell). What is the temperature at the end, in degrees?",
+          "level": "A diver is at height {{start}} metres relative to the sea surface. The diver's moves: {{changes}} metres (plus means up, minus means down). What is the final height, in metres?"
+        },
+        "storyWrite": {
+          "balance": "Noa's account balance at the start of the month is {{start}} shekels. The changes: {{changes}} (plus is a deposit, minus is a withdrawal). Write an expression in abbreviated notation for the balance at the end of the month: the starting balance followed by each change with its own sign. You do not need to calculate.",
+          "temp": "At midnight the temperature is {{start}} degrees. In the following hours it changed by: {{changes}} (plus means it rose, minus means it fell). Write an expression in abbreviated notation for the final temperature: the starting temperature followed by each change with its own sign. You do not need to calculate.",
+          "level": "A diver is at height {{start}} metres relative to the sea surface. The diver's moves: {{changes}} (plus means up, minus means down). Write an expression in abbreviated notation for the final height: the starting height followed by each move with its own sign. You do not need to calculate."
+        },
+        "storyTable": {
+          "balance": "The account balance at the start of the month is {{start}} shekels. The changes at the end of each week (weeks 1 to 4): {{changes}} (plus is a deposit, minus is a withdrawal). After which week is the balance lowest?",
+          "temp": "At midnight the temperature is {{start}} degrees. The changes in each hour (hours 1 to 4): {{changes}} degrees (plus means it rose, minus means it fell). After which hour is the temperature lowest?",
+          "level": "A diver is at height {{start}} metres relative to the sea surface. The moves in each minute (minutes 1 to 4): {{changes}} metres (plus means up, minus means down). After which minute is the diver at the lowest point?"
+        },
+        "storyStart": {
+          "balance": "The changes in Noa's account were {{changes}} shekels (plus is a deposit, minus is a withdrawal), and at the end the balance is {{final}} shekels. What was the balance at the start, in shekels?",
+          "temp": "The temperature changed by: {{changes}} degrees (plus means it rose, minus means it fell), and at the end it is {{final}} degrees. What was the temperature at the start, in degrees?",
+          "level": "A diver made the moves {{changes}} metres (plus means up, minus means down) and ends at height {{final}} metres relative to the sea surface. What was the starting height, in metres?"
+        }
+      },
+      "explain": {
+        "fillNumber": "The missing number is {{answer}}. Putting it in gives {{equation}}, and the equation is true. To find a missing number, use the inverse operation.",
+        "fillOpSign": "The correct expression is {{answer}}, and its result is {{result}}. You can try each sign and see which one gives the result.",
+        "fillCompare": "The left side equals {{left}} and the right side equals {{right}}, so the sign is {{symbol}}.",
+        "claimCompare": {
+          "add": "Both sides add something to {{x}}. Adding a larger number gives a larger result, so the sign is {{symbol}}.",
+          "subtract": "Both sides subtract something from {{x}}. Subtracting a larger number gives a smaller result, so the sign is {{symbol}}.",
+          "sameSub": "Both sides subtract the same number, {{x}}. So the side that started with the larger number stays larger, and the sign is {{symbol}}."
+        },
+        "fillSet": {
+          "none": "No number in the range makes the condition true, so the answer is \"No such number\".",
+          "one": "Only one number in the range makes the condition true: {{answer}}.",
+          "many": "Several numbers in the range make the condition true: {{answer}}. To avoid missing any, check every number in the range."
+        },
+        "fillCount": {
+          "none": "Checking every integer in the range shows that none of them makes the condition true.",
+          "one": "Exactly one number in the range makes the condition true: {{answer}}.",
+          "many": "There are {{count}} numbers in the range that make the condition true, for example: {{answer}}."
+        },
+        "signsTarget": "For example {{example}}. Any choice of signs that gives the required total is correct, even if it differs from this example.",
+        "signsPossible": {
+          "yes": "It is possible, for example {{example}}.",
+          "no": "It is not possible. Checking every choice of signs gives only these totals: {{totals}}. The required total is not among them."
+        },
+        "gridMini": "The sum of every row and column is known. Subtract the number you already know from the sum to get the missing number. The missing numbers: {{answer}}.",
+        "pyramid": "Each brick is the sum of the two bricks below it, so you add to go up and subtract to go down. The top brick is {{top}}.",
+        "pathForward": "At each arrow, do the operation to the previous number. The missing numbers in order: {{answer}}.",
+        "pathReverse": "Work backwards with the inverse operation: adding becomes subtracting and subtracting becomes adding. The missing numbers, from top to bottom: {{answer}}.",
+        "bankEasy": "For example {{example}}. Check the sum of the pair you chose.",
+        "bankMulti": "For example {{example}}. There are several correct solutions, and each of them is accepted.",
+        "bankZero": "For example {{example}}. A sum of 0 happens when the positive and negative numbers cancel each other.",
+        "claimAlways": {
+          "always": "The statement {{claim}} is always true. For example when {{yes}} it holds, and no choice that fits the conditions disproves it.",
+          "sometimes": "The statement {{claim}} is sometimes true: when {{yes}} it holds, and when {{no}} it does not. One example is not enough to decide.",
+          "never": "The statement {{claim}} is never true. For example when {{no}} it does not hold, and no choice that fits the conditions makes it true."
+        },
+        "claimCounter": "A counterexample fits the conditions, but the claim is not true for it. When {{example}} the value of the expression is {{value}}, so the claim {{claim}} does not hold.",
+        "claimSignError": "The correct way to write it is {{right}}. The line gives {{wrong}}, which is not equal to the correct result.",
+        "claimOrder": {
+          "determined": "You can tell: because of the order {{order}}, the sign of {{expression}} is fixed, whichever numbers fit the order.",
+          "cannot": "You cannot tell: you can find two choices of numbers that fit the order {{order}} and give {{expression}} different signs. The line does not show distances."
+        },
+        "storyExpr": "The correct expression is {{answer}}. Start from the starting value; a rise or a deposit is a positive change, and a fall or a withdrawal is a negative change. The result: {{result}}.",
+        "storyResult": "Add the starting value and all the changes with their signs. The result is {{result}}.",
+        "storyWrite": "The expression is {{answer}}. Each change is written with its own sign, and the result is {{result}}.",
+        "storyTable": "After working out the value at each step, the lowest value is {{value}}, reached after step {{hour}}.",
+        "storyStart": "Work backwards: subtract the sum of the changes from the final value {{final}}. The starting value was {{start}}."
+      },
+      "trap": {
+        "fillOpposite": "You found the opposite of the answer. Put your number in the box and check whether the equation is true.",
+        "fillWrongOp": "You used the wrong operation. To find a missing number, use the inverse operation.",
+        "fillSignSlip": "Check both signs: work out each possibility and see which one gives the result.",
+        "fillCompareMagnitude": "You compared without the signs. A negative number is always smaller than a positive number, even if its absolute value is larger.",
+        "claimCompareFlip": "When you subtract a larger number, the result is smaller. Think about what happens to the result as the subtracted number grows.",
+        "fillBoundary": "Notice whether the condition includes the boundary number (less than or equal) or not (less than).",
+        "claimOneExample": "One example that fits does not prove that a claim is always true. Look for an example that disproves it.",
+        "claimCounterFits": "In this example the claim holds, so it does not show the claim is wrong. Look for a choice where the claim does not hold.",
+        "claimSignReason": "This explanation does not match the line. Say it in words: which operation is written, and what is the sign of the number in the brackets?",
+        "claimSignNoError": "The expressions are not equal. Work out each one separately to see.",
+        "claimOrderCannot": "The order on the line is enough to decide. Check where each letter is compared with 0 and with the other letter.",
+        "claimOrderOverreach": "The order alone does not fix the sign: the letters are unknown numbers and the line does not show distances. Try two different choices of numbers.",
+        "claimOrderSignSlip": "Look again: where is each letter compared with 0 and with the other letter? And what happens when you add or subtract them?",
+        "storyFlipped": "A deposit or a rise is a positive change, and a withdrawal or a fall is a negative change. Check the sign of each change.",
+        "storyStartSign": "The starting value keeps its own sign: a negative number stays negative.",
+        "storyLossAdded": "A withdrawal or a fall makes the value smaller, so it is a negative change and is not added.",
+        "storyBiggestDrop": "The biggest drop is not necessarily the lowest point. Work out the value after each step.",
+        "storyStartWrongWay": "Go back in the right direction: to find the start you subtract the changes from the final value, you do not add them."
+      }
+    }
+  }
+}
