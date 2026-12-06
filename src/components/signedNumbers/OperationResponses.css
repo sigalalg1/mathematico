@@ -1,0 +1,235 @@
+/* Answer controls for the add / subtract / notation units. */
+
+.op-toggle {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+
+.op-toggle-btn,
+.op-key {
+  min-width: var(--tap);
+  min-height: var(--tap);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  color: var(--text-h);
+  font: inherit;
+  font-size: var(--text-lg);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.op-toggle-btn.is-on {
+  border-color: var(--primary);
+  background: var(--primary-tint);
+}
+
+.op-toggle-btn:disabled,
+.op-key:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.op-signs,
+.op-build {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.op-sign-slot,
+.op-build-slot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  direction: ltr;
+  padding: var(--space-2);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+
+.op-signs.is-correct .op-sign-slot,
+.op-build.is-correct .op-build-slot,
+.op-puzzle.is-correct .op-cell.is-blank,
+.op-expression.is-correct .op-expression-input {
+  border-color: var(--success-border);
+}
+
+.op-signs.is-wrong .op-sign-slot,
+.op-build.is-wrong .op-build-slot,
+.op-puzzle.is-wrong .op-cell.is-blank,
+.op-expression.is-wrong .op-expression-input {
+  border-color: var(--error-border);
+}
+
+.op-sign-arrow,
+.op-build-arrow {
+  color: var(--muted);
+}
+
+.op-expression {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.op-expression-input {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 var(--space-3);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text-h);
+  font: inherit;
+  font-size: var(--text-xl);
+  font-weight: 800;
+  text-align: center;
+}
+
+.op-expression-keys {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.op-problem {
+  margin: 0;
+  color: var(--error);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-align: center;
+}
+
+.op-puzzle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.op-puzzle[data-align='start'] .op-puzzle-row {
+  justify-content: flex-start;
+}
+
+.op-puzzle-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  max-width: 100%;
+}
+
+.op-puzzle-text {
+  color: var(--muted);
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+
+.op-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 64px;
+  min-height: 52px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  color: var(--text-h);
+  font: inherit;
+  font-size: var(--text-lg);
+  font-weight: 800;
+  text-align: center;
+}
+
+.op-cell.is-blank {
+  background: var(--surface);
+}
+
+.op-bank {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.op-bank-tile {
+  min-width: 64px;
+  padding: 0 var(--space-3);
+  font-size: var(--text-lg);
+}
+
+.op-bank-tile.is-picked {
+  border-color: var(--primary);
+  background: var(--primary-tint);
+}
+
+.op-bank.is-correct .op-bank-tile.is-picked {
+  border-color: var(--success-border);
+}
+
+.op-bank.is-wrong .op-bank-tile.is-picked {
+  border-color: var(--error-border);
+}
+
+.op-counters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  align-items: center;
+  margin: 0;
+}
+
+.op-counter-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  direction: ltr;
+}
+
+.op-counter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+.op-counter-pos {
+  background: #c2410c;
+}
+
+.op-counter-neg {
+  background: #1d4ed8;
+}
+
+.op-counter.is-paired {
+  border-color: var(--text-h);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+@media (max-width: 430px) {
+  .op-cell {
+    width: 56px;
+  }
+}

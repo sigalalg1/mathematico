@@ -1,0 +1,35 @@
+{
+  "signedFoundation": {
+    "nav": {
+      "sections": {
+        "addition": {
+          "title": "4 · Adding signed numbers",
+          "subtitle": "Add on the line, with tokens and in your head."
+        },
+        "subtraction": {
+          "title": "5 · Subtracting signed numbers",
+          "subtitle": "Subtracting is adding the opposite."
+        },
+        "notation": {
+          "title": "6 · Dropping brackets and abbreviated notation",
+          "subtitle": "Write a sum of signed numbers without brackets."
+        },
+        "addSubReview": {
+          "title": "Mixed review: adding, subtracting, abbreviated notation",
+          "subtitle": "Questions from all three topics together."
+        }
+      }
+    },
+    "review": {
+      "gameName": "Review: adding, subtracting and abbreviated notation",
+      "gameDescription": "Mixed questions from adding, subtracting and abbreviated notation, without knowing the topic in advance.",
+      "intro": "Mixed questions on adding, subtracting and dropping brackets. Any question can come from any of the three topics.",
+      "prompt": "Solve the question",
+      "difficulty": {
+        "basic": "Basic questions from all three topics.",
+        "intermediate": "Medium questions, including puzzles and facts.",
+        "advanced": "Advanced questions: claims, counterexamples and reasoning."
+      }
+    }
+  }
+}

@@ -89,8 +89,9 @@ export function useTrainingSession<TPayload = never>({
       activity.generateQuestions({
         difficultyId: configuration.difficultyId,
         count: configuration.questionCount,
+        mode,
       }),
-    [activity, configuration.difficultyId, configuration.questionCount],
+    [activity, configuration.difficultyId, configuration.questionCount, mode],
   );
 
   const [questions, setQuestions] = useState<TrainingQuestion<TPayload>[]>(buildQuestions);

@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { canonicalAnswer as sharedCanonicalAnswer } from '../answers';
 import {
   abs,
   add,
@@ -243,6 +244,8 @@ function canonicalAnswer(q: SignedQuestion): string {
     }
     case 'table':
       return '';
+    default:
+      return sharedCanonicalAnswer(q);
   }
 }
 

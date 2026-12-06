@@ -9,6 +9,10 @@ import { algebraLikeTermsActivity } from '../data/games/algebraLikeTermsData';
 import { absoluteValueActivity } from '../signedNumbers/units/absoluteQuestions';
 import { numberLineActivity } from '../signedNumbers/units/numberLineQuestions';
 import { oppositeNumbersActivity } from '../signedNumbers/units/oppositeQuestions';
+import { additionActivity } from '../signedNumbers/units/additionQuestions';
+import { subtractionActivity } from '../signedNumbers/units/subtractionQuestions';
+import { notationActivity } from '../signedNumbers/units/notationQuestions';
+import { addSubReviewActivity } from '../signedNumbers/units/addSubReviewQuestions';
 import { signRulesActivity } from '../data/games/signRulesData';
 import { anglesIdentifyActivity } from '../data/games/anglesIdentifyData';
 import { anglesTypesActivity } from '../data/games/anglesTypesData';
@@ -37,6 +41,10 @@ const TRAINING_ACTIVITIES: TrainingActivityDefinition<unknown>[] = [
   numberLineActivity,
   absoluteValueActivity,
   oppositeNumbersActivity,
+  additionActivity,
+  subtractionActivity,
+  notationActivity,
+  addSubReviewActivity,
   signRulesActivity,
   anglesIdentifyActivity,
   anglesTypesActivity,

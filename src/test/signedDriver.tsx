@@ -6,7 +6,8 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { formatRational, parseRational, sortAscending, toNumber } from '../signedNumbers/rational';
 import { intervalCount } from '../signedNumbers/numberLineModel';
-import { rowSolutions, type SignedQuestion } from '../signedNumbers/question';
+import { blankCellIds, puzzleSolutionKind, rowSolutions, bankSolutions, type SignedQuestion } from '../signedNumbers/question';
+import { formatAbbreviated } from '../signedNumbers/expression';
 
 const type = (testId: string, text: string) => fireEvent.change(screen.getByTestId(testId), { target: { value: text } });
 
@@ -82,6 +83,42 @@ export function answerCorrectly(question: SignedQuestion) {
       fireEvent.click(screen.getByTestId('sn-check'));
       return;
     }
+    case 'signs': {
+      const chosen =
+        spec.expected ??
+        Array.from({ length: 1 << spec.slots.length }, (_, mask) => spec.slots.map((_s, at) => (mask & (1 << at) ? '-' : '+') as '+' | '-')).find(
+          (signs) => Math.abs(signs.reduce((sum, sign, at) => sum + (sign === '-' ? -1 : 1) * toNumber(spec.slots[at].magnitude), 0) - toNumber(spec.targetSum!)) < 1e-9,
+        )!;
+      chosen.forEach((sign, index) => fireEvent.click(screen.getByTestId(`op-sign-${index}-${sign === '+' ? 'plus' : 'minus'}`)));
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return;
+    }
+    case 'expression':
+      fireEvent.change(screen.getByTestId('op-expression'), { target: { value: formatAbbreviated(spec.terms, spec.style) } });
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return;
+    case 'build':
+      spec.terms.forEach((term, index) => {
+        // Write each term as: operation = its own sign, operand positive (the first term carries its sign inside).
+        if (index === 0) fireEvent.click(screen.getByTestId(`op-build-sign-0-${term.n < 0 ? 'minus' : 'plus'}`));
+        else {
+          fireEvent.click(screen.getByTestId(`op-build-op-${index}-${term.n < 0 ? 'minus' : 'plus'}`));
+          fireEvent.click(screen.getByTestId(`op-build-sign-${index}-plus`));
+        }
+      });
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return;
+    case 'cells': {
+      const solution = puzzleSolutionKind(spec);
+      if (solution.kind !== 'unique') throw new Error('puzzle is not uniquely solvable');
+      for (const id of blankCellIds(spec.cells)) type(`op-cell-${id}`, formatRational(solution.values[id], spec.style));
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return;
+    }
+    case 'bank':
+      for (const id of bankSolutions(spec)[0]) fireEvent.click(screen.getByTestId(`op-tile-${id}`));
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return;
     case 'table':
       spec.rows.forEach((row, index) => {
         const solutions = rowSolutions(row.given);
@@ -134,6 +171,17 @@ export function answerWrongly(question: SignedQuestion): boolean {
       type('sn-entry-b', '8888');
       fireEvent.click(screen.getByTestId('sn-check'));
       return true;
+    case 'expression':
+      fireEvent.change(screen.getByTestId('op-expression'), { target: { value: '999' } });
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return true;
+    case 'signs': {
+      // Pick the opposite of the first correct choice for every slot.
+      const right = spec.expected ?? spec.slots.map(() => '+' as const);
+      right.forEach((sign, index) => fireEvent.click(screen.getByTestId(`op-sign-${index}-${sign === '+' ? 'minus' : 'plus'}`)));
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return true;
+    }
     default:
       return false;
   }

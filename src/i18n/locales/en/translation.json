@@ -846,7 +846,7 @@
     }
   },
   "signedAddSub": {
-    "gameName": "Adding and Subtracting Signed Numbers",
+    "gameName": "Steps on the Number Line",
     "gameDescription": "Adding and subtracting is movement along the line. Find where you land.",
     "prompt": {
       "land": "Where do you land? Click the tick."
@@ -869,7 +869,7 @@
       "recapLabel": "What happened on the line:"
     },
     "completion": {
-      "title": "👣 You finished Adding and Subtracting Signed Numbers!"
+      "title": "👣 You finished Steps on the Number Line!"
     }
   },
   "signRules": {

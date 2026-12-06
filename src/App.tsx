@@ -26,6 +26,11 @@ import { NumberLinePlacePage } from './pages/NumberLinePlacePage';
 import { CompareSignedPage } from './pages/CompareSignedPage';
 import { AbsoluteValuePage } from './pages/AbsoluteValuePage';
 import { SignedAddSubPage } from './pages/SignedAddSubPage';
+import { SignedAdditionPage } from './pages/SignedAdditionPage';
+import { SignedSubtractionPage } from './pages/SignedSubtractionPage';
+import { SignedNotationPage } from './pages/SignedNotationPage';
+import { SignedAddSubReviewPage } from './pages/SignedAddSubReviewPage';
+import { SignedOpsLessonPage } from './pages/SignedOpsLessonPage';
 import { SignRulesPage } from './pages/SignRulesPage';
 import { AlgebraPage } from './pages/AlgebraPage';
 import { AlgebraPatternsPage } from './pages/AlgebraPatternsPage';
@@ -136,6 +141,13 @@ function App() {
         <Route path="/grade/7/signed-numbers/which-is-greater" element={<CompareSignedPage />} />
         <Route path="/grade/7/signed-numbers/distance-from-zero" element={<AbsoluteValuePage />} />
         <Route path="/grade/7/signed-numbers/steps-on-the-line" element={<SignedAddSubPage />} />
+        <Route path="/grade/7/signed-numbers/addition-lesson" element={<SignedOpsLessonPage mode="addition" />} />
+        <Route path="/grade/7/signed-numbers/addition" element={<SignedAdditionPage />} />
+        <Route path="/grade/7/signed-numbers/subtraction-lesson" element={<SignedOpsLessonPage mode="subtraction" />} />
+        <Route path="/grade/7/signed-numbers/subtraction" element={<SignedSubtractionPage />} />
+        <Route path="/grade/7/signed-numbers/abbreviated-notation-lesson" element={<SignedOpsLessonPage mode="notation" />} />
+        <Route path="/grade/7/signed-numbers/abbreviated-notation" element={<SignedNotationPage />} />
+        <Route path="/grade/7/signed-numbers/add-sub-review" element={<SignedAddSubReviewPage />} />
         <Route path="/grade/7/signed-numbers/the-sign-rule" element={<SignRulesPage />} />
         <Route path="/grade/7/algebra" element={<AlgebraPage />} />
         <Route path="/grade/7/algebra/patterns-and-variables" element={<AlgebraPatternsPage />} />

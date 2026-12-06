@@ -1,0 +1,511 @@
+{
+  "signedFoundation": {
+    "addition": {
+      "gameName": "Adding signed numbers",
+      "gameDescription": "Add on the number line and with counters: work out sums, find a missing addend and reason without calculating.",
+      "intro": "When you add signed numbers, the first number is where you start and the second number tells you which way and how far to move. Let us practise.",
+      "concept": "Start at one place on the line. Adding a positive number moves right, adding a negative number moves left, and where you land is the sum.",
+      "confusion": "The first number is a position, the second number is a movement and the sum is the new position. These are three different things.",
+      "difficulty": {
+        "basic": "Movement on the number line, counters and zero pairs, the sign rules and sums of small integers.",
+        "intermediate": "Fractions and decimals, a missing addend, sums of several addends, the laws of addition and everyday situations.",
+        "advanced": "Reasoning: decide the sign of a sum without knowing the numbers, spot when you cannot tell, group cleverly and diagnose mistakes."
+      },
+      "prompt": {
+        "lineMove": "Start at {{start}} on the number line and add {{move}}. A positive number moves right and a negative number moves left. Mark the place where you land.",
+        "moveDirection": "You start at {{start}} and add {{move}}. Which way do you move on the number line?",
+        "role": {
+          "start": "In the sum shown, which number is the starting position (where you stand before moving)?",
+          "movement": "In the sum shown, which number is the movement (which way and how far you move)?",
+          "result": "In the sum shown, which number is the result (where you land)?"
+        },
+        "counterSum": "The counters show the sum. A positive counter and a negative counter make a zero pair: they cancel each other. What is the sum?",
+        "zeroPairs": "A zero pair is one positive counter and one negative counter. How many zero pairs can you make from the counters in the picture?",
+        "ruleChoice": "Which rule fits this sum exactly?",
+        "signDecider": "Which number is farther from zero, that is, larger in absolute value? It decides the sign of the sum. If both are the same distance from zero, choose the last option.",
+        "signOfSum": "Without calculating the sum: is it positive, negative or zero?",
+        "directSum": "Work out the sum:",
+        "missingAddend": "Find the missing number in the box (it can be negative):",
+        "missingSign": "Which sign is missing in the box so that the equation is true?",
+        "compareSums": "Compare the two sums without calculating them. Choose the correct sign.",
+        "multiTerm": "Work out the sum:",
+        "groupedSum": "Work out the sum. Look for addends you can group to make it easier.",
+        "findCancelPair": "Which two addends are opposite numbers? You can group them: they cancel each other.",
+        "lawReorder": "Which expression is certainly equal to the sum shown? Every addend keeps its own sign and only the order changes.",
+        "lawGroup": "Which expression is certainly equal to the sum shown? Same addends with the brackets somewhere else, or in a different order.",
+        "lawMissing": "Fill in the missing number. You may change the order of the addends and how they are grouped.",
+        "errorDiagnosis": "A student worked out the sum and got a wrong result. What did the student do wrong?",
+        "lineMissingMove": "You start at the first point and land on the second point. Which number was added? Write it with the correct sign.",
+        "openSum": {
+          "positive": "Point A is at {{a}}. Mark a number B on the line so that the sum A+B is positive.",
+          "negative": "Point A is at {{a}}. Mark a number B on the line so that the sum A+B is negative.",
+          "zero": "Point A is at {{a}}. Mark a number B on the line so that the sum A+B is zero."
+        },
+        "predict": {
+          "bothPos": "A and B are positive numbers. What can you tell about the sign of A+B?",
+          "bothNeg": "A and B are negative numbers. What can you tell about the sign of A+B?",
+          "posBigger": "A is positive, B is negative, and A is farther from zero than B. What can you tell about the sign of A+B?",
+          "negBigger": "A is positive, B is negative, and B is farther from zero than A. What can you tell about the sign of A+B?",
+          "posNegOnly": "A is positive and B is negative. What can you tell about the sign of A+B?",
+          "oppositePair": "A is positive, B is negative, and both are the same distance from zero. What can you tell about the sign of A+B?",
+          "zeroPlusPos": "A is 0 and B is positive. What can you tell about the sign of A+B?",
+          "absBigNeg": "A is negative, and B is closer to zero than A (we do not know whether B is positive or negative). What can you tell about the sign of A+B?",
+          "absBigPos": "A is positive, and B is closer to zero than A (we do not know whether B is positive or negative). What can you tell about the sign of A+B?",
+          "absSmallUnknown": "A is negative, and B is farther from zero than A (we do not know whether B is positive or negative). What can you tell about the sign of A+B?",
+          "orderPos": "On the number line A is to the right of zero and B is to the right of A. What can you tell about the sign of A+B?",
+          "orderNeg": "On the number line B is to the left of zero and A is to the left of B. What can you tell about the sign of A+B?",
+          "orderOnly": "On the number line A is to the left of B (we do not know where zero is). What can you tell about the sign of A+B?",
+          "threeNeg": "A, B and C are negative numbers. What can you tell about the sign of A+B+C?",
+          "threeMixed": "A is positive, and B and C are negative. What can you tell about the sign of A+B+C?"
+        },
+        "compareReason": {
+          "sameAdd": "A is to the left of B on the number line. Compare the two sides without calculating. Choose a sign, or \"cannot tell\" if there is not enough information.",
+          "sameFirst": "B is to the left of C on the number line. Compare the two sides without calculating. Choose a sign, or \"cannot tell\" if there is not enough information.",
+          "addPos": "B is a positive number. Compare the two sides without calculating. Choose a sign, or \"cannot tell\" if there is not enough information.",
+          "addNeg": "B is a negative number. Compare the two sides without calculating. Choose a sign, or \"cannot tell\" if there is not enough information.",
+          "addZero": "B is 0. Compare the two sides without calculating. Choose a sign, or \"cannot tell\" if there is not enough information.",
+          "addUnknown": "A and B are any numbers and nothing is known about them. Compare the two sides. Choose a sign, or \"cannot tell\" if there is not enough information.",
+          "commute": "A and B are any numbers. Compare the two sides without calculating. Choose a sign, or \"cannot tell\" if there is not enough information.",
+          "doubleNeg": "A is a negative number. Compare the two sides without calculating. Choose a sign, or \"cannot tell\" if there is not enough information."
+        },
+        "claim": {
+          "bothNegNeg": "Is the statement always, sometimes or never true? \"The sum of two negative numbers is a negative number.\"",
+          "posNegPos": "Is the statement always, sometimes or never true? \"The sum of a positive number and a negative number is a positive number.\"",
+          "bothPosLess": "Is the statement always, sometimes or never true? \"The sum of two positive numbers is less than each of them.\"",
+          "greaterThanFirst": "Is the statement always, sometimes or never true? \"A+B is greater than A\" (A and B are any numbers).",
+          "oppositesZero": "Is the statement always, sometimes or never true? \"The sum of two opposite numbers is 0.\"",
+          "commutes": "Is the statement always, sometimes or never true? \"A+B equals B+A\" (A and B are any numbers).",
+          "negFirstLessSecond": "Is the statement always, sometimes or never true? \"If A is negative, then A+B is less than B.\"",
+          "largerMagnitudeSign": "Is the statement always, sometimes or never true? \"If A is farther from zero than B, then A+B has the same sign as A.\"",
+          "mixedZero": "Is the statement always, sometimes or never true? \"The sum of a positive number and a negative number is 0.\"",
+          "bothNegLess": "Is the statement always, sometimes or never true? \"The sum of two negative numbers is less than each of them.\"",
+          "bothPosNeg": "Is the statement always, sometimes or never true? \"The sum of two positive numbers is a negative number.\"",
+          "oppositePositive": "Is the statement always, sometimes or never true? \"The sum of two opposite numbers is a positive number.\"",
+          "negFirstSumPos": "Is the statement always, sometimes or never true? \"If A is negative, then A+B is positive\" (B is any number).",
+          "sumEqualsFirst": "Is the statement always, sometimes or never true? \"A+B equals A\" (A and B are any numbers).",
+          "mixedSmallerMagnitude": "Is the statement always, sometimes or never true? \"If one number is positive and the other is negative, the absolute value of their sum is less than the sum of their absolute values.\""
+        },
+        "context": {
+          "result": {
+            "temp": {
+              "gain": "In the morning the temperature was {{start}} degrees (a negative number means below zero). By noon it rose by {{n}} degrees. What is the temperature at noon?",
+              "loss": "In the morning the temperature was {{start}} degrees (a negative number means below zero). By noon it fell by {{n}} degrees. What is the temperature at noon?"
+            },
+            "bank": {
+              "gain": "Noa's account balance is {{start}} shekels (a negative number means a debt). She deposited {{n}} shekels. What is the balance now?",
+              "loss": "Noa's account balance is {{start}} shekels (a negative number means a debt). She withdrew {{n}} shekels. What is the balance now?"
+            },
+            "altitude": {
+              "gain": "Dror is at an altitude of {{start}} meters relative to sea level (a negative number means below sea level). He climbed {{n}} meters. What is his altitude now?",
+              "loss": "Dror is at an altitude of {{start}} meters relative to sea level (a negative number means below sea level). He went down {{n}} meters. What is his altitude now?"
+            },
+            "walk": {
+              "gain": "Michal is standing at point {{start}} on a straight path (Michal's house is 0, east is positive and west is negative, distance in meters). She walked {{n}} meters east. At which point is she now?",
+              "loss": "Michal is standing at point {{start}} on a straight path (Michal's house is 0, east is positive and west is negative, distance in meters). She walked {{n}} meters west. At which point is she now?"
+            }
+          },
+          "match": {
+            "temp": {
+              "gain": "In the morning the temperature was {{start}} degrees (a negative number means below zero). By noon it rose by {{n}} degrees. Which expression describes the temperature at noon?",
+              "loss": "In the morning the temperature was {{start}} degrees (a negative number means below zero). By noon it fell by {{n}} degrees. Which expression describes the temperature at noon?"
+            },
+            "bank": {
+              "gain": "Noa's account balance is {{start}} shekels (a negative number means a debt). She deposited {{n}} shekels. Which expression describes the balance now?",
+              "loss": "Noa's account balance is {{start}} shekels (a negative number means a debt). She withdrew {{n}} shekels. Which expression describes the balance now?"
+            },
+            "altitude": {
+              "gain": "Dror is at an altitude of {{start}} meters relative to sea level (a negative number means below sea level). He climbed {{n}} meters. Which expression describes his altitude now?",
+              "loss": "Dror is at an altitude of {{start}} meters relative to sea level (a negative number means below sea level). He went down {{n}} meters. Which expression describes his altitude now?"
+            },
+            "walk": {
+              "gain": "Michal is standing at point {{start}} on a straight path (Michal's house is 0, east is positive and west is negative, distance in meters). She walked {{n}} meters east. Which expression describes the point where she is now?",
+              "loss": "Michal is standing at point {{start}} on a straight path (Michal's house is 0, east is positive and west is negative, distance in meters). She walked {{n}} meters west. Which expression describes the point where she is now?"
+            }
+          },
+          "interpret": {
+            "temp": {
+              "gain": "In the morning the temperature was {{start}} degrees (a negative number means below zero). By noon it rose by {{n}} degrees. What is true about the temperature at noon?",
+              "loss": "In the morning the temperature was {{start}} degrees (a negative number means below zero). By noon it fell by {{n}} degrees. What is true about the temperature at noon?"
+            },
+            "bank": {
+              "gain": "Noa's account balance is {{start}} shekels (a negative number means a debt). She deposited {{n}} shekels. What is true about the account now?",
+              "loss": "Noa's account balance is {{start}} shekels (a negative number means a debt). She withdrew {{n}} shekels. What is true about the account now?"
+            },
+            "altitude": {
+              "gain": "Dror is at an altitude of {{start}} meters relative to sea level (a negative number means below sea level). He climbed {{n}} meters. What is true about where he is now?",
+              "loss": "Dror is at an altitude of {{start}} meters relative to sea level (a negative number means below sea level). He went down {{n}} meters. What is true about where he is now?"
+            },
+            "walk": {
+              "gain": "Michal is standing at point {{start}} on a straight path (Michal's house is 0, east is positive and west is negative, distance in meters). She walked {{n}} meters east. What is true about where she is now?",
+              "loss": "Michal is standing at point {{start}} on a straight path (Michal's house is 0, east is positive and west is negative, distance in meters). She walked {{n}} meters west. What is true about where she is now?"
+            }
+          },
+          "reverseChange": {
+            "temp": "The temperature in the morning was {{start}} degrees and at noon it was {{end}} degrees. What was the change? Write a number: positive if it rose, negative if it fell.",
+            "bank": "The balance was {{start}} shekels and now it is {{end}} shekels (negative means a debt). What was the change? Write a number: positive for a deposit, negative for a withdrawal.",
+            "altitude": "Dror was at an altitude of {{start}} meters relative to sea level and now he is at {{end}} meters. What was the change in altitude? Write a number: positive if he climbed, negative if he went down.",
+            "walk": "Michal was at point {{start}} and now she is at point {{end}} (east is positive, west is negative). What was the change in position? Write a number: positive if she walked east, negative if she walked west."
+          },
+          "reverseStart": {
+            "temp": "After the temperature changed by {{change}} degrees (negative means it fell) it reached {{end}} degrees. What was the temperature before the change?",
+            "bank": "After the balance changed by {{change}} shekels (negative means a withdrawal) it reached {{end}} shekels. What was the balance before the change?",
+            "altitude": "After his altitude changed by {{change}} meters (negative means going down) Dror reached an altitude of {{end}} meters. What was his altitude before?",
+            "walk": "After Michal moved {{change}} meters (negative means west) she reached point {{end}}. At which point was she before?"
+          }
+        }
+      },
+      "option": {
+        "direction": {
+          "right": "Right",
+          "left": "Left",
+          "stay": "Stay in place"
+        },
+        "rule": {
+          "same": "Same signs: add the magnitudes and keep the sign",
+          "different": "Different signs and different magnitudes: subtract the smaller magnitude from the larger and keep the sign of the number farther from zero",
+          "opposites": "Opposite numbers: the sum is 0",
+          "ignore": "Add the numbers and ignore the signs"
+        },
+        "equalMagnitude": "Both are the same distance from zero",
+        "sign": {
+          "positive": "Positive",
+          "negative": "Negative",
+          "zero": "Zero",
+          "cannot": "Cannot tell"
+        },
+        "always": "Always",
+        "sometimes": "Sometimes",
+        "never": "Never",
+        "error": {
+          "added": "Added the magnitudes and ignored the signs",
+          "smallerSign": "Kept the sign of the number closer to zero",
+          "subtracted": "Subtracted the magnitudes instead of adding them",
+          "droppedSign": "Added the magnitudes and wrote a positive sign",
+          "correctAlready": "The result is correct"
+        },
+        "meaning": {
+          "temp": {
+            "positive": "Above zero",
+            "negative": "Below zero",
+            "zero": "Exactly zero degrees"
+          },
+          "bank": {
+            "positive": "There is money in the account",
+            "negative": "There is a debt",
+            "zero": "The account is balanced (0)"
+          },
+          "altitude": {
+            "positive": "Above sea level",
+            "negative": "Below sea level",
+            "zero": "Exactly at sea level"
+          },
+          "walk": {
+            "positive": "East of the house",
+            "negative": "West of the house",
+            "zero": "Exactly at the house"
+          }
+        }
+      },
+      "explain": {
+        "sum": {
+          "same": "Same signs: add the magnitudes, {{calc}}, and keep the sign. The result is {{answer}}.",
+          "different": "Different signs: subtract the smaller magnitude from the larger, {{calc}}, and keep the sign of the number farther from zero, {{owner}}. The result is {{answer}}.",
+          "opposites": "{{a}} and {{b}} are opposite numbers: they cancel each other and the sum is 0.",
+          "zeroTerm": "Adding 0 does not change the other number. The result is {{answer}}."
+        },
+        "lineMove": {
+          "right": "{{move}} is positive, so you move {{move}} steps to the right. From {{start}} you land on {{answer}}.",
+          "left": "The second number is negative, so you move {{move}} steps to the left. From {{start}} you land on {{answer}}.",
+          "stay": "Adding 0 is a movement of zero steps: you stay at {{start}}."
+        },
+        "lineMissingMove": {
+          "right": "To get from {{start}} to {{end}} you move {{distance}} steps to the right, so the number added was {{answer}}.",
+          "left": "To get from {{start}} to {{end}} you move {{distance}} steps to the left, so the number added was {{answer}}."
+        },
+        "moveDirection": {
+          "right": "The second number, {{move}}, is positive, so you move right. The sign of the second number decides the direction. You land on {{answer}}.",
+          "left": "The second number, {{move}}, is negative, so you move left. The sign of the second number decides the direction, not where you start. You land on {{answer}}.",
+          "stay": "The second number is 0, so you do not move: you stay at {{start}}."
+        },
+        "role": {
+          "start": "The first number, {{start}}, is the starting position. The second number, {{move}}, is the movement, and the result {{answer}} is where you land.",
+          "movement": "The second number, {{move}}, is the movement. The first number, {{start}}, is the starting position, and the result {{answer}} is where you land.",
+          "result": "The result is where you land: {{answer}}. The first number, {{start}}, is the starting position, and the second number, {{move}}, is the movement."
+        },
+        "counterSum": {
+          "same": "All the counters are the same kind, so there are no zero pairs. Count them and take the sign from the kind of counter: {{answer}}.",
+          "different": "Cancel {{pairs}} zero pairs and the counters of the more common kind are left. The sum is {{answer}}.",
+          "cancel": "Every positive counter matches a negative counter, so everything cancels. The sum is 0."
+        },
+        "zeroPairs": "Each zero pair is one positive and one negative counter, and its sum is 0. There are {{positive}} positive and {{negative}} negative counters, so you can make {{pairs}} pairs.",
+        "ruleChoice": {
+          "same": "Both numbers have the same sign, so add the magnitudes and keep the sign. The result is {{answer}}.",
+          "different": "The numbers have different signs and different magnitudes, so subtract the smaller from the larger and keep the sign of the number farther from zero. The result is {{answer}}.",
+          "opposites": "{{a}} and {{b}} are opposite numbers: the same magnitude and opposite signs, so the sum is 0."
+        },
+        "signDecider": {
+          "bigger": "{{bigger}} is farther from zero, so the sum has its sign. Compare absolute values, not positions on the line. The sum is {{answer}}.",
+          "equal": "{{a}} and {{b}} are the same distance from zero, so they cancel and the sum is 0."
+        },
+        "signOfSum": {
+          "positive": "The sum is positive: its sign is the sign of the number farther from zero. The sum is {{answer}}.",
+          "negative": "The sum is negative: its sign is the sign of the number farther from zero. The sum is {{answer}}.",
+          "zero": "The two numbers are the same distance from zero in opposite directions, or both are 0, so the sum is 0."
+        },
+        "compare": {
+          "shared": "Both sums have the same addend, so the larger sum is the one whose other addend is larger. {{left}} and {{right}}.",
+          "swapped": "In addition you can swap the order: A+B and B+A are always equal. Both sums equal {{left}}.",
+          "mirror": "A positive number is greater than any negative number, so a sum of two positive numbers is greater than a sum of two negative numbers. {{left}} and {{right}}."
+        },
+        "multiTerm": "Add one addend after another and let each addend keep its own sign. The sum is {{answer}}.",
+        "grouped": "In addition you may change the order and the grouping. The pair of opposite numbers cancels to 0, and you add the rest. The sum is {{answer}}.",
+        "cancelPair": "{{x}} and {{negX}} are opposite numbers, so their sum is 0. Group them and add the rest. The whole sum is {{answer}}.",
+        "law": {
+          "reorder": "In addition you may change the order, as long as every addend takes its own sign with it. In every other answer one addend changed its sign. The sum is {{answer}}.",
+          "group": "In addition you may change the grouping and the order, as long as every addend keeps its own sign. In every other answer one addend changed its sign. The sum is {{answer}}."
+        },
+        "lawMissing": {
+          "commute": "In addition you may swap the order, so the missing number is {{answer}}, and the whole sum is {{sum}}.",
+          "associate": "Group differently: the missing number is the sum of the other two addends, {{calc}}, that is {{answer}}."
+        },
+        "context": {
+          "match": "The starting state is {{start}} and the change is {{change}} (rising, depositing and walking east are positive; falling, withdrawing and walking west are negative). The expression {{expr}} gives {{answer}}.",
+          "reverseChange": "To find the change, subtract the starting state from the final state: {{end}} minus {{start}}. The change is {{answer}}.",
+          "reverseStart": "To go back, undo the change: subtract it from the final state. The starting state was {{answer}}.",
+          "temp": {
+            "pos": "The sum is {{answer}}: the temperature is {{answer}} degrees, above zero.",
+            "neg": "The sum is {{answer}}: the temperature is {{abs}} degrees below zero.",
+            "zero": "The sum is 0: the temperature is exactly zero degrees."
+          },
+          "bank": {
+            "pos": "The sum is {{answer}}: the account holds {{answer}} shekels.",
+            "neg": "The sum is {{answer}}: there is a debt of {{abs}} shekels.",
+            "zero": "The sum is 0: the account is balanced, with no money and no debt."
+          },
+          "altitude": {
+            "pos": "The sum is {{answer}}: he is {{answer}} meters above sea level.",
+            "neg": "The sum is {{answer}}: he is {{abs}} meters below sea level.",
+            "zero": "The sum is 0: he is exactly at sea level."
+          },
+          "walk": {
+            "pos": "The sum is {{answer}}: she is {{answer}} meters east of the house.",
+            "neg": "The sum is {{answer}}: she is {{abs}} meters west of the house.",
+            "zero": "The sum is 0: she is exactly at the house."
+          }
+        },
+        "missingAddend": "The missing number is the difference between the result {{result}} and the addend {{known}}: the movement that takes you from one place to the other. The answer: {{answer}}.",
+        "missingSign": "Try each sign: only the sign {{answer}} gives the result {{result}}. Here the missing addend is {{hidden}}.",
+        "openSum": {
+          "positive": "For a positive sum you must pass zero: B is farther than {{opposite}} in the positive direction. For example B={{example}}, and the sum is {{total}}.",
+          "negative": "For a negative sum you must stay to the left of zero: B is to the left of {{opposite}}. For example B={{example}}, and the sum is {{total}}.",
+          "zero": "For the sum to be zero, B must be the opposite of A, that is {{opposite}}. There is only one answer."
+        },
+        "error": {
+          "added": "With different signs you do not add the magnitudes. Subtract the smaller from the larger and keep the sign of the number farther from zero. The correct result: {{answer}}.",
+          "smallerSign": "The sign of the sum is the sign of the number farther from zero, not the one closer to it. The correct result: {{answer}}.",
+          "subtracted": "With the same signs you add the magnitudes, not subtract them, and keep the sign. The correct result: {{answer}}.",
+          "droppedSign": "With the same signs you add the magnitudes and keep the sign, which here is negative. The correct result: {{answer}}."
+        },
+        "predict": {
+          "bothPos": "A sum of two positive numbers is positive.",
+          "bothNeg": "A sum of two negative numbers is negative.",
+          "posBigger": "With different signs the sum has the sign of the number farther from zero, here A, so the sum is positive.",
+          "negBigger": "With different signs the sum has the sign of the number farther from zero, here B, so the sum is negative.",
+          "posNegOnly": "If A is farther from zero the sum is positive, if B is farther it is negative, and if they are the same distance the sum is 0. You cannot tell.",
+          "oppositePair": "Numbers the same distance from zero in opposite directions cancel, so the sum is 0.",
+          "zeroPlusPos": "Adding 0 does not change a number, so the sum is B, which is positive.",
+          "absBigNeg": "A is farther from zero than B, so the sum has the sign of A, which is negative, whatever the sign of B.",
+          "absBigPos": "A is farther from zero than B, so the sum has the sign of A, which is positive, whatever the sign of B.",
+          "absSmallUnknown": "If B is positive the sum is positive, and if B is negative the sum is negative. You cannot tell.",
+          "orderPos": "A is positive and B is to the right of A, so B is positive too. A sum of two positive numbers is positive.",
+          "orderNeg": "B is negative and A is to the left of B, so A is negative too. A sum of two negative numbers is negative.",
+          "orderOnly": "Both numbers could be negative, both positive, or on opposite sides of zero, so you cannot tell.",
+          "threeNeg": "A sum of negative numbers is negative.",
+          "threeMixed": "If A is very large the sum is positive, if B and C are very far from zero the sum is negative, and it could even be 0. You cannot tell."
+        },
+        "compareReason": {
+          "sameAdd": "Both numbers get the same C added, and the order is kept: since A is less than B, A+C is less than B+C.",
+          "sameFirst": "Both numbers get the same A added, and the order is kept: since B is less than C, A+B is less than A+C.",
+          "addPos": "Adding a positive number moves right, so A+B is greater than A.",
+          "addNeg": "Adding a negative number moves left, so A+B is less than A.",
+          "addZero": "Adding 0 does not change the number, so the two sides are equal.",
+          "addUnknown": "If B is positive A+B is greater than A, if B is negative it is less than A, and if B is 0 they are equal. You cannot tell.",
+          "commute": "In addition you may swap the order, so A+B and B+A are always equal.",
+          "doubleNeg": "A+A is A with another negative A added, that is another move to the left, so A+A is less than A."
+        },
+        "claim": {
+          "bothNegNeg": "Always. For two negative numbers you add the magnitudes and keep the negative sign.",
+          "posNegPos": "Sometimes. If the positive number is farther from zero the sum is positive, and if the negative number is farther the sum is negative.",
+          "bothPosLess": "Never. Adding a positive number moves right, so the sum is greater than each of them.",
+          "greaterThanFirst": "Sometimes. If B is positive it is, and if B is negative it is not.",
+          "oppositesZero": "Always. Opposite numbers cancel each other.",
+          "commutes": "Always. In addition you can swap the order.",
+          "negFirstLessSecond": "Always. A+B is B with a move to the left, so it is less than B.",
+          "largerMagnitudeSign": "Always. The number farther from zero decides the sign.",
+          "mixedZero": "Sometimes. The sum is 0 only when they are the same distance from zero, that is, when they are opposites.",
+          "bothNegLess": "Always. Adding a negative number moves left, so the sum is less than each of them.",
+          "bothPosNeg": "Never. A sum of two positive numbers is positive.",
+          "oppositePositive": "Never. The sum of opposite numbers is always 0.",
+          "negFirstSumPos": "Sometimes. If B is positive and farther from zero than A the sum is positive, but if B is closer to zero or negative the sum is not positive.",
+          "sumEqualsFirst": "Sometimes. When you add 0, and only then.",
+          "mixedSmallerMagnitude": "Always. With different signs you subtract the magnitudes, and the difference is less than their sum."
+        }
+      },
+      "trap": {
+        "addedMagnitudes": "With different signs you do not add the magnitudes. You subtract the smaller from the larger.",
+        "smallerSign": "The sign of the sum is the sign of the number farther from zero, not the one closer to it.",
+        "signsIgnored": "Signs matter: when they differ you subtract the magnitudes instead of adding them.",
+        "subtractedSameSign": "With the same signs you add the magnitudes, you do not subtract them.",
+        "droppedSign": "Both numbers are negative, so the sum is negative too. You cannot leave out the sign.",
+        "cancelNotZero": "Opposite numbers cancel each other, and their sum is 0.",
+        "zeroChangesSign": "Adding 0 does not change a number, not even its sign.",
+        "wrongDirection": "Check the direction of the movement: a positive number moves right and a negative number moves left.",
+        "movementAsPosition": "The second number is the movement, not the place where you land. You start at the first number.",
+        "moveDirection": "The sign of the second number decides the direction: positive is right, negative is left.",
+        "moveDirectionZero": "Adding 0 is a movement of zero steps: you stay in place. Otherwise the sign of the second number decides the direction.",
+        "role": {
+          "start": "That is the starting position, not what was asked.",
+          "movement": "That is the movement, not what was asked.",
+          "result": "That is the result, not what was asked."
+        },
+        "countedAll": "Zero pairs cancel, so do not count all the counters. Subtract the number of negative counters from the number of positive counters.",
+        "counterSide": "Check which kind of counter is left after cancelling: positive counters give a positive sum and negative counters give a negative sum.",
+        "sameSignCounters": "When all the counters are the same kind, the sign of the sum is that kind.",
+        "pairsAll": "A zero pair is a positive counter together with a negative counter, not each counter on its own.",
+        "pairsLeft": "That is how many counters are left after cancelling. The question asks how many pairs you cancel.",
+        "rule": {
+          "same": "This rule fits when both numbers have the same sign. Check the signs.",
+          "different": "You can use this rule when the signs differ and the magnitudes also differ. Check the signs and the magnitudes.",
+          "opposites": "Here the numbers are not opposites. Check whether they have the same magnitude.",
+          "ignore": "You cannot ignore the signs: they decide whether you add or subtract the magnitudes."
+        },
+        "orderNotMagnitude": "It means larger in absolute value, that is, farther from zero, not the number that is more to the right on the line.",
+        "signOfSum": "Check which number is farther from zero: its sign is the sign of the sum. If they are the same distance from zero in opposite directions the sum is 0.",
+        "addedInstead": "To find a missing addend you subtract the known addend from the result, you do not add them.",
+        "missingDirection": "Check the direction: when you add the number you found, you must land exactly on the result.",
+        "resultAsAddend": "The result is where you land, not the number you add.",
+        "missingSign": "Try each of the two signs and see which one gives the result.",
+        "compare": {
+          "shared": "Both sums have the same addend, so the comparison is decided by the two other addends.",
+          "swapped": "In addition you can swap the order, so the sums are equal.",
+          "mirror": "One sum is positive and the other is negative, so the sign is clear without calculating."
+        },
+        "signDropped": "Check each negative addend: it makes the sum smaller, not larger.",
+        "omittedTerm": "You added only some of the addends. Every addend goes into the sum.",
+        "pairNotCancelled": "Two opposite numbers cancel to 0, they do not add on.",
+        "cancelPair": "These two numbers do not add up to 0. Look for two opposite numbers: the same magnitude and opposite signs.",
+        "rearrange": "In addition every addend takes its own sign with it. Check that the sign of every addend stayed as it was.",
+        "lawSign": "Swap the order, but the sign of the addend stays as it was.",
+        "lawSumNotTerm": "The missing number is a single addend, not the whole sum.",
+        "lawWholeSum": "The missing number is only part of the sum: the sum of the two addends in the new brackets.",
+        "contextDirection": "Rising, depositing and walking east are movements to the right (positive), and falling, withdrawing and walking west are movements to the left (negative).",
+        "contextSign": "The result is on the negative side, so it is a negative number. The sign tells you the side of zero.",
+        "contextExpression": "Check the sign of each number: the starting state as given, and the change positive for rising, depositing and walking east, negative for falling, withdrawing and walking west.",
+        "contextMeaning": "Work out the sum and check its sign: positive, negative or zero.",
+        "contextReverse": "To find what is missing, think about what you must add to land exactly on the given number.",
+        "reverseAdded": "Here you subtract, you do not add: the final state minus the starting state.",
+        "predictSign": "Think of number examples that fit the information. Does the sign always come out the same?",
+        "predictOverconfident": "Try a few examples that fit the information. The sign changes, so you cannot tell.",
+        "predictTooCautious": "The information is enough to decide the sign. Try a few number examples and check that it is always the same.",
+        "compareReason": "Think about where each side sits on the line, and compare the places.",
+        "claimAlways": "Look for a counterexample: is there a case where the statement fails?",
+        "claimNever": "Look for an example where the statement is true.",
+        "claimSometimes": "Check whether there is an example where the statement is true and one where it is false. If every example behaves the same, the answer is different.",
+        "error": "Check how each kind of sum is worked out, and what the sign and magnitude of the correct result are.",
+        "positionNotMove": "The number at the second point is where you land, not what you add."
+      }
+    },
+    "lesson": {
+      "addition": {
+        "gameName": "Learn and understand: adding signed numbers",
+        "gameDescription": "Move a point on the line, cancel zero pairs, discover the two sign rules and group opposite numbers.",
+        "idea": "You start at one place on the number line, and the number you add decides where you move: right if it is positive and left if it is negative.",
+        "lineLabel": "A number line showing the starting position, the movement and the result",
+        "steps": {
+          "move": {
+            "title": "Position, movement and result",
+            "intro": "A sum has three different things: the place where you start, the movement and the place where you land. Choose a starting place and a movement and see what happens.",
+            "startLabel": "Starting position",
+            "startDown": "Move the starting position left",
+            "startUp": "Move the starting position right",
+            "moveLabel": "Choose a movement (the number you add)",
+            "moveButton": "Movement of {{value}}",
+            "position": "Position (start)",
+            "movement": "Movement",
+            "result": "Result (new position)",
+            "right": "The movement is positive: move {{n}} steps to the right.",
+            "left": "The movement is negative: move {{n}} steps to the left.",
+            "stay": "A movement of 0: you stay in place.",
+            "crossed": "You crossed zero: you started on one side and landed on the other.",
+            "goals": {
+              "right": "Choose a positive movement",
+              "left": "Choose a negative movement",
+              "cross": "Cross zero",
+              "zero": "Try a movement of 0"
+            }
+          },
+          "counters": {
+            "title": "Counters and zero pairs",
+            "intro": "A positive counter and a negative counter together make a zero pair, because they cancel each other. Add counters and see what is left after cancelling.",
+            "addPositive": "Add a positive counter",
+            "addNegative": "Add a negative counter",
+            "cancel": "Cancel zero pairs",
+            "reset": "Start again",
+            "pairs": "You can cancel {{pairs}} zero pairs.",
+            "noPairs": "There are no zero pairs to cancel.",
+            "goals": {
+              "build": "Make 4 positive and 3 negative",
+              "cancel": "Cancel zero pairs",
+              "opposites": "Make equal numbers of positive and negative"
+            },
+            "takeaway": "A zero pair is a positive and a negative together, and its sum is 0. Opposite numbers always cancel each other."
+          },
+          "same": {
+            "title": "Same signs",
+            "intro": "Choose two numbers and see how the sum is worked out. Try two positive numbers and two negative numbers.",
+            "goals": {
+              "pos": "Try two positive numbers",
+              "neg": "Try two negative numbers"
+            },
+            "takeaway": "Same signs: add the magnitudes and keep the sign."
+          },
+          "different": {
+            "title": "Different signs",
+            "intro": "Now try a positive number and a negative number. Check which of them is farther from zero.",
+            "goals": {
+              "posBig": "The positive number is farther from zero",
+              "negBig": "The negative number is farther from zero",
+              "equal": "Two opposite numbers"
+            },
+            "takeaway": "Different signs: subtract the smaller magnitude from the larger and keep the sign of the number farther from zero. If they have the same magnitude, the sum is 0."
+          },
+          "numbers": {
+            "first": "First number",
+            "second": "Second number",
+            "firstDown": "Decrease the first number",
+            "firstUp": "Increase the first number",
+            "secondDown": "Decrease the second number",
+            "secondUp": "Increase the second number",
+            "lineLabel": "A number line showing the movement from the first number to the sum"
+          },
+          "order": {
+            "title": "Order and grouping",
+            "intro": "In addition you may change the order and the grouping. Tap two opposite addends to group them: they cancel. You can also reverse the order.",
+            "tile": "Addend {{value}}",
+            "total": "The sum: {{total}}",
+            "tapPair": "Choose two addends that cancel.",
+            "notOpposite": "{{a}} and {{b}} are not opposites, so they do not cancel. Try another pair.",
+            "grouped": "{{a}} and {{b}} are opposites and they cancel: their sum is 0.",
+            "reverse": "Reverse the order",
+            "sameTotal": "The order changed, but the sum stayed the same.",
+            "goals": {
+              "group": "Group an opposite pair",
+              "reverse": "Reverse the order"
+            },
+            "takeaway": "In addition you may change the order and the grouping, and every addend takes its own sign with it. So it pays to group opposite numbers first."
+          }
+        }
+      }
+    }
+  }
+}
