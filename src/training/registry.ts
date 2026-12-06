@@ -18,6 +18,7 @@ import { geo4LinesActivity } from '../geometry4/units/lines/questions';
 import { geo4PolygonsActivity } from '../geometry4/units/polygons/questions';
 import { geo4TrianglesActivity } from '../geometry4/units/triangles/questions';
 import { geo4DiagonalsActivity } from '../geometry4/units/diagonals/questions';
+import { anglesMeasureActivity } from '../data/games/anglesMeasureData';
 
 /**
  * Every activity that opts into the training system. Adding a new one is a
@@ -43,6 +44,7 @@ const TRAINING_ACTIVITIES: TrainingActivityDefinition<unknown>[] = [
   geo4PolygonsActivity,
   geo4TrianglesActivity,
   geo4DiagonalsActivity,
+  anglesMeasureActivity,
 ];
 
 export function getTrainingActivity(activityId: string): TrainingActivityDefinition<unknown> | undefined {
