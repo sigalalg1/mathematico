@@ -1,0 +1,222 @@
+/* Abbreviated-notation lesson: a chain whose two kinds of sign are marked separately. */
+
+.nl-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.nl-text {
+  margin: 0;
+  max-width: 34em;
+  color: var(--text);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.nl-note {
+  color: var(--muted);
+}
+
+.nl-row,
+.nl-pick,
+.nl-picks,
+.nl-eval {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  max-width: 100%;
+}
+
+.nl-term,
+.nl-chip {
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-sunken);
+  color: var(--text-h);
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.nl-term.is-selected,
+.nl-chip.is-selected {
+  border-color: var(--primary);
+  background: var(--primary-bg);
+}
+
+.nl-term.is-done {
+  border-color: var(--success-border);
+  background: var(--success-bg);
+  cursor: default;
+}
+
+.nl-term-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1px;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The operation sign and the number's sign are told apart by fill AND by underline style, not colour alone. */
+.nl-sign {
+  padding: 0 3px;
+  border-radius: 6px;
+}
+
+.nl-sign-op.is-marked {
+  background: var(--primary-tint);
+  color: var(--text-h);
+  border-bottom: 3px solid var(--primary);
+}
+
+.nl-sign-num.is-marked {
+  background: var(--warning-bg);
+  color: var(--text-h);
+  border-bottom: 3px dashed var(--warning-border);
+}
+
+.nl-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.nl-swatch {
+  display: inline-block;
+  width: 1.2em;
+  height: 0.9em;
+  margin-inline-end: var(--space-2);
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+.nl-swatch-op {
+  background: var(--primary-tint);
+  border-bottom: 3px solid var(--primary);
+}
+
+.nl-swatch-num {
+  background: var(--warning-bg);
+  border-bottom: 3px dashed var(--warning-border);
+}
+
+.nl-pick {
+  gap: var(--space-2);
+}
+
+.nl-picks {
+  gap: var(--space-4);
+}
+
+.nl-picks button {
+  min-width: calc(var(--tap) + 12px);
+  min-height: calc(var(--tap) + 12px);
+  border: 2px solid var(--primary);
+  border-radius: var(--radius-lg);
+  background: var(--surface-sunken);
+  color: var(--text-h);
+  font: inherit;
+  font-size: 1.8rem;
+  font-weight: 850;
+  cursor: pointer;
+}
+
+.nl-picks button:hover,
+.nl-picks button:focus-visible {
+  background: var(--primary-bg);
+}
+
+.nl-forms {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nl-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  opacity: 0.75;
+}
+
+.nl-form.is-current {
+  border-color: var(--primary);
+  background: var(--primary-bg);
+  opacity: 1;
+}
+
+.nl-caption {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.nl-written {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  max-width: 100%;
+  margin: 0;
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+.nl-feedback {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.nl-feedback.is-right {
+  border: 1px solid var(--success-border);
+  background: var(--success-bg);
+}
+
+.nl-feedback.is-wrong {
+  border: 1px solid var(--error-border);
+  background: var(--error-bg);
+}
+
+.nl-input {
+  min-width: 7em;
+  min-height: var(--tap);
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-sunken);
+  color: var(--text-h);
+  font: inherit;
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.nl-action {
+  min-height: var(--tap);
+}

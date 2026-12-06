@@ -1,0 +1,71 @@
+.lsteps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.lsteps-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lsteps-dot {
+  min-width: var(--tap);
+  min-height: var(--tap);
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-sunken);
+  color: var(--text-h);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.lsteps-dot.is-done {
+  border-color: var(--success-border);
+}
+
+.lsteps-dot.is-current {
+  border-color: var(--primary);
+  background: var(--primary-tint);
+}
+
+.lsteps-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+}
+
+.lsteps-title {
+  margin: 0;
+  color: var(--text-h);
+  font-size: var(--text-xl);
+  text-align: center;
+}
+
+.lsteps-step p {
+  margin: 0;
+  max-width: 34em;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.lsteps-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}

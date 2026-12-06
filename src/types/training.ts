@@ -109,7 +109,12 @@ export interface TrainingActivityDefinition<TPayload = never> {
    * Builds one session. Must return exactly `count` questions; repeats are
    * allowed when a difficulty's fact pool is smaller than the requested count.
    */
-  generateQuestions: (input: { difficultyId: string | null; count: number }) => TrainingQuestion<TPayload>[];
+  generateQuestions: (input: {
+    difficultyId: string | null;
+    count: number;
+    /** Practice, or a timed personal challenge. Activities may use only quick-answer questions in a challenge. */
+    mode?: TrainingMode;
+  }) => TrainingQuestion<TPayload>[];
 }
 
 /** One answered question, with the time the child actually spent on it. */

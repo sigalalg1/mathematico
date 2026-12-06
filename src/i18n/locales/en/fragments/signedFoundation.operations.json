@@ -1,0 +1,58 @@
+{
+  "signedFoundation": {
+    "common": {
+      "signs": {
+        "hintRewrite": "For each term, choose the sign that is left once the brackets are removed.",
+        "hintTarget": "Choose plus or minus for each number so the result is what is asked.",
+        "slotLabel": "Sign of term {{position}}"
+      },
+      "expression": {
+        "label": "Your expression",
+        "space": "Space",
+        "plus": "Plus",
+        "minus": "Minus",
+        "erase": "Delete the last character",
+        "hintSequence": "Write every term in order, each with its own sign, with no brackets.",
+        "hintAnyOrder": "Write every term with its own sign, with no brackets. You may change the order.",
+        "problem": {
+          "empty": "You have not written an expression yet.",
+          "brackets": "Abbreviated notation has no brackets.",
+          "doubleSign": "You cannot write two signs in a row. Decide the sign of each term.",
+          "syntax": "Only numbers, plus and minus can be typed."
+        }
+      },
+      "build": {
+        "hint": "For each term choose the operation sign and the sign inside the brackets so that the expression equals the abbreviated one. More than one answer is correct.",
+        "op": "Operation sign of term {{position}}",
+        "sign": "Sign inside the brackets of term {{position}}"
+      },
+      "cells": {
+        "hint": "Fill the empty cells so that every rule holds.",
+        "blank": "Empty cell {{position}}"
+      },
+      "bank": {
+        "label": "Number bank",
+        "hintAny": "Choose numbers from the bank so that they add up to the target. Each number can be used once.",
+        "hintCount": "Choose exactly {{count}} numbers from the bank that add up to the target. Each number can be used once."
+      },
+      "counters": {
+        "label": "{{positive}} positive counters and {{negative}} negative counters"
+      }
+    },
+    "misconception": {
+      "rewriteTotalOnly": "The final value is right, but your abbreviated expression is not the same as the original terms. Check each term on its own: the operation sign and the number's sign.",
+      "parse": {
+        "empty": "You have not written an expression yet.",
+        "brackets": "Abbreviated notation has no brackets.",
+        "doubleSign": "You cannot write two signs in a row. Decide the sign of each term.",
+        "syntax": "Only numbers, plus and minus can be typed."
+      }
+    },
+    "lessonSteps": {
+      "progress": "Lesson steps",
+      "goTo": "Step {{position}}: {{title}}",
+      "back": "Back",
+      "next": "Next"
+    }
+  }
+}

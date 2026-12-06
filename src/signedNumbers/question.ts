@@ -10,23 +10,29 @@
  */
 import {
   abs,
+  add,
   cmp,
   distance,
   eq,
   formatRational,
   isInteger,
+  mul,
   neg,
   parseRational,
+  rat,
   sameSet,
   sign,
   sortAscending,
+  sub,
   uniqueValues,
   type NumberStyle,
   type Rational,
 } from './rational';
 import { isWithinTolerance, type LabelPlan, type LineScale } from './numberLineModel';
+import { parseAbbreviated, samePermutation, sameSequence, sumOf, type Sign } from './expression';
+import { solveLinear, type LinearEquation } from './reasoning';
 
-export type SignedUnit = 'numberLine' | 'absolute' | 'opposite';
+export type SignedUnit = 'numberLine' | 'absolute' | 'opposite' | 'addition' | 'subtraction' | 'notation' | 'review';
 export type SignedDifficulty = 'basic' | 'intermediate' | 'advanced';
 
 // --- constraints ------------------------------------------------------------
@@ -152,6 +158,27 @@ export interface TableRowSpec {
   given: Partial<Record<TableColumn, Rational>>;
 }
 
+/** One term whose resulting sign the student decides. `shown` is the term as written; `magnitude` is |term|. */
+export interface SignSlot {
+  shown: string;
+  magnitude: Rational;
+}
+
+/** A cell of a grid / pyramid / path puzzle. Given cells are fixed; the others are typed in. */
+export interface PuzzleCell {
+  id: string;
+  given?: Rational;
+}
+
+/** What sits in one position of a puzzle row: a cell, or fixed text (an operator, a total, an arrow). */
+export type PuzzleItem = { cell: string } | { text: string };
+
+/** A value the student can pick from a bank. */
+export interface BankTile {
+  id: string;
+  value: Rational;
+}
+
 export type ResponseSpec =
   | { type: 'choice'; options: ChoiceOption[]; correctIds: string[] }
   | { type: 'numeric'; accept: Constraint; style: NumberStyle; example: Rational }
@@ -171,7 +198,32 @@ export type ResponseSpec =
   | { type: 'pair'; relation: PairRelation; style: NumberStyle; example: [Rational, Rational] }
   | { type: 'pickPoint'; correctIds: string[] }
   | { type: 'order'; items: OrderItem[]; direction: 'asc' | 'desc' }
-  | { type: 'table'; rows: TableRowSpec[]; style: NumberStyle };
+  | { type: 'table'; rows: TableRowSpec[]; style: NumberStyle }
+  /**
+   * Choose a `+` or `-` for each term. With `expected` this is a rewrite (each
+   * resulting sign is checked, not just the total); with `targetSum` any
+   * choice of signs that reaches the target is accepted.
+   */
+  | { type: 'signs'; slots: SignSlot[]; expected?: Sign[]; targetSum?: Rational; style: NumberStyle }
+  /** Type an abbreviated expression. The ordered term sequence is what is graded, never only the total. */
+  | { type: 'expression'; terms: Rational[]; order: 'sequence' | 'permutation'; style: NumberStyle }
+  /**
+   * Build a bracketed form of an abbreviated sequence: for each term pick the
+   * operation sign (not for the first) and the sign inside the brackets. Any
+   * pair whose combination gives the term's sign is accepted.
+   */
+  | { type: 'build'; terms: Rational[]; style: NumberStyle }
+  /** Fill in the blank cells of a puzzle. Correct when every equation holds. */
+  | {
+      type: 'cells';
+      cells: PuzzleCell[];
+      rows: PuzzleItem[][];
+      equations: LinearEquation[];
+      align?: 'start' | 'center';
+      style: NumberStyle;
+    }
+  /** Pick tiles from a bank so that they sum to the target. */
+  | { type: 'bank'; tiles: BankTile[]; target: Rational; count?: number; style: NumberStyle };
 
 /** A known wrong answer and the explanation that addresses the idea behind it. */
 export interface Trap {
@@ -191,6 +243,8 @@ export interface SignedQuestion {
   promptValues?: Record<string, string | number>;
   /** Maths shown under the prompt, rendered LTR (`|-7| = ?`, `-8 □ -3`). */
   expression?: string;
+  /** A counter model: positive and negative counters (a zero pair is one of each). */
+  counters?: { positive: number; negative: number; caption?: string };
   line?: LineSpec;
   response: ResponseSpec;
   /** Short, child-facing explanation shown after an answer. */
@@ -342,6 +396,102 @@ function gradeTable(spec: Extract<ResponseSpec, { type: 'table' }>, answer: stri
   });
 }
 
+// --- answers for the add/subtract response types -----------------------------------------------
+
+/** Sign answers are the chosen signs joined: `+-+`. */
+export const encodeSigns = (signs: Sign[]): string => signs.join('');
+
+export function decodeSigns(answer: string, count: number): Sign[] | null {
+  if (answer.length !== count || !/^[+-]+$/.test(answer)) return null;
+  return answer.split('') as Sign[];
+}
+
+/** A built form is a list of `[operation, operandSign]`; the first term has no operation (`null`). */
+export type BuildEntry = [Sign | null, Sign];
+export const encodeBuild = (entries: BuildEntry[]): string => JSON.stringify(entries);
+
+export function decodeBuild(answer: string, count: number): BuildEntry[] | null {
+  try {
+    const parsed: unknown = JSON.parse(answer);
+    if (!Array.isArray(parsed) || parsed.length !== count) return null;
+    for (const [index, entry] of parsed.entries()) {
+      if (!Array.isArray(entry) || entry.length !== 2) return null;
+      const [op, operand] = entry as [unknown, unknown];
+      if (operand !== '+' && operand !== '-') return null;
+      if (index === 0 ? op !== null : op !== '+' && op !== '-') return null;
+    }
+    return parsed as BuildEntry[];
+  } catch {
+    return null;
+  }
+}
+
+export const encodeCells = (values: Record<string, string>): string => JSON.stringify(values);
+
+export function decodeCells(answer: string): Record<string, Rational> | null {
+  try {
+    const parsed: unknown = JSON.parse(answer);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+    const values: Record<string, Rational> = {};
+    for (const [id, text] of Object.entries(parsed as Record<string, unknown>)) {
+      const value = typeof text === 'string' ? parseRational(text) : null;
+      if (!value) return null;
+      values[id] = value;
+    }
+    return values;
+  } catch {
+    return null;
+  }
+}
+
+export const encodeBank = (ids: string[]): string => ids.join(',');
+
+/** The unknown (non-given) cell ids of a puzzle. */
+export const blankCellIds = (cells: PuzzleCell[]): string[] => cells.filter((cell) => cell.given === undefined).map((cell) => cell.id);
+
+/** Does every equation hold for this assignment of the blank cells? */
+export function puzzleHolds(spec: Extract<ResponseSpec, { type: 'cells' }>, values: Record<string, Rational>): boolean {
+  const known: Record<string, Rational> = {};
+  for (const cell of spec.cells) {
+    const value = cell.given ?? values[cell.id];
+    if (!value) return false;
+    known[cell.id] = value;
+  }
+  return spec.equations.every((equation) => {
+    let total = rat(0);
+    for (const { id, coef } of equation.terms) total = add(total, mul(rat(coef), known[id]));
+    return eq(total, equation.equals);
+  });
+}
+
+/** Every subset of the bank that is a legal answer (used by tests and by feedback). */
+export function bankSolutions(spec: Extract<ResponseSpec, { type: 'bank' }>): string[][] {
+  const out: string[][] = [];
+  const { tiles } = spec;
+  for (let mask = 1; mask < 1 << tiles.length; mask += 1) {
+    const chosen = tiles.filter((_, index) => mask & (1 << index));
+    if (spec.count !== undefined && chosen.length !== spec.count) continue;
+    if (eq(sumOf(chosen.map((tile) => tile.value)), spec.target)) out.push(chosen.map((tile) => tile.id));
+  }
+  return out;
+}
+
+/** How many solutions a puzzle has (1 = a well-posed puzzle). */
+export function puzzleSolutionKind(spec: Extract<ResponseSpec, { type: 'cells' }>) {
+  const blanks = blankCellIds(spec.cells);
+  const equations: LinearEquation[] = spec.equations.map((equation) => {
+    let equals = equation.equals;
+    const terms: LinearEquation['terms'] = [];
+    for (const term of equation.terms) {
+      const given = spec.cells.find((cell) => cell.id === term.id)?.given;
+      if (given !== undefined) equals = sub(equals, mul(rat(term.coef), given));
+      else terms.push(term);
+    }
+    return { terms, equals };
+  });
+  return solveLinear(equations, blanks);
+}
+
 /** Is this answer mathematically correct for the question? */
 export function gradeAnswer(question: SignedQuestion, answer: string): boolean {
   const spec = question.response;
@@ -373,6 +523,44 @@ export function gradeAnswer(question: SignedQuestion, answer: string): boolean {
       return gradeOrder(spec, answer);
     case 'table':
       return gradeTable(spec, answer);
+    case 'signs': {
+      const chosen = decodeSigns(answer, spec.slots.length);
+      if (!chosen) return false;
+      if (spec.expected) return chosen.every((sgn, index) => sgn === spec.expected![index]);
+      if (!spec.targetSum) return false;
+      const total = sumOf(spec.slots.map((slot, index) => (chosen[index] === '-' ? neg(slot.magnitude) : slot.magnitude)));
+      return eq(total, spec.targetSum);
+    }
+    case 'expression': {
+      const parsed = parseAbbreviated(answer);
+      if (!parsed.ok) return false;
+      return spec.order === 'sequence' ? sameSequence(parsed.terms, spec.terms) : samePermutation(parsed.terms, spec.terms);
+    }
+    case 'build': {
+      const entries = decodeBuild(answer, spec.terms.length);
+      if (!entries) return false;
+      return entries.every(([op, operand], index) => {
+        const value = operand === '-' ? neg(abs(spec.terms[index])) : abs(spec.terms[index]);
+        const contributed = op === '-' ? neg(value) : value;
+        return eq(contributed, spec.terms[index]);
+      });
+    }
+    case 'cells': {
+      const values = decodeCells(answer);
+      return values !== null && blankCellIds(spec.cells).every((id) => values[id] !== undefined) && puzzleHolds(spec, values);
+    }
+    case 'bank': {
+      const ids = answer.split(',').filter(Boolean);
+      if (ids.length === 0 || new Set(ids).size !== ids.length) return false;
+      const chosen: Rational[] = [];
+      for (const id of ids) {
+        const tile = spec.tiles.find((candidate) => candidate.id === id);
+        if (!tile) return false;
+        chosen.push(tile.value);
+      }
+      if (spec.count !== undefined && chosen.length !== spec.count) return false;
+      return eq(sumOf(chosen), spec.target);
+    }
   }
 }
 
@@ -408,6 +596,11 @@ export function findMisconception(
   if (declared) return { key: declared.messageKey, values: declared.values };
 
   const spec = question.response;
+  if (spec.type === 'expression') {
+    const parsed = parseAbbreviated(answer);
+    if (!parsed.ok) return { key: `signedFoundation.misconception.parse.${parsed.problem}` };
+    if (eq(sumOf(parsed.terms), sumOf(spec.terms))) return { key: 'signedFoundation.misconception.rewriteTotalOnly' };
+  }
   if (spec.type === 'set' && spec.solutions.length > 0) {
     const decoded = decodeSet(answer);
     if (decoded === 'none') return { key: 'signedFoundation.misconception.noneButThereAre' };

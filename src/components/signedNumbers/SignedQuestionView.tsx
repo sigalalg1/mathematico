@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { MathExpr } from './MathExpr';
 import { NumberEntry } from './NumberEntry';
 import { SignedLine } from './SignedLine';
+import { BankResponse, BuildResponse, CellsResponse, Counters, ExpressionResponse, SignsResponse } from './OperationResponses';
 import {
   formatRational,
   parseRational,
@@ -59,10 +60,12 @@ export function SignedQuestionView({
         {t(question.promptKey, isolate(question.promptValues))}
       </p>
       {question.expression && (
-        <MathExpr className="sn-expression" size="lg">
+        <MathExpr className={`sn-expression${question.expression.length > 16 ? ' is-long' : ''}`} size="lg">
           {question.expression}
         </MathExpr>
       )}
+
+      {question.counters && <Counters {...question.counters} />}
 
       <ResponseArea
         // A new question is a fresh component, so typed text and placed points never leak across questions.
@@ -143,6 +146,16 @@ function ResponseArea(props: ResponseAreaProps) {
       return <OrderResponse {...props} spec={spec} />;
     case 'table':
       return <TableResponse {...props} spec={spec} />;
+    case 'signs':
+      return <SignsResponse {...props} spec={spec} />;
+    case 'expression':
+      return <ExpressionResponse {...props} spec={spec} />;
+    case 'build':
+      return <BuildResponse {...props} spec={spec} />;
+    case 'cells':
+      return <CellsResponse {...props} spec={spec} />;
+    case 'bank':
+      return <BankResponse {...props} spec={spec} />;
   }
 }
 

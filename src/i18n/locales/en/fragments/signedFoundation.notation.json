@@ -1,0 +1,132 @@
+{
+  "signedFoundation": {
+    "notation": {
+      "gameName": "Writing it differently: abbreviated notation",
+      "gameDescription": "Remove the brackets around signed numbers, write the abbreviated form, then calculate.",
+      "intro": "In abbreviated notation the brackets are left out. Let's learn to remove them without mixing up the signs.",
+      "difficulty": {
+        "basic": "One operation, recognising signs, and direct rewriting.",
+        "intermediate": "Longer expressions, fractions and decimals, and writing back with brackets.",
+        "advanced": "Finding mistakes in rewriting steps, long expressions and smart grouping."
+      },
+      "prompt": {
+        "matchAbbrev": "Which expression is the abbreviated form of the one shown? Same terms, brackets removed.",
+        "chooseSigns": "Remove the brackets. For each term choose the sign that is left: the sign in front of the brackets and the sign inside them decide it together.",
+        "typeRewrite": "Write the expression in abbreviated form, without brackets. Do not calculate yet.",
+        "evalChain": "Find the value of the expression. First write it without brackets, then calculate.",
+        "evalAbbrev": "Find the value of the expression:",
+        "groupEval": "Find the value of the expression. Look for terms that cancel or add up to a round number.",
+        "buildForm": "Write the expression again with brackets, term by term. There is more than one right way.",
+        "directRewrite": "Which expression with brackets is the abbreviated one written term by term, in the same order and with the same numbers?",
+        "firstWrong": "A student removed the brackets term by term and made at least one mistake. Which step is the FIRST wrong one?",
+        "firstWrongTotal": "A student removed the brackets term by term. What they wrote has the same total as the original, and yet there is a mistake in the rewriting. Which step is the FIRST wrong one?",
+        "correctRewrite": "A student wrote the expression in abbreviated form, but there is a mistake. Write the correct abbreviated form."
+      },
+      "explain": {
+        "matchAbbrev": "For each term combine the sign of the operation with the sign of the number. Subtracting is adding the opposite number. The abbreviated form is {{abbr}}.",
+        "chooseSigns": "First write each subtraction as adding the opposite number, then leave out the brackets. This gives {{abbr}}.",
+        "typeRewrite": "For each term find its sign once the brackets are gone. This gives {{abbr}}. This is rewriting, not calculating.",
+        "evalChain": "First write it without brackets: {{abbr}}, and only then calculate. The result is {{answer}}.",
+        "evalAbbrev": "Calculate term by term; each term keeps its own sign. The value of {{abbr}} is {{answer}}.",
+        "groupEval": "You can group terms together with their signs. Opposite terms give zero, and fractions or decimals can add up to a round number. The value of {{abbr}} is {{answer}}.",
+        "buildForm": "Every term can be written in two ways: adding a number, or subtracting its opposite. Both give the same term in {{abbr}}.",
+        "directRewrite": "Write it term by term, in the same order and with the same numbers. Changing the order or a number changes the expression, even if the total happens to stay the same.",
+        "firstWrong": "Step {{step}} is the first wrong one: the term {{term}} is written {{right}}, not {{wrong}}. The first mistake is the one that comes first in the order of the terms. The right form is {{abbr}}.",
+        "firstWrongTotal": "Step {{step}} is the first wrong one: the term {{term}} is written {{right}}, not {{wrong}}. Even when the total comes out right, every term must be right, because mistakes can cancel each other. The right form is {{abbr}}.",
+        "correctRewrite": "Check each term separately: the sign of the operation and the sign of the number. The correct abbreviated form is {{abbr}}."
+      },
+      "trap": {
+        "operandOnly": "You looked only at the sign inside the brackets. The sign in front of the brackets is part of the term too: subtracting is adding the opposite number.",
+        "opOnly": "You looked only at the sign in front of the brackets. The sign inside the brackets belongs to the number, and the two signs together decide the sign of the term.",
+        "flipOne": "The sign of one term is wrong. Check each term separately: the sign of the operation together with the sign of the number.",
+        "flipAll": "Every sign has been flipped. The first term keeps the sign it has inside its brackets.",
+        "addedMagnitudes": "You added all the numbers and ignored their signs. Each term adds or takes away according to its own sign.",
+        "negated": "You got the opposite of the result. Check the sign again, for example on the number line.",
+        "evalOperandOnly": "You ignored the operation signs in front of the brackets. Subtracting a number is not adding it.",
+        "evalOpOnly": "You ignored the signs inside the brackets. First decide the sign of each term, and only then calculate.",
+        "reordered": "These are the same terms in a different order. The total is the same, but this is not the expression written term by term.",
+        "magnitude": "One of the numbers is different from the original. When you write something another way you do not change the numbers.",
+        "stepFine": "This step is written correctly. Look for a step where the written sign does not match the operation sign and the number's sign.",
+        "laterError": "This step is wrong too, but you are looking for the first mistake, in the order of the terms.",
+        "repeatedMistake": "That is the wrong rewrite shown in the question. Find the one term whose sign is wrong and fix it."
+      }
+    },
+    "lesson": {
+      "notation": {
+        "gameName": "Learn: abbreviated notation",
+        "gameDescription": "See how each term gets its sign once the brackets are removed, then calculate.",
+        "idea": "Every term in a sum has two signs: the sign in front of the brackets, which is the operation (add or subtract), and the sign inside the brackets, which belongs to the number. Together they decide the sign of the term once the brackets are gone.",
+        "legendOp": "Operation sign, in front of the brackets",
+        "legendNum": "Number's sign, inside the brackets",
+        "opName": {
+          "plus": "adding",
+          "minus": "subtracting",
+          "none": "none"
+        },
+        "numName": {
+          "plus": "positive",
+          "minus": "negative"
+        },
+        "steps": {
+          "signs": {
+            "title": "Two signs in every term",
+            "intro": "Every term except the first has a sign in front of the brackets and a sign inside them. They are not the same thing.",
+            "tap": "Tap a term to see its two signs.",
+            "selected": "You chose the term {{term}}. In front: {{op}}. Inside the brackets: a {{num}} number.",
+            "selectedFirst": "You chose the term {{term}}. The first term has no operation sign. Inside the brackets: a {{num}} number.",
+            "different": "These are two different jobs: the operation sign says what to do, and the number's sign says which number it is."
+          },
+          "opposite": {
+            "title": "Subtracting is adding the opposite",
+            "intro": "Subtracting a number is the same as adding its opposite. First turn the subtraction into an addition, and only then remove the brackets.",
+            "pick": "Choose an example term:",
+            "form0": "the term as written",
+            "form1": "subtraction becomes adding the opposite",
+            "form2": "the brackets and the plus go away",
+            "form1add": "this is already an addition, so there is nothing to change",
+            "next": "Next form",
+            "again": "Start again",
+            "note": "For every term, write the addition form first, then shorten it. There is no \"two minuses\" rule here: check each term by its operation and its number."
+          },
+          "guidedFull": {
+            "title": "Rewriting together, full help",
+            "intro": "Rewrite the expression term by term. Tap a term, then choose the sign it keeps. Full help is on."
+          },
+          "guidedPartial": {
+            "title": "Rewriting with less help",
+            "intro": "This time the two signs are only marked, and you decide."
+          },
+          "alone": {
+            "title": "Rewriting on your own",
+            "intro": "No help now. Rewrite each term yourself."
+          },
+          "evaluate": {
+            "title": "Now we calculate",
+            "intro": "The rewriting is finished. Only now do we calculate the value of the abbreviated expression.",
+            "prompt": "What is the value of {{abbr}}?",
+            "right": "Right! The value is {{answer}}. First we rewrote, then we calculated: two separate steps.",
+            "wrong": "Not quite. Go term by term, and each term keeps its own sign.",
+            "warning": "A correct total alone does not prove the rewriting is right. Check the sign of each term too."
+          }
+        },
+        "rewrite": {
+          "pick": "Which sign does this term keep without the brackets?",
+          "plus": "plus",
+          "minus": "minus",
+          "tapFirst": "Tap a term to begin.",
+          "hintFirst": "This is the first term, with no operation sign. It keeps the sign inside its brackets.",
+          "hintAdd": "Adding {{number}}: nothing to change. The term keeps the number's sign.",
+          "hintSubtract": "Subtracting {{number}} is adding the opposite number, {{opposite}}. The sign of the term is the sign of {{opposite}}.",
+          "hintPartial": "The signs are marked: the one in front of the brackets and the one inside. Decide the sign of the term.",
+          "right": "Right. The term is written {{term}}.",
+          "wrongFirst": "The first term has no operation sign. It keeps the sign inside its brackets.",
+          "wrongOpOnly": "You used only the sign in front of the brackets. The sign inside matters too.",
+          "wrongNumOnly": "You used only the sign inside the brackets. The sign in front is an operation: subtracting turns the number into its opposite.",
+          "wrongBoth": "Not quite. Subtracting is adding the opposite number: first find the opposite of {{number}}.",
+          "written": "Written so far:",
+          "done": "Every term is written: {{abbr}}. We have not calculated anything yet, only written it another way."
+        }
+      }
+    }
+  }
+}
