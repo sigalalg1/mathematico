@@ -1,0 +1,219 @@
+{
+  "signedFoundation": {
+    "roots": {
+      "gameName": "Square roots",
+      "gameDescription": "From the area of a square to its side: perfect squares, roots of fractions and decimals, numbers between consecutive integers, the root bar, and mixed expressions.",
+      "intro": "The square root of a number is the non-negative number whose square is that number: √16 = 4, because 4 × 4 = 16. The root bar covers everything under it.",
+      "difficulty": {
+        "basic": "The side of a square, roots of perfect squares, the principal root and which operation comes first.",
+        "intermediate": "Roots of fractions and decimals, between consecutive integers, comparing, missing numbers under the root, the root bar, applications and mixed expressions.",
+        "advanced": "A root with no value, true or false statements, counterexamples, diagnosing mistakes, comparing roots with powers and longer expressions."
+      },
+      "prompt": {
+        "squareSide": "A square has an area of {{area}} sq. cm. How long is its side, in cm?",
+        "perfectRoot": "Calculate the value.",
+        "principalChoice": "What is the value of the square root?",
+        "whichPerfectSquare": "Which of these numbers is a perfect square (the square of a whole number)?",
+        "bounds": "Between which two consecutive integers is this root?",
+        "compareRoots": "Put <, = or > in the box. Compare exactly, without rounding.",
+        "reverseRoot": "Which number goes in the box?",
+        "radicalBar": "Calculate the value. Notice what the root bar covers.",
+        "context": {
+          "perimeter": "A square garden has an area of {{area}} sq. m. A fence goes all around it. How long is the fence, in m?",
+          "decimalSide": "A square tile has an area of {{area}} sq. m. What is its side, in m?",
+          "tiles": "A square floor is made of {{tiles}} identical tiles in equal rows. How many tiles are in one row?",
+          "twoSquares": "Two square gardens, with areas of {{first}} and {{second}} sq. m, are replaced by one square garden with the same total area. What is the side of the new garden, in m?"
+        },
+        "rootOfSquare": "Calculate the value.",
+        "squareEquation": "Find all the integers x that make this true: {{eq}}. If there is no such integer, choose \"no solution\".",
+        "mixedExpr": "Calculate the value. Everything under the root bar is calculated first.",
+        "impossible": "Which expression has no value among the real numbers?",
+        "claimVerdict": "Is the statement true, false, or does it have no value (a root of a negative number)?",
+        "errorDiagnose": "A student wrote {{eq}}. What idea led to this mistake?",
+        "counterexample": "Find two positive perfect squares a and b for which this statement is false. Any correct pair is accepted.",
+        "integersBetween": "How many whole numbers n (0, 1, 2, ...) satisfy the inequality? Compare the numbers under the roots with the squares of whole numbers.",
+        "compareRootsPowers": "Put <, = or > in the box."
+      },
+      "explain": {
+        "squareSide": "The side multiplied by itself gives the area: {{side}} × {{side}} = {{area}}. So the side is the square root of {{area}}, which is {{side}}.",
+        "perfectRoot": "{{side}} × {{side}} = {{n}}, and the square root is the non-negative number whose square is {{n}}: {{side}}.",
+        "perfectRootZero": "0 × 0 = 0, so √0 = 0.",
+        "principalChoice": "√{{n}} is the non-negative number whose square is {{n}}: {{side}}. The equation x² = {{n}} has two solutions, {{side}} and −{{side}}, but the root sign means only the non-negative one.",
+        "whichPerfectSquare": "{{n}} = {{side}} × {{side}}, so it is a perfect square. The other numbers are not the square of any whole number.",
+        "rationalRoot": {
+          "decimal": "{{answer}} × {{answer}} = {{n}}, so √{{n}} = {{answer}}. The root has half as many decimal places as the number.",
+          "fraction": "The numerator and the denominator are both perfect squares: ({{answer}})² = {{n}}, so the root is {{top}}/{{bottom}}."
+        },
+        "bounds": "{{lowSq}} < {{n}} < {{highSq}}, so {{low}} < √{{n}} < {{high}}. The root is not a whole number: it is between {{low}} and {{high}}.",
+        "compareRoots": {
+          "rootVsNumber": "A root and a number: compare the number under the root, {{ls}}, with the square of the other number, {{rs}}. The greater one gives the greater side.",
+          "rootVsRoot": "Both are roots: the greater number under the root gives the greater root. Compare {{ls}} with {{rs}}.",
+          "rootVsSelf": "Compare the squares of both sides (neither is negative): {{ls}} against {{rs}}. For a number between 0 and 1 the root is greater than the number, and for a number greater than 1 it is smaller.",
+          "sumOfRoots": "{{left}} = {{lv}} and {{right}} = {{rv}}. The root of a sum is not the sum of the roots."
+        },
+        "reverseRoot": "If the root is {{r}}, then the number under it is {{r}}² = {{answer}}. Check: √{{answer}} = {{r}}.",
+        "reverseRootPlus": "√(□ + {{b}}) = {{r}}, so □ + {{b}} = {{r}}² = {{total}}, and □ = {{answer}}.",
+        "reverseRootMinus": "√({{a}} − □) = {{r}}, so {{a}} − □ = {{r}}² = {{total}}, and □ = {{answer}}.",
+        "radicalBar": {
+          "sum": "The bar covers the whole sum: first add under the root, then take the root. The value is {{answer}}, not {{other}}.",
+          "difference": "The bar covers the whole difference: first subtract under the root, then take the root. The value is {{answer}}, not {{other}}.",
+          "sumOfRoots": "Here each number has its own root: the two roots are added. The value is {{answer}}, not {{other}}: the root of a sum is not the sum of the roots."
+        },
+        "context": {
+          "perimeter": "The side is √{{area}} = {{side}} m. The fence is the perimeter: 4 × {{side}} = {{answer}} m.",
+          "decimalSide": "The side multiplied by itself gives {{area}}: {{side}} × {{side}} = {{area}}. The side is {{side}} m.",
+          "tiles": "Rows × tiles in a row = {{tiles}}, and the floor is a square, so both are {{side}}: {{side}} × {{side}} = {{tiles}}.",
+          "twoSquares": "The total area is {{first}} + {{second}} = {{total}}, so the side is √{{total}} = {{side}} m. Not {{sum}}: the side of the sum is not the sum of the sides."
+        },
+        "rootOfSquare": {
+          "squareInside": "First the power: (−{{s}})² = {{square}}. Then the root, which is never negative: √{{square}} = {{s}}.",
+          "squareOutside": "√{{square}} = {{s}}, and squaring it gives {{answer}}: squaring a root returns the number under the root.",
+          "minusInFront": "The root is {{s}}, and the minus applies to the whole root: {{answer}}."
+        },
+        "squareEquation": {
+          "two": "{{eq}}: both {{s}} and −{{s}} work. The root √{{square}} = {{s}} is only the non-negative one, but the equation has two solutions.",
+          "zero": "{{eq}}: only 0 works.",
+          "negative": "{{eq}}: a square is never negative, so there is no solution.",
+          "notSquare": "{{eq}}: the number is between {{square}} and the next square, so no integer multiplied by itself gives it."
+        },
+        "mixedExpr": "Everything under the root bar is calculated first, and powers and roots come before multiplication and division, then addition and subtraction. The value is {{answer}}.",
+        "rootUndefined": "A negative number has no square root, so the expression has no value.",
+        "impossible": "{{answer}} has a negative number under the root, so it has no value. The other expressions have a value.",
+        "claimVerdict": {
+          "true": "The statement {{claim}} is true: both sides are equal to {{left}}.",
+          "false": "The statement {{claim}} is false: the left side is {{left}} and the right side is {{right}}.",
+          "noValue": "In {{claim}} there is a root of a negative number, which has no value, so the statement is neither true nor false as a calculation."
+        },
+        "errorDiagnose": {
+          "splitSum": "The root of a sum is not the sum of the roots. First add under the bar, then take the root: the value is {{right}}.",
+          "plusMinus": "The root sign means only the non-negative root: the value is {{right}}. Having two solutions, ±{{right}}, belongs to the equation x² = the number, which is a different question.",
+          "negativeRadicand": "A negative number has no square root among the real numbers, so the expression has no value.",
+          "halved": "A square root is not half the number. Find the number that, multiplied by itself, gives it: {{right}}.",
+          "decimalPlaces": "Check by squaring: the answer multiplied by itself must give the number. The correct value is {{right}}.",
+          "negativeResult": "The square root is never negative. The value is {{right}}."
+        },
+        "counterexample": "For {{example}} the two sides are different (5 and 7), so the statement is false. In general the root of a sum is not the sum of the roots.",
+        "integersBetween": "The whole numbers n must satisfy {{a}} < n² < {{b}}. There are {{count}} of them.",
+        "compareRootsPowers": "{{left}} = {{lv}} and {{right}} = {{rv}}. Calculate each side exactly."
+      },
+      "trap": {
+        "halved": "A square root is not half of the number. Look for the number that, multiplied by itself, gives it.",
+        "areaOverFour": "Dividing the area by 4 is not the side. The side multiplied by itself gives the area.",
+        "rootNotNegative": "The square root sign means the non-negative root only.",
+        "plusMinus": "Plus and minus together are the two solutions of an equation like x² = 16. The square root sign means only the non-negative one.",
+        "notPerfectSquare": "Check whether some whole number multiplied by itself gives this number.",
+        "numeratorOnly": "The root applies to the denominator too: take the root of the numerator and of the denominator.",
+        "denominatorOnly": "The root applies to the numerator too: take the root of the numerator and of the denominator.",
+        "decimalPlaces": "Check by squaring your answer: it must give back the number under the root. The root of a decimal has half the decimal places.",
+        "boundsLow": "Square the whole numbers: the number under the root is greater than the square of the lower bound by a larger margin.",
+        "boundsHigh": "Square the whole numbers: the number under the root is smaller than the square of the upper bound.",
+        "rootInstead": "The unknown is the number whose root is given: square the root, do not take another root.",
+        "doubled": "Doubling is not squaring. The number under the root is the square of the root.",
+        "forgotSquare": "First square the value of the root: that is what is under the root.",
+        "wrongInverse": "Undo the root by squaring, and then undo the addition or subtraction.",
+        "splitRoot": "The root of a sum is not the sum of the roots. Calculate under the bar first.",
+        "mergedRoot": "Do not combine two separate roots into one: the root of a sum is not the sum of the roots.",
+        "barShort": "The root bar covers the whole expression under it: calculate all of it before taking the root.",
+        "sideNotPerimeter": "That is only the side. The fence goes around all four sides.",
+        "perimeterOfArea": "First find the side of the square (the root of the area), then multiply it by 4.",
+        "rootOfSquare": {
+          "squareInside": "The root is never negative: the square is calculated first, and then the non-negative root.",
+          "squareOutside": "Squaring a root brings back the number under the root, not the root.",
+          "minusInFront": "The minus applies after the root: the root itself is positive, and the minus makes the value negative."
+        },
+        "missingNegativeRoot": "The opposite number gives the same square. Look for a second solution.",
+        "negativeSquare": "A square is never negative, so no number works.",
+        "hasValue": "This expression has a value: calculate under the root first. Look for the one with a negative number under the root.",
+        "verdict": {
+          "true": "Check the sides: calculate each exactly, and check that nothing under a root is negative.",
+          "false": "Check again: calculate each side exactly, and check whether the two results are equal.",
+          "noValue": "Check whether the number under every root is negative. If not, the expression has a value."
+        },
+        "compareRoots": {
+          "rootVsNumber": "Compare what is under the root with the square of the number.",
+          "rootVsRoot": "The greater number under the root gives the greater root.",
+          "rootVsSelf": "Square both sides, or try the number: for a number between 0 and 1 the root is greater, and for a number greater than 1 it is smaller.",
+          "sumOfRoots": "Calculate both sides exactly: the root of a sum is not the sum of the roots."
+        },
+        "compareRootsPowers": "Calculate each side exactly: a root is never negative, and a power of a negative number can be positive.",
+        "endpointsIncluded": "The inequality is strict: a whole number whose square is exactly the number under a root is not counted.",
+        "countRadicands": "Count the whole numbers n, not the numbers under the roots: n² must be between the two numbers.",
+        "diagnoseOther": "Check the calculation by squaring and by the definition of the root, then see which idea fits."
+      },
+      "verdict": {
+        "true": "True",
+        "false": "False",
+        "noValue": "No value (a root of a negative number)"
+      },
+      "diagnose": {
+        "splitSum": "Split the root of a sum into a sum of roots",
+        "plusMinus": "Took both ± as the value of the root",
+        "negativeRadicand": "Took a root of a negative number",
+        "halved": "Halved the number instead of taking the root",
+        "decimalPlaces": "Took the root of a decimal by moving the digits",
+        "negativeResult": "Gave a negative value for the root"
+      }
+    },
+    "lesson": {
+      "roots": {
+        "gameName": "Learn and understand: square roots",
+        "gameDescription": "From the area of a square to its side, the root that is never negative, perfect squares, numbers between consecutive integers and the root bar.",
+        "idea": "The square root answers the question: what number, multiplied by itself, gives this? For a square it is the side that goes with the area.",
+        "steps": {
+          "side": {
+            "title": "From the area to the side",
+            "intro": "Choose the area of a square. The side is the number that, multiplied by itself, gives the area.",
+            "pick": "The area",
+            "note": "The area is {{area}}, and {{side}} × {{side}} = {{area}}, so the side is {{side}}. We write √{{area}} = {{side}}."
+          },
+          "principal": {
+            "title": "The root is not negative",
+            "intro": "Compare the square root with solving an equation.",
+            "pick": "What do we ask?",
+            "root": "The root sign means only the non-negative number: √16 = 4.",
+            "solve": "The equation x² = 16 asks for every number whose square is 16: x = 4 or x = −4.",
+            "rootLabel": "The root √16",
+            "solveLabel": "The equation x² = 16"
+          },
+          "perfect": {
+            "title": "Fractions and decimals",
+            "intro": "Choose a number under the root and check the answer by squaring it.",
+            "pick": "The number under the root",
+            "fraction": "Take the root of the numerator and of the denominator.",
+            "decimal": "A decimal with two decimal places has a root with one decimal place.",
+            "zero": "0 × 0 = 0, so √0 = 0.",
+            "one": "1 × 1 = 1, so √1 = 1.",
+            "check": "Check: the answer squared gives the number under the root."
+          },
+          "between": {
+            "title": "Not a perfect square",
+            "intro": "Choose a number that is not a perfect square, and find the two whole numbers around its root.",
+            "pick": "The number under the root",
+            "note": "{{lowSq}} < {{n}} < {{highSq}}, so {{low}} < √{{n}} < {{high}}. The root is between {{low}} and {{high}}."
+          },
+          "bar": {
+            "title": "The bar covers everything",
+            "intro": "Compare the two expressions.",
+            "pick": "The expression",
+            "together": "The bar covers the whole sum: first 9 + 16 = 25, then √25 = 5.",
+            "apart": "Each number has its own root: √9 = 3 and √16 = 4, so the sum is 7.",
+            "different": "The values are different, so √(a + b) is not √a + √b."
+          },
+          "negative": {
+            "title": "A negative number under the root",
+            "intro": "Solve step by step. A square is never negative, so a negative number has no square root. When you reach this step, say that it is undefined.",
+            "done": "Right. A negative number has no square root, so the expression has no value."
+          }
+        }
+      }
+    },
+    "nav": {
+      "sections": {
+        "roots": {
+          "title": "11 · Square roots",
+          "subtitle": "From the area of a square to its side, perfect squares, bounds and the root bar."
+        }
+      }
+    }
+  }
+}

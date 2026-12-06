@@ -1,0 +1,286 @@
+{
+  "signedFoundation": {
+    "powers": {
+      "gameName": "Powers",
+      "gameDescription": "Read and write powers, calculate them with positive and negative bases, compare them, find missing bases and exponents, and use them in expressions.",
+      "intro": "A power is a repeated product: the exponent says how many times the base is multiplied by itself. 3⁴ = 3 × 3 × 3 × 3 = 81, which is not 3 × 4.",
+      "difficulty": {
+        "basic": "Reading and writing powers, the area of a square, calculating simple powers, a negative base and which operation comes first.",
+        "intermediate": "Fractions and decimals as bases, zero and one, the sign of a power, comparing, missing bases and exponents, growth stories and expressions.",
+        "advanced": "Comparing without calculating, all solutions, counterexamples, diagnosing mistakes, \"cannot be determined\" and expressions with fraction bars."
+      },
+      "prompt": {
+        "readBase": "Which number is the base in {{expr}}?",
+        "readExponent": "Which number is the exponent in {{expr}}?",
+        "toPower": "Write the product as a power.",
+        "expandPower": "Write the power as a product.",
+        "squareArea": "A square has a side of {{side}} cm. What is its area, in square cm?",
+        "areaScale": "A square has a side of {{side}} cm and an area of {{area}} sq. cm. The side becomes {{factor}} times as long. What is the area of the new square, in sq. cm?",
+        "evaluate": "Calculate the value.",
+        "parity": "Without calculating the value: what is its sign?",
+        "compareBase": "Without calculating, if you can: put <, = or > in the box.",
+        "missingBase": {
+          "integer": "Find all the integers x that make this true: {{eq}}. If there is no such integer, choose \"no solution\".",
+          "rational": "Find all the rational numbers x that make this true: {{eq}}. If there is no such number, choose \"no solution\"."
+        },
+        "missingExponent": "Which natural number (1, 2, 3, ...) goes in the box?",
+        "findWrongExpansion": "Which equality is wrong?",
+        "findRightExpansion": "Which equality is correct?",
+        "constructPower": "Find integers a and b such that {{first}} and {{second}}. Any correct numbers are accepted.",
+        "solutionCount": "How many integers x make this true: {{eq}}?",
+        "growth": {
+          "doubling": "A bacterium splits in two every hour. At the start there is 1 bacterium. How many bacteria are there after {{n}} hours?",
+          "tripling": "A plant has 1 leaf. Every day each leaf grows into 3 leaves. How many leaves are there after {{n}} days?",
+          "chessboard": "On square 1 of a board we put 1 coin. On every next square we put twice as many coins as on the square before. How many coins are on square {{n}}?"
+        },
+        "growthKind": "What kind of growth is this: adding the same number every time, or multiplying by the same number every time?",
+        "growthCompare": "Plan A: every day the amount is multiplied by {{base}}, starting from 1. Plan B: every day {{step}} is added, starting from 0. After {{n}} days, put <, = or > in the box to compare plan A with plan B.",
+        "powerOrder": "Calculate the value of the expression. Powers come before multiplication and division.",
+        "errorDiagnose": "A student wrote {{eq}}. What idea led to this mistake?"
+      },
+      "explain": {
+        "readPower": "In {{expr}} the base is {{base}} (the number that is multiplied) and the exponent is {{exp}} (how many times it appears as a factor).",
+        "toPower": "The factor {{base}} appears {{exp}} times, so the power is {{answer}}. The base is the repeated factor and the exponent counts the factors.",
+        "expandPower": "The exponent {{exp}} says that the factor {{base}} appears {{exp}} times, so the product is {{answer}}.",
+        "squareArea": "The area of a square is side × side: {{side}} × {{side}} = {{side}}² = {{area}} square cm.",
+        "areaScale": "The new side is {{newSide}} cm, so the area is {{newSide}}² = {{answer}}. When the side grows {{factor}} times, the area grows {{times}} times, not {{factor}} times.",
+        "evalNatural": "{{base}}^{{exp}} means {{base}} is multiplied by itself {{exp}} times. The value is {{answer}}.",
+        "evalNegBase": {
+          "even": "The base is negative and the exponent {{exp}} is even, so the negative factors cancel in pairs and the result is positive: {{answer}}.",
+          "odd": "The base is negative and the exponent {{exp}} is odd, so one negative factor is left over and the result is negative: {{answer}}."
+        },
+        "negVsBase": {
+          "external": "Without brackets only {{base}} is raised to the power. The minus is applied afterwards, so the value is {{answer}}. (With brackets, (−{{base}})^{{exp}} would be {{other}}.)",
+          "inside": "The brackets put the minus inside the base, so (−{{base}}) is multiplied by itself: {{answer}}. (Without brackets, −{{base}}^{{exp}} would be {{other}}.)"
+        },
+        "evalFraction": "The whole fraction is the base, so the numerator and the denominator are both raised to the power: ({{base}})^{{exp}} = {{answer}}.",
+        "evalDecimal": "Multiply the decimal by itself {{exp}} times: ({{base}})^{{exp}} = {{answer}}. Count the decimal places of the whole product.",
+        "zeroOne": {
+          "zero": "0 times itself is always 0, so 0 to any exponent (from 1 on) is {{answer}}.",
+          "one": "1 times itself is always 1, so 1 to any exponent is {{answer}}.",
+          "minusOne": "(−1) alternates between −1 and 1: an even exponent gives 1 and an odd exponent gives −1. With the exponent {{exp}} the value is {{answer}}."
+        },
+        "parity": {
+          "even": "A negative base with an even exponent ({{exp}}): the negative factors cancel in pairs, so the value is positive.",
+          "odd": "A negative base with an odd exponent ({{exp}}): one negative factor is left, so the value is negative.",
+          "outside": "The minus is outside the power: first {{base}}^{{exp}}, which is positive, then the minus. The value is negative."
+        },
+        "compare": {
+          "sameBaseBig": "The base is greater than 1, so more factors make a greater number: {{left}} = {{lv}} and {{right}} = {{rv}}.",
+          "sameBaseSmall": "The base is between 0 and 1, so every extra factor makes the number smaller: {{left}} = {{lv}} and {{right}} = {{rv}}. A power does not always get bigger.",
+          "sameExp": "The same exponent, and both bases are positive: the greater base gives the greater power. {{left}} = {{lv}} and {{right}} = {{rv}}.",
+          "negOdd": "A negative base with an odd exponent gives a negative number, and a positive base gives a positive number: {{left}} = {{lv}} and {{right}} = {{rv}}.",
+          "minusOutside": "{{left}} = {{lv}} (only the base is squared, then the minus) and {{right}} = {{rv}}.",
+          "equalNeg": "An even exponent removes the sign of the base: {{left}} = {{lv}} and {{right}} = {{rv}}.",
+          "oneBase": "1 to any exponent is 1, so both sides equal 1.",
+          "fractionVsBase": "The base is between 0 and 1, so squaring makes it smaller: {{left}} = {{lv}} and {{right}} = {{rv}}.",
+          "bothNegative": "Both are negative, so the one with the greater size is smaller: {{left}} = {{lv}} and {{right}} = {{rv}}.",
+          "negMagnitude": "Both are negative, and the greater exponent makes the size bigger, so the number is smaller: {{left}} = {{lv}} and {{right}} = {{rv}}."
+        },
+        "missingBase": {
+          "two": "{{eq}}: both {{answer}} work, because an even exponent gives the same result for a number and for its opposite. The solutions are {{answer}}.",
+          "one": "{{eq}}: an odd exponent keeps the sign, so the only solution is {{answer}}.",
+          "none": "{{eq}}: an even power is never negative, so no such number exists.",
+          "zero": "{{eq}}: a power is 0 only when its base is 0, so the only solution is {{answer}}."
+        },
+        "missingExponent": "Multiply {{base}} by itself until you reach {{value}}. It takes {{exp}} factors, so the exponent is {{exp}}.",
+        "wrongExpansion": "The wrong equality is {{answer}}. Check each one by writing the power as a product.",
+        "rightExpansion": "The correct equality is {{answer}}. The others change the base, the exponent or the sign.",
+        "constructPower": "{{first}} and {{second}}: for example {{example}}. For an even exponent the opposite number works too.",
+        "solutionCount": {
+          "zero": "There is no integer that works: {{eq}}. Try small integers, and remember that an even power is never negative.",
+          "one": "There is exactly one integer: {{solutions}}. With an odd exponent the sign cannot change.",
+          "two": "There are two integers: {{solutions}}. With an even exponent a number and its opposite give the same result."
+        },
+        "growth": {
+          "doubling": "Doubling {{n}} times: 2^{{n}} = {{answer}}. Doubling is multiplying, not adding 2 each time.",
+          "tripling": "Tripling {{n}} times: 3^{{n}} = {{answer}}.",
+          "chessboard": "Square 1 has 2^0 = 1 coin. Every step doubles. Square {{n}} has 2^{{exp}} = {{answer}} coins: the exponent is one less than the number of the square."
+        },
+        "growthKind": {
+          "additive": "The difference between neighbours is always {{step}}: the same number is added every time.",
+          "multiplicative": "Every term is {{step}} times the term before: the same number multiplies every time.",
+          "neither": "The differences are not the same, and the ratios are not the same, so it is neither. These are squares of consecutive numbers."
+        },
+        "growthCompare": "{{left}} = {{lv}} and {{right}} = {{rv}}. At the beginning repeated adding can keep up, but repeated multiplication wins later.",
+        "powerOrder": "Powers first, then multiplication and division, then addition and subtraction. The value is {{answer}}.",
+        "errorDiagnose": {
+          "multiplied": "The student multiplied the base by the exponent. A power means the base multiplied by itself: the correct value is {{right}}.",
+          "bracketLost": "The brackets show that the negative number is the base, so the minus is also squared. The correct value is {{right}}.",
+          "minusIncluded": "There are no brackets, so only the number is squared and the minus comes after. The correct value is {{right}}.",
+          "parityIgnored": "With an odd exponent a negative base gives a negative result. The correct value is {{right}}.",
+          "partOnly": "The whole fraction is the base, so the denominator is squared too. The correct value is {{right}}."
+        }
+      },
+      "trap": {
+        "exponentNotBase": "That is the exponent. The base is the number that is multiplied by itself.",
+        "baseNotExponent": "That is the base. The exponent is the small raised number: it says how many times.",
+        "notInPower": "That number does not appear in the power. Look at the big number and at the small raised number.",
+        "multipliedInstead": "A power is not base × exponent. The base is multiplied by itself, as many times as the exponent says.",
+        "swapped": "The base and the exponent are swapped. The base is the repeated factor, the exponent counts how many.",
+        "countOff": "Count the factors again: the exponent is exactly the number of factors.",
+        "bracketMissing": "The brackets matter: with them the minus is part of the base and is multiplied too.",
+        "lostSign": "The negative sign of the base was lost. Each factor is a negative number.",
+        "perimeterLike": "That is 2 times the side, not the area. The area is side × side.",
+        "sideNotArea": "That is only the side. The area multiplies the side by itself.",
+        "areaNotScaled": "The side grows, and the area grows by that factor squared. Calculate the new side first, then multiply it by itself.",
+        "evenPositive": "An even exponent: the negative factors cancel in pairs, so the result is positive.",
+        "oddNegative": "An odd exponent: one negative factor is left over, so the result is negative.",
+        "minusOutside": "Without brackets, only the number is raised to the power and the minus comes after.",
+        "minusInside": "The brackets include the minus in the base, so it is raised to the power too.",
+        "numeratorOnly": "The whole fraction is raised to the power: the denominator too, not only the numerator.",
+        "decimalPlaces": "Multiply the digits, then count the decimal places of the whole product: every factor adds its own decimal places.",
+        "zeroPower": "0 times itself is 0, not the exponent.",
+        "onePower": "1 times itself is 1, not the exponent.",
+        "parityMissed": "Check the sign: an even exponent gives 1 and an odd exponent gives −1.",
+        "notZero": "A power of a nonzero number is never 0.",
+        "missingNegativeBase": "The opposite number gives the same result with an even exponent. Look for a second solution.",
+        "oddSign": "With an odd exponent the sign of the result is the sign of the base. Check the sign.",
+        "negativeSquare": "An even power is never negative, so no number works.",
+        "dividedInstead": "The unknown is the number of factors, not what remains after dividing. Multiply the base by itself and count.",
+        "thatOneIsTrue": "That equality is correct. Look for the one that is wrong.",
+        "thatOneIsFalse": "That equality is wrong. Look for the one that is correct.",
+        "additive": "Doubling is multiplying by 2 every time, not adding 2 every time.",
+        "squareInstead": "The number of repeats is the exponent, not the base.",
+        "offByOne": "Square 1 holds 1 coin, which is 2 to the power 0. The exponent is one less than the number of the square.",
+        "powerOnlyBase": "Only the number next to the exponent is raised to the power, and powers come before multiplication.",
+        "sumOfSquares": "The brackets are raised to the power as a whole: (a + b)² is not a² + b².",
+        "squareOfDifference": "Calculate the powers first: the power belongs to the number it is written on.",
+        "diagnoseOther": "Check the equality by writing the power as a product, then see which idea fits.",
+        "growthCompare": "Calculate both sides for this number of days and compare. At first they may be equal, and later the multiplying plan wins.",
+        "compare": {
+          "sameBaseBig": "With a base greater than 1, a greater exponent means a greater number.",
+          "sameBaseSmall": "With a base between 0 and 1, every extra factor makes the number smaller.",
+          "sameExp": "With the same exponent and positive bases, the greater base gives the greater power.",
+          "negOdd": "A negative base with an odd exponent is negative, and a positive number is greater than any negative number.",
+          "minusOutside": "One of them has a minus outside the power: it is negative. The other has the minus inside the base.",
+          "equalNeg": "An even exponent makes the result positive, so the sign of the base does not matter.",
+          "oneBase": "1 to any exponent is 1.",
+          "fractionVsBase": "Squaring a number between 0 and 1 makes it smaller.",
+          "bothNegative": "Both are negative: the one farther from zero is smaller.",
+          "negMagnitude": "Both are negative: the one farther from zero is smaller."
+        },
+        "count": {
+          "zero": "Try small integers: does any of them work?",
+          "one": "Check whether the opposite number works too. With an even exponent it does.",
+          "two": "Check the opposite number: with an odd exponent it does not give the same result, and an even power is never negative."
+        },
+        "growthKind": {
+          "additive": "Check the differences between neighbours, not the ratios.",
+          "multiplicative": "Check the ratios between neighbours, not the differences.",
+          "neither": "Check both: the differences are not equal, and the ratios are not equal."
+        }
+      },
+      "count": {
+        "zero": "None",
+        "one": "Exactly one",
+        "two": "Two"
+      },
+      "growth": {
+        "option": {
+          "additive": "Adding the same number each time",
+          "multiplicative": "Multiplying by the same number each time",
+          "neither": "Neither"
+        }
+      },
+      "diagnose": {
+        "multiplied": "Multiplied the base by the exponent",
+        "bracketLost": "Ignored the brackets: the negative number is the base",
+        "minusIncluded": "Raised the minus to the power: there are no brackets",
+        "parityIgnored": "Ignored that an odd exponent keeps the negative sign",
+        "partOnly": "Raised only the numerator to the power"
+      },
+      "misconception": {
+        "pick": {
+          "powerFirst": "Powers come before multiplication, division, addition and subtraction. Find the power.",
+          "radicand": "The root bar covers everything under it, so calculate that first. Find the operation under the bar."
+        }
+      },
+      "solver": {
+        "opLabelPower": "Power: exponent {{exp}}",
+        "opLabelRoot": "Square root",
+        "notReady": {
+          "powerFirst": "Not yet: the power is calculated before the operation that uses it.",
+          "radicand": "Not yet: first calculate everything under the root bar, then take the root."
+        },
+        "feedback": {
+          "negativeRadicand": "A negative number has no square root, so this step has no result. Choose \"It is undefined\".",
+          "notExact": "This number is not a perfect square, so its root is not a whole number or a fraction.",
+          "overflow": "This power is too large for this exercise.",
+          "multipliedInstead": "That is the base times the exponent. A power multiplies the base by itself, as many times as the exponent says.",
+          "rootNotNegative": "The square root is never negative: it is the positive number whose square is the number under the root.",
+          "halvedInstead": "A square root is not half of the number. Look for the number that, multiplied by itself, gives the number under the root."
+        }
+      },
+      "open": {
+        "undefinedRoot": "With your numbers a square root of a negative number appears, which has no value. Choose numbers that make every root defined."
+      }
+    },
+    "lesson": {
+      "powers": {
+        "gameName": "Learn and understand: powers",
+        "gameDescription": "Start from the area of a square, then repeated multiplication, a negative base, the parity of the exponent, growth and order of operations.",
+        "idea": "A power is a short way to write a repeated product: 3⁴ = 3 × 3 × 3 × 3. The base is the number that repeats, the exponent says how many times.",
+        "steps": {
+          "area": {
+            "title": "The area of a square",
+            "intro": "Choose the side of a square and count its small squares.",
+            "pick": "The side of the square",
+            "cells": "The square is made of {{side}} rows of {{side}} small squares.",
+            "note": "The area is side × side. We write it as a power: {{side}}² (\"side squared\")."
+          },
+          "repeated": {
+            "title": "Repeated multiplication",
+            "intro": "Choose a base and an exponent and see the product.",
+            "base": "The base",
+            "exp": "The exponent",
+            "baseNote": "The base {{base}} is the number that is multiplied by itself.",
+            "expNote": "The exponent {{exp}} says how many times the base is a factor.",
+            "notProduct": "Notice: {{base}}^{{exp}} = {{value}}, but {{base}} × {{exp}} = {{times}}. A power is not base × exponent."
+          },
+          "bracket": {
+            "title": "A minus and brackets",
+            "intro": "Compare two expressions with the same numbers.",
+            "pick": "The expression",
+            "inside": "The brackets put the minus inside the base: (−3) is multiplied by itself, so the value is positive.",
+            "outside": "No brackets: only 3 is squared, and then the minus is applied. The value is negative.",
+            "cube": "With an odd exponent both expressions happen to have the same value, but they are written differently. With an even exponent they differ, so always check the brackets."
+          },
+          "parity": {
+            "title": "Even or odd exponent",
+            "intro": "The base is −2. Raise the exponent step by step and watch the sign.",
+            "next": "Next exponent",
+            "reset": "Start again",
+            "note": "The result is {{sign}}: the number of negative factors is {{count}}.",
+            "positive": "positive",
+            "negative": "negative"
+          },
+          "grow": {
+            "title": "Does a power always grow?",
+            "intro": "Choose a base and see its powers for exponents 1 to 4.",
+            "pick": "The base",
+            "big": "The size grows: every extra factor multiplies by more than 1.",
+            "small": "The size shrinks: every extra factor multiplies by a number between 0 and 1.",
+            "one": "The value stays 1.",
+            "zero": "The value stays 0.",
+            "minusOne": "The value jumps between −1 and 1.",
+            "negative": "The size grows, and the sign changes every time."
+          },
+          "order": {
+            "title": "Powers in an expression",
+            "intro": "Solve step by step: tap the operation that comes first and type its result. Powers come first. Notice the minus in front of the power.",
+            "done": "Well done. The power was calculated first, then the multiplication, then the addition."
+          }
+        }
+      }
+    },
+    "nav": {
+      "sections": {
+        "powers": {
+          "title": "10 · Powers",
+          "subtitle": "Repeated multiplication, negative bases, comparing powers and powers in expressions."
+        }
+      }
+    }
+  }
+}

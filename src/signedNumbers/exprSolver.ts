@@ -11,7 +11,7 @@
  * Everything is pure: a `SolverState` is plain data, so undo and reset are
  * just earlier states, and tests can replay any solution.
  */
-import { eq, formatRational, neg, parseRational, type Rational } from './rational';
+import { eq, formatRational, mul, neg, parseRational, rat, type Rational } from './rational';
 import {
   UNDEFINED,
   applyOp,
@@ -21,7 +21,9 @@ import {
   isUndefined,
   normalize,
   num,
+  powValue,
   replaceAt,
+  sqrtValue,
   type Node,
   type Path,
   type Value,
@@ -46,7 +48,10 @@ export function readyPaths(node: Node, path: Path = []): Path[] {
       return readyPaths(node.arg, [...path, 0]);
     case 'neg':
     case 'abs':
+    case 'sqrt':
       return numberOf(node.arg) ? [path] : readyPaths(node.arg, [...path, 0]);
+    case 'pow':
+      return numberOf(node.base) ? [path] : readyPaths(node.base, [...path, 0]);
     case 'bin':
       return isNumber(node.left) && isNumber(node.right)
         ? [path]
@@ -68,13 +73,17 @@ export function resultOf(node: Node, path: Path): Value {
   if (target.kind === 'bin' && isNumber(target.left) && isNumber(target.right)) return applyOp(target.op, target.left.value, target.right.value);
   if (target.kind === 'frac' && isNumber(target.num) && isNumber(target.den)) return applyOp('÷', target.num.value, target.den.value);
   if (target.kind === 'neg' && numberOf(target.arg)) return neg(numberOf(target.arg)!.value);
+  if (target.kind === 'pow' && numberOf(target.base)) return powValue(numberOf(target.base)!.value, target.exp);
+  if (target.kind === 'sqrt' && numberOf(target.arg)) return sqrtValue(numberOf(target.arg)!.value);
   throw new Error('that operation is not ready');
 }
 
 export interface OperationView {
-  kind: 'bin' | 'neg' | 'frac';
-  op: '+' | '-' | '×' | '÷' | 'opposite' | 'bar';
+  kind: 'bin' | 'neg' | 'frac' | 'pow' | 'sqrt';
+  op: '+' | '-' | '×' | '÷' | 'opposite' | 'bar' | 'power' | 'root';
   operands: Rational[];
+  /** The exponent of a power. */
+  exponent?: number;
 }
 
 /** What a ready operation does, for highlighting and for feedback. */
@@ -84,11 +93,17 @@ export function describeOperation(node: Node, path: Path): OperationView | null 
   if (target.kind === 'bin' && isNumber(target.left) && isNumber(target.right)) return { kind: 'bin', op: target.op, operands: [target.left.value, target.right.value] };
   if (target.kind === 'frac' && isNumber(target.num) && isNumber(target.den)) return { kind: 'frac', op: 'bar', operands: [target.num.value, target.den.value] };
   if (target.kind === 'neg' && numberOf(target.arg)) return { kind: 'neg', op: 'opposite', operands: [numberOf(target.arg)!.value] };
+  if (target.kind === 'pow' && numberOf(target.base)) return { kind: 'pow', op: 'power', operands: [numberOf(target.base)!.value], exponent: target.exp };
+  if (target.kind === 'sqrt' && numberOf(target.arg)) return { kind: 'sqrt', op: 'root', operands: [numberOf(target.arg)!.value] };
   return null;
 }
 
-/** Why a tapped operation cannot be done yet (or that it was not an operation at all). */
-export type NotReadyReason = 'precedence' | 'leftToRight' | 'parentheses' | 'fractionBar' | 'notOperation' | 'later';
+/**
+ * Why a tapped operation cannot be done yet (or that it was not an operation at all).
+ * `powerFirst`: a power inside must be done before the multiplication, division, addition or minus that uses it.
+ * `radicand`: the radical bar covers a whole expression, which must be calculated before the root.
+ */
+export type NotReadyReason = 'precedence' | 'leftToRight' | 'parentheses' | 'fractionBar' | 'notOperation' | 'later' | 'powerFirst' | 'radicand';
 
 export function whyNotReady(node: Node, path: Path): NotReadyReason {
   const target = getAt(node, path);
@@ -97,8 +112,11 @@ export function whyNotReady(node: Node, path: Path): NotReadyReason {
   const pending = childrenOf(target).find((child) => !numberOf(child));
   if (!pending) return 'later';
   if (target.kind === 'frac') return 'fractionBar';
+  if (target.kind === 'sqrt') return 'radicand';
   if (pending.kind === 'group') return 'parentheses';
   if (pending.kind === 'frac') return 'fractionBar';
+  if (pending.kind === 'pow') return 'powerFirst';
+  if (pending.kind === 'sqrt') return 'radicand';
   if (target.kind === 'bin' && pending.kind === 'bin') {
     const rank = (op: string): number => (op === '×' || op === '÷' ? 2 : 1);
     if (rank(pending.op) > rank(target.op)) return 'precedence';
@@ -163,7 +181,14 @@ export type StepFeedback =
   | 'notUndefined'
   | 'sign'
   | 'wrongOperation'
-  | 'arithmetic';
+  | 'arithmetic'
+  // Powers and roots.
+  | 'negativeRadicand'
+  | 'notExact'
+  | 'overflow'
+  | 'multipliedInstead'
+  | 'rootNotNegative'
+  | 'halvedInstead';
 
 /** The text a student types to say "this is undefined". */
 export const UNDEFINED_ANSWER = 'undefined';
@@ -173,12 +198,24 @@ export function checkStepAnswer(node: Node, path: Path, answer: string): { feedb
   if (isUndefined(expected)) {
     return answer.trim().toLowerCase() === UNDEFINED_ANSWER
       ? { feedback: 'correct', value: expected }
-      : { feedback: 'divisionByZero', value: expected };
+      : { feedback: expected.reason, value: expected };
   }
   if (answer.trim().toLowerCase() === UNDEFINED_ANSWER) return { feedback: 'notUndefined', value: expected };
   const typed = parseRational(answer);
   if (!typed) return { feedback: 'unreadable', value: expected };
   if (eq(typed, expected)) return { feedback: 'correct', value: expected };
+  const operation = describeOperation(node, path);
+  if (operation?.kind === 'sqrt') {
+    // Only the principal (non-negative) root is a root; ±r is the answer to x² = a, which is a different question.
+    if (eq(typed, neg(expected))) return { feedback: 'rootNotNegative', value: expected };
+    if (eq(typed, mul(operation.operands[0], rat(1, 2)))) return { feedback: 'halvedInstead', value: expected };
+    return { feedback: 'arithmetic', value: expected };
+  }
+  if (operation?.kind === 'pow') {
+    const [base] = operation.operands;
+    // 3^4 is not 3 × 4 — the most common slip.
+    if (eq(typed, mul(base, rat(operation.exponent ?? 1)))) return { feedback: 'multipliedInstead', value: expected };
+  }
   if (eq(typed, neg(expected))) return { feedback: 'sign', value: expected };
   const view = describeOperation(node, path);
   if (view && view.operands.length === 2) {

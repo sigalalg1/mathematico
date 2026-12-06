@@ -32,6 +32,8 @@ import { SignedNotationPage } from './pages/SignedNotationPage';
 import { SignedAddSubReviewPage } from './pages/SignedAddSubReviewPage';
 import { SignedMultiplicationPage } from './pages/SignedMultiplicationPage';
 import { SignedDivisionPage } from './pages/SignedDivisionPage';
+import { SignedPowersPage } from './pages/SignedPowersPage';
+import { SignedRootsPage } from './pages/SignedRootsPage';
 import { SignedFourOpsPage } from './pages/SignedFourOpsPage';
 import { SignedPrecedencePage } from './pages/SignedPrecedencePage';
 import { SignedMulDivReviewPage } from './pages/SignedMulDivReviewPage';
@@ -161,6 +163,10 @@ function App() {
         <Route path="/grade/7/signed-numbers/four-operations" element={<SignedFourOpsPage />} />
         <Route path="/grade/7/signed-numbers/order-of-operations" element={<SignedPrecedencePage />} />
         <Route path="/grade/7/signed-numbers/mul-div-review" element={<SignedMulDivReviewPage />} />
+        <Route path="/grade/7/signed-numbers/powers-lesson" element={<SignedOpsLessonPage mode="powers" />} />
+        <Route path="/grade/7/signed-numbers/powers" element={<SignedPowersPage />} />
+        <Route path="/grade/7/signed-numbers/square-roots-lesson" element={<SignedOpsLessonPage mode="roots" />} />
+        <Route path="/grade/7/signed-numbers/square-roots" element={<SignedRootsPage />} />
         <Route path="/grade/7/signed-numbers/the-sign-rule" element={<SignRulesPage />} />
         <Route path="/grade/7/algebra" element={<AlgebraPage />} />
         <Route path="/grade/7/algebra/patterns-and-variables" element={<AlgebraPatternsPage />} />

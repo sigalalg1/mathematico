@@ -11,7 +11,7 @@
  * Division by zero never throws and is never silently simplified: it makes the
  * node UNDEFINED, and UNDEFINED propagates — `0 × (1 ÷ 0)` is undefined, not 0.
  */
-import { abs, add, eq, formatRational, isZero, mul, neg, parseRational, rat, sub, type NumberStyle, type Rational } from './rational';
+import { MAX_EXPONENT, abs, add, eq, formatRational, isZero, mul, neg, parseRational, powRational, rat, sqrtExact, sub, type NumberStyle, type Rational } from './rational';
 
 export type Op = '+' | '-' | '×' | '÷';
 
@@ -26,10 +26,35 @@ export type Node =
   | { kind: 'group'; arg: Node; bracket?: 'round' | 'square' }
   | { kind: 'bin'; op: Op; left: Node; right: Node }
   /** A fraction bar: numerator and denominator are each evaluated first, then divided. */
-  | { kind: 'frac'; num: Node; den: Node };
+  | { kind: 'frac'; num: Node; den: Node }
+  /**
+   * A natural power of a base: `base ^ exp`. The exponent is a plain integer
+   * (1..MAX_EXPONENT), not a node, so a power is always bounded. A negative
+   * base keeps its brackets in the tree: `(-2)^2` is `pow(num(-2), 2)`, while
+   * `-2^2` is `neg(pow(num(2), 2))` — the minus is applied after the power.
+   */
+  | { kind: 'pow'; base: Node; exp: number }
+  /**
+   * The principal (non-negative) square root. The radical bar groups its whole
+   * radicand: `√(9 + 16)` is `sqrt(bin(+, 9, 16))`, never `√9 + 16`.
+   */
+  | { kind: 'sqrt'; arg: Node };
 
-export const UNDEFINED = { undefined: true } as const;
-export type Undefined = typeof UNDEFINED;
+/** Why a value is undefined: each reason has its own explanation for the student. */
+export type UndefinedReason = 'divisionByZero' | 'negativeRadicand' | 'notExact' | 'overflow';
+export interface Undefined {
+  readonly undefined: true;
+  readonly reason: UndefinedReason;
+}
+
+/** Division by zero (the original, default undefined). */
+export const UNDEFINED: Undefined = { undefined: true, reason: 'divisionByZero' };
+/** A negative radicand: no real square root. */
+export const NEGATIVE_RADICAND: Undefined = { undefined: true, reason: 'negativeRadicand' };
+/** A square root that is not a rational number (not a perfect square): the app never rounds it silently. */
+export const NOT_EXACT: Undefined = { undefined: true, reason: 'notExact' };
+/** A power too large for the app to evaluate exactly. */
+export const OVERFLOW: Undefined = { undefined: true, reason: 'overflow' };
 export type Value = Rational | Undefined;
 
 export const isUndefined = (value: Value): value is Undefined => 'undefined' in value;
@@ -47,6 +72,12 @@ export const absN = (arg: Node): Node => ({ kind: 'abs', arg });
 export const grp = (arg: Node, bracket: 'round' | 'square' = 'round'): Node => ({ kind: 'group', arg, bracket });
 export const bin = (op: Op, left: Node, right: Node): Node => ({ kind: 'bin', op, left, right });
 export const fr = (numerator: Node, denominator: Node): Node => ({ kind: 'frac', num: numerator, den: denominator });
+/** A natural power; throws for an exponent outside 1..MAX_EXPONENT so a tree can never hold an unbounded power. */
+export function pw(base: Node, exp: number): Node {
+  if (!Number.isInteger(exp) || exp < 1 || exp > MAX_EXPONENT) throw new Error(`exponent out of range: ${exp}`);
+  return { kind: 'pow', base, exp };
+}
+export const sq = (arg: Node): Node => ({ kind: 'sqrt', arg });
 
 /** `a op b op c ...` evaluated left to right, exactly as a student reads it. */
 export function chain(first: Node, rest: [Op, Node][]): Node {
@@ -75,8 +106,27 @@ export function applyOp(op: Op, a: Rational, b: Rational): Value {
   }
 }
 
+/** A natural power, exactly; UNDEFINED(overflow) when it would be too large to hold. */
+export function powValue(base: Rational, exp: number): Value {
+  return powRational(base, exp) ?? OVERFLOW;
+}
+
+/** The principal root: exact for perfect squares (numerator and denominator tested separately), undefined otherwise. */
+export function sqrtValue(radicand: Rational): Value {
+  if (radicand.n < 0) return NEGATIVE_RADICAND;
+  return sqrtExact(radicand) ?? NOT_EXACT;
+}
+
 export function evaluate(node: Node, env: Env = {}): Value {
   switch (node.kind) {
+    case 'pow': {
+      const base = evaluate(node.base, env);
+      return isUndefined(base) ? base : powValue(base, node.exp);
+    }
+    case 'sqrt': {
+      const radicand = evaluate(node.arg, env);
+      return isUndefined(radicand) ? radicand : sqrtValue(radicand);
+    }
     case 'num':
       return node.value;
     case 'var': {
@@ -97,13 +147,15 @@ export function evaluate(node: Node, env: Env = {}): Value {
     case 'bin': {
       const left = evaluate(node.left, env);
       const right = evaluate(node.right, env);
-      if (isUndefined(left) || isUndefined(right)) return UNDEFINED;
+      if (isUndefined(left)) return left;
+      if (isUndefined(right)) return right;
       return applyOp(node.op, left, right);
     }
     case 'frac': {
       const top = evaluate(node.num, env);
       const bottom = evaluate(node.den, env);
-      if (isUndefined(top) || isUndefined(bottom)) return UNDEFINED;
+      if (isUndefined(top)) return top;
+      if (isUndefined(bottom)) return bottom;
       return divide(top, bottom);
     }
   }
@@ -132,7 +184,11 @@ export function variablesOf(node: Node): string[] {
       case 'neg':
       case 'abs':
       case 'group':
+      case 'sqrt':
         visit(current.arg);
+        return;
+      case 'pow':
+        visit(current.base);
         return;
       case 'bin':
         visit(current.left);
@@ -166,7 +222,10 @@ export function childrenOf(node: Node): Node[] {
     case 'neg':
     case 'abs':
     case 'group':
+    case 'sqrt':
       return [node.arg];
+    case 'pow':
+      return [node.base];
     case 'bin':
       return [node.left, node.right];
     case 'frac':
@@ -182,7 +241,10 @@ function withChildren(node: Node, children: Node[]): Node {
     case 'neg':
     case 'abs':
     case 'group':
+    case 'sqrt':
       return { ...node, arg: children[0] };
+    case 'pow':
+      return { ...node, base: children[0] };
     case 'bin':
       return { ...node, left: children[0], right: children[1] };
     case 'frac':
@@ -210,7 +272,8 @@ export function replaceAt(node: Node, path: Path, replacement: Node): Node {
 
 /** All operation nodes (those a student can be asked to perform), outermost first. */
 export function operationPaths(node: Node, path: Path = []): Path[] {
-  const own: Path[] = node.kind === 'bin' || node.kind === 'neg' || node.kind === 'frac' || node.kind === 'abs' ? [path] : [];
+  const own: Path[] =
+    node.kind === 'bin' || node.kind === 'neg' || node.kind === 'frac' || node.kind === 'abs' || node.kind === 'pow' || node.kind === 'sqrt' ? [path] : [];
   return [...own, ...childrenOf(node).flatMap((child, index) => operationPaths(child, [...path, index]))];
 }
 
@@ -233,13 +296,15 @@ export function normalize(node: Node, parent: Node | null = null): Node {
   const next = withChildren(node, children);
   if (next.kind === 'group' && next.arg.kind === 'num' && parent?.kind !== 'neg') return next.arg;
   if (next.kind === 'group' && next.arg.kind === 'group') return next.arg;
+  // The radical bar already groups its radicand: `√((9 + 16))` is `√(9 + 16)`.
+  if (next.kind === 'sqrt' && next.arg.kind === 'group') return { ...next, arg: next.arg.arg };
   return next;
 }
 
 // --- printing -------------------------------------------------------------------------------
 
 /** Where a node sits relative to its parent: decides whether a negative number needs brackets. */
-export type Position = 'root' | 'leftAddSub' | 'leftMulDiv' | 'right' | 'negArg' | 'inside';
+export type Position = 'root' | 'leftAddSub' | 'leftMulDiv' | 'right' | 'negArg' | 'inside' | 'powBase';
 
 export function childPosition(parent: Node, index: number): Position {
   switch (parent.kind) {
@@ -247,14 +312,17 @@ export function childPosition(parent: Node, index: number): Position {
       return index === 1 ? 'right' : parent.op === '+' || parent.op === '-' ? 'leftAddSub' : 'leftMulDiv';
     case 'neg':
       return 'negArg';
+    case 'pow':
+      return 'powBase';
     default:
       return 'inside';
   }
 }
 
-/** A negative number is bracketed next to an operator; a positive number under a minus is too. */
+/** A negative number is bracketed next to an operator; a positive number under a minus is too. A power's base is bracketed unless it is a natural number. */
 export function numberNeedsBrackets(value: Rational, style: NumberStyle | undefined, position: Position): boolean {
   if (position === 'negArg') return true;
+  if (position === 'powBase') return value.n < 0 || value.d !== 1;
   const mixed = style === 'mixed' && value.d !== 1;
   if (mixed && position !== 'root' && position !== 'inside') return true;
   if (value.n >= 0) return false;
@@ -263,6 +331,15 @@ export function numberNeedsBrackets(value: Rational, style: NumberStyle | undefi
 
 export const MINUS = '−';
 export const display = (text: string): string => text.replace(/-/g, MINUS);
+
+const SUPERSCRIPT = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
+
+/**
+ * Sentence text with `^2` written as a superscript, so copy such as `{{base}}^{{exp}}` reads `3⁴`.
+ * A left-to-right isolate around the exponent (added when values are interpolated into Hebrew) is looked through.
+ */
+export const superscripts = (text: string): string =>
+  text.replace(/\^⁦?(\d{1,2})⁩?/g, (_, digits: string) => [...digits].map((d) => SUPERSCRIPT[Number(d)]).join(''));
 
 export function numberText(node: Extract<Node, { kind: 'num' }>, position: Position): string {
   const text = formatRational(node.value, node.style ?? 'auto');
@@ -287,9 +364,22 @@ export function toText(node: Node, position: Position = 'root'): string {
     case 'bin':
       return `${toText(node.left, childPosition(node, 0))} ${node.op === '-' ? MINUS : node.op} ${toText(node.right, childPosition(node, 1))}`;
     case 'frac': {
-      const part = (child: Node): string => (child.kind === 'num' || child.kind === 'group' ? toText(child, 'inside') : `(${toText(child, 'inside')})`);
+      const part = (child: Node): string =>
+        child.kind === 'num' || child.kind === 'group' || child.kind === 'pow' || child.kind === 'sqrt' ? toText(child, 'inside') : `(${toText(child, 'inside')})`;
       return `${part(node.num)} ÷ ${part(node.den)}`;
     }
+    case 'pow': {
+      // Only a number or a bracket may carry an exponent; anything else gets brackets so the text reads back the same.
+      const base =
+        node.base.kind === 'num'
+          ? toText(node.base, 'powBase')
+          : node.base.kind === 'group' || node.base.kind === 'var'
+            ? toText(node.base)
+            : `(${toText(node.base, 'inside')})`;
+      return `${base}^${node.exp}`;
+    }
+    case 'sqrt':
+      return `√(${toText(node.arg, 'inside')})`;
   }
 }
 
@@ -299,7 +389,15 @@ export type ExprParseProblem = 'empty' | 'syntax' | 'brackets' | 'number';
 
 export type ParsedExpr = { ok: true; node: Node } | { ok: false; problem: ExprParseProblem };
 
-type Token = { t: 'num'; value: Rational; text: string } | { t: 'op'; op: Op } | { t: 'open'; square: boolean } | { t: 'close'; square: boolean };
+type Token =
+  | { t: 'num'; value: Rational; text: string }
+  | { t: 'op'; op: Op }
+  | { t: 'open'; square: boolean }
+  | { t: 'close'; square: boolean }
+  | { t: 'pow' }
+  | { t: 'root' };
+
+const SUPERSCRIPTS: Record<string, string> = { '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' };
 
 function tokenize(input: string): Token[] | null {
   const text = input.replace(/[−‒–—־]/g, '-');
@@ -309,6 +407,18 @@ function tokenize(input: string): Token[] | null {
     const ch = text[at];
     if (/\s/.test(ch)) {
       at += 1;
+    } else if (ch === '^') {
+      tokens.push({ t: 'pow' });
+      at += 1;
+    } else if (SUPERSCRIPTS[ch]) {
+      tokens.push({ t: 'pow' }, { t: 'num', value: rat(Number(SUPERSCRIPTS[ch])), text: SUPERSCRIPTS[ch] });
+      at += 1;
+    } else if (ch === '√') {
+      tokens.push({ t: 'root' });
+      at += 1;
+    } else if (text.slice(at, at + 4).toLowerCase() === 'sqrt') {
+      tokens.push({ t: 'root' });
+      at += 4;
     } else if (/[0-9.,]/.test(ch)) {
       let end = at;
       while (end < text.length && /[0-9.,]/.test(text[end])) end += 1;
@@ -360,34 +470,72 @@ export function parseExpr(input: string): ParsedExpr {
     return null;
   };
 
-  const primary = (): Node | null => {
+  /** A bracket: its content, as a group (a radical bar uses `bare` so the bar itself is the grouping). */
+  const bracketed = (open: Extract<Token, { t: 'open' }>, bare: boolean): Node | null => {
+    at += 1;
+    const inner = sum();
+    const close = tokens[at];
+    if (!inner) return null;
+    if (!close || close.t !== 'close' || close.square !== open.square) return fail('brackets');
+    at += 1;
+    return bare ? inner : grp(inner, open.square ? 'square' : 'round');
+  };
+
+  const atom = (): Node | null => {
     const token = tokens[at];
     if (!token) return fail('syntax');
     if (token.t === 'num') {
       at += 1;
       return num(token.value, /[.,]/.test(token.text) ? 'decimal' : undefined);
     }
+    if (token.t === 'open') return bracketed(token, false);
+    if (token.t === 'root') {
+      // The bar covers a bracket's whole content, or one number, or another root.
+      at += 1;
+      const next = tokens[at];
+      if (next?.t === 'open') {
+        const radicand = bracketed(next, true);
+        return radicand ? sq(radicand) : null;
+      }
+      if (next?.t === 'num' || next?.t === 'root') {
+        const radicand = atom();
+        return radicand ? sq(radicand) : null;
+      }
+      return fail('syntax');
+    }
+    return fail(token.t === 'close' ? 'brackets' : 'syntax');
+  };
+
+  /** An atom with an optional natural exponent: `(-2)^2`. The exponent is a plain whole number from 1 to MAX_EXPONENT. */
+  const powered = (): Node | null => {
+    const base = atom();
+    if (!base) return null;
+    if (tokens[at]?.t !== 'pow') return base;
+    at += 1;
+    const exponent = tokens[at];
+    if (exponent?.t !== 'num' || !/^\d+$/.test(exponent.text)) return fail('number');
+    const value = Number(exponent.text);
+    if (value < 1 || value > MAX_EXPONENT) return fail('number');
+    at += 1;
+    return pw(base, value);
+  };
+
+  const primary = (): Node | null => {
+    const token = tokens[at];
+    if (!token) return fail('syntax');
     if (token.t === 'op' && (token.op === '-' || token.op === '+')) {
       at += 1;
       const next = tokens[at];
       if (token.op === '+') return primary();
-      if (next?.t === 'num') {
+      // `-3` is one number — unless a power follows: `-3^2` is the opposite of `3^2`.
+      if (next?.t === 'num' && tokens[at + 1]?.t !== 'pow') {
         at += 1;
         return num(neg(next.value), /[.,]/.test(next.text) ? 'decimal' : undefined);
       }
       const inner = primary();
       return inner ? neg1(inner) : null;
     }
-    if (token.t === 'open') {
-      at += 1;
-      const inner = sum();
-      const close = tokens[at];
-      if (!inner) return null;
-      if (!close || close.t !== 'close' || close.square !== token.square) return fail('brackets');
-      at += 1;
-      return grp(inner, token.square ? 'square' : 'round');
-    }
-    return fail(token.t === 'close' ? 'brackets' : 'syntax');
+    return powered();
   };
 
   const product = (): Node | null => {

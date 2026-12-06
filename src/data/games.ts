@@ -411,6 +411,38 @@ export const signedNumbersGames: Game[] = [
     icon: '★',
   },
   {
+    id: 'powersLesson',
+    enabled: true,
+    path: `${SIGNED_NUMBERS_PATH}/powers-lesson`,
+    nameKey: 'signedFoundation.lesson.powers.gameName',
+    descriptionKey: 'signedFoundation.lesson.powers.gameDescription',
+    icon: 'x²',
+  },
+  {
+    id: 'signedPowers',
+    enabled: true,
+    path: `${SIGNED_NUMBERS_PATH}/powers`,
+    nameKey: 'signedFoundation.powers.gameName',
+    descriptionKey: 'signedFoundation.powers.gameDescription',
+    icon: 'aⁿ',
+  },
+  {
+    id: 'rootsLesson',
+    enabled: true,
+    path: `${SIGNED_NUMBERS_PATH}/square-roots-lesson`,
+    nameKey: 'signedFoundation.lesson.roots.gameName',
+    descriptionKey: 'signedFoundation.lesson.roots.gameDescription',
+    icon: '√',
+  },
+  {
+    id: 'signedRoots',
+    enabled: true,
+    path: `${SIGNED_NUMBERS_PATH}/square-roots`,
+    nameKey: 'signedFoundation.roots.gameName',
+    descriptionKey: 'signedFoundation.roots.gameDescription',
+    icon: '√x',
+  },
+  {
     id: 'signRules',
     enabled: true,
     path: '/grade/7/signed-numbers/the-sign-rule',
@@ -440,6 +472,8 @@ export const signedNumbersSections: SignedNumbersSection[] = [
   { id: 'division', gameIds: ['divisionLesson', 'signedDivision'] },
   { id: 'orderOps', gameIds: ['orderOpsLesson', 'signedFourOps', 'signedPrecedence'] },
   { id: 'mulDivReview', gameIds: ['signedMulDivReview'] },
+  { id: 'powers', gameIds: ['powersLesson', 'signedPowers'] },
+  { id: 'roots', gameIds: ['rootsLesson', 'signedRoots'] },
 ];
 
 const ALGEBRA_PATH = '/grade/7/algebra';

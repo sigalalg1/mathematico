@@ -18,11 +18,11 @@ function treeOf(text: string): Node {
   return parsed.node;
 }
 
-function Block({ children }: { children: ReactNode }) {
+export function Block({ children }: { children: ReactNode }) {
   return <div className="mdl-block">{children}</div>;
 }
 
-function Choice<T extends string | number>({
+export function Choice<T extends string | number>({
   options,
   value,
   onChange,
@@ -55,7 +55,7 @@ function Choice<T extends string | number>({
   );
 }
 
-function Equation({ children, testId }: { children: string; testId?: string }) {
+export function Equation({ children, testId }: { children: string; testId?: string }) {
   return (
     <p className="mdl-equation" data-testid={testId}>
       <MathExpr size="lg">{children}</MathExpr>
@@ -405,7 +405,7 @@ function BridgeStep() {
   );
 }
 
-function SolverStep({ base, expression, given, extra }: { base: string; expression: string; given?: Node; extra?: ReactNode }) {
+export function SolverStep({ base, expression, given, extra }: { base: string; expression: string; given?: Node; extra?: ReactNode }) {
   const { t } = useTranslation();
   const [finished, setFinished] = useState<string | null>(null);
   const tree = useMemo(() => given ?? treeOf(expression), [expression, given]);

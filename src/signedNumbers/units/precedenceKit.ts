@@ -80,7 +80,10 @@ export function squareNested(node: Node, insideGroup = false): Node {
       return { ...node, left: squareNested(node.left, insideGroup), right: squareNested(node.right, insideGroup) };
     case 'neg':
     case 'abs':
+    case 'sqrt':
       return { ...node, arg: squareNested(node.arg, insideGroup) };
+    case 'pow':
+      return { ...node, base: squareNested(node.base, insideGroup) };
     case 'frac':
       return { ...node, num: squareNested(node.num, insideGroup), den: squareNested(node.den, insideGroup) };
     default:
@@ -96,7 +99,10 @@ export function hasGroup(node: Node): boolean {
       return hasGroup(node.left) || hasGroup(node.right);
     case 'neg':
     case 'abs':
+    case 'sqrt':
       return hasGroup(node.arg);
+    case 'pow':
+      return hasGroup(node.base);
     case 'frac':
       return hasGroup(node.num) || hasGroup(node.den);
     default:
@@ -112,7 +118,10 @@ export function groupDepth(node: Node): number {
       return Math.max(groupDepth(node.left), groupDepth(node.right));
     case 'neg':
     case 'abs':
+    case 'sqrt':
       return groupDepth(node.arg);
+    case 'pow':
+      return groupDepth(node.base);
     case 'frac':
       return Math.max(groupDepth(node.num), groupDepth(node.den));
     default:

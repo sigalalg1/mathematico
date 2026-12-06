@@ -51,7 +51,7 @@ export function ExprView(props: ExprViewProps) {
     const marked = isPrefix(props.selected, path);
     const classes = ['ev-node'];
     // A bracket stays in one piece: wrapping may only happen between the operands outside it.
-    if (current.kind === 'group' || current.kind === 'abs') classes.push('ev-keep');
+    if (current.kind === 'group' || current.kind === 'abs' || current.kind === 'pow' || current.kind === 'sqrt') classes.push('ev-keep');
     if (marked) classes.push('is-selected');
     if (props.highlight?.some((candidate) => samePath(candidate, path))) classes.push('is-highlight');
     if (samePath(props.wrong, path)) classes.push('is-wrong');
@@ -63,7 +63,7 @@ export function ExprView(props: ExprViewProps) {
     );
   }
 
-  function operator(path: Path, glyph: string, kind: 'binary' | 'bar' | 'opposite'): ReactNode {
+  function operator(path: Path, glyph: string, kind: 'binary' | 'bar' | 'opposite' | 'power' | 'root'): ReactNode {
     const key = pathKey(path);
     if (!props.onPick) {
       return (
@@ -72,13 +72,19 @@ export function ExprView(props: ExprViewProps) {
         </span>
       );
     }
+    const label =
+      kind === 'power'
+        ? t('signedFoundation.powers.solver.opLabelPower', { exp: glyph })
+        : kind === 'root'
+          ? t('signedFoundation.powers.solver.opLabelRoot')
+          : t('signedFoundation.precedence.solver.opLabel', { op: glyph, position: order.indexOf(key) + 1 });
     return (
       <button
         type="button"
         className={`ev-op ev-op-${kind} is-button`}
         data-testid={`ev-op-${key}`}
         disabled={props.disabled}
-        aria-label={t('signedFoundation.precedence.solver.opLabel', { op: glyph, position: order.indexOf(key) + 1 })}
+        aria-label={label}
         onClick={() => props.onPick?.(path)}
       >
         {glyph}
@@ -128,6 +134,20 @@ export function ExprView(props: ExprViewProps) {
             {operator(path, current.op === '-' ? MINUS : current.op, 'binary')}
             {renderNode(current.right, [...path, 1], childPosition(current, 1))}
           </>
+        );
+      case 'pow':
+        return (
+          <span className="ev-pow">
+            {renderNode(current.base, [...path, 0], 'powBase')}
+            {operator(path, String(current.exp), 'power')}
+          </span>
+        );
+      case 'sqrt':
+        return (
+          <span className="ev-root">
+            {operator(path, '√', 'root')}
+            <span className="ev-radicand">{renderNode(current.arg, [...path, 0], 'inside')}</span>
+          </span>
         );
       case 'frac':
         return (
