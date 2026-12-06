@@ -30,6 +30,11 @@ import { SignedAdditionPage } from './pages/SignedAdditionPage';
 import { SignedSubtractionPage } from './pages/SignedSubtractionPage';
 import { SignedNotationPage } from './pages/SignedNotationPage';
 import { SignedAddSubReviewPage } from './pages/SignedAddSubReviewPage';
+import { SignedMultiplicationPage } from './pages/SignedMultiplicationPage';
+import { SignedDivisionPage } from './pages/SignedDivisionPage';
+import { SignedFourOpsPage } from './pages/SignedFourOpsPage';
+import { SignedPrecedencePage } from './pages/SignedPrecedencePage';
+import { SignedMulDivReviewPage } from './pages/SignedMulDivReviewPage';
 import { SignedOpsLessonPage } from './pages/SignedOpsLessonPage';
 import { SignRulesPage } from './pages/SignRulesPage';
 import { AlgebraPage } from './pages/AlgebraPage';
@@ -148,6 +153,14 @@ function App() {
         <Route path="/grade/7/signed-numbers/abbreviated-notation-lesson" element={<SignedOpsLessonPage mode="notation" />} />
         <Route path="/grade/7/signed-numbers/abbreviated-notation" element={<SignedNotationPage />} />
         <Route path="/grade/7/signed-numbers/add-sub-review" element={<SignedAddSubReviewPage />} />
+        <Route path="/grade/7/signed-numbers/multiplication-lesson" element={<SignedOpsLessonPage mode="multiplication" />} />
+        <Route path="/grade/7/signed-numbers/multiplication" element={<SignedMultiplicationPage />} />
+        <Route path="/grade/7/signed-numbers/division-lesson" element={<SignedOpsLessonPage mode="division" />} />
+        <Route path="/grade/7/signed-numbers/division" element={<SignedDivisionPage />} />
+        <Route path="/grade/7/signed-numbers/order-of-operations-lesson" element={<SignedOpsLessonPage mode="orderOps" />} />
+        <Route path="/grade/7/signed-numbers/four-operations" element={<SignedFourOpsPage />} />
+        <Route path="/grade/7/signed-numbers/order-of-operations" element={<SignedPrecedencePage />} />
+        <Route path="/grade/7/signed-numbers/mul-div-review" element={<SignedMulDivReviewPage />} />
         <Route path="/grade/7/signed-numbers/the-sign-rule" element={<SignRulesPage />} />
         <Route path="/grade/7/algebra" element={<AlgebraPage />} />
         <Route path="/grade/7/algebra/patterns-and-variables" element={<AlgebraPatternsPage />} />

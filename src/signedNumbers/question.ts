@@ -31,8 +31,33 @@ import {
 import { isWithinTolerance, type LabelPlan, type LineScale } from './numberLineModel';
 import { parseAbbreviated, samePermutation, sameSequence, sumOf, type Sign } from './expression';
 import { solveLinear, type LinearEquation } from './reasoning';
+import {
+  UNDEFINED,
+  evaluate,
+  isUndefined,
+  literalsOf,
+  operatorsOf,
+  parseExpr,
+  parsePathKey,
+  contains,
+  type Node,
+  type Op,
+} from './exprTree';
+import { UNDEFINED_ANSWER, checkFinalAnswer, isReady, whyNotReady } from './exprSolver';
 
-export type SignedUnit = 'numberLine' | 'absolute' | 'opposite' | 'addition' | 'subtraction' | 'notation' | 'review';
+export type SignedUnit =
+  | 'numberLine'
+  | 'absolute'
+  | 'opposite'
+  | 'addition'
+  | 'subtraction'
+  | 'notation'
+  | 'review'
+  | 'multiplication'
+  | 'division'
+  | 'fourOperations'
+  | 'precedence'
+  | 'mulDivReview';
 export type SignedDifficulty = 'basic' | 'intermediate' | 'advanced';
 
 // --- constraints ------------------------------------------------------------
@@ -223,7 +248,50 @@ export type ResponseSpec =
       style: NumberStyle;
     }
   /** Pick tiles from a bank so that they sum to the target. */
-  | { type: 'bank'; tiles: BankTile[]; target: Rational; count?: number; style: NumberStyle };
+  | { type: 'bank'; tiles: BankTile[]; target: Rational; count?: number; style: NumberStyle }
+  /** Tap the operation that may be done next. Every ready operation is correct (independent groups). */
+  | { type: 'pickOp'; tree: Node }
+  /** Evaluate the whole expression: step by step with the solver, or by typing only the final answer (or "undefined"). */
+  | { type: 'solve'; tree: Node; guided: boolean; style: NumberStyle }
+  | OpenResponse
+  | TypedExprResponse;
+
+/** One comparison between two expressions of the open task's unknowns, e.g. `a × b × c = -24`. */
+export interface OpenCondition {
+  left: Node;
+  cmp: '<' | '<=' | '=' | '>=' | '>' | '!=';
+  right: Node;
+}
+
+export type OpenResponse = {
+  type: 'open';
+  /** The unknowns the student supplies, in the order of the entry fields. */
+  vars: string[];
+  /** Per-unknown requirement (parallel to `vars`). */
+  domains?: Constraint[];
+  /** The numbers must all differ. */
+  distinct?: boolean;
+  /** How many of the numbers may be negative. */
+  negatives?: { min?: number; max?: number };
+  /** `true`: every condition must hold. `false`: a counterexample — the conditions must all be defined and NOT all hold. */
+  holds: boolean;
+  conditions: OpenCondition[];
+  style: NumberStyle;
+  /** One valid answer, for the explanation and for tests; any answer meeting the conditions is accepted. */
+  example: Rational[];
+};
+
+/** A short expression typed by the student from given numbers and operations. */
+export type TypedExprResponse = {
+  type: 'typedExpr';
+  /** Each of these numbers must be used exactly once. */
+  numbers: Rational[];
+  /** The only operations that may be used. */
+  ops: Op[];
+  target: Rational;
+  style: NumberStyle;
+  example: string;
+};
 
 /** A known wrong answer and the explanation that addresses the idea behind it. */
 export interface Trap {
@@ -246,6 +314,8 @@ export interface SignedQuestion {
   /** A counter model: positive and negative counters (a zero pair is one of each). */
   counters?: { positive: number; negative: number; caption?: string };
   line?: LineSpec;
+  /** The expression as a tree, drawn with real fraction bars and brackets (and tappable for `pickOp`/`solve`). */
+  tree?: Node;
   response: ResponseSpec;
   /** Short, child-facing explanation shown after an answer. */
   explanationKey: string;
@@ -561,7 +631,121 @@ export function gradeAnswer(question: SignedQuestion, answer: string): boolean {
       if (spec.count !== undefined && chosen.length !== spec.count) return false;
       return eq(sumOf(chosen), spec.target);
     }
+    case 'pickOp': {
+      const path = parsePathKey(answer);
+      return path !== null && isReady(spec.tree, path);
+    }
+    case 'solve':
+      return checkFinalAnswer(spec.tree, answer);
+    case 'open': {
+      const values = decodeSet(answer);
+      return values !== null && values !== 'none' && diagnoseOpen(spec, values) === null;
+    }
+    case 'typedExpr':
+      return diagnoseTyped(spec, answer) === null;
   }
+}
+
+// --- open tasks and typed expressions -------------------------------------------------------------
+
+export type OpenProblem = 'count' | 'domain' | 'distinct' | 'negatives' | 'undefined' | 'condition';
+
+function conditionHolds(condition: OpenCondition, env: Record<string, Rational>): boolean | null {
+  const left = evaluate(condition.left, env);
+  const right = evaluate(condition.right, env);
+  if (isUndefined(left) || isUndefined(right)) return null;
+  const c = cmp(left, right);
+  switch (condition.cmp) {
+    case '<':
+      return c < 0;
+    case '<=':
+      return c <= 0;
+    case '=':
+      return c === 0;
+    case '>=':
+      return c >= 0;
+    case '>':
+      return c > 0;
+    case '!=':
+      return c !== 0;
+  }
+}
+
+/** `null` when the numbers answer the open task; otherwise the first thing wrong with them. */
+export function diagnoseOpen(spec: OpenResponse, values: Rational[]): OpenProblem | null {
+  if (values.length !== spec.vars.length) return 'count';
+  if (spec.domains && !values.every((value, index) => !spec.domains![index] || satisfies(value, spec.domains![index]))) return 'domain';
+  if (spec.distinct && uniqueValues(values).length !== values.length) return 'distinct';
+  const negatives = values.filter((value) => sign(value) < 0).length;
+  if (spec.negatives?.min !== undefined && negatives < spec.negatives.min) return 'negatives';
+  if (spec.negatives?.max !== undefined && negatives > spec.negatives.max) return 'negatives';
+  const env = Object.fromEntries(spec.vars.map((name, index) => [name, values[index]]));
+  const results = spec.conditions.map((condition) => conditionHolds(condition, env));
+  if (results.some((result) => result === null)) return 'undefined';
+  const all = results.every((result) => result === true);
+  return all === spec.holds ? null : 'condition';
+}
+
+export type TypedProblem = 'empty' | 'syntax' | 'brackets' | 'notAllowed' | 'numbers' | 'operators' | 'value' | 'undefined';
+
+/** `null` when the typed expression uses exactly the given numbers, only allowed operations, and reaches the target. */
+export function diagnoseTyped(spec: TypedExprResponse, answer: string): TypedProblem | null {
+  const parsed = parseExpr(answer);
+  if (!parsed.ok) return parsed.problem === 'number' ? 'syntax' : parsed.problem;
+  const { node } = parsed;
+  if (contains(node, 'neg') || contains(node, 'var') || contains(node, 'abs') || contains(node, 'frac')) return 'notAllowed';
+  const used = literalsOf(node);
+  const rest = [...spec.numbers];
+  for (const value of used) {
+    const at = rest.findIndex((candidate) => eq(candidate, value));
+    if (at < 0) return 'numbers';
+    rest.splice(at, 1);
+  }
+  if (rest.length > 0) return 'numbers';
+  if (operatorsOf(node).some((op) => !spec.ops.includes(op))) return 'operators';
+  const value = evaluate(node);
+  if (isUndefined(value)) return 'undefined';
+  return eq(value, spec.target) ? null : 'value';
+}
+
+/** The result of reading an expression with no precedence at all: every chain strictly left to right. */
+export function naiveValue(node: Node): Rational | typeof UNDEFINED {
+  const operands: Node[] = [];
+  const ops: Op[] = [];
+  const walk = (current: Node): void => {
+    if (current.kind === 'bin') {
+      walk(current.left);
+      ops.push(current.op);
+      walk(current.right);
+    } else {
+      operands.push(current);
+    }
+  };
+  walk(node);
+  const read = (operand: Node): Rational | typeof UNDEFINED => {
+    switch (operand.kind) {
+      case 'group':
+        return naiveValue(operand.arg);
+      case 'neg': {
+        const inner = naiveValue(operand.arg);
+        return isUndefined(inner) ? inner : neg(inner);
+      }
+      case 'frac': {
+        const top = naiveValue(operand.num);
+        const bottom = naiveValue(operand.den);
+        const v = isUndefined(top) || isUndefined(bottom) ? UNDEFINED : evaluate({ kind: 'frac', num: { kind: 'num', value: top }, den: { kind: 'num', value: bottom } });
+        return v;
+      }
+      default:
+        return evaluate(operand);
+    }
+  };
+  let total = read(operands[0]);
+  ops.forEach((op, index) => {
+    const right = read(operands[index + 1]);
+    total = isUndefined(total) || isUndefined(right) ? UNDEFINED : evaluate({ kind: 'bin', op, left: { kind: 'num', value: total }, right: { kind: 'num', value: right } });
+  });
+  return total;
 }
 
 /** Canonical text for an answer, so traps written as `-7` match a typed `-7.0` or `−7`. */
@@ -596,6 +780,33 @@ export function findMisconception(
   if (declared) return { key: declared.messageKey, values: declared.values };
 
   const spec = question.response;
+  if (spec.type === 'pickOp') {
+    const path = parsePathKey(answer);
+    if (path === null || isReady(spec.tree, path)) return null;
+    return { key: `signedFoundation.precedence.misconception.pick.${whyNotReady(spec.tree, path)}` };
+  }
+  if (spec.type === 'solve') {
+    if (gradeAnswer(question, answer)) return null;
+    const expected = evaluate(spec.tree);
+    const typed = answer.trim().toLowerCase() === UNDEFINED_ANSWER ? null : parseRational(answer);
+    if (isUndefined(expected)) return typed ? { key: 'signedFoundation.precedence.misconception.shouldBeUndefined' } : null;
+    if (answer.trim().toLowerCase() === UNDEFINED_ANSWER) return { key: 'signedFoundation.precedence.misconception.notUndefined' };
+    if (!typed) return { key: 'signedFoundation.precedence.misconception.unreadable' };
+    if (eq(typed, neg(expected))) return { key: 'signedFoundation.precedence.misconception.signSlip' };
+    const naive = naiveValue(spec.tree);
+    if (!isUndefined(naive) && eq(naive, typed)) return { key: 'signedFoundation.precedence.misconception.ignoredPrecedence' };
+    return null;
+  }
+  if (spec.type === 'open') {
+    const values = decodeSet(answer);
+    if (values === null || values === 'none') return { key: 'signedFoundation.signedMulDiv.open.count' };
+    const problem = diagnoseOpen(spec, values);
+    return problem ? { key: `signedFoundation.signedMulDiv.open.${problem}` } : null;
+  }
+  if (spec.type === 'typedExpr') {
+    const problem = diagnoseTyped(spec, answer);
+    return problem ? { key: `signedFoundation.precedence.misconception.typed.${problem}` } : null;
+  }
   if (spec.type === 'expression') {
     const parsed = parseAbbreviated(answer);
     if (!parsed.ok) return { key: `signedFoundation.misconception.parse.${parsed.problem}` };

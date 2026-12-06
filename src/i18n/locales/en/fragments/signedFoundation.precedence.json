@@ -1,0 +1,246 @@
+{
+  "signedFoundation": {
+    "precedence": {
+      "gameName": "Order of operations with signed numbers",
+      "gameDescription": "Choose which operation comes next, solve expressions step by step, handle brackets and fraction bars, and notice when an expression is undefined.",
+      "intro": "Brackets first, then multiplication and division, then addition and subtraction. Operations of the same level go from left to right. In the step-by-step questions, tap the operation that comes next.",
+      "difficulty": {
+        "basic": "Choose the next operation, one step at a time, and short expressions with brackets.",
+        "intermediate": "Longer expressions, a minus before brackets, independent brackets, nested brackets, fraction bars and missing numbers.",
+        "advanced": "Insert brackets, equivalent expressions, find the first wrong step, undefined results and building an expression."
+      },
+      "prompt": {
+        "nextOp": "Which operation is done first? Tap it.",
+        "equalPrecedence": "Operations of the same level go from left to right. Tap the operation that is done first.",
+        "independentGroups": "The brackets do not depend on each other. Tap any operation that may be done now.",
+        "nextStepValue": "Do the next operation only. What does it equal?",
+        "finalValue": "Calculate the value of the expression.",
+        "minusBeforeParens": "Calculate the value of the expression. Take care with the minus before the brackets.",
+        "stepSolve": "Solve step by step: tap the next operation and type its result.",
+        "stepSolveFinal": "Calculate the value of the expression. You may use the step-by-step solver.",
+        "fractionBar": "Solve step by step. The fraction bar works like brackets around the top and around the bottom.",
+        "fractionBarFinal": "Calculate the value. The fraction bar works like brackets around the top and around the bottom.",
+        "nestedGroups": "Calculate the value. Start from the innermost brackets.",
+        "missingOperand": "Which number goes in the box?",
+        "missingOperator": "Which operation goes in the box so that the equation is true?",
+        "insertParens": "Where do the brackets go so that the equation is true?",
+        "matchEquivalent": "Which expression is equal to the given expression?",
+        "signPredictChain": "Without calculating: what is the sign of the value?",
+        "signPredictDominant": "Without calculating the exact value: what is the sign of the value?",
+        "contextExpression": {
+          "temp": "The temperature at the start is {{start}}°. Then it changes by {{rate}}° every hour for {{time}} hours. Which expression gives the final temperature?",
+          "balance": "The balance at the start is {{start}} ₪. Then it changes by {{rate}} ₪ every day for {{time}} days. Which expression gives the final balance?",
+          "altitude": "The drone starts at a height of {{start}} meters. Then its height changes by {{rate}} meters every minute for {{time}} minutes. Which expression gives the final height?"
+        },
+        "contextEval": {
+          "temp": "The temperature at the start is {{start}}°. Then it changes by {{rate}}° every hour for {{time}} hours. What is the final temperature?",
+          "balance": "The balance at the start is {{start}} ₪. Then it changes by {{rate}} ₪ every day for {{time}} days. What is the final balance?",
+          "altitude": "The drone starts at a height of {{start}} meters. Then its height changes by {{rate}} meters every minute for {{time}} minutes. What is the final height?"
+        },
+        "contextEval2": {
+          "temp": "The temperature at the start is {{start}}°. It changes by {{rate}}° every hour for {{time}} hours, and then by {{rate2}}° every hour for {{time2}} hours. What is the final temperature?",
+          "balance": "The balance at the start is {{start}} ₪. It changes by {{rate}} ₪ every day for {{time}} days, and then by {{rate2}} ₪ every day for {{time2}} days. What is the final balance?",
+          "altitude": "The drone starts at a height of {{start}} meters. Its height changes by {{rate}} meters every minute for {{time}} minutes, and then by {{rate2}} meters every minute for {{time2}} minutes. What is the final height?"
+        },
+        "compareExpr": "Calculate both expressions and put <, = or > in the box.",
+        "zeroVsUndefined": "What is the value of the expression? If it has no value, choose \"undefined\".",
+        "undefinedIntermediate": "Solve step by step. If a step is not allowed, say so: the expression is undefined.",
+        "errorFirstStep": "A student solved the expression line by line. Which line has the first mistake? If there is no mistake, choose \"no mistake\".",
+        "errorFix": "Line {{line}} is the first wrong line. Calculate the operation {{op}} again. What is the correct result?",
+        "construct": "Use each of the numbers once ({{numbers}}) with the operations and brackets to build an expression that equals {{target}}."
+      },
+      "explain": {
+        "pickOne": "{{op}} is done first.",
+        "pickMany": "{{op}}: either one may be done first, because they do not depend on each other.",
+        "nextStepValue": "The next operation is {{op}}, and it equals {{answer}}.",
+        "finalValue": "Work step by step: brackets first, then multiplication and division from left to right, then addition and subtraction from left to right. The value is {{answer}}.",
+        "stepSolve": "Work step by step: the value is {{answer}}.",
+        "minus": {
+          "subtractGroupSum": "Subtracting a sum: first calculate the sum in the brackets, then subtract it. The value is {{answer}}.",
+          "subtractGroupDiff": "Subtracting a difference: first calculate the difference in the brackets, then subtract it. The value is {{answer}}.",
+          "doubleSign": "The minus before a negative number in brackets is a subtraction of a negative number, which is adding its opposite. The value is {{answer}}.",
+          "oppositeOfSum": "A minus in front of brackets at the start is the opposite of the whole value in the brackets. The value is {{answer}}.",
+          "oppositeOfDiff": "A minus in front of brackets at the start is the opposite of the whole value in the brackets. The value is {{answer}}."
+        },
+        "fractionBar": "Calculate the top and the bottom separately, then divide. The value is {{answer}}.",
+        "nestedGroups": "Start from the innermost brackets and work outward. The value is {{answer}}.",
+        "missingOperand": "Work backwards from the result, taking precedence into account. The missing number is {{answer}}.",
+        "missingOperator": "Try each operation in the box. The operation that works: {{ops}}.",
+        "insertParens": "With the brackets placed as in {{answer}}, the value is {{target}}.",
+        "equivalent": {
+          "distribute": "A factor outside the brackets multiplies every term inside them. The equal expression is {{answer}}.",
+          "oppositeSum": "The opposite of a sum is the sum of the opposites. The equal expression is {{answer}}.",
+          "subtractDiff": "Subtracting a difference is subtracting the first number and adding the second. The equal expression is {{answer}}.",
+          "subtractSum": "Subtracting a sum is subtracting each addend. The equal expression is {{answer}}."
+        },
+        "signPredictChain": "Count the negative factors: the sign of the product follows from their number.",
+        "signPredictDominant": "One term is much larger in size than the others, so it decides the sign of the value.",
+        "contextExpression": "The change is repeated, so it is multiplied, and it is then added to the starting value: {{expr}}. The value is {{answer}}.",
+        "contextEval": "Multiplication comes before addition: {{expr}} = {{answer}}.",
+        "compareExpr": "The left expression is {{left}} and the right expression is {{right}}.",
+        "zeroResult": "The value is {{answer}}. Zero divided by a nonzero number is 0, so this is defined.",
+        "undefinedResult": "At some step the expression divides by 0, so it is undefined: it has no value.",
+        "errorArithmetic": "Line {{line}} is the first mistake: {{op}} equals {{correct}}.",
+        "errorPrecedence": "Line {{line}} is the first mistake: the operation {{op}} was done before a multiplication or division, which comes first. The correct result of the line is {{correct}}.",
+        "errorFix": "{{op}} = {{answer}}.",
+        "construct": "For example {{example}}. There are {{count}} expressions that work, and any of them is right."
+      },
+      "misconception": {
+        "pick": {
+          "precedence": "Multiplication and division come before addition and subtraction. Look for the multiplication or division.",
+          "leftToRight": "Operations of the same level are done from left to right. Look for the leftmost one.",
+          "parentheses": "Brackets first: do an operation inside the brackets before the ones outside.",
+          "fractionBar": "The fraction bar divides last: first work on the top and on the bottom.",
+          "notOperation": "That is a number, not an operation. Tap an operation sign.",
+          "later": "This operation needs a result that is not ready yet. Find an operation whose numbers are already known."
+        },
+        "shouldBeUndefined": "Check whether any step divides by 0. If it does, the expression is undefined.",
+        "notUndefined": "Check each step: none of them divides by 0, so the expression has a value.",
+        "unreadable": "Type a number, a fraction or a decimal.",
+        "signSlip": "The size is right but the sign is wrong. Check the sign rules for each operation.",
+        "ignoredPrecedence": "This is the answer you get by going straight from left to right. Brackets first, then multiplication and division, then addition and subtraction.",
+        "typed": {
+          "empty": "Type an expression.",
+          "syntax": "The expression cannot be read. Check the operations and numbers.",
+          "brackets": "The brackets do not match: every opening bracket needs a closing one.",
+          "notAllowed": "Use only the given numbers, as written, with + − × ÷ and brackets.",
+          "numbers": "Use each of the given numbers exactly once.",
+          "operators": "You used an operation that is not allowed in this question.",
+          "value": "The expression is valid but its value is not the target. Calculate it step by step and adjust.",
+          "undefined": "The expression divides by 0, so it has no value."
+        }
+      },
+      "trap": {
+        "firstWritten": "The first operation written is not always the first one done. Multiplication and division come first.",
+        "noPrecedence": "Do not go straight from left to right: brackets first, then multiplication and division, then addition and subtraction.",
+        "signSlip": "Check the sign of the result of each step.",
+        "minusNotDistributed": "The minus before the brackets applies to the whole value inside the brackets, not only to its first number.",
+        "doubleSign": "A minus in front of a negative number: subtracting a negative is adding its opposite.",
+        "fractionBar": "Calculate the top and the bottom separately before you divide.",
+        "operatorNo": "Try each operation in the box and calculate the whole expression.",
+        "parensWrong": "Try the brackets: calculate the expression with them in place and compare with the result.",
+        "equivalentNo": "Calculate both expressions, or think about what the brackets do. Their values differ.",
+        "signPredict": "Count the negative factors, or find the term that is largest in size.",
+        "contextExpression": "The change happens several times, so it is multiplied, and the result is added to the start.",
+        "compareExpr": "Calculate both expressions carefully: brackets change the order of the steps.",
+        "zeroNotUndefined": "Check whether the expression divides by 0. If it does, it is undefined.",
+        "undefinedNotZero": "Zero divided by a nonzero number is 0: the expression is defined.",
+        "errorEarlier": "Check the lines before: they are correct, so the mistake is later.",
+        "errorLater": "The mistake is earlier. Check each line in order and find the first wrong one.",
+        "sameMistake": "Calculate the operation again: this is the same wrong result as in the line."
+      },
+      "solver": {
+        "opLabel": "Operation {{op}}",
+        "pickHint": "Tap the operation sign that may be done next.",
+        "notReady": {
+          "precedence": "Not yet: multiplication and division come before addition and subtraction.",
+          "leftToRight": "Not yet: operations of the same level go from left to right.",
+          "parentheses": "Not yet: finish the operations inside the brackets first.",
+          "fractionBar": "Not yet: calculate the top and the bottom first, and divide last.",
+          "notOperation": "That is not an operation. Tap an operation sign.",
+          "later": "Not yet: this operation needs a result that is not ready."
+        },
+        "chosen": "Good choice. Now type its result.",
+        "feedback": {
+          "correct": "Correct.",
+          "unreadable": "Type a number, a fraction or a decimal.",
+          "divisionByZero": "This step divides by 0. It has no result: choose \"undefined\".",
+          "notUndefined": "This step is defined: calculate its result.",
+          "sign": "The size is right but the sign is wrong. Check the sign rules.",
+          "wrongOperation": "That looks like the result of a different operation. Check which operation you chose.",
+          "arithmetic": "Not quite. Calculate this operation again."
+        },
+        "finishedUndefined": "The expression is undefined: it has no value.",
+        "finishedValue": "Done. You have the value of the expression.",
+        "stepDone": "Correct. Now tap the next operation.",
+        "hint": {
+          "which": "The highlighted operation is one you may do now.",
+          "compute": "Calculate {{op}} and type the result."
+        },
+        "undone": "The last step was undone.",
+        "resetDone": "You are back at the start.",
+        "modeLabel": "How do you want to solve?",
+        "mode": {
+          "guided": "Step by step",
+          "final": "Final answer only"
+        },
+        "pickInstruction": "Tap the operation to do next.",
+        "enterInstruction": "Type the result of the chosen operation.",
+        "doneInstruction": "The solution is finished.",
+        "finalInstruction": "Calculate the whole expression and type the final answer, or say that it is undefined.",
+        "undefinedBadge": "Undefined",
+        "compute": "Calculate:",
+        "resultLabel": "Result of this operation",
+        "sayUndefined": "It is undefined",
+        "chooseAnother": "Choose another operation",
+        "hintButton": "Hint",
+        "undoButton": "Undo",
+        "resetButton": "Start over",
+        "historyLabel": "The steps so far",
+        "historyStep": "Step {{n}}",
+        "undefinedWord": "undefined"
+      },
+      "construct": {
+        "hint": "Type an expression with your own brackets. You may use {{ops}} different operations from the keys.",
+        "label": "Your expression",
+        "keys": "Symbols",
+        "backspace": "Delete the last symbol",
+        "numbers": "The numbers:"
+      }
+    },
+    "lesson": {
+      "orderOps": {
+        "gameName": "Learn and understand: four operations and order of operations",
+        "gameDescription": "Pick the right operation, then solve expressions step by step: precedence, left to right, brackets, fraction bars and undefined.",
+        "idea": "When an expression has several operations, the order matters. Brackets first, then multiplication and division, then addition and subtraction.",
+        "steps": {
+          "bridge": {
+            "title": "Four operations",
+            "intro": "Choose an operation and see what it does to −12 and 4.",
+            "pick": "The operation",
+            "add": "Adding 4 moves right on the line.",
+            "subtract": "Subtracting 4 is adding the opposite of 4.",
+            "multiply": "Different signs, so the product is negative.",
+            "divide": "Different signs, so the quotient is negative."
+          },
+          "precedence": {
+            "title": "Multiplication comes first",
+            "intro": "Solve step by step: tap the operation that comes first, and type its result. Multiplication comes before subtraction.",
+            "done": "Well done. The multiplication was done first, even though the subtraction is written first."
+          },
+          "equal": {
+            "title": "The same level: left to right",
+            "intro": "Division and multiplication are on the same level. Go from left to right: tap the one that comes first.",
+            "done": "Well done. Operations of the same level go from left to right."
+          },
+          "minus": {
+            "title": "A minus and brackets",
+            "intro": "Choose an expression and see how it is solved.",
+            "pick": "The expression",
+            "sum": "Subtracting a sum: calculate the brackets first, then subtract.",
+            "diff": "Without brackets the operations go from left to right.",
+            "opposite": "A minus in front of brackets is the opposite of the whole value inside."
+          },
+          "bar": {
+            "title": "The fraction bar",
+            "intro": "A fraction bar acts like brackets around the top and the bottom. Solve the top and the bottom first, then divide last.",
+            "done": "Well done. The division of the fraction bar came last."
+          },
+          "undefined": {
+            "title": "When it is undefined",
+            "intro": "Solve step by step. One of the steps divides by 0. When you reach it, say that it is undefined.",
+            "done": "Right. Dividing by 0 is not allowed, so the whole expression is undefined, even though it is multiplied by 0."
+          }
+        }
+      }
+    },
+    "nav": {
+      "sections": {
+        "orderOps": {
+          "title": "9 · Four operations and order of operations",
+          "subtitle": "Choose the next operation and solve expressions step by step."
+        }
+      }
+    }
+  }
+}

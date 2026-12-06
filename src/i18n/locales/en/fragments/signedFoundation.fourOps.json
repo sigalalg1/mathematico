@@ -1,0 +1,93 @@
+{
+  "signedFoundation": {
+    "fourOps": {
+      "gameName": "Four operations with signed numbers",
+      "gameDescription": "Addition, subtraction, multiplication and division together: choosing the operation, predicting signs, undefined expressions and reasoning about claims.",
+      "intro": "All four operations on signed numbers, one at a time. Decide what the operation does before you calculate.",
+      "difficulty": {
+        "basic": "One operation at a time: calculating, predicting the sign, matching operations and spotting the minus.",
+        "intermediate": "Missing numbers and operations, comparing without calculating, fractions and decimals.",
+        "advanced": "Reasoning with unknown numbers, undefined expressions, claims and counterexamples."
+      },
+      "prompt": {
+        "opSingle": "Calculate.",
+        "opRational": "Calculate. Any equal form of the answer is accepted.",
+        "opSign": "What is the sign of the result? You do not need to calculate the number.",
+        "opMatch": "Which operation goes in the box?",
+        "opMatchMany": "Which operations can go in the box so that the equation is true? Choose all of them.",
+        "minusWhich": "In which expression is the minus a subtraction (and not the sign of a number)?",
+        "missingOperand": "Which number goes in the box?",
+        "missingComparison": "Put <, = or > in the box.",
+        "compareNoCalc": "Put <, = or > in the box without calculating. Think about the signs.",
+        "relations": "Find two integers a and b that satisfy both conditions.",
+        "undefinedWhich": "Which expression is undefined?",
+        "lettersLineOps": "On the line, a and b are placed as shown ({{facts}}). Which expression has the greatest value?"
+      },
+      "explain": {
+        "op": {
+          "add": "{{a}} + {{b}} = {{answer}}.",
+          "sub": "Subtracting is adding the opposite: {{a}} − ({{b}}) = {{answer}}.",
+          "mul": "Sign first, then multiply the sizes: {{a}} × {{b}} = {{answer}}.",
+          "div": "Sign first, then divide the sizes: {{a}} ÷ {{b}} = {{answer}}."
+        },
+        "opSign": {
+          "positive": "The result is positive: {{a}} and {{b}} lead to {{answer}}.",
+          "negative": "The result is negative: {{a}} and {{b}} lead to {{answer}}.",
+          "zero": "The result is 0: it is neither positive nor negative."
+        },
+        "opMatch": "Try each operation. The ones that give {{target}} are: {{ops}}.",
+        "minusWhichFirst": "In the first expression the minus sits between two numbers: it is a subtraction. In the other one it is the sign of a number.",
+        "minusWhichSecond": "In the second expression the minus sits between two numbers: it is a subtraction. In the other one it is the sign of a number.",
+        "missing": {
+          "add": "Subtract the known number from the result: {{result}} − ({{known}}) = {{answer}}.",
+          "sub": "Think of the subtraction as an addition: the missing number is {{answer}}.",
+          "mul": "Divide the result by the known factor: {{result}} ÷ ({{known}}) = {{answer}}.",
+          "div": "Multiply the result by the divisor: {{result}} × ({{known}}) = {{answer}}."
+        },
+        "missingComparison": "The left side is {{left}} and the right side is {{right}}.",
+        "compareNoCalc": {
+          "negativeFirst": "The left side is negative ({{left}}) and the right side is greater ({{right}}).",
+          "positiveFirst": "The left side is {{left}} and the right side is {{right}}: a positive number is greater than a negative one."
+        },
+        "relations": "For example {{example}}.",
+        "undefinedWhich": "{{expr}} divides by 0 (after the brackets are calculated), so it is undefined.",
+        "lettersLineOps": "Compare the expressions by the signs of a and b: the best choice is {{answer}}."
+      },
+      "option": {
+        "minus": {
+          "first": "The first expression",
+          "second": "The second expression"
+        }
+      },
+      "trap": {
+        "otherOperation": "Check which operation the sign between the numbers shows.",
+        "signSlip": "Check the sign of the result.",
+        "signGeneric": "Think about the operation and the signs of the two numbers, or about the zero.",
+        "opMatch": "Try every operation in the box and check which ones give the result.",
+        "minusKind": "A minus between two numbers is a subtraction. A minus in front of a number (or inside brackets) is its sign.",
+        "compare": "Calculate both sides carefully, then compare them.",
+        "undefinedWhich": "Look for a division where the divisor is 0 after the brackets are calculated.",
+        "lettersLineOps": "Think about the signs of a and b, and what each operation does."
+      }
+    },
+    "mulDivReview": {
+      "gameName": "Mixed review: multiplication, division, operations",
+      "gameDescription": "Questions from multiplication, division, four operations and order of operations, mixed together.",
+      "intro": "A mix of questions from the whole chapter. Every question comes from one of the four topics.",
+      "prompt": "Solve the question",
+      "difficulty": {
+        "basic": "Basic questions from all four topics.",
+        "intermediate": "Intermediate questions from all four topics.",
+        "advanced": "Reasoning questions from all four topics."
+      }
+    },
+    "nav": {
+      "sections": {
+        "mulDivReview": {
+          "title": "Mixed review: multiplication, division, order of operations",
+          "subtitle": "A mixed review of the whole chapter."
+        }
+      }
+    }
+  }
+}

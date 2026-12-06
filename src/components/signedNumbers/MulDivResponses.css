@@ -1,0 +1,87 @@
+.sn-pickop {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: var(--space-3);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg, 12px);
+  background: var(--surface-sunken);
+  overflow-x: auto;
+}
+
+.sn-pickop.is-correct {
+  border-color: var(--success);
+}
+
+.sn-pickop.is-wrong {
+  border-color: var(--error-border);
+}
+
+.sn-open {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.sn-open-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  direction: ltr;
+  font-weight: 800;
+  font-size: var(--text-lg);
+}
+
+.sn-open.is-correct .sn-entry-input {
+  border-color: var(--success);
+}
+
+.sn-open.is-wrong .sn-entry-input {
+  border-color: var(--error-border);
+}
+
+.sn-expr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.sn-expr-input {
+  width: 100%;
+  max-width: 22em;
+  min-height: 52px;
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  color: var(--text-h);
+  font: inherit;
+  font-size: var(--text-xl);
+  font-weight: 800;
+  text-align: center;
+}
+
+.sn-expr-input:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.sn-expr.is-correct .sn-expr-input {
+  border-color: var(--success);
+}
+
+.sn-expr.is-wrong .sn-expr-input {
+  border-color: var(--error-border);
+}
+
+.sn-expr-keys {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
