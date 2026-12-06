@@ -88,6 +88,14 @@ export interface TrainingQuestion<TPayload = never> {
   options: string[];
   /** Activity-specific question model, for activities that render their own scene. */
   payload?: TPayload;
+  /**
+   * Decides whether a submitted answer is correct. Absent means the original
+   * rule — the submitted string must equal `answer` exactly. An activity whose
+   * questions accept several valid answers (a number between -3 and 2, both
+   * solutions of |x| = 6) supplies this so grading is mathematical rather than
+   * a string comparison. `answer` is then only the text shown as "the" answer.
+   */
+  grade?: (value: string) => boolean;
 }
 
 /** Everything activity-specific the training system needs. */

@@ -473,3 +473,37 @@ export const allGames: Game[] = [
 export function findGame(gameId: string): Game | undefined {
   return allGames.find((game) => game.id === gameId);
 }
+
+const GEOMETRY4_PATH = '/grade/4/geometry';
+
+/** Grade 4 geometry: five units, each a short "learn and understand" lesson plus a practice activity. */
+export const GEOMETRY4_UNITS = [
+  { id: 'concepts', slug: 'concepts', icon: '△' },
+  { id: 'lines', slug: 'parallel-perpendicular', icon: '∥' },
+  { id: 'polygons', slug: 'polygons', icon: '⬠' },
+  { id: 'triangles', slug: 'triangles', icon: '▲' },
+  { id: 'diagonals', slug: 'diagonals', icon: '◇' },
+] as const;
+
+export type Geometry4UnitId = (typeof GEOMETRY4_UNITS)[number]['id'];
+
+const unitCase = (id: string) => id.charAt(0).toUpperCase() + id.slice(1);
+
+export const geometry4Games: Game[] = GEOMETRY4_UNITS.flatMap((unit) => [
+  {
+    id: `geo4${unitCase(unit.id)}Lesson`,
+    enabled: true,
+    path: `${GEOMETRY4_PATH}/${unit.slug}/learn`,
+    nameKey: `geometry4.${unit.id}.lessonName`,
+    descriptionKey: `geometry4.${unit.id}.lessonDescription`,
+    icon: '💡',
+  },
+  {
+    id: `geo4${unitCase(unit.id)}`,
+    enabled: true,
+    path: `${GEOMETRY4_PATH}/${unit.slug}`,
+    nameKey: `geometry4.${unit.id}.practiceName`,
+    descriptionKey: `geometry4.${unit.id}.practiceDescription`,
+    icon: unit.icon,
+  },
+]);

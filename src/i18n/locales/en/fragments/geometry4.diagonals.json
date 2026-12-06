@@ -1,0 +1,397 @@
+{
+  "geometry4": {
+    "diagonals": {
+      "title": "Diagonals",
+      "gameName": "Diagonals",
+      "intro": "A diagonal joins two vertices that are not neighbours. Learn to spot, draw and count diagonals.",
+      "prompt": "Solve the diagonal question.",
+      "lessonName": "Learn and understand",
+      "lessonDescription": "Pick two vertices, see what the segment is, and discover how diagonals work.",
+      "practiceName": "Practice",
+      "practiceDescription": "Spot, select, draw and count diagonals in many kinds of polygons.",
+      "difficulty": {
+        "basic": "Tell diagonals from sides and find a segment that is not a diagonal.",
+        "intermediate": "Select and draw diagonals, even in turned polygons, and complete partly drawn figures.",
+        "advanced": "Draw every diagonal, count them, handle polygons with a dent and fix wrong drawings."
+      },
+      "q": {
+        "identify": "Which of these segments is a diagonal?",
+        "sideOrDiagonal": "The vertices {{a}} and {{b}} are joined by a segment. Is it a side or a diagonal?",
+        "notDiagonal": "Two of the numbered segments are diagonals. Which one is not a diagonal?",
+        "endpoints": "The segment drawn inside the polygon is a diagonal. Which two vertices does it join?",
+        "hasDiagonal": "Does this polygon have a diagonal?",
+        "selectAll": "Tap all the diagonals in the drawing.",
+        "selectAllRotated": "This polygon is turned. Tap all the diagonals in the drawing.",
+        "drawOne": "Draw one diagonal in this polygon.",
+        "drawOneFrom": "Draw one diagonal from vertex {{v}}.",
+        "drawAllFrom": "Draw all the diagonals from vertex {{v}}.",
+        "drawMissing": "Some diagonals are already drawn. One diagonal is still missing. Draw it.",
+        "whichMissing": "One diagonal is still missing from the drawing. Which one?",
+        "countShown": "How many diagonals are drawn in the picture?",
+        "drawHorizontal": "Draw a horizontal diagonal.",
+        "drawVertical": "Draw a vertical diagonal.",
+        "drawAll": "Draw all the diagonals of this polygon.",
+        "countAll": "How many different diagonals does this polygon have?",
+        "outsideSelect": "All the diagonals of this polygon are drawn. Tap the diagonals that go outside the polygon.",
+        "external": "Which numbered segment is a diagonal of this polygon?",
+        "growth6": "A polygon with 3 vertices has 0 diagonals. With 4 vertices it has 2, and with 5 vertices it has 5. How many diagonals does a polygon with 6 vertices have?",
+        "growth7": "Number of diagonals: 3 vertices have 0, 4 vertices have 2, 5 vertices have 5, and 6 vertices have 9. How many diagonals does a polygon with 7 vertices have?",
+        "pattern": "Polygons with 3, 4, 5 and 6 vertices have 0, 2, 5 and 9 diagonals. What happens when we add one more vertex?",
+        "compare": "Which polygon has more diagonals?",
+        "whyTriangle": "Why does a triangle have no diagonals?",
+        "findWrong": "Dana drew some segments and called them diagonals. One of them is not a diagonal. Tap it.",
+        "complete": "Some diagonals are already drawn. Draw all the diagonals that are still missing."
+      },
+      "note": {
+        "selectAll": "More than one answer can be right. A side is not a diagonal.",
+        "drawAll": "Draw every one. Tap two vertices for each segment.",
+        "outsideSelect": "A diagonal that goes outside for only part of its way counts too.",
+        "countAll": "Count each diagonal only once: AC and CA are the same diagonal.",
+        "growth": "Look at how the numbers grow. You can also think about the polygon in the picture.",
+        "trueFalse": "True or false?"
+      },
+      "opt": {
+        "side": "Side",
+        "diagonal": "Diagonal",
+        "yes": "Yes",
+        "no": "No",
+        "true": "True",
+        "false": "False",
+        "pattern": {
+          "grows": "It goes up each time, and the jumps get bigger: 2, 3, 4...",
+          "plusOne": "It goes up by 1 each time.",
+          "doubles": "It doubles each time.",
+          "same": "It stays the same."
+        },
+        "cmp": {
+          "first": "Polygon 1 has more",
+          "second": "Polygon 2 has more",
+          "same": "They have the same number"
+        },
+        "why": {
+          "neighbours": "Every two vertices are already neighbours, joined by a side.",
+          "small": "A triangle is too small to draw anything inside it.",
+          "equal": "All the sides of a triangle are equal.",
+          "right": "A triangle has no right angle.",
+          "inside": "A diagonal can only be drawn in shapes with four sides or more."
+        }
+      },
+      "fb": {
+        "draw": {
+          "invalid": "That drawing could not be checked. Press Start over and tap two vertices for each segment.",
+          "none": "Nothing is drawn yet. Tap one vertex, then tap another vertex.",
+          "side": "You drew {{segs}}. A segment that joins neighbouring vertices is a side, not a diagonal. A diagonal joins two vertices that are not neighbours.",
+          "already": "{{segs}} is already in the picture. Draw a diagonal that is not drawn yet.",
+          "notFromVertex": "{{segs}} does not start at vertex {{v}}. A diagonal from {{v}} must have {{v}} as one of its ends.",
+          "notHorizontal": "The segment {{segs}} is a diagonal, but it is not horizontal. Look for two vertices that are at the same height.",
+          "notVertical": "The segment {{segs}} is a diagonal, but it is not vertical. Look for two vertices with one straight above the other.",
+          "tooMany": "You drew more than one segment. This task asks for just one diagonal. Use Undo to keep only one.",
+          "missingSome": "You found some of the diagonals, but not all. Check each vertex: is there another vertex that is not its neighbour and not joined to it yet?"
+        },
+        "choice": {
+          "unknown": "Choose one of the answers."
+        },
+        "count": {
+          "notNumber": "Type a whole number."
+        },
+        "select": {
+          "side": "{{segs}} joins neighbouring vertices, so it is a side. A side is not a diagonal.",
+          "decoy": "A segment you tapped ends in the middle of a side, not at a vertex. A diagonal must join two vertices.",
+          "other": "{{segs}} is not a diagonal."
+        },
+        "identify": {
+          "ok": "Yes. {{pair}} joins two vertices that are not neighbours, so it is a diagonal.",
+          "side": "{{pair}} joins two neighbouring vertices, so it is a side. A diagonal joins two vertices that are not neighbours.",
+          "sideWrap": "{{pair}} joins the last vertex and the first vertex. They are neighbours too, so it is a side."
+        },
+        "sd": {
+          "diagOk": "Yes. {{a}} and {{b}} are not neighbours, so the segment between them is a diagonal.",
+          "diagWrong": "{{a}} and {{b}} are not neighbours: there is another vertex between them. A segment between vertices that are not neighbours is a diagonal.",
+          "sideOk": "Yes. {{a}} and {{b}} are neighbours, so the segment between them is a side.",
+          "sideWrong": "A diagonal joins two vertices that are not neighbours. {{a}} and {{b}} are neighbours, so the segment between them is a side.",
+          "sideWrapOk": "Yes. {{a}} and {{b}} are the first and the last vertex. They are neighbours, so the segment between them is a side.",
+          "sideWrapWrong": "{{a}} and {{b}} are the first and the last vertex. The last vertex is next to the first one, so they are neighbours and the segment is a side, not a diagonal."
+        },
+        "notDiag": {
+          "ok": "Yes. Segment {{n}} ends in the middle of a side, not at a vertex, so it is not a diagonal.",
+          "isDiag": "Segment {{n}} joins two vertices that are not neighbours, so it is a diagonal. Look for the segment that does not end at a vertex."
+        },
+        "end": {
+          "ok": "The diagonal joins {{pair}}. The order of the letters does not matter: {{pair}} and {{rev}} are the same diagonal.",
+          "side": "{{pair}} joins neighbouring vertices, so it would be a side. The diagonal is the segment drawn inside the polygon.",
+          "other": "{{pair}} is a different segment. Follow the drawn diagonal from one end to the other and read both letters."
+        },
+        "tri": {
+          "yesOk": "Yes. For example, {{pair}} joins two vertices that are not neighbours.",
+          "yesWrong": "There are vertices that are not neighbours here, for example {{pair}}. Joining them gives a diagonal.",
+          "noOk": "Yes. A triangle has no diagonals: every two of its vertices are neighbours, joined by a side.",
+          "noWrong": "A triangle has no diagonals. Every two vertices of a triangle are neighbours, so each segment between them is a side."
+        },
+        "selAll": {
+          "ok": "You found all the diagonals, and only the diagonals.",
+          "side": "{{segs}} joins neighbouring vertices. It is a side, not a diagonal.",
+          "decoy": "A segment you tapped ends in the middle of a side. A diagonal must end at two vertices.",
+          "missing": "You found some of the diagonals. Look for another pair of vertices that are not neighbours."
+        },
+        "rot": {
+          "ok": "Right. Turning a polygon does not change its diagonals: they still join vertices that are not neighbours."
+        },
+        "drawOne": {
+          "ok": "Yes. {{segs}} joins two vertices that are not neighbours, so it is a diagonal."
+        },
+        "fromOne": {
+          "ok": "Yes. {{segs}} starts at {{v}} and ends at a vertex that is not a neighbour of {{v}}."
+        },
+        "fromAll": {
+          "ok": "You drew all {{count}} diagonals from {{v}}. A vertex is not joined by a diagonal to itself or to its two neighbours.",
+          "missing": "You found some of the diagonals. Check whether there is another vertex that is not next to {{v}}."
+        },
+        "missing": {
+          "ok": "Yes. {{segs}} was the missing diagonal.",
+          "none": "Not yet. Look for two vertices that are not neighbours and are not joined yet."
+        },
+        "which": {
+          "ok": "Yes. {{pair}} is the diagonal that is still missing.",
+          "drawn": "{{pair}} is already drawn. Look for two vertices that are not neighbours and are not joined yet.",
+          "side": "{{pair}} is a side, not a diagonal. Look for two vertices that are not neighbours."
+        },
+        "countShown": {
+          "ok": "Yes. There are {{count}} diagonals in the picture.",
+          "wrong": "Count only the diagonals. Sides do not count, and a segment that ends in the middle of a side does not count either. There are {{count}} diagonals."
+        },
+        "hv": {
+          "okH": "Yes. {{segs}} is a diagonal, and it is horizontal. A diagonal does not have to be slanted.",
+          "okV": "Yes. {{segs}} is a diagonal, and it is vertical. A diagonal does not have to be slanted."
+        },
+        "drawAll": {
+          "ok": "You drew all {{count}} diagonals.",
+          "missing": "You found some diagonals, but {{count}} more are missing. Go vertex by vertex and look for every vertex that is not a neighbour."
+        },
+        "countAll": {
+          "ok": "Yes. There are {{total}} different diagonals.",
+          "wrong": "From each of the {{n}} vertices, {{per}} diagonals leave. Going round all the vertices counts every diagonal twice, once from each end. There are {{total}} different diagonals.",
+          "double": "You counted every diagonal twice. A diagonal is the same from both of its ends. There are {{total}} different diagonals.",
+          "oneVertex": "{{per}} diagonals leave one vertex. Now think about all {{n}} vertices, but count each diagonal only once."
+        },
+        "outSel": {
+          "ok": "Right. These diagonals go outside the polygon, and they are still diagonals: they join vertices that are not neighbours.",
+          "inside": "{{segs}} stays inside the polygon. Look for the diagonals that leave it.",
+          "missing": "You found some. Look near the dent of the polygon: a diagonal that crosses the empty space there goes outside."
+        },
+        "concDraw": {
+          "ok": "You drew all the diagonals. These go outside the polygon: {{outside}}. They are still diagonals, because they join vertices that are not neighbours.",
+          "missing": "Some diagonals are missing. In a polygon with a dent, a diagonal can go outside the polygon. It only has to join two vertices that are not neighbours."
+        },
+        "ext": {
+          "ok": "Yes. Segment {{n}} joins two vertices that are not neighbours. It goes outside the polygon, but it is still a diagonal.",
+          "mid": "Segment {{n}} ends in the middle of a side, not at a vertex, so it is not a diagonal.",
+          "stray": "Segment {{n}} ends at a point that is not a vertex, so it is not a diagonal."
+        },
+        "growth": {
+          "ok": "Yes. A polygon with {{n}} vertices has {{total}} diagonals.",
+          "wrong": "Look at the jumps in the numbers: 2, 3, 4... The next jump is {{jump}}. So a polygon with {{n}} vertices has {{total}} diagonals. You can check by drawing them in the picture."
+        },
+        "pattern": {
+          "grows": "Yes. The jumps are 2, 3, 4, so each new vertex adds more diagonals than the one before.",
+          "plusOne": "Not exactly. The numbers 0, 2, 5, 9 go up by 2, then 3, then 4: the jump gets bigger.",
+          "doubles": "No. 0, 2, 5, 9 does not double. It goes up by 2, then 3, then 4.",
+          "same": "No. The number of diagonals changes when we add a vertex: 0, 2, 5, 9."
+        },
+        "cmp": {
+          "sameOk": "Yes. Both polygons have {{n}} vertices, so both have {{d}} diagonals, even though they look different.",
+          "sameWrong": "Count the vertices of each polygon. Both have {{n}} vertices, so both have {{d}} diagonals, even though they look different.",
+          "moreOk": "Yes. The polygons have {{a}} and {{b}} vertices. The polygon with more vertices has more diagonals.",
+          "notSame": "The polygons have {{a}} and {{b}} vertices, so their numbers of diagonals are different.",
+          "moreWrong": "The polygons have {{a}} and {{b}} vertices. The polygon with more vertices has more diagonals."
+        },
+        "why": {
+          "neighbours": "Yes. In a triangle every two vertices are neighbours, joined by a side. There are no two vertices left to join with a diagonal.",
+          "small": "The size does not matter. Look at each pair of vertices of a triangle: they are all neighbours.",
+          "equal": "Not every triangle has equal sides, and no triangle has a diagonal. What matters is whether the vertices are neighbours.",
+          "right": "Angles do not decide it. What matters is whether two vertices are neighbours, and in a triangle they all are.",
+          "inside": "That is not a rule to memorize. Check each pair of vertices of a triangle: they are all neighbours, so every segment between them is a side."
+        },
+        "wrong": {
+          "okMid": "Yes. This segment ends in the middle of a side, not at a vertex, so it is not a diagonal.",
+          "okStray": "Yes. This segment ends at a point that is not a vertex, so it is not a diagonal.",
+          "isDiag": "{{segs}} joins two vertices that are not neighbours, so it is a diagonal. Look for the segment that does not end at a vertex.",
+          "none": "Tap the segment that is not a diagonal."
+        },
+        "complete": {
+          "ok": "Now all the diagonals are drawn.",
+          "missing": "Not all of them yet: {{count}} still missing. Check each vertex: is there a vertex that is not a neighbour and not joined to it yet?"
+        }
+      },
+      "tf": {
+        "insideOnly": {
+          "text": "A diagonal must always go inside the polygon.",
+          "why": "False. In a polygon with a dent, a diagonal can go outside. It is still a diagonal, because it joins two vertices that are not neighbours."
+        },
+        "adjacent": {
+          "text": "A segment that joins two neighbouring vertices is a diagonal.",
+          "why": "False. A segment between neighbouring vertices is a side. A diagonal joins two vertices that are not neighbours."
+        },
+        "triangleNone": {
+          "text": "A triangle has no diagonals.",
+          "why": "True. Every two vertices of a triangle are neighbours, joined by a side."
+        },
+        "horizontalOk": {
+          "text": "A diagonal can be horizontal.",
+          "why": "True. A diagonal does not have to be slanted. It can be horizontal or vertical."
+        },
+        "sameReverse": {
+          "text": "{{a}} and {{b}} are the same diagonal.",
+          "why": "True. A diagonal is the same segment whichever end we start from."
+        },
+        "quadTwo": {
+          "text": "A quadrilateral has exactly 2 diagonals.",
+          "why": "True. Only one diagonal leaves each vertex, and each diagonal has two ends, so a quadrilateral has 2 diagonals."
+        },
+        "midSide": {
+          "text": "A segment from a vertex to the middle of a side is a diagonal.",
+          "why": "False. A diagonal must join two vertices. This segment ends in the middle of a side."
+        },
+        "severalFromVertex": {
+          "text": "Two or more diagonals can leave the same vertex.",
+          "why": "True. For example, in a hexagon 3 diagonals leave each vertex."
+        },
+        "firstLast": {
+          "text": "In the polygon {{poly}}, the segment {{seg}} is a diagonal.",
+          "why": "False. The last vertex is next to the first vertex, so they are neighbours and the segment between them is a side."
+        },
+        "moreVertices": {
+          "text": "A polygon with more vertices has more diagonals.",
+          "why": "True. More vertices means more pairs of vertices that are not neighbours: 0, 2, 5, 9..."
+        },
+        "turnChanges": {
+          "text": "Turning a polygon changes which segments are its diagonals.",
+          "why": "False. Turning a polygon does not change which vertices are neighbours, so the diagonals stay the same."
+        }
+      },
+      "claim": {
+        "double": {
+          "prompt": "Dana says: “This quadrilateral has 4 diagonals: {{ab}}, {{ba}}, {{cd}} and {{dc}}.” What is wrong?",
+          "opt": {
+            "good": "Each diagonal was counted twice, once from each end. There are only 2 diagonals.",
+            "w1": "She forgot to count the sides. They are diagonals too.",
+            "w2": "Diagonals that cross each other do not count."
+          },
+          "fb": {
+            "good": "Yes. {{ab}} and {{ba}} are the same diagonal, and so are {{cd}} and {{dc}}. A quadrilateral has 2 diagonals.",
+            "w1": "Sides are not diagonals. The mistake is that she counted each diagonal twice: {{ab}} and {{ba}} are the same diagonal.",
+            "w2": "Diagonals may cross each other. The mistake is that she counted each diagonal twice: {{ab}} and {{ba}} are the same diagonal."
+          }
+        },
+        "side": {
+          "prompt": "Dana says: “{{ab}} is a diagonal of this polygon.” What is the right correction?",
+          "opt": {
+            "good": "The ends of the segment are neighbouring vertices, so it is a side, not a diagonal.",
+            "w1": "It is a diagonal, but only if it is drawn inside the polygon.",
+            "w2": "It is not a diagonal because it is too short."
+          },
+          "fb": {
+            "good": "Yes. A diagonal joins two vertices that are not neighbours. {{ab}} joins neighbours, so it is a side.",
+            "w1": "The place of the segment is not what matters. A segment that joins neighbouring vertices, like {{ab}}, is a side.",
+            "w2": "The length does not matter. What matters is that the ends of {{ab}} are neighbours, so it is a side."
+          }
+        },
+        "triangle": {
+          "prompt": "Dana says: “A triangle has 1 diagonal.” What is the right correction?",
+          "opt": {
+            "good": "A triangle has no diagonals, because every two of its vertices are neighbours.",
+            "w1": "A triangle has 3 diagonals, one from each vertex.",
+            "w2": "Only a triangle with equal sides has a diagonal."
+          },
+          "fb": {
+            "good": "Yes. In a triangle every two vertices are already joined by a side, so there are no diagonals.",
+            "w1": "From a vertex of a triangle you can only reach its two neighbours, and the segments to them are sides. So there are no diagonals.",
+            "w2": "The kind of triangle does not matter. In every triangle all the vertices are neighbours, so no triangle has a diagonal."
+          }
+        }
+      },
+      "lesson": {
+        "canvasLabel": "A polygon. Tap two vertices to join them.",
+        "midPoint": "a point in the middle of a side",
+        "found": "Diagonals you found: {{count}}",
+        "showFrom": "Show the diagonals from {{v}}",
+        "showAll": "Show all the diagonals",
+        "msg": {
+          "idle": "Tap a vertex, then tap another vertex.",
+          "picked": "Vertex {{v}} is selected. Tap another vertex.",
+          "same": "You tapped the same vertex twice. A segment needs two different vertices, so this is not a diagonal.",
+          "already": "You already drew {{pair}}. The order of the letters does not matter: it is the same segment.",
+          "side": "{{pair}} is a side. {{a}} and {{b}} are neighbours.",
+          "sideWrap": "{{pair}} is a side. The last vertex and the first vertex are neighbours too.",
+          "diagonal": "{{pair}} is a diagonal. {{a}} and {{b}} are not neighbours.",
+          "diagonalOutside": "{{pair}} is a diagonal. It goes outside the polygon, but it still joins two vertices that are not neighbours.",
+          "diagonalHorizontal": "{{pair}} is a diagonal, and it is horizontal. A diagonal does not have to be slanted.",
+          "diagonalVertical": "{{pair}} is a diagonal, and it is vertical. A diagonal does not have to be slanted.",
+          "notVertex": "This segment ends at a point that is not a vertex, so it is not a diagonal. A diagonal must join two vertices.",
+          "all": "All {{count}} diagonals are drawn.",
+          "fromVertex": "{{count}} diagonals leave {{v}}. One vertex can have several diagonals."
+        },
+        "shapes": {
+          "pick": "Choose a polygon",
+          "quad": "Quadrilateral",
+          "pentagon": "Pentagon",
+          "hexagon": "Hexagon",
+          "irregular": "Irregular",
+          "turned": "Turned"
+        },
+        "rotation": {
+          "canvasLabel": "A polygon with its diagonals, turned by the slider",
+          "angle": "Turn: {{deg}} degrees",
+          "left": "Turn left",
+          "right": "Turn right",
+          "same": "The diagonals are always the same:"
+        },
+        "disc": {
+          "pick": "Choose the number of vertices",
+          "vertices": "{{count}} vertices",
+          "colVertices": "Vertices",
+          "colDiagonals": "Diagonals",
+          "pattern": "The jumps between the numbers are {{jumps}}. Each new vertex adds one more diagonal than the time before.",
+          "keepGoing": "Show the diagonals of a polygon to fill in its row. Fill in at least four rows and look for a pattern."
+        },
+        "steps": {
+          "define": {
+            "title": "What is a diagonal?",
+            "body": "A polygon has vertices (corners) and sides. Tap two vertices. If they are neighbours, the segment is a side. If they are not neighbours, the segment is a diagonal."
+          },
+          "shapes": {
+            "title": "Many kinds of polygons",
+            "body": "Try quadrilaterals, pentagons, hexagons, irregular polygons and turned polygons. The rule is always the same: a diagonal joins two vertices that are not neighbours."
+          },
+          "midside": {
+            "title": "A diagonal ends at vertices",
+            "body": "A diagonal must start and end at vertices. A segment that ends in the middle of a side is not a diagonal. Tap the dot on the side, then tap a vertex."
+          },
+          "flat": {
+            "title": "Diagonals do not have to be slanted",
+            "body": "A diagonal can be horizontal or vertical. Find the horizontal diagonal and the vertical diagonal of this shape."
+          },
+          "dent": {
+            "title": "A polygon with a dent",
+            "body": "In a polygon with a dent, a diagonal can go outside the polygon. It is still a diagonal: it joins two vertices that are not neighbours. Find the diagonals that go outside."
+          },
+          "several": {
+            "title": "Several diagonals from one vertex",
+            "body": "More than one diagonal can start at the same vertex. Press the button to see all the diagonals from the first vertex, and count them."
+          },
+          "rotate": {
+            "title": "Turning does not change diagonals",
+            "body": "Turn the polygon with the slider. The vertices stay in the same order, so the same vertices are neighbours, and the diagonals stay the same."
+          },
+          "triangle": {
+            "title": "A triangle has no diagonals",
+            "body": "Try to find a diagonal in the triangle. Every two vertices are neighbours, so every segment you draw is a side."
+          },
+          "count": {
+            "title": "How many diagonals?",
+            "body": "Choose a polygon and show all its diagonals to fill in the table. Then look at the numbers: how do they grow?"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "geometry4": {
+    "common": {
+      "check": "Check",
+      "undo": "Undo",
+      "reset": "Start over",
+      "clear": "Clear",
+      "tryAgain": "Try again.",
+      "object": "object",
+      "practicePrompt": "Solve the question.",
+      "drawPickFirst": "Tap one vertex, then tap another vertex to connect them.",
+      "drawPickSecond": "Vertex {{vertex}} is selected. Tap another vertex.",
+      "gridHint": "Tap points on the grid to build the shape. Tapping the last point again removes it.",
+      "countLabel": "Type the number",
+      "next": "Next",
+      "previous": "Previous",
+      "finish": "Finish",
+      "stepOf": "Step {{current}} of {{total}}",
+      "backToUnits": "Back to the geometry units"
+    },
+    "hub": {
+      "title": "Geometry",
+      "subtitle": "Concepts, lines, polygons, triangles and diagonals — learn, explore and practise.",
+      "completedBadge": "Done"
+    },
+    "names": {
+      "n0": "Noa",
+      "n1": "Amit",
+      "n2": "Yahli",
+      "n3": "Noga",
+      "n4": "Romi"
+    }
+  },
+  "topics": {
+    "geometry4": {
+      "name": "Geometry",
+      "description": "Basic concepts, parallel and perpendicular lines, polygons, triangles and diagonals."
+    }
+  }
+}

@@ -97,6 +97,7 @@ function TopicIllustration({ topicId }: { topicId: string }) {
     fractionsPart1: <FractionPizza />,
     multiplication: <MultiplicationBalloons />,
     penaltyShootout: <AdditionGoal />,
+    geometry4: <GeometryShapes />,
   };
 
   return illustrations[topicId] ?? <FallbackMath />;
@@ -164,6 +165,19 @@ function AdditionGoal() {
         <text x="39" y="36">+</text>
       </g>
       <path className="g4-spark" d="m155 18 3 8 8 3-8 3-3 8-3-8-8-3 8-3z" />
+    </svg>
+  );
+}
+
+function GeometryShapes() {
+  return (
+    <svg className="g4-illustration g4-geometry" viewBox="0 0 180 150">
+      <ellipse className="g4-art-shadow" cx="90" cy="134" rx="68" ry="9" />
+      <polygon points="30,112 82,112 56,60" style={{ fill: 'var(--pastel-peach)' }} />
+      <polygon points="96,112 150,112 150,62 108,48" style={{ fill: 'var(--pastel-sky)' }} />
+      <polygon points="62,52 92,22 128,34 134,70 100,84" style={{ fill: 'var(--pastel-lavender)', opacity: 0.92 }} />
+      <path d="M62 52 134 70M92 22 100 84" style={{ stroke: 'var(--pastel-ink)', strokeWidth: 2, fill: 'none', strokeDasharray: '5 4' }} />
+      <path className="g4-spark" d="m152 22 3 8 8 3-8 3-3 8-3-8-8-3 8-3z" />
     </svg>
   );
 }

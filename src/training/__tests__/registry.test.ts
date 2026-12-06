@@ -67,7 +67,13 @@ describe('training activity registry', () => {
         const questions = activity.generateQuestions({ difficultyId, count });
         expect(questions).toHaveLength(count);
         for (const question of questions) {
-          expect(question.options).toContain(question.answer);
+          if (question.grade) {
+            // Typed, placed, ordered or table answers are checked by the activity's own `grade`
+            // (the displayed `answer` need not be one of the option ids); it must reject an absent answer.
+            expect(question.grade('\u0000 not an answer \u0000')).toBe(false);
+          } else {
+            expect(question.options).toContain(question.answer);
+          }
           expect(new Set(question.options).size).toBe(question.options.length);
           expect(question.prompt.length).toBeGreaterThan(0);
         }
