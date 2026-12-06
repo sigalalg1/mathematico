@@ -160,7 +160,7 @@ export function useTrainingSession<TPayload = never>({
     (value: string) => {
       if (phase !== 'answering' && phase !== 'retry') return;
       const question = questions[index];
-      const isCorrect = value === question.answer;
+      const isCorrect = question.grade ? question.grade(value) : value === question.answer;
 
       if (phase === 'retry') {
         // Resolving the same question's earlier mistake — nothing new is

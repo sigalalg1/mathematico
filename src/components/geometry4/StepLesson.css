@@ -1,0 +1,61 @@
+.geo4-lesson {
+  width: min(100%, 560px);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+}
+.geo4-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+}
+.geo4-step-count {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+.geo4-step-dots {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+.geo4-step-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border);
+}
+.geo4-step-dot.is-done {
+  background: var(--pastel-sky);
+}
+.geo4-step-dot.is-current {
+  background: var(--pastel-mint);
+  width: 26px;
+  border-radius: 6px;
+}
+.geo4-step-title {
+  margin: 0;
+  font-size: var(--text-xl);
+  color: var(--text-h);
+  text-align: center;
+}
+.geo4-step-body {
+  margin: 0;
+  font-size: var(--text-md);
+  line-height: 1.6;
+  color: var(--text);
+  text-align: start;
+}
+.geo4-step-demo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+}
+.geo4-link-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}

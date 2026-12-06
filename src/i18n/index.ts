@@ -3,6 +3,39 @@ import { initReactI18next } from 'react-i18next';
 import en from './locales/en/translation.json';
 import he from './locales/he/translation.json';
 
+type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
+
+/**
+ * Feature copy that lives beside the feature in `locales/<lang>/fragments/*.json`
+ * (one file per unit) is folded into the language's translation tree at load.
+ * Keys are merged, never replaced, so a fragment can add to a branch that
+ * `translation.json` already has.
+ */
+function mergeInto(target: Record<string, Json>, source: Record<string, Json>): Record<string, Json> {
+  for (const [key, value] of Object.entries(source)) {
+    const existing = target[key];
+    const bothObjects =
+      value !== null && typeof value === 'object' && !Array.isArray(value) &&
+      existing !== null && typeof existing === 'object' && !Array.isArray(existing);
+    if (bothObjects) mergeInto(existing as Record<string, Json>, value as Record<string, Json>);
+    else target[key] = value;
+  }
+  return target;
+}
+
+const fragmentModules = import.meta.glob('./locales/*/fragments/*.json', { eager: true, import: 'default' }) as Record<
+  string,
+  Record<string, Json>
+>;
+
+function withFragments(language: 'en' | 'he', base: Record<string, unknown>): Record<string, unknown> {
+  const merged = JSON.parse(JSON.stringify(base)) as Record<string, Json>;
+  for (const [path, content] of Object.entries(fragmentModules)) {
+    if (path.startsWith(`./locales/${language}/`)) mergeInto(merged, JSON.parse(JSON.stringify(content)));
+  }
+  return merged;
+}
+
 export const supportedLanguages = ['he', 'en'] as const;
 export type Language = (typeof supportedLanguages)[number];
 
@@ -40,8 +73,8 @@ export function setLanguage(language: Language): void {
 
 void i18n.use(initReactI18next).init({
   resources: {
-    en: { translation: en },
-    he: { translation: he },
+    en: { translation: withFragments('en', en) },
+    he: { translation: withFragments('he', he) },
   },
   lng: getInitialLanguage(),
   fallbackLng: DEFAULT_LANGUAGE,

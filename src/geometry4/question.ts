@@ -1,0 +1,235 @@
+import type { TrainingActivityDefinition, TrainingCapabilities, TrainingQuestion } from '../types/training';
+import { createSeededRandom } from '../utils/seededRandom';
+import type { GeoScene, SelectTarget } from './scene';
+
+export type Geo4Difficulty = 'basic' | 'intermediate' | 'advanced';
+export const GEO4_DIFFICULTIES: Geo4Difficulty[] = ['basic', 'intermediate', 'advanced'];
+
+export type Mark = 'correct' | 'wrong' | 'missing';
+
+/** What the student sees after submitting. Decided by the generator from real geometry, never by string match. */
+export interface Evaluation {
+  correct: boolean;
+  /** i18n key explaining the concept (shown for wrong AND, optionally, right answers). */
+  messageKey: string;
+  messageParams?: Record<string, string | number>;
+  /** Visual feedback: object id → how to mark it on the canvas. Missing objects are shown dashed. */
+  marks?: Record<string, Mark>;
+}
+
+export interface ChoiceOption {
+  id: string;
+  /** Literal text (letters, numbers) — rendered LTR. */
+  label?: string;
+  /** i18n key for a word label. */
+  labelKey?: string;
+  /** A small figure drawn inside the option button. */
+  scene?: GeoScene;
+}
+
+/**
+ * How the student answers. The submitted `value` string encodings are fixed
+ * here so the shared views, the generators and the graders agree:
+ *  - choice : the option id
+ *  - select : the selected object ids, sorted, joined with ","   ("" = nothing selected)
+ *  - draw   : the drawn segment keys (`A-C`, ids sorted within a key), sorted, joined with ","
+ *  - grid   : the tapped grid points in order, "x,y;x,y;…" in grid units
+ *  - count  : the typed whole number
+ *  - match  : "left:right" pairs sorted and joined with ","
+ *  - matrix : "item:side/angle" assignments sorted and joined with ","
+ */
+export type Geo4Response =
+  | { type: 'choice'; options: ChoiceOption[]; columns?: 1 | 2 | 3 }
+  | {
+      type: 'select';
+      target: SelectTarget;
+      /** Highest number of objects the student may mark; omit for "any number". */
+      max?: number;
+    }
+  | { type: 'draw'; /** Maximum segments the student may draw. */ max?: number }
+  | {
+      type: 'grid';
+      cols: number;
+      rows: number;
+      /** Fewest/most points that can be placed. */
+      minPoints: number;
+      maxPoints: number;
+      /** Close the shape automatically when drawing (polygon) or leave it a path. Default true. */
+      closed?: boolean;
+    }
+  | { type: 'count'; max?: number }
+  | {
+      type: 'match';
+      left: ChoiceOption[];
+      right: ChoiceOption[];
+    }
+  | {
+      type: 'matrix';
+      items: { id: string; scene: GeoScene }[];
+      rows: string[];
+      cols: string[];
+    };
+
+export interface Geo4Question {
+  id: string;
+  /** Stable machine name of the question family, for coverage tests and reports. */
+  family: string;
+  difficulty: Geo4Difficulty;
+  /** i18n key of the instruction shown above the figure. */
+  promptKey: string;
+  promptParams?: Record<string, string | number>;
+  /** The main figure. Selection, drawing and grid tasks interact with it directly. */
+  scene?: GeoScene;
+  response: Geo4Response;
+  /** Pure function of the student's value. Must never throw for any string. */
+  evaluate: (value: string) => Evaluation;
+  /** One correct answer in the encoding above (for open-ended tasks, any valid example). `evaluate(solution)` must be correct. */
+  solution: string;
+  /** The same answer as plain text for the results screen (letters, numbers), e.g. "AC, BD". */
+  answerText: string;
+  /** Short key shown under the instruction when helpful (e.g. "select ALL"). */
+  noteKey?: string;
+}
+
+/** Wraps a question for the shared training engine. */
+export function toTrainingQuestion(question: Geo4Question): TrainingQuestion<Geo4Question> {
+  return {
+    id: question.id,
+    prompt: question.promptKey,
+    answer: question.answerText,
+    options: question.response.type === 'choice' ? question.response.options.map((o) => o.id) : [],
+    payload: question,
+    grade: (value: string) => question.evaluate(value).correct,
+  };
+}
+
+export type Geo4Random = () => number;
+
+export interface FamilyContext {
+  random: Geo4Random;
+  difficulty: Geo4Difficulty;
+  index: number;
+  /** Unique id for this question. */
+  id: string;
+}
+
+export interface Geo4Family {
+  /** Stable name. */
+  family: string;
+  /** Plain-English skill, used in the coverage matrix. */
+  skill: string;
+  difficulties: Geo4Difficulty[];
+  /** Interaction kind(s) the family uses. */
+  response: Geo4Response['type'] | string;
+  make: (ctx: FamilyContext) => Geo4Question;
+}
+
+const newSeed = () => Math.floor(Math.random() * 0xffffffff);
+
+/** Builds a seeded session cycling through a level's families, avoiding adjacent repeats of one family. */
+export function buildGeo4Session(
+  families: readonly Geo4Family[],
+  { difficulty, count, seed }: { difficulty: Geo4Difficulty; count: number; seed?: number },
+): TrainingQuestion<Geo4Question>[] {
+  const pool = families.filter((f) => f.difficulties.includes(difficulty));
+  if (pool.length === 0) throw new Error(`no families for ${difficulty}`);
+  const sessionSeed = seed ?? newSeed();
+  const random = createSeededRandom(sessionSeed);
+  // Shuffled rotation so every family appears before any repeats.
+  const order: Geo4Family[] = [];
+  while (order.length < count) {
+    const round = [...pool];
+    for (let i = round.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(random() * (i + 1));
+      [round[i], round[j]] = [round[j], round[i]];
+    }
+    if (order.length > 0 && round[0] === order[order.length - 1] && round.length > 1) [round[0], round[1]] = [round[1], round[0]];
+    order.push(...round);
+  }
+  return order.slice(0, count).map((family, index) => {
+    const question = family.make({ random, difficulty, index, id: `${family.family}-${difficulty}-${sessionSeed}-${index}` });
+    assertQuestionIsSound(question);
+    return toTrainingQuestion(question);
+  });
+}
+
+/** Cheap structural checks every generated question must pass (generators add geometry-specific ones). */
+export function assertQuestionIsSound(question: Geo4Question): void {
+  const fail = (message: string): never => {
+    throw new Error(`${question.id} (${question.family}): ${message}`);
+  };
+  if (!question.promptKey) fail('no prompt');
+  if (question.response.type === 'choice') {
+    const ids = question.response.options.map((o) => o.id);
+    if (new Set(ids).size !== ids.length) fail('duplicate option ids');
+    if (ids.length < 2) fail('fewer than two options');
+  }
+  const noAnswer = question.evaluate('\u0000 no such answer \u0000');
+  if (noAnswer.correct) fail('an impossible answer was graded correct');
+  if (!noAnswer.messageKey) fail('wrong answers carry no explanation');
+  if (!question.evaluate(question.solution).correct) fail('the stated solution is not accepted');
+}
+
+export interface DefineGeo4ActivityInput {
+  id: string;
+  i18nPrefix: string;
+  /** Bump when generation rules change materially. */
+  rulesVersion: number;
+  families: readonly Geo4Family[];
+}
+
+/** All five Grade 4 geometry practice activities share one capability shape: 5/10/20 questions, three levels, no timed challenge. */
+export function defineGeo4Activity({ id, i18nPrefix, rulesVersion, families }: DefineGeo4ActivityInput): TrainingActivityDefinition<Geo4Question> {
+  const capabilities: TrainingCapabilities = {
+    questionCounts: [5, 10, 20],
+    defaultQuestionCount: 10,
+    difficulties: [
+      { id: 'basic', labelKey: 'training.difficulty.basic', descriptionKey: `${i18nPrefix}.difficulty.basic` },
+      { id: 'intermediate', labelKey: 'training.difficulty.intermediate', descriptionKey: `${i18nPrefix}.difficulty.intermediate` },
+      { id: 'advanced', labelKey: 'training.difficulty.hard', descriptionKey: `${i18nPrefix}.difficulty.advanced` },
+    ],
+    defaultDifficultyId: 'basic',
+    supportsChallenge: false,
+    challengeQuestionCounts: [],
+    paceRecordMinAccuracy: 1,
+    rulesVersion,
+  };
+  return {
+    id,
+    i18nPrefix,
+    capabilities,
+    generateQuestions: ({ difficultyId, count }) =>
+      buildGeo4Session(families, { difficulty: (difficultyId as Geo4Difficulty) ?? 'basic', count }),
+  };
+}
+
+// --- shared answer helpers ---------------------------------------------------------
+
+export const encodeIds = (ids: readonly string[]): string => [...new Set(ids)].sort().join(',');
+export const decodeIds = (value: string): string[] => (value === '' ? [] : value.split(',').filter(Boolean));
+
+/** Same members, any order. */
+export function sameIds(a: readonly string[], b: readonly string[]): boolean {
+  const x = new Set(a);
+  const y = new Set(b);
+  return x.size === y.size && [...x].every((id) => y.has(id));
+}
+
+/** Marks for a "select/draw these" task: right picks, wrong picks and the ones the student missed. */
+export function setMarks(chosen: readonly string[], correct: readonly string[]): Record<string, Mark> {
+  const marks: Record<string, Mark> = {};
+  for (const id of chosen) marks[id] = correct.includes(id) ? 'correct' : 'wrong';
+  for (const id of correct) if (!chosen.includes(id)) marks[id] = 'missing';
+  return marks;
+}
+
+export function encodeGridPoints(points: readonly { x: number; y: number }[]): string {
+  return points.map((p) => `${p.x},${p.y}`).join(';');
+}
+export function decodeGridPoints(value: string): { x: number; y: number }[] {
+  if (value === '') return [];
+  return value.split(';').map((pair) => {
+    const [x, y] = pair.split(',').map(Number);
+    return { x, y };
+  });
+}

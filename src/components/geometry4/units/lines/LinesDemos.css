@@ -1,0 +1,74 @@
+.lines-demo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+  align-items: stretch;
+}
+.lines-demo-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.lines-demo-slider {
+  min-height: 44px;
+  flex: 1 1 160px;
+  min-width: 140px;
+  max-width: 260px;
+  accent-color: var(--pastel-mint);
+}
+.lines-demo-label {
+  font-weight: 700;
+  color: var(--text-h);
+  font-size: var(--text-sm);
+}
+.lines-demo-value {
+  min-width: 3.5ch;
+  text-align: center;
+  font-weight: 700;
+  color: var(--text-h);
+  direction: ltr;
+}
+.lines-demo-step {
+  min-width: 48px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: transparent;
+  color: var(--text-h);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lines-demo-step[aria-pressed='true'] {
+  background: var(--pastel-mint);
+  color: var(--pastel-ink);
+  border-color: transparent;
+}
+.lines-demo-status {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--pastel-sky) 14%, transparent);
+  color: var(--text-h);
+  text-align: start;
+  line-height: 1.5;
+}
+.lines-demo-status.is-right {
+  background: color-mix(in srgb, #4cd97b 16%, transparent);
+  font-weight: 700;
+}
+.lines-demo-presets {
+  display: flex;
+  gap: var(--space-2, 8px);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lines-demo .geo4-canvas line,
+  .lines-demo .geo4-canvas polyline {
+    transition: none;
+  }
+}

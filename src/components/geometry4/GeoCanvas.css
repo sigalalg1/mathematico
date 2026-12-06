@@ -1,0 +1,168 @@
+.geo4-canvas {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  background: color-mix(in srgb, var(--pastel-lavender) 7%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 18px);
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.geo4-stroke,
+.geo4-polygon-shape,
+.geo4-circle,
+.geo4-angle-mark,
+.geo4-tick,
+.geo4-built {
+  fill: none;
+  stroke: var(--pastel-mint);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.geo4-polygon.has-fill .geo4-polygon-shape {
+  fill: color-mix(in srgb, var(--pastel-sky) 28%, transparent);
+}
+
+.geo4-arrow {
+  fill: var(--pastel-mint);
+}
+
+.geo4-tick {
+  stroke: var(--pastel-yellow);
+  stroke-width: 2;
+}
+
+.geo4-angle-mark {
+  stroke: var(--pastel-yellow);
+}
+
+.geo4-built {
+  stroke: var(--pastel-peach);
+  fill: color-mix(in srgb, var(--pastel-peach) 18%, transparent);
+}
+
+.geo4-segment.is-drawn .geo4-stroke {
+  stroke: var(--pastel-peach);
+  stroke-width: 3;
+}
+
+.geo4-segment.is-dashed .geo4-stroke {
+  stroke-dasharray: 6 5;
+}
+
+.geo4-grid-dot {
+  fill: color-mix(in srgb, var(--text) 35%, transparent);
+}
+
+.geo4-dot {
+  fill: var(--pastel-yellow);
+}
+.geo4-dot.is-built {
+  fill: var(--pastel-peach);
+}
+
+.geo4-label,
+.geo4-segment-label {
+  fill: var(--pastel-yellow);
+  font-size: 19px;
+  font-family: var(--sans);
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--bg, #0d1117);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.geo4-segment-label {
+  font-size: 15px;
+  fill: var(--text-h);
+}
+
+/* Interaction ---------------------------------------------------------- */
+.geo4-hit {
+  cursor: pointer;
+  outline: none;
+}
+.geo4-hit-fill {
+  fill: transparent;
+  stroke: none;
+}
+.geo4-hit-stroke {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 30;
+  stroke-linecap: round;
+}
+.geo4-hit:focus-visible .geo4-hit-fill,
+.geo4-hit:focus-visible .geo4-hit-stroke {
+  stroke: var(--pastel-sky);
+  stroke-width: 3;
+  stroke-opacity: 0.8;
+}
+
+.geo4-ring {
+  fill: none;
+  stroke: var(--pastel-pink);
+  stroke-width: 3;
+}
+.geo4-point.is-active .geo4-ring {
+  animation: geo4-pulse 1s ease-in-out infinite;
+}
+
+.is-selected > .geo4-stroke,
+.is-selected > .geo4-polygon-shape,
+.is-selected > .geo4-angle-mark {
+  stroke: var(--pastel-pink);
+  stroke-width: 4.5;
+}
+.geo4-polygon.is-selected .geo4-polygon-shape {
+  fill: color-mix(in srgb, var(--pastel-pink) 25%, transparent);
+}
+
+/* Feedback tones: colour AND a change of line style / a glyph. */
+.is-correct > .geo4-stroke,
+.is-correct > .geo4-polygon-shape,
+.is-correct > .geo4-angle-mark {
+  stroke: #4cd97b;
+  stroke-width: 4.5;
+}
+.is-wrong > .geo4-stroke,
+.is-wrong > .geo4-polygon-shape,
+.is-wrong > .geo4-angle-mark {
+  stroke: #ff7a7a;
+  stroke-width: 4.5;
+  stroke-dasharray: 2 6;
+}
+.is-missing > .geo4-stroke,
+.is-missing > .geo4-polygon-shape {
+  stroke: var(--pastel-sky);
+  stroke-width: 4;
+  stroke-dasharray: 9 6;
+}
+.geo4-point.is-correct .geo4-ring { stroke: #4cd97b; }
+.geo4-point.is-wrong .geo4-ring { stroke: #ff7a7a; }
+.geo4-point.is-missing .geo4-ring { stroke: var(--pastel-sky); stroke-dasharray: 4 3; }
+
+.geo4-glyph {
+  font-size: 18px;
+  font-weight: 800;
+  paint-order: stroke;
+  stroke: var(--bg, #0d1117);
+  stroke-width: 4px;
+}
+.geo4-glyph.is-correct { fill: #4cd97b; }
+.geo4-glyph.is-wrong { fill: #ff7a7a; }
+.geo4-glyph.is-missing { fill: var(--pastel-sky); }
+
+@keyframes geo4-pulse {
+  0%, 100% { opacity: 1; transform-origin: center; }
+  50% { opacity: 0.45; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .geo4-point.is-active .geo4-ring { animation: none; }
+}

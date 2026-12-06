@@ -1,0 +1,78 @@
+/**
+ * Test driver: answers a Grade 4 geometry question through the real UI the way
+ * a student would (tap an option, tap objects, tap vertices, tap grid points,
+ * type a count). Page tests use it to play whole generated sessions without
+ * knowing which family comes next.
+ *
+ * `match` and `matrix` questions are answered by the unit that owns those
+ * blocks: register a handler with `registerGeo4Driver('match', fn)` from that
+ * unit's page test (or extend this file when the block is implemented).
+ */
+import { fireEvent, screen } from '@testing-library/react';
+import { decodeGridPoints, decodeIds, type Geo4Question } from '../geometry4/question';
+import { splitSegmentKey } from '../geometry4/math';
+
+type Handler = (question: Geo4Question, value: string) => void;
+const extra = new Map<string, Handler>();
+
+export function registerGeo4Driver(type: 'match' | 'matrix', handler: Handler): void {
+  extra.set(type, handler);
+}
+
+const submit = () => fireEvent.click(screen.getByTestId('geo4-check'));
+
+/** Performs the answer `value` (an encoded answer, see `Geo4Response`) through the UI. */
+export function answerWith(question: Geo4Question, value: string): void {
+  const response = question.response;
+  switch (response.type) {
+    case 'choice':
+      fireEvent.click(screen.getByTestId(`geo4-option-${value}`));
+      return;
+    case 'select':
+      for (const id of decodeIds(value)) fireEvent.click(screen.getByTestId(`geo-hit-${id}`));
+      submit();
+      return;
+    case 'draw':
+      for (const key of decodeIds(value)) {
+        const [a, b] = splitSegmentKey(key);
+        fireEvent.click(screen.getByTestId(`geo-hit-${a}`));
+        fireEvent.click(screen.getByTestId(`geo-hit-${b}`));
+      }
+      submit();
+      return;
+    case 'grid':
+      for (const point of decodeGridPoints(value)) fireEvent.click(screen.getByTestId(`grid-${point.x}-${point.y}`));
+      submit();
+      return;
+    case 'count':
+      fireEvent.change(screen.getByTestId('geo4-count-input'), { target: { value } });
+      submit();
+      return;
+    case 'match':
+    case 'matrix': {
+      const handler = extra.get(response.type);
+      if (!handler) throw new Error(`no test driver registered for ${response.type} questions`);
+      handler(question, value);
+      return;
+    }
+  }
+}
+
+export const answerCorrectly = (question: Geo4Question): void => answerWith(question, question.solution);
+
+/** Gives a clearly wrong answer where the interaction allows one; returns false when the type has no cheap wrong answer. */
+export function answerWrongly(question: Geo4Question): boolean {
+  const response = question.response;
+  if (response.type === 'choice') {
+    const wrong = response.options.find((option) => !question.evaluate(option.id).correct);
+    if (!wrong) return false;
+    fireEvent.click(screen.getByTestId(`geo4-option-${wrong.id}`));
+    return true;
+  }
+  if (response.type === 'count') {
+    fireEvent.change(screen.getByTestId('geo4-count-input'), { target: { value: '99' } });
+    submit();
+    return true;
+  }
+  return false;
+}
