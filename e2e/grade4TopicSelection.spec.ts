@@ -6,6 +6,7 @@ const realTopicPaths = [
   '/grade/4/multiplication',
   '/grade/4/penalty-shootout',
   '/grade/4/decimal-place-value',
+  '/grade/4/geometry',
 ];
 
 test.describe('Grade 4 topic selection', () => {

@@ -1,0 +1,432 @@
+{
+  "geometry4": {
+    "polygons": {
+      "title": "Polygons",
+      "gameName": "Polygons",
+      "intro": "What is a polygon? Learn to spot polygons, count sides and vertices, name them and build your own.",
+      "prompt": "Solve the question about polygons.",
+      "lessonName": "Learn and understand",
+      "lessonDescription": "What a polygon is, what it is made of, what it is called, and which figures are not polygons.",
+      "practiceName": "Practice",
+      "practiceDescription": "Spot polygons, count sides and vertices, and build polygons on a dot grid.",
+      "difficulty": {
+        "basic": "Spot a polygon, count its sides and vertices, and give it a name.",
+        "intermediate": "Select all the polygons, spot turned and uneven polygons, and meet squares and rectangles.",
+        "advanced": "Build polygons on a dot grid, finish shapes and explain why a figure is not a polygon."
+      },
+      "names": {
+        "n3": "triangle",
+        "n4": "quadrilateral",
+        "n5": "pentagon",
+        "n6": "hexagon",
+        "n7": "heptagon",
+        "n8": "octagon"
+      },
+      "opt": {
+        "yes": "Yes",
+        "no": "No",
+        "square": "A square",
+        "rectangleOnly": "A rectangle that is not a square",
+        "neither": "Another quadrilateral (not a rectangle, not a square)",
+        "claimYes": "Yes, she is right",
+        "claimCount": "No, the figure has a different number of sides",
+        "claimNotPoly": "No, the figure is not a polygon at all",
+        "why": {
+          "open": "Because it is open: its sides do not close up",
+          "crossing": "Because some of its sides cross each other",
+          "circle": "Because it has a curved line, not only straight sides",
+          "apart": "Because its parts are not joined to each other",
+          "regular": "Because its sides are not all the same length",
+          "symmetric": "Because it is not symmetric",
+          "few": "Because it has only a few sides"
+        }
+      },
+      "note": {
+        "selectAll": "Select ALL the figures that fit. There may be more than one.",
+        "marks": "Same tick marks mean the same length. A little square marks a right angle.",
+        "constructAny": "Many answers are correct. Build any shape that fits.",
+        "completeKeep": "Tap all the corners in order, including the ones already drawn. The drawn sides must stay."
+      },
+      "q": {
+        "isPolygon": "Is this figure a polygon?",
+        "countSides": "How many sides does the polygon have?",
+        "countVertices": "How many vertices (corners) does the polygon have?",
+        "nameFromFigure": "What is the name of this polygon?",
+        "nameFromNumber": "What is a polygon with {{n}} sides called?",
+        "selectType": {
+          "n3": "Tap the triangle.",
+          "n4": "Tap the quadrilateral.",
+          "n5": "Tap the pentagon.",
+          "n6": "Tap the hexagon.",
+          "n7": "Tap the heptagon."
+        },
+        "selectAllPolygons": "Select all the polygons.",
+        "selectAllSides": "Select all the polygons with {{n}} sides.",
+        "selectConcave": "Select all the polygons that have a corner pointing inward.",
+        "whichIsPolygon": "Which figure is a polygon?",
+        "verbal": {
+          "plain": "I am a closed figure with {{n}} straight sides. Which figure am I?",
+          "dent": "I have {{n}} sides and one corner points inward. Which figure am I?",
+          "noDent": "I have {{n}} sides and every corner points outward. Which figure am I?"
+        },
+        "vertToSides": "A polygon has {{n}} vertices. How many sides does it have?",
+        "sideToVert": "A polygon has {{n}} sides. How many vertices does it have?",
+        "squareRect": "Use the marks on the figure. What is this shape?",
+        "selectRectangles": "Select all the rectangles.",
+        "selectSquares": "Select all the squares.",
+        "constructNGon": {
+          "n4": "Build a quadrilateral on the grid.",
+          "n5": "Build a pentagon on the grid.",
+          "n6": "Build a hexagon on the grid.",
+          "n7": "Build a heptagon on the grid."
+        },
+        "complete": {
+          "n4": "Finish the figure so that it becomes a quadrilateral.",
+          "n5": "Finish the figure so that it becomes a pentagon.",
+          "n6": "Finish the figure so that it becomes a hexagon."
+        },
+        "construct": {
+          "parQuad": "Build a quadrilateral with at least one pair of parallel sides.",
+          "parNoRight": "Build a quadrilateral with a pair of parallel sides and no right angle.",
+          "twoParQuad": "Build a quadrilateral with two pairs of parallel sides and no right angle.",
+          "rightQuadNotRect": "Build a quadrilateral with at least one right angle that is not a rectangle.",
+          "rightPent": "Build a pentagon with at least one right angle.",
+          "rightHex": "Build a hexagon with at least one right angle.",
+          "dentQuad": "Build a quadrilateral with one corner pointing inward.",
+          "dentPent": "Build a pentagon with one corner pointing inward.",
+          "dentHex": "Build a hexagon with one corner pointing inward.",
+          "rightDentPent": "Build a pentagon with a right angle and a corner pointing inward."
+        },
+        "whyNot": "This figure is not a polygon. What is the real reason?",
+        "claim": {
+          "n4": "According to {{name}}, this figure is a quadrilateral. Is that correct?",
+          "n5": "According to {{name}}, this figure is a pentagon. Is that correct?",
+          "n6": "According to {{name}}, this figure is a hexagon. Is that correct?",
+          "n7": "According to {{name}}, this figure is a heptagon. Is that correct?"
+        },
+        "statement": "This statement is not correct. Which sentence corrects it?",
+        "nameToSides": {
+          "n3": "How many sides does a triangle have?",
+          "n4": "How many sides does a quadrilateral have?",
+          "n5": "How many sides does a pentagon have?",
+          "n6": "How many sides does a hexagon have?",
+          "n7": "How many sides does a heptagon have?",
+          "n8": "How many sides does an octagon have?"
+        },
+        "nameToVertices": {
+          "n3": "How many vertices does a triangle have?",
+          "n4": "How many vertices does a quadrilateral have?",
+          "n5": "How many vertices does a pentagon have?",
+          "n6": "How many vertices does a hexagon have?",
+          "n7": "How many vertices does a heptagon have?",
+          "n8": "How many vertices does an octagon have?"
+        }
+      },
+      "fb": {
+        "reason": {
+          "polygon": "This is a polygon: a closed figure made only of straight sides that do not cross. It has {{n}} sides.",
+          "polygonDent": "This is a polygon with {{n}} sides. One corner points inward, and that is allowed: it is still closed, with straight sides that do not cross.",
+          "open": "This figure is open: its sides do not close up. A polygon must be a closed figure.",
+          "crossing": "In this figure, two sides cross each other. The sides of a polygon meet only at the corners.",
+          "circle": "A circle has no straight sides. A polygon is made only of straight sides.",
+          "apart": "The parts of this figure are not joined. The sides of a polygon join end to end and close up."
+        },
+        "countSidesOk": "Right. The polygon has {{n}} sides.",
+        "countSides": "The polygon has {{n}} sides. Go around the figure once and count each straight side one time.",
+        "countVerticesOk": "Right. The polygon has {{n}} vertices.",
+        "countVertices": "The polygon has {{n}} vertices. A vertex is a corner where two sides meet. Go around once and count each corner one time.",
+        "name": {
+          "n3": "This polygon has 3 sides, so it is a triangle.",
+          "n4": "This polygon has 4 sides, so it is a quadrilateral.",
+          "n5": "This polygon has 5 sides, so it is a pentagon.",
+          "n6": "This polygon has 6 sides, so it is a hexagon.",
+          "n7": "This polygon has 7 sides, so it is a heptagon.",
+          "n8": "This polygon has 8 sides, so it is an octagon."
+        },
+        "selectTypeOk": "Right. That polygon has {{want}} sides.",
+        "selectType": "Figure {{fig}} has {{count}} sides, not {{want}}. Count the sides of each figure.",
+        "selectOne": "Choose one figure.",
+        "sa": {
+          "ok": "Right. A polygon is closed, has only straight sides, and its sides do not cross.",
+          "not": {
+            "open": "Figure {{fig}} is open, so it is not a polygon. A polygon must be closed.",
+            "crossing": "In figure {{fig}} two sides cross each other, so it is not a polygon."
+          },
+          "missedDent": "Figure {{fig}} has a corner pointing inward, but it is closed and its sides are straight and do not cross. It is a polygon too.",
+          "missed": "You found some of the polygons. Figure {{fig}} is closed, with straight sides that do not cross. It is a polygon too. A polygon does not have to look regular."
+        },
+        "ss": {
+          "ok": "Right. These are the polygons with {{n}} sides.",
+          "extra": "Figure {{fig}} has {{count}} sides, not {{want}}.",
+          "missed": "Look again. Figure {{fig}} has {{want}} sides too. Count the sides of every figure."
+        },
+        "cv": {
+          "ok": "Right. These polygons have a corner pointing inward. They are still polygons.",
+          "extra": "In figure {{fig}} every corner points outward.",
+          "missed": "Figure {{fig}} also has a corner pointing inward, like a dent. Check every figure."
+        },
+        "verbalOk": "Right. This figure fits the description.",
+        "verbal": {
+          "sides": "Figure {{fig}} has {{count}} sides, but the description says {{n}}.",
+          "needDent": "Figure {{fig}} has the right number of sides, but none of its corners points inward.",
+          "needNoDent": "Figure {{fig}} has the right number of sides, but one of its corners points inward."
+        },
+        "svOk": "Right: {{n}}.",
+        "sv": "A polygon has as many vertices as it has sides. The answer is {{n}}.",
+        "quad": {
+          "square": "All four angles are right angles and all four sides are equal. It is a square. Every square is also a rectangle.",
+          "rectangle": "All four angles are right angles, but the sides are not all equal: only opposite sides are. It is a rectangle that is not a square.",
+          "rhombus": "All four sides are equal, but the angles are not right angles. It is neither a square nor a rectangle.",
+          "parallelogram": "Opposite sides are equal, but the angles are not right angles. It is neither a square nor a rectangle.",
+          "trapezoid": "It has no right angles, and only one pair of parallel sides. It is neither a square nor a rectangle.",
+          "kite": "It has no right angles, and its sides are equal in neighbouring pairs. It is neither a square nor a rectangle."
+        },
+        "rs": {
+          "okRect": "Right. A rectangle has four right angles. A square has them too, so a square is a rectangle.",
+          "okSquare": "Right. A square has four right angles and four equal sides.",
+          "notRect": "Figure {{fig}} does not have four right angles, so it is not a rectangle.",
+          "rectNotSquare": "Figure {{fig}} has four right angles, but its sides are not all equal. It is a rectangle, not a square.",
+          "notSquare": "Figure {{fig}} does not have four equal sides and four right angles, so it is not a square.",
+          "squareIsRect": "Figure {{fig}} is a square. It has four right angles, so it is a rectangle too.",
+          "missedRect": "Figure {{fig}} has four right angles, so it is a rectangle too.",
+          "missedSquare": "Figure {{fig}} has four equal sides and four right angles. It is a square too."
+        },
+        "grid": {
+          "invalid": "Tap points on the grid to build a shape.",
+          "tooFew": "A polygon needs at least 3 corners. Tap more points.",
+          "zero": "Two of your points are the same, so one side has no length. Every side must be a real segment.",
+          "collinear": "Point number {{k}} is not a real corner. It lies on a straight line between its neighbours. Move it so the shape turns there.",
+          "cross": "Two sides of your shape cross each other. The sides of a polygon may meet only at the corners.",
+          "overlap": "Two sides of your shape lie on top of each other or touch. The sides of a polygon may meet only at the corners.",
+          "wrongCount": "Your shape is a polygon, but it has {{count}} sides. We need {{want}} sides.",
+          "good": "Well done. Your shape is a polygon with {{n}} sides. Many other shapes would be correct too.",
+          "goodProps": "Well done. Your {{n}}-sided polygon has all the properties. Many other shapes would be correct too.",
+          "keepGiven": "The sides already drawn must stay. Points {{a}} and {{b}} must be joined by a side of your shape.",
+          "need": {
+            "parallel": "Your shape has no pair of parallel sides. Parallel sides never meet, however far you extend them.",
+            "twoParallel": "Your shape does not have two pairs of parallel sides. Make both pairs of opposite sides parallel.",
+            "right": "None of your corners is a right angle (a square corner). Make two neighbouring sides meet at a right angle.",
+            "noRight": "Your shape has a right angle, but the task asks for none. Slant the shape.",
+            "dent": "All your corners point outward. Make one corner point inward, like a dent.",
+            "notRectangle": "All four corners are right angles, so it is a rectangle. We need a shape that is not a rectangle."
+          }
+        },
+        "why": {
+          "regular": "A polygon may have sides of different lengths. That is not the reason. Look at how the sides join up.",
+          "symmetric": "A polygon does not have to be symmetric. That is not the reason. Look at how the sides join up.",
+          "few": "Count the sides: there are enough of them. That is not the reason. Look at how the sides join up."
+        },
+        "claim": {
+          "yes": "Yes. The figure is a polygon with {{n}} sides.",
+          "count": "The figure is a polygon, but it has {{n}} sides, not the number of sides of the named polygon. Count its sides.",
+          "not": {
+            "open": "The figure has the right number of corners, but it is open, so it is not a polygon at all.",
+            "crossing": "The figure has the right number of corners, but two sides cross each other, so it is not a polygon at all."
+          }
+        }
+      },
+      "lesson": {
+        "what": {
+          "title": "What is a polygon?",
+          "body": "A polygon is a closed figure made only of straight sides. Tap the figures to see which are polygons and which are not."
+        },
+        "rules": {
+          "title": "Three rules",
+          "body": "A polygon must be closed, must have only straight sides, and its sides must not cross. Choose a figure and check the three rules."
+        },
+        "parts": {
+          "title": "Sides and vertices",
+          "body": "A side is a straight segment of the figure. A vertex is a corner where two sides meet. Tap to mark them, then turn the figure."
+        },
+        "names": {
+          "title": "Names of polygons",
+          "body": "A polygon is named by its number of sides. A rectangle and a square are quadrilaterals with four sides."
+        },
+        "explore": {
+          "title": "Not only regular shapes",
+          "body": "Polygons can be big or small, narrow or wide, even or uneven, and turned in any direction. Build one and see."
+        },
+        "dent": {
+          "title": "A dent is allowed",
+          "body": "A polygon can have a corner that points inward. It is still a polygon, because it is closed, straight and does not cross itself."
+        },
+        "quad": {
+          "title": "Squares and rectangles",
+          "body": "A rectangle is a quadrilateral with four right angles. A square is a rectangle whose four sides are also equal."
+        },
+        "build": {
+          "title": "Build your own polygon",
+          "body": "Tap points on the grid. The shape closes by itself. Read what the shape tells you."
+        }
+      },
+      "demo": {
+        "tab": {
+          "polygons": "Polygons",
+          "notPolygons": "Not polygons"
+        },
+        "tapFigure": "Tap a figure to read about it.",
+        "ex": {
+          "regular": "A regular hexagon: all its sides and angles are equal. It is a polygon.",
+          "irregular": "An uneven pentagon: its sides are different. It is still a polygon.",
+          "dent": "A hexagon with a dent: one corner points inward. It is still a polygon.",
+          "narrow": "A narrow triangle, turned to one side. It is still a polygon.",
+          "tilted": "A rectangle turned on its side. It is still a quadrilateral.",
+          "lopsided": "A lopsided quadrilateral that is not symmetric. It is still a polygon."
+        },
+        "rule": {
+          "closed": "Is it closed?",
+          "straight": "Only straight sides?",
+          "noCross": "Sides do not cross?",
+          "yes": "Yes",
+          "no": "No",
+          "verdictYes": "All three rules hold. It is a polygon.",
+          "verdictNo": "A rule is broken. It is not a polygon."
+        },
+        "parts": {
+          "sides": "Sides",
+          "vertices": "Vertices",
+          "count": "Marked {{count}} of {{total}}",
+          "all": "Mark all",
+          "turn": "Turn the figure",
+          "same": "The figure is turned, but it still has {{n}} sides and {{n}} vertices."
+        },
+        "names": {
+          "caption": "{{n}} sides",
+          "rectangle": "rectangle",
+          "square": "square"
+        },
+        "explore": {
+          "fewer": "Fewer sides",
+          "more": "More sides",
+          "regular": "Regular",
+          "uneven": "Uneven",
+          "dent": "With a dent",
+          "turn": "Turn",
+          "another": "Another one",
+          "counts": "{{n}} sides and {{n}} vertices",
+          "dentYes": "One corner points inward.",
+          "dentNo": "All the corners point outward.",
+          "valid": "Checked from its points: it is a polygon."
+        },
+        "dent": {
+          "tap": "Tap the corner that points inward.",
+          "right": "Yes. That corner points inward, like a dent. The figure is still a polygon.",
+          "wrong": "That corner points outward. Look for the corner that points into the figure."
+        },
+        "quad": {
+          "pick": "Choose a quadrilateral.",
+          "k": {
+            "square": "Square",
+            "rectangle": "Rectangle",
+            "rhombus": "Equal sides",
+            "parallelogram": "Slanted",
+            "trapezoid": "Trapezoid",
+            "kite": "Kite"
+          },
+          "rightYes": "Four right angles: yes",
+          "rightNo": "Four right angles: no",
+          "equalYes": "Four equal sides: yes",
+          "equalNo": "Four equal sides: no",
+          "squareIsRect": "Every square is also a rectangle."
+        },
+        "build": {
+          "empty": "Tap at least 3 points on the grid.",
+          "ok": "This is a polygon with {{n}} sides.",
+          "named": "Its name: ",
+          "many": "A polygon with {{n}} sides has no special name in this lesson."
+        },
+        "card": {
+          "regular": "Regular hexagon",
+          "irregular": "Uneven pentagon",
+          "dent": "Hexagon with a dent",
+          "narrow": "Narrow triangle",
+          "tilted": "Turned rectangle",
+          "lopsided": "Lopsided quadrilateral",
+          "open": "Open figure",
+          "circle": "Circle",
+          "crossing": "Crossing sides",
+          "apart": "Separate pieces"
+        }
+      },
+      "statements": {
+        "s1": {
+          "wrong": "Every polygon has all its sides equal.",
+          "ok": "The sides of a polygon can have different lengths.",
+          "d1": "A polygon always has exactly four sides.",
+          "d2": "All the sides of a polygon must be different lengths.",
+          "why": "A polygon does not have to look like a regular shape. Its sides can be long or short."
+        },
+        "s2": {
+          "wrong": "A figure with a corner pointing inward is not a polygon.",
+          "ok": "A figure with a corner pointing inward can still be a polygon.",
+          "d1": "A figure with a corner pointing inward is a polygon only if it is turned.",
+          "d2": "A figure with a corner pointing inward is a polygon only if it has five sides.",
+          "why": "A polygon may have corners pointing inward. It only has to be closed, with straight sides that do not cross."
+        },
+        "s3": {
+          "wrong": "A circle is a polygon because it is closed.",
+          "ok": "A circle is not a polygon because it has no straight sides.",
+          "d1": "A circle is a polygon with one side.",
+          "d2": "A circle is a polygon with many tiny sides.",
+          "why": "The sides of a polygon are straight segments. A circle has a curved line and no straight sides."
+        },
+        "s4": {
+          "wrong": "An open figure with straight sides is still a polygon.",
+          "ok": "A polygon must be closed, so an open figure is not a polygon.",
+          "d1": "An open figure is a polygon if it has more than three sides.",
+          "d2": "An open figure is a polygon if its sides are equal.",
+          "why": "A polygon is a closed figure. If the sides do not close up, the figure is not a polygon."
+        },
+        "s5": {
+          "wrong": "A polygon with 6 vertices has 7 sides.",
+          "ok": "A polygon with 6 vertices has 6 sides.",
+          "d1": "A polygon with 6 vertices has 5 sides.",
+          "d2": "A polygon with 6 vertices has 12 sides.",
+          "why": "A polygon has as many sides as vertices."
+        },
+        "s6": {
+          "wrong": "A pentagon has 6 sides.",
+          "ok": "A pentagon has 5 sides.",
+          "d1": "A pentagon has 4 sides.",
+          "d2": "A pentagon has 5 sides and 6 vertices.",
+          "why": "A pentagon has 5 sides and 5 vertices."
+        },
+        "s7": {
+          "wrong": "When you turn a polygon, it becomes a different shape.",
+          "ok": "When you turn a polygon, it is still the same polygon.",
+          "d1": "When you turn a polygon, it gets more sides.",
+          "d2": "When you turn a polygon, it stops being a polygon.",
+          "why": "Turning a figure does not change its sides, its corners or its name."
+        },
+        "s8": {
+          "wrong": "Two sides of a polygon may cross each other.",
+          "ok": "The sides of a polygon do not cross each other.",
+          "d1": "The sides of a polygon may cross if the figure is closed.",
+          "d2": "The sides of a polygon may cross, but only once.",
+          "why": "The sides of a polygon meet only at the corners. If sides cross, the figure is not a polygon."
+        },
+        "s9": {
+          "wrong": "Every rectangle is a square.",
+          "ok": "Every square is a rectangle, but a rectangle does not have to be a square.",
+          "d1": "A rectangle is a square only if it is turned.",
+          "d2": "A square is not a rectangle.",
+          "why": "A rectangle has four right angles. It is a square only if all its sides are equal too."
+        },
+        "s10": {
+          "wrong": "A square is not a rectangle.",
+          "ok": "A square is a rectangle, because it has four right angles.",
+          "d1": "A square is a rectangle only when it is turned.",
+          "d2": "A square is a rectangle that has no right angles.",
+          "why": "A rectangle is a quadrilateral with four right angles. A square has four right angles, so it is a rectangle."
+        },
+        "s11": {
+          "wrong": "A polygon must be symmetric.",
+          "ok": "A polygon does not have to be symmetric.",
+          "d1": "A polygon is symmetric only when it has four sides.",
+          "d2": "A polygon must have all its angles equal.",
+          "why": "A polygon can be lopsided and uneven. Closed, straight sides that do not cross are all that matter."
+        }
+      }
+    }
+  }
+}

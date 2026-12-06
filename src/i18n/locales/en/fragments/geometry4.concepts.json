@@ -1,0 +1,659 @@
+{
+  "geometry4": {
+    "concepts": {
+      "title": "Fundamental Geometry Concepts",
+      "gameName": "Fundamental Geometry Concepts",
+      "intro": "Point, segment, angle, polygon, diagonal and more: learn the words of geometry and practise them.",
+      "prompt": "Solve the question.",
+      "lessonName": "Learn and understand",
+      "lessonDescription": "An interactive concept library: a definition, an example and a drawing you can play with.",
+      "practiceName": "Practice",
+      "practiceDescription": "Questions at three levels: choose, tap the figure and match concepts to drawings.",
+      "difficulty": {
+        "basic": "Recognise a point, segment, ray and line, a vertex, a side and a right angle.",
+        "intermediate": "Polygons, angles, diagonals, perimeter and area, parallel and perpendicular lines, and matching concepts to drawings.",
+        "advanced": "Definitions, reasoning and fixing mistakes: which definition fits, and true or false statements."
+      },
+      "concept": {
+        "point": {
+          "name": "point",
+          "def": "An exact place. We mark it with a small dot and a letter."
+        },
+        "line": {
+          "name": "line",
+          "def": "A straight path that goes on forever in both directions. It has no endpoints."
+        },
+        "segment": {
+          "name": "segment",
+          "def": "A piece of a line between two endpoints."
+        },
+        "ray": {
+          "name": "ray",
+          "def": "A piece of a line with one endpoint that goes on forever in one direction."
+        },
+        "vertex": {
+          "name": "vertex",
+          "def": "The point where the two arms of an angle, or two sides of a polygon, meet."
+        },
+        "side": {
+          "name": "side",
+          "def": "A segment on the boundary of a polygon that joins two neighbouring vertices."
+        },
+        "angle": {
+          "name": "angle",
+          "def": "Two rays that start at the same point. The point is the vertex and the rays are the arms."
+        },
+        "rightAngle": {
+          "name": "right angle",
+          "def": "An angle of 90 degrees, like the corner of a page. It is marked with a small square."
+        },
+        "acuteAngle": {
+          "name": "acute angle",
+          "def": "An angle that is smaller than a right angle."
+        },
+        "obtuseAngle": {
+          "name": "obtuse angle",
+          "def": "An angle that is bigger than a right angle and smaller than a straight line (180 degrees)."
+        },
+        "parallel": {
+          "name": "parallel lines",
+          "def": "Lines in the same plane that never meet, even if we extend them."
+        },
+        "perpendicular": {
+          "name": "perpendicular lines",
+          "def": "Lines that cross and make a right angle."
+        },
+        "intersecting": {
+          "name": "intersecting lines",
+          "def": "Lines that meet at one point. Perpendicular lines are a special case of intersecting lines."
+        },
+        "polygon": {
+          "name": "polygon",
+          "def": "A closed plane figure whose sides are all straight segments."
+        },
+        "diagonal": {
+          "name": "diagonal",
+          "def": "A segment that joins two vertices of the same polygon that are not neighbours."
+        },
+        "perimeter": {
+          "name": "perimeter",
+          "def": "The length of the whole boundary around a figure, that is the sum of the side lengths."
+        },
+        "area": {
+          "name": "area",
+          "def": "The size of the part that is inside the figure."
+        },
+        "polygonNames": {
+          "name": "Names of polygons",
+          "def": "A polygon is named by its number of sides: triangle, quadrilateral, pentagon, hexagon, heptagon, octagon. A rectangle and a square are special quadrilaterals."
+        },
+        "triangleNames": {
+          "name": "Kinds of triangles",
+          "def": "We sort a triangle by its sides (equilateral, isosceles, scalene) and by its angles (acute, right, obtuse)."
+        }
+      },
+      "fb": {
+        "def": {
+          "point": "Point: an exact place, with no length and no width.",
+          "line": "Line: goes on forever in both directions and has no endpoints.",
+          "segment": "Segment: a piece of a line between two endpoints.",
+          "ray": "Ray: it has one endpoint and goes on forever in one direction.",
+          "vertex": "Vertex: the point where two sides of a polygon, or two arms of an angle, meet.",
+          "side": "Side: a segment on the boundary of a polygon that joins two neighbouring vertices.",
+          "angle": "Angle: two rays that start at the same point, the vertex.",
+          "rightAngle": "Right angle: 90 degrees, like the corner of a page.",
+          "acuteAngle": "Acute angle: smaller than a right angle.",
+          "obtuseAngle": "Obtuse angle: bigger than a right angle and smaller than a straight line.",
+          "parallel": "Parallel lines: they never meet, even if we extend them.",
+          "perpendicular": "Perpendicular lines: they cross and make a right angle.",
+          "intersecting": "Intersecting lines: they meet at one point. If the angle between them is right, they are also perpendicular.",
+          "polygon": "Polygon: a closed figure whose sides are all straight segments.",
+          "diagonal": "Diagonal: joins two vertices of the same polygon that are not neighbours.",
+          "perimeter": "Perimeter: the length of the whole boundary around the figure.",
+          "area": "Area: the size of the part inside the figure."
+        },
+        "shown": {
+          "point": "This drawing shows a point: an exact place with no length.",
+          "segment": "This drawing shows a segment: it has two endpoints.",
+          "ray": "This drawing shows a ray: it has one starting point and goes on in one direction.",
+          "line": "This drawing shows a line: it goes on in both directions and has no endpoints."
+        },
+        "generic": "Try again.",
+        "match": {
+          "ok": "Right! You paired everything correctly.",
+          "incomplete": "Pair every item on one side with an item on the other side, then check."
+        },
+        "vertex": {
+          "ok": "Right! A vertex is a corner where two sides meet.",
+          "onSide": "That point is on a side, not at a corner. A vertex is where two sides meet.",
+          "inside": "That point is inside the polygon. A vertex is at a corner, where two sides meet.",
+          "choose": "A vertex is a corner of the polygon, where two sides meet."
+        },
+        "side": {
+          "ok": "Right! A side is a segment of the boundary between two neighbouring vertices.",
+          "choose": "A side is a segment of the boundary, between two neighbouring vertices.",
+          "named": "That is side {{chosen}}. Look for side {{side}}: it joins the two vertices in its name."
+        },
+        "vertices": {
+          "ok": "You found all the vertices: every corner of the polygon.",
+          "decoy": "A point in the middle of a side or inside the polygon is not a vertex. A vertex is only a corner where two sides meet.",
+          "missing": "You found some of the vertices. Go round every corner of the polygon and check you did not miss one."
+        },
+        "angleVertex": {
+          "ok": "Right! The vertex is the point the two rays start from.",
+          "wrong": "The vertex is the point the two rays start from. That is point {{vertex}}."
+        },
+        "arms": {
+          "ok": "Right! The arms of the angle are the two sides that start at its vertex.",
+          "wrong": "The arms of an angle start at its vertex. The marked vertex is {{vertex}}, so the arms are {{arms}}."
+        },
+        "angle": {
+          "acute": "An acute angle is smaller than a right angle (the corner of a page).",
+          "right": "A right angle is 90 degrees, like the corner of a page.",
+          "obtuse": "An obtuse angle is bigger than a right angle, but smaller than a straight line."
+        },
+        "angles": {
+          "ok": "Right! You found all the angles.",
+          "acute": "An acute angle is smaller than the corner of a page. Compare each angle with a page corner and check again.",
+          "right": "A right angle is exactly the corner of a page (90 degrees). Check each angle again.",
+          "obtuse": "An obtuse angle is bigger than the corner of a page, but smaller than a straight line. Check each angle again."
+        },
+        "lines": {
+          "parallel": "These are parallel lines: they never meet, even if we extend them.",
+          "perpendicular": "These are perpendicular lines: they cross and make a right angle.",
+          "crossing": "The lines intersect, but they do not make a right angle, so they are not perpendicular."
+        },
+        "poly": {
+          "isPolygon": "This is a polygon: a closed figure whose sides are all straight segments.",
+          "yes": "Right! A polygon is a closed figure whose sides are all straight segments.",
+          "open": "This figure is open, so it is not a polygon. A polygon must be closed, with all sides straight segments.",
+          "circle": "A circle has a curved boundary, not straight segments, so it is not a polygon.",
+          "crossing": "In this figure the sides cross each other. In a polygon the sides meet only at the vertices."
+        },
+        "polys": {
+          "ok": "Right! Those are all the polygons.",
+          "missing": "You found some of the polygons. Check each figure: is it closed and made only of straight segments?"
+        },
+        "diag": {
+          "ok": "Right! A diagonal joins two vertices that are not neighbours.",
+          "side": "A diagonal joins two vertices that are not neighbours. The segment you chose is a side.",
+          "notVertex": "A diagonal joins two vertices. The segment you chose ends in the middle of a side, so it is not a diagonal.",
+          "missing": "You found some of the diagonals. Check whether another segment joins two vertices that are not neighbours."
+        },
+        "sd": {
+          "side": "A side joins two neighbouring vertices.",
+          "diagonal": "A diagonal joins two vertices that are not neighbours.",
+          "neither": "One of the points is in the middle of a side, not a vertex, so the segment is neither a side nor a diagonal."
+        },
+        "pa": {
+          "perimeter": "This is the perimeter: the length of the whole boundary around the figure.",
+          "area": "This is the area: the size of the part inside the figure.",
+          "diagonal": "This is a diagonal: a segment that joins two vertices that are not neighbours."
+        },
+        "pick": {
+          "parallel": "Parallel lines never meet, like railway tracks.",
+          "perpendicular": "Perpendicular lines cross and make a right angle, like the corner of a page."
+        },
+        "pickOk": {
+          "parallel": "Right! These two lines will never meet.",
+          "perpendicular": "Right! These lines cross at a right angle."
+        },
+        "given": {
+          "ok": "Right! You found all the lines.",
+          "self": "You chose the given line itself. Look for other lines.",
+          "parallel": "Lines parallel to the given line go the same way and never meet it. Check each line again.",
+          "perpendicular": "A line perpendicular to the given line crosses it at a right angle. Check each line again."
+        },
+        "shape": {
+          "triangle": "The figure has three sides, so it is a triangle.",
+          "quadrilateral": "The figure has four sides, so it is a quadrilateral.",
+          "pentagon": "The figure has five sides, so it is a pentagon.",
+          "hexagon": "The figure has six sides, so it is a hexagon."
+        },
+        "tri": {
+          "equilateral": "In an equilateral triangle all three sides are equal.",
+          "isosceles": "An isosceles triangle has two equal sides. Here the third side is different, so it is not equilateral.",
+          "scalene": "In a scalene triangle no two sides are equal.",
+          "acute": "In an acute triangle all three angles are acute.",
+          "right": "A right triangle has one right angle, marked with a square.",
+          "obtuse": "An obtuse triangle has one obtuse angle."
+        }
+      },
+      "shape": {
+        "triangle": "triangle",
+        "quadrilateral": "quadrilateral",
+        "pentagon": "pentagon",
+        "hexagon": "hexagon",
+        "heptagon": "heptagon",
+        "octagon": "octagon",
+        "rectangle": "rectangle",
+        "square": "square"
+      },
+      "tri": {
+        "equilateral": {
+          "name": "equilateral triangle"
+        },
+        "isosceles": {
+          "name": "isosceles triangle (not equilateral)"
+        },
+        "scalene": {
+          "name": "scalene triangle"
+        },
+        "acute": {
+          "name": "acute triangle"
+        },
+        "right": {
+          "name": "right triangle"
+        },
+        "obtuse": {
+          "name": "obtuse triangle"
+        }
+      },
+      "ask": {
+        "matchDefinition": "Match each concept to its definition.",
+        "matchIllustration": "Match each concept to its drawing.",
+        "matchPolygonName": "Match each name to its figure.",
+        "matchTriangleSides": "Match each kind of triangle to its drawing. The small marks on the sides show equal sides.",
+        "matchTriangleAngles": "Match each kind of triangle to its drawing.",
+        "identify": {
+          "point": "Which drawing shows a point?",
+          "segment": "Which drawing shows a segment?",
+          "ray": "Which drawing shows a ray?",
+          "line": "Which drawing shows a line?"
+        },
+        "describe": {
+          "point": "Which drawing shows only an exact place, with no length?",
+          "segment": "Which drawing shows a figure with two endpoints?",
+          "ray": "Which drawing shows a figure with exactly one endpoint?",
+          "line": "Which drawing shows a figure that goes on in both directions with no endpoints?"
+        },
+        "tapVertex": {
+          "triangle": "Tap a vertex of the triangle.",
+          "quadrilateral": "Tap a vertex of the quadrilateral.",
+          "pentagon": "Tap a vertex of the pentagon."
+        },
+        "tapSide": {
+          "triangle": "Tap one side of the triangle.",
+          "quadrilateral": "Tap one side of the quadrilateral.",
+          "pentagon": "Tap one side of the pentagon."
+        },
+        "tapSideNamed": "Tap the side {{side}}.",
+        "tapAllVertices": "Tap all the vertices of the polygon.",
+        "angleVertex": "Tap the vertex of the angle.",
+        "armsOfAngle": "Select the two sides that form the marked angle.",
+        "whichRight": "Which drawing shows a right angle?",
+        "angleKind": "What kind of angle is this: acute, right or obtuse?",
+        "angleKindMarked": "What kind of angle is the marked angle: acute, right or obtuse?",
+        "tapAngles": {
+          "acute": "Tap all the acute angles.",
+          "right": "Tap all the right angles.",
+          "obtuse": "Tap all the obtuse angles."
+        },
+        "lineRelation": "How are the two lines related?",
+        "polygonYes": "Which figure is a polygon?",
+        "polygonNo": "Which figure is not a polygon?",
+        "tapAllPolygons": "Tap all the figures that are polygons.",
+        "tapDiagonal": "Tap a diagonal.",
+        "tapAllDiagonals": "Tap all the diagonals in the drawing.",
+        "sideOrDiagonal": "Is the segment {{seg}} a side or a diagonal of the polygon?",
+        "sideOrDiagonalNeither": "Is the segment {{seg}} a side, a diagonal, or neither?",
+        "which": {
+          "perimeter": "Which drawing shows the perimeter?",
+          "area": "Which drawing shows the area?"
+        },
+        "whatShown": {
+          "perimeter": "The dashed line goes all the way around the figure. What do we call its length?",
+          "area": "The shaded part is the inside of the figure. What do we call its size?",
+          "diagonal": "The dashed segment joins two vertices that are not neighbours. What is it called?"
+        },
+        "pick": {
+          "parallel": "Tap two parallel lines.",
+          "perpendicular": "Tap two perpendicular lines."
+        },
+        "given": {
+          "parallel": "Tap all the lines parallel to line {{line}}.",
+          "perpendicular": "Tap all the lines perpendicular to line {{line}}."
+        },
+        "whichDefinition": "Which sentence describes the figure in the drawing?",
+        "claimAngle": {
+          "acute": "A student said: \"this angle is acute\". What kind of angle is it really?",
+          "right": "A student said: \"this angle is right\". What kind of angle is it really?",
+          "obtuse": "A student said: \"this angle is obtuse\". What kind of angle is it really?"
+        },
+        "claimShape": {
+          "triangle": "A student said the figure is a triangle. What is its correct name?",
+          "quadrilateral": "A student said the figure is a quadrilateral. What is its correct name?",
+          "pentagon": "A student said the figure is a pentagon. What is its correct name?",
+          "hexagon": "A student said the figure is a hexagon. What is its correct name?"
+        }
+      },
+      "note": {
+        "match": "Tap an item on one side, then an item on the other side to pair them. Tap again to unpair.",
+        "matchTicks": "Tap an item on one side, then one on the other side. Tap again to unpair.",
+        "selectAll": "Select all the correct answers.",
+        "selectTwo": "Select two items.",
+        "trueFalse": "True or false?"
+      },
+      "option": {
+        "relation": {
+          "parallel": "parallel",
+          "perpendicular": "perpendicular",
+          "crossing": "intersecting, but not perpendicular"
+        },
+        "side": "a side",
+        "diagonal": "a diagonal",
+        "neither": "neither",
+        "true": "True",
+        "false": "False"
+      },
+      "stmt": {
+        "rayTwoEndpoints": {
+          "text": "A ray has two endpoints.",
+          "why": "A ray has only one starting point and goes on forever in one direction."
+        },
+        "lineNoEndpoints": {
+          "text": "A line has no endpoints.",
+          "why": "A line goes on forever in both directions, so it has no endpoints."
+        },
+        "segmentTwoEndpoints": {
+          "text": "A segment has two endpoints.",
+          "why": "A segment is a piece of a line between two endpoints."
+        },
+        "perpIsIntersecting": {
+          "text": "Perpendicular lines are also intersecting lines.",
+          "why": "Perpendicular lines meet at one point, and in addition the angle between them is right."
+        },
+        "intersectingAllPerp": {
+          "text": "Any two intersecting lines are also perpendicular.",
+          "why": "Intersecting lines do not always make a right angle. Only if the angle is right are they perpendicular."
+        },
+        "parallelMeet": {
+          "text": "Parallel lines meet if we extend them far enough.",
+          "why": "Parallel lines never meet, even if we extend them."
+        },
+        "diagonalIsSide": {
+          "text": "A diagonal can also be a side of the polygon.",
+          "why": "A side joins neighbouring vertices and a diagonal joins vertices that are not neighbours. One segment cannot be both."
+        },
+        "triangleNoDiagonal": {
+          "text": "A triangle has no diagonals.",
+          "why": "In a triangle every two vertices are neighbours, so there are no two vertices that are not neighbours."
+        },
+        "rightBiggerAcute": {
+          "text": "A right angle is bigger than an acute angle.",
+          "why": "An acute angle is smaller than a right angle."
+        },
+        "armLength": {
+          "text": "The longer the arms of an angle, the bigger the angle.",
+          "why": "The size of an angle does not depend on the length of the arms, but on how wide the rays open."
+        },
+        "rotateRight": {
+          "text": "If we turn a right angle, it stays a right angle.",
+          "why": "Turning does not change the size of an angle. A right angle stays 90 degrees."
+        },
+        "circlePolygon": {
+          "text": "A circle is a polygon.",
+          "why": "A circle is not a polygon, because its boundary is curved and not made of straight segments."
+        },
+        "areaIsAround": {
+          "text": "Area is the length of the boundary around a figure.",
+          "why": "The length of the boundary around a figure is the perimeter. Area is the size of the part inside."
+        },
+        "polygonClosed": {
+          "text": "A polygon is a closed figure.",
+          "why": "A polygon must be closed: the sides go all the way round with no gap."
+        },
+        "vertexMeet": {
+          "text": "A vertex of a polygon is a point where two sides meet.",
+          "why": "Yes, a vertex is a corner of the polygon."
+        },
+        "rectangleRight": {
+          "text": "A rectangle has four right angles.",
+          "why": "A rectangle is a quadrilateral with four right angles."
+        },
+        "pentagonSix": {
+          "text": "A pentagon has six sides.",
+          "why": "A pentagon has five sides. A polygon with six sides is a hexagon."
+        },
+        "equilateralThree": {
+          "text": "In an equilateral triangle all three sides are equal.",
+          "why": "Equilateral means three sides of equal length."
+        },
+        "isoscelesScalene": {
+          "text": "A triangle with two equal sides is called scalene.",
+          "why": "A triangle with two equal sides is isosceles. In a scalene triangle all the sides are different."
+        },
+        "perimeterBoundary": {
+          "text": "Perimeter is the length of the whole boundary around a figure.",
+          "why": "The perimeter is the sum of the side lengths."
+        },
+        "obtuseSmaller": {
+          "text": "An obtuse angle is smaller than a right angle.",
+          "why": "An obtuse angle is bigger than a right angle."
+        },
+        "pointHasSize": {
+          "text": "A point has length and width.",
+          "why": "A point is an exact place with no length and no width. The dot we draw only marks it."
+        }
+      },
+      "lesson": {
+        "intro": "Choose a concept to learn about it: what it is, an example, and something that is not it. You can play with every drawing.",
+        "pick": "Choose a concept",
+        "section": {
+          "basics": "Points and lines",
+          "angles": "Angles",
+          "lines": "Lines together",
+          "polygons": "Polygons",
+          "measure": "Size of a figure"
+        },
+        "whatIs": "What is it?",
+        "example": "Example",
+        "notThis": "Not this…",
+        "prev": "Previous concept",
+        "next": "Next concept",
+        "toPractice": "Go to practice",
+        "position": "Concept {{current}} of {{total}}",
+        "nonAlt": "A drawing that is not an example",
+        "c": {
+          "point": {
+            "example": "Point A marks an exact place. It is tiny: it has no length or width.",
+            "non": "A big blob is not a point. A point is only a place, not a size."
+          },
+          "line": {
+            "example": "Straight railway tracks keep going. A line goes on both ways and the arrows show it never ends.",
+            "non": "This is a segment, not a line: it has two endpoints and it ends."
+          },
+          "segment": {
+            "example": "Segment AB starts at point A and ends at point B. We can measure its length.",
+            "non": "This is a line, not a segment: it has no endpoints, so we cannot measure all of it."
+          },
+          "ray": {
+            "example": "A ray starts at one point and goes on forever one way, like the beam of a torch.",
+            "non": "This is a segment, not a ray: it has an endpoint on both sides and does not go on."
+          },
+          "vertex": {
+            "example": "In a polygon the corner points are the vertices. Each vertex is a corner where two sides meet.",
+            "non": "Point M in the middle of a side is not a vertex, because two sides do not meet there."
+          },
+          "side": {
+            "example": "The segments that make the boundary of a polygon are its sides. Each side joins two neighbouring vertices.",
+            "non": "The dashed segment goes through the inside. It is a diagonal, not a side."
+          },
+          "angle": {
+            "example": "Two rays start at the same point. The point is the vertex, and the rays are the arms of the angle.",
+            "non": "Two segments that do not meet at one point do not make an angle."
+          },
+          "rightAngle": {
+            "example": "The corner of a page or a board is a right angle: 90 degrees. It is marked with a small square.",
+            "non": "An acute angle is not a right angle: it is smaller than the corner of a page."
+          },
+          "acuteAngle": {
+            "example": "An acute angle is a small angle, like the tip of a slice of pizza.",
+            "non": "This is an obtuse angle: it is bigger than a right angle, so it is not acute."
+          },
+          "obtuseAngle": {
+            "example": "An obtuse angle is more open than the corner of a page, but not yet a straight line.",
+            "non": "This is a right angle: it is exactly a page corner, so it is not obtuse."
+          },
+          "parallel": {
+            "example": "Railway tracks are parallel lines: they do not meet, and the distance between them stays the same.",
+            "non": "These lines meet, so they are not parallel."
+          },
+          "perpendicular": {
+            "example": "Two streets that cross at a right corner are perpendicular.",
+            "non": "The lines cross, but the angle between them is not right, so they are not perpendicular."
+          },
+          "intersecting": {
+            "example": "Two lines that meet at one point intersect. If the angle between them is right, they are also perpendicular.",
+            "non": "Parallel lines do not meet, so they do not intersect."
+          },
+          "polygon": {
+            "example": "Triangles, quadrilaterals and pentagons are polygons: closed figures with all sides straight.",
+            "non": "An open figure is not a polygon. A round figure is not a polygon either."
+          },
+          "diagonal": {
+            "example": "A diagonal joins two vertices that are not neighbours. In a pentagon you can draw several diagonals.",
+            "non": "A segment that ends in the middle of a side is not a diagonal, because it does not join two vertices."
+          },
+          "perimeter": {
+            "example": "The perimeter is like the fence around a garden: the length of the whole boundary.",
+            "non": "The shaded part is the inside of the figure. That is the area, not the perimeter."
+          },
+          "area": {
+            "example": "The area is like the grass inside the garden: how much room there is inside.",
+            "non": "The line around the figure is its boundary. That is the perimeter, not the area."
+          },
+          "polygonNames": {
+            "example": "We name a polygon by its number of sides: triangle, quadrilateral, pentagon, hexagon…",
+            "non": "A circle is not a polygon, so it has no name from a number of sides."
+          },
+          "triangleNames": {
+            "example": "Every triangle has a kind by its sides and a kind by its angles. An equilateral triangle is also isosceles.",
+            "non": "Here only two sides are equal, so the triangle is isosceles but not equilateral."
+          }
+        }
+      },
+      "demo": {
+        "point": {
+          "add": "Add a point",
+          "clear": "Clear",
+          "hint": "Tap the board to mark a point, or press the button.",
+          "count": "Points you marked: {{count}}",
+          "label": "A board for marking points"
+        },
+        "extend": {
+          "segment": "Segment",
+          "ray": "Ray",
+          "line": "Line",
+          "one": "Extend one way",
+          "both": "Extend both ways",
+          "back": "Back to a segment",
+          "endpoints": "Endpoints: {{count}}",
+          "about": {
+            "segment": "A segment has two endpoints.",
+            "ray": "A ray has one endpoint and goes on forever one way.",
+            "line": "A line has no endpoints and goes on both ways."
+          },
+          "label": "A segment you can extend"
+        },
+        "vs": {
+          "vertices": "Vertices",
+          "sides": "Sides",
+          "hintVertices": "Tap vertices to mark them.",
+          "hintSides": "Tap sides to mark them.",
+          "vertex": "Point {{name}} is a vertex: two sides meet here.",
+          "side": "Segment {{name}} is a side: it joins two neighbouring vertices.",
+          "count": "You marked {{count}} of {{total}}.",
+          "showAll": "Show all",
+          "clear": "Clear"
+        },
+        "angle": {
+          "slider": "Size of the angle",
+          "status": {
+            "acute": "{{degrees}} degrees: an acute angle, smaller than a right angle.",
+            "right": "{{degrees}} degrees: a right angle! A small square appears.",
+            "obtuse": "{{degrees}} degrees: an obtuse angle, bigger than a right angle."
+          },
+          "parts": "Point B is the vertex. Rays BA and BC are the arms of the angle.",
+          "label": "An angle made of two rays"
+        },
+        "rotate": {
+          "slider": "Turn the angle",
+          "button": "Turn by 45 degrees",
+          "status": "Turned by {{degrees}} degrees. It is still a right angle: 90 degrees!",
+          "label": "A right angle you can turn"
+        },
+        "lines": {
+          "parallel": "Parallel",
+          "perpendicular": "Perpendicular",
+          "intersecting": "Intersecting",
+          "rotate": "Turn both lines together",
+          "gap": "Distance between the lines",
+          "status": {
+            "parallel": "Parallel lines: they do not meet, even when we turn them or move them apart.",
+            "perpendicular": "Perpendicular lines: they meet at a right angle, however they are turned.",
+            "intersecting": "Intersecting lines: they meet at one point, but the angle between them is not right."
+          },
+          "label": "Two lines"
+        },
+        "polygon": {
+          "question": "Is this figure a polygon?",
+          "yes": "Polygon",
+          "no": "Not a polygon",
+          "next": "Next figure",
+          "right": "Right! ",
+          "wrong": "Not quite. ",
+          "reason": {
+            "convex": "It is closed and all its sides are straight segments: a polygon.",
+            "concave": "It is closed and all its sides are straight, even with a dent inward: a polygon.",
+            "open": "The figure is open, so it is not a polygon.",
+            "circle": "The boundary is curved, not made of straight segments, so it is not a polygon.",
+            "crossing": "The sides cross each other, so it is not a polygon."
+          }
+        },
+        "diagonal": {
+          "hint": "Tap one vertex, then another vertex.",
+          "picked": "Vertex {{vertex}} is chosen. Tap another vertex.",
+          "side": "Segment {{seg}} is a side: it joins neighbouring vertices.",
+          "diagonal": "Segment {{seg}} is a diagonal: it joins vertices that are not neighbours.",
+          "found": "Diagonals you found: {{count}} of {{total}}",
+          "showAll": "Show all diagonals",
+          "clear": "Clear",
+          "label": "A pentagon where you can join vertices"
+        },
+        "measure": {
+          "perimeter": "Perimeter",
+          "area": "Area",
+          "nextSide": "Next side",
+          "restart": "Start again",
+          "progress": "We went along {{sides}} of {{total}} sides. Length so far: {{length}}.",
+          "done": "We are back at the start. The whole boundary is {{length}} long: that is the perimeter.",
+          "perimeterIntro": "The perimeter is the length of the boundary. Press next side to walk around the figure.",
+          "areaText": "The area is everything inside the figure. Here there are {{count}} squares inside.",
+          "label": "A rectangle on a grid of squares"
+        },
+        "names": {
+          "chips": "Choose a figure",
+          "n3": "It has 3 sides, so it is a triangle.",
+          "n4": "It has 4 sides, so it is a quadrilateral.",
+          "n5": "It has 5 sides, so it is a pentagon.",
+          "n6": "It has 6 sides, so it is a hexagon.",
+          "n7": "It has 7 sides, so it is a heptagon.",
+          "n8": "It has 8 sides, so it is an octagon.",
+          "rectangle": "A rectangle is a quadrilateral with four right angles.",
+          "square": "A square is a rectangle with all sides equal. The small marks show equal sides."
+        },
+        "tri": {
+          "equilateral": "Equilateral: all three sides are equal. The small marks show equal sides. An equilateral triangle is also isosceles.",
+          "isosceles": "Isosceles: at least two equal sides. Here the two legs are equal and the third side is different.",
+          "scalene": "Scalene: all the sides have different lengths. Every side has a different mark.",
+          "acute": "Acute: all three angles are acute.",
+          "right": "Right: it has one right angle, marked with a square.",
+          "obtuse": "Obtuse: it has one obtuse angle.",
+          "rotate": "Turn the triangle",
+          "rotated": "The triangle turned, but its sides and angles did not change. Its kind stays the same."
+        }
+      }
+    }
+  }
+}

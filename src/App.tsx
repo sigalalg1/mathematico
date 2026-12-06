@@ -38,6 +38,17 @@ import { AlgebraSolvingPage } from './pages/AlgebraSolvingPage';
 import { AlgebraWordProblemsPage } from './pages/AlgebraWordProblemsPage';
 import { DecimalExamPrepPage } from './pages/DecimalExamPrepPage';
 import { DecimalPlaceValuePage } from './pages/DecimalPlaceValuePage';
+import { Geometry4Page } from './pages/geometry4/Geometry4Page';
+import { ConceptsPage as Geo4ConceptsPage } from './pages/geometry4/ConceptsPage';
+import { ConceptsLessonPage as Geo4ConceptsLessonPage } from './pages/geometry4/ConceptsLessonPage';
+import { LinesPage as Geo4LinesPage } from './pages/geometry4/LinesPage';
+import { LinesLessonPage as Geo4LinesLessonPage } from './pages/geometry4/LinesLessonPage';
+import { PolygonsPage as Geo4PolygonsPage } from './pages/geometry4/PolygonsPage';
+import { PolygonsLessonPage as Geo4PolygonsLessonPage } from './pages/geometry4/PolygonsLessonPage';
+import { TrianglesPage as Geo4TrianglesPage } from './pages/geometry4/TrianglesPage';
+import { TrianglesLessonPage as Geo4TrianglesLessonPage } from './pages/geometry4/TrianglesLessonPage';
+import { DiagonalsPage as Geo4DiagonalsPage } from './pages/geometry4/DiagonalsPage';
+import { DiagonalsLessonPage as Geo4DiagonalsLessonPage } from './pages/geometry4/DiagonalsLessonPage';
 import { DecimalDecompositionPage } from './pages/DecimalDecompositionPage';
 import { DecimalOrderingPage } from './pages/DecimalOrderingPage';
 import { DecimalRoundingPage } from './pages/DecimalRoundingPage';
@@ -62,6 +73,7 @@ import { AnglesTypesPage } from './pages/AnglesTypesPage';
 import { AnglesNotationPage } from './pages/AnglesNotationPage';
 import { AnglesComparePage } from './pages/AnglesComparePage';
 import { AnglesConstructPage } from './pages/AnglesConstructPage';
+import { AnglesMeasurePage } from './pages/AnglesMeasurePage';
 import { BasketballMonkeyPage } from './pages/BasketballMonkeyPage';
 import { NumberLineSkillsPage } from './pages/NumberLineSkillsPage';
 import { OppositeNumbersPage } from './pages/OppositeNumbersPage';
@@ -84,6 +96,17 @@ function App() {
         <Route path="/grade/3/geometry-angles-triangles/:activityId" element={<GeometryActivityPage />} />
         <Route path="/grade/4/penalty-shootout" element={<PenaltyShootoutPage />} />
         <Route path="/grade/4/simple-fractions" element={<SimpleFractionsPage />} />
+        <Route path="/grade/4/geometry" element={<Geometry4Page />} />
+        <Route path="/grade/4/geometry/concepts" element={<Geo4ConceptsPage />} />
+        <Route path="/grade/4/geometry/concepts/learn" element={<Geo4ConceptsLessonPage />} />
+        <Route path="/grade/4/geometry/parallel-perpendicular" element={<Geo4LinesPage />} />
+        <Route path="/grade/4/geometry/parallel-perpendicular/learn" element={<Geo4LinesLessonPage />} />
+        <Route path="/grade/4/geometry/polygons" element={<Geo4PolygonsPage />} />
+        <Route path="/grade/4/geometry/polygons/learn" element={<Geo4PolygonsLessonPage />} />
+        <Route path="/grade/4/geometry/triangles" element={<Geo4TrianglesPage />} />
+        <Route path="/grade/4/geometry/triangles/learn" element={<Geo4TrianglesLessonPage />} />
+        <Route path="/grade/4/geometry/diagonals" element={<Geo4DiagonalsPage />} />
+        <Route path="/grade/4/geometry/diagonals/learn" element={<Geo4DiagonalsLessonPage />} />
         <Route path="/grade/4/fractions-part-1" element={<FractionsPart1Page />} />
         <Route path="/grade/4/fractions-part-1/:activityId" element={<FractionsPart1ActivityPage />} />
         <Route path="/grade/4/multiplication" element={<MultiplicationPage />} />
@@ -129,6 +152,7 @@ function App() {
         <Route path="/grade/7/geometry/angle-notation" element={<AnglesNotationPage />} />
         <Route path="/grade/7/geometry/compare-angles" element={<AnglesComparePage />} />
         <Route path="/grade/7/geometry/construct-an-angle" element={<AnglesConstructPage />} />
+        <Route path="/grade/7/geometry/measure-an-angle" element={<AnglesMeasurePage />} />
         <Route path="/grade/4/decimal-place-value" element={<DecimalExamPrepPage />} />
         <Route path="/grade/4/decimal-place-value/place-value-and-conversions" element={<DecimalPlaceValuePage />} />
         <Route path="/grade/4/decimal-place-value/build-and-break-numbers" element={<DecimalDecompositionPage />} />

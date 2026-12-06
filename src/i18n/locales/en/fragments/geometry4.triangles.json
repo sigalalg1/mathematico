@@ -1,0 +1,629 @@
+{
+  "geometry4": {
+    "triangles": {
+      "title": "Triangles",
+      "gameName": "Triangles",
+      "intro": "Learn to sort triangles by their sides and by their angles.",
+      "prompt": "Look at the triangle and answer.",
+      "lessonName": "Learn and understand",
+      "lessonDescription": "Turn triangles, compare their sides and angles, move a corner and fill in the double table.",
+      "practiceName": "Practice",
+      "practiceDescription": "Sort triangles by sides and by angles, build triangles and think about what is possible.",
+      "difficulty": {
+        "basic": "Name a triangle by its sides or by its angles, one thing at a time.",
+        "intermediate": "Select all, turned triangles, markings, legs and base, and both kinds together.",
+        "advanced": "The double table, possible or impossible, building triangles, statements and counterexamples."
+      },
+      "name": {
+        "sides": {
+          "equilateral": "Equilateral (3 equal sides)",
+          "isosceles": "Isosceles (exactly 2 equal sides)",
+          "scalene": "Scalene (no equal sides)"
+        },
+        "angles": {
+          "acute": "Acute (3 acute angles)",
+          "right": "Right (one right angle)",
+          "obtuse": "Obtuse (one obtuse angle)"
+        }
+      },
+      "combo": {
+        "scalene": {
+          "acute": "Scalene and acute",
+          "right": "Scalene and right",
+          "obtuse": "Scalene and obtuse"
+        },
+        "isosceles": {
+          "acute": "Isosceles and acute",
+          "right": "Isosceles and right",
+          "obtuse": "Isosceles and obtuse"
+        },
+        "equilateral": {
+          "acute": "Equilateral and acute",
+          "right": "Equilateral and right",
+          "obtuse": "Equilateral and obtuse"
+        }
+      },
+      "opt": {
+        "yes": "Yes",
+        "no": "No",
+        "true": "True",
+        "false": "False",
+        "claimRight": "Yes, that is correct."
+      },
+      "fix": {
+        "equilateral": "No. It is equilateral.",
+        "isosceles": "No. It is isosceles (exactly 2 equal sides).",
+        "scalene": "No. It is scalene.",
+        "acute": "No. It is acute.",
+        "right": "No. It is right.",
+        "obtuse": "No. It is obtuse."
+      },
+      "notes": {
+        "sidesExclusive": "In this question: equilateral = 3 equal sides, isosceles = exactly 2 equal sides, scalene = no equal sides.",
+        "isoscelesInclusive": "Here, isosceles means AT LEAST 2 equal sides. An equilateral triangle counts as isosceles too.",
+        "selectTwo": "Select 2 sides.",
+        "selectOne": "Select 1 side.",
+        "selectAll": "Select ALL that fit.",
+        "selectAllIsosceles": "Select ALL that fit. Isosceles means at least 2 equal sides, so equilateral triangles count.",
+        "ticksMeaning": "Sides with the same number of marks have the same length.",
+        "angleMarks": "A small square marks a right angle (90°).",
+        "rotRefSides": "Matching marks show equal sides. Turning never changes the sides.",
+        "construct": "Tap 3 grid points. Many triangles are correct: any triangle that fits works.",
+        "trueFalse": "Choose true or false.",
+        "counter": "A counterexample fits the first part of the sentence but not the second part.",
+        "counterIsosceles": "A counterexample fits the first part but not the second. Here isosceles means at least 2 equal sides."
+      },
+      "prompts": {
+        "pickSides": {
+          "equilateral": "Which triangle is equilateral?",
+          "isosceles": "Which triangle is isosceles?",
+          "scalene": "Which triangle is scalene?"
+        },
+        "pickAngles": {
+          "acute": "Which triangle is acute?",
+          "right": "Which triangle is right?",
+          "obtuse": "Which triangle is obtuse?"
+        },
+        "nameSides": "Classify the triangle by its sides. Choose one answer.",
+        "nameAngles": "Classify the triangle by its angles. Choose one answer.",
+        "equalSides": "Select the two sides that have the same length.",
+        "findAngle": {
+          "right": "Select the right angle.",
+          "obtuse": "Select the obtuse angle."
+        },
+        "selectAll": {
+          "equilateral": "Select ALL the equilateral triangles.",
+          "isosceles": "Select ALL the isosceles triangles.",
+          "scalene": "Select ALL the scalene triangles.",
+          "acute": "Select ALL the acute triangles.",
+          "right": "Select ALL the right triangles.",
+          "obtuse": "Select ALL the obtuse triangles."
+        },
+        "rotated": {
+          "sides": "This triangle is turned. Classify it by its sides.",
+          "angles": "This triangle is turned. Classify it by its angles."
+        },
+        "rotRef": {
+          "sides": "The two pictures show the same triangle. The one on the right is turned. Classify the turned triangle by its sides."
+        },
+        "ticks": "The marks on the sides show which sides are equal. Classify the triangle by its sides.",
+        "lengths": "The numbers are the side lengths. Classify the triangle by its sides.",
+        "angleMarks": "The numbers are the angles in degrees. Classify the triangle by its angles.",
+        "legs": "Select the two legs of this isosceles triangle.",
+        "base": "Select the base of this isosceles triangle.",
+        "both": "Classify the triangle by its sides AND by its angles. Choose one answer.",
+        "match": {
+          "scalene": {
+            "acute": "Select the triangle that is scalene and acute.",
+            "right": "Select the triangle that is scalene and right.",
+            "obtuse": "Select the triangle that is scalene and obtuse."
+          },
+          "isosceles": {
+            "acute": "Select the triangle that is isosceles and acute.",
+            "right": "Select the triangle that is isosceles and right.",
+            "obtuse": "Select the triangle that is isosceles and obtuse."
+          },
+          "equilateral": {
+            "acute": "Select the triangle that is equilateral and acute."
+          }
+        },
+        "matrixPlace": "Put each triangle in the right box: sides are the rows, angles are the columns.",
+        "matrixComplete": "Complete the table: put every triangle in the right box.",
+        "canExist": {
+          "scalene": {
+            "acute": "Can a triangle be scalene and acute?",
+            "right": "Can a triangle be scalene and right?",
+            "obtuse": "Can a triangle be scalene and obtuse?"
+          },
+          "isosceles": {
+            "acute": "Can a triangle be isosceles and acute?",
+            "right": "Can a triangle be isosceles and right?",
+            "obtuse": "Can a triangle be isosceles and obtuse?"
+          },
+          "equilateral": {
+            "acute": "Can a triangle be equilateral and acute?",
+            "right": "Can a triangle be equilateral and right?",
+            "obtuse": "Can a triangle be equilateral and obtuse?"
+          }
+        },
+        "whichImpossible": "One of these descriptions fits NO triangle at all. Which one?",
+        "countPossible": {
+          "all": "The table has 9 boxes: 3 kinds of sides and 3 kinds of angles. In how many boxes can a real triangle exist?",
+          "equilateral": "Look at the equilateral row. In how many of its 3 boxes can a real triangle exist?",
+          "right": "Look at the right column. In how many of its 3 boxes can a real triangle exist?",
+          "obtuse": "Look at the obtuse column. In how many of its 3 boxes can a real triangle exist?",
+          "acute": "Look at the acute column. In how many of its 3 boxes can a real triangle exist?"
+        },
+        "construct": {
+          "sides": {
+            "isosceles": "Build any isosceles triangle on the grid.",
+            "scalene": "Build any scalene triangle on the grid."
+          },
+          "angles": {
+            "acute": "Build any acute triangle on the grid.",
+            "right": "Build any right triangle on the grid.",
+            "obtuse": "Build any obtuse triangle on the grid."
+          },
+          "both": {
+            "isosceles": {
+              "acute": "Build a triangle that is isosceles and acute.",
+              "right": "Build a triangle that is isosceles and right.",
+              "obtuse": "Build a triangle that is isosceles and obtuse."
+            },
+            "scalene": {
+              "acute": "Build a triangle that is scalene and acute.",
+              "right": "Build a triangle that is scalene and right.",
+              "obtuse": "Build a triangle that is scalene and obtuse."
+            }
+          }
+        },
+        "claim": {
+          "equilateral": "According to {{name}}, this triangle is equilateral. Is that correct?",
+          "isosceles": "According to {{name}}, this triangle is isosceles. Is that correct?",
+          "scalene": "According to {{name}}, this triangle is scalene. Is that correct?",
+          "acute": "According to {{name}}, this triangle is acute. Is that correct?",
+          "right": "According to {{name}}, this triangle is right. Is that correct?",
+          "obtuse": "According to {{name}}, this triangle is obtuse. Is that correct?"
+        }
+      },
+      "statements": {
+        "everyEquilateralIsosceles": {
+          "text": "Every equilateral triangle is also an isosceles triangle.",
+          "why": "True. An equilateral triangle has 3 equal sides, so it certainly has at least 2 equal sides. It is isosceles too."
+        },
+        "everyIsoscelesEquilateral": {
+          "text": "Every isosceles triangle is equilateral.",
+          "why": "False. An isosceles triangle needs only 2 equal sides. The third side can be different."
+        },
+        "equilateralCanBeRight": {
+          "text": "An equilateral triangle can have a right angle.",
+          "why": "False. The 3 angles of an equilateral triangle are equal, and each one is smaller than a right angle."
+        },
+        "rightCanBeIsosceles": {
+          "text": "A right triangle can be isosceles.",
+          "why": "True. For example half of a square has a right angle and two equal sides."
+        },
+        "rightCanBeScalene": {
+          "text": "A right triangle can be scalene.",
+          "why": "True. A right triangle can have 3 different side lengths."
+        },
+        "isoscelesCanBeObtuse": {
+          "text": "An isosceles triangle can be obtuse.",
+          "why": "True. Two equal sides can open wide, with an obtuse angle between them."
+        },
+        "scaleneCanBeObtuse": {
+          "text": "A scalene triangle can be obtuse.",
+          "why": "True. A triangle can have 3 different sides and one obtuse angle."
+        },
+        "everyAcuteEquilateral": {
+          "text": "Every acute triangle is equilateral.",
+          "why": "False. An acute triangle can have sides of different lengths."
+        },
+        "everyRightScalene": {
+          "text": "Every right triangle is scalene.",
+          "why": "False. A right triangle can have two equal sides, like half of a square."
+        },
+        "everyEquilateralAcute": {
+          "text": "Every equilateral triangle is acute.",
+          "why": "True. All its angles are equal, and each one is smaller than a right angle."
+        },
+        "scaleneCanHaveEqualSides": {
+          "text": "A scalene triangle can have two equal sides.",
+          "why": "False. Scalene means that no two sides are equal."
+        },
+        "obtuseCanBeEquilateral": {
+          "text": "An obtuse triangle can be equilateral.",
+          "why": "False. An equilateral triangle has 3 equal angles, so it cannot have one wide obtuse angle."
+        }
+      },
+      "counter": {
+        "isoscelesAcute": "According to {{name}}: “Every isosceles triangle is acute.” Select the triangles that show the claim is wrong.",
+        "rightScalene": "According to {{name}}: “Every right triangle is scalene.” Select the triangles that show the claim is wrong.",
+        "acuteIsosceles": "According to {{name}}: “Every acute triangle is isosceles.” Select the triangles that show the claim is wrong.",
+        "scaleneAcute": "According to {{name}}: “Every scalene triangle is acute.” Select the triangles that show the claim is wrong.",
+        "obtuseScalene": "According to {{name}}: “Every obtuse triangle is scalene.” Select the triangles that show the claim is wrong.",
+        "rightIsosceles": "According to {{name}}: “Every right triangle is isosceles.” Select the triangles that show the claim is wrong."
+      },
+      "fb": {
+        "counter": {
+          "isoscelesAcute": "An isosceles triangle with a right angle or an obtuse angle shows that the claim is false.",
+          "rightScalene": "A right triangle with two equal sides is not scalene, so it shows that the claim is false.",
+          "acuteIsosceles": "An acute triangle with no equal sides is not isosceles, so it shows that the claim is false.",
+          "scaleneAcute": "A scalene triangle with a right angle or an obtuse angle is not acute: that is a counterexample.",
+          "obtuseScalene": "An obtuse triangle with two equal sides is not scalene: that is a counterexample.",
+          "rightIsosceles": "A right triangle with 3 different sides is not isosceles: that is a counterexample."
+        },
+        "def": {
+          "equilateral": "An equilateral triangle has 3 equal sides.",
+          "isosceles": "An isosceles triangle has at least 2 equal sides.",
+          "scalene": "A scalene triangle has no equal sides: all 3 sides are different.",
+          "acute": "An acute triangle has 3 acute angles, all smaller than a right angle.",
+          "right": "A right triangle has one right angle: a square corner.",
+          "obtuse": "An obtuse triangle has one obtuse angle, wider than a right angle."
+        },
+        "sides": {
+          "equilateral": "This triangle has 3 equal sides: it is equilateral.",
+          "isosceles": "This triangle has exactly 2 equal sides (the legs) and a different third side: it is isosceles.",
+          "scalene": "All 3 sides have different lengths: it is scalene."
+        },
+        "angles": {
+          "acute": "All 3 angles are acute: the triangle is acute.",
+          "right": "One angle is a right angle, a square corner: the triangle is right.",
+          "obtuse": "One angle is obtuse, wider than a right angle: the triangle is obtuse."
+        },
+        "rot": {
+          "sides": {
+            "equilateral": "Turning a triangle does not change its sides. It has 3 equal sides: equilateral.",
+            "isosceles": "Turning a triangle does not change its sides. It has exactly 2 equal sides: isosceles.",
+            "scalene": "Turning a triangle does not change its sides. All 3 sides are different: scalene."
+          },
+          "angles": {
+            "acute": "Turning a triangle does not change its angles. All 3 are acute: the triangle is acute.",
+            "right": "Turning a triangle does not change its angles. One is a right angle: the triangle is right.",
+            "obtuse": "Turning a triangle does not change its angles. One is obtuse: the triangle is obtuse."
+          }
+        },
+        "equalSides": {
+          "ok": "Yes! These two sides are equal. They are the legs of the isosceles triangle.",
+          "wrong": "Not quite. Compare the sides: two of them have the same length and the third is different."
+        },
+        "angle": {
+          "right": {
+            "ok": "Yes! That corner is a right angle, a square corner.",
+            "wrong": "That is not the right angle. A right angle is a square corner, like the corner of a page."
+          },
+          "obtuse": {
+            "ok": "Yes! That angle is wider than a right angle: it is obtuse.",
+            "wrong": "That is not the obtuse angle. An obtuse angle is wider than a right angle (a square corner)."
+          }
+        },
+        "selectAll": {
+          "ok": "Right! You found all of them.",
+          "missing": "You found some, but not all. Look at every triangle again.",
+          "extra": "One of the triangles you chose does not fit. Check each one again.",
+          "mixed": "Some chosen triangles do not fit, and some triangles that fit were missed.",
+          "equilateralToo": "Remember: an equilateral triangle has 3 equal sides, so it also has at least 2 equal sides. It is isosceles too."
+        },
+        "ticks": {
+          "equilateral": "All 3 sides have the same mark, so they are equal: equilateral.",
+          "isosceles": "Two sides have the same mark and the third is different: isosceles.",
+          "scalene": "Every side has a different mark, so no sides are equal: scalene."
+        },
+        "lengths": {
+          "equilateral": "All three numbers are the same: equilateral.",
+          "isosceles": "Two numbers are the same and one is different: isosceles.",
+          "scalene": "All three numbers are different: scalene."
+        },
+        "angleMarks": {
+          "acute": "All 3 angles are smaller than 90°: the triangle is acute.",
+          "right": "One angle is exactly 90°, marked with a square: the triangle is right.",
+          "obtuse": "One angle is bigger than 90°: the triangle is obtuse."
+        },
+        "baseLegs": {
+          "legsOk": "Yes. The legs are the two equal sides.",
+          "legs": "The legs are the two equal sides. The third side, the different one, is the base.",
+          "baseOk": "Yes. The base is the side that is different from the two equal legs.",
+          "base": "The base is the third side, the one that is different from the two equal legs."
+        },
+        "both": {
+          "scalene": {
+            "acute": "All 3 sides are different and all 3 angles are acute: scalene and acute.",
+            "right": "All 3 sides are different and one angle is a right angle: scalene and right.",
+            "obtuse": "All 3 sides are different and one angle is obtuse: scalene and obtuse."
+          },
+          "isosceles": {
+            "acute": "Exactly 2 sides are equal and all 3 angles are acute: isosceles and acute.",
+            "right": "Exactly 2 sides are equal and one angle is a right angle: isosceles and right.",
+            "obtuse": "Exactly 2 sides are equal and one angle is obtuse: isosceles and obtuse."
+          },
+          "equilateral": {
+            "acute": "All 3 sides are equal and all 3 angles are acute: equilateral and acute."
+          }
+        },
+        "match": {
+          "is": {
+            "scalene": {
+              "acute": "That triangle is scalene and acute. Check both parts of the description.",
+              "right": "That triangle is scalene and right. Check both parts of the description.",
+              "obtuse": "That triangle is scalene and obtuse. Check both parts of the description."
+            },
+            "isosceles": {
+              "acute": "That triangle is isosceles and acute. Check both parts of the description.",
+              "right": "That triangle is isosceles and right. Check both parts of the description.",
+              "obtuse": "That triangle is isosceles and obtuse. Check both parts of the description."
+            },
+            "equilateral": {
+              "acute": "That triangle is equilateral and acute. Check both parts of the description."
+            }
+          },
+          "ok": "Yes! This triangle fits both parts of the description.",
+          "wrong": "That does not fit the description. Check the sides AND the angles."
+        },
+        "matrix": {
+          "item": {
+            "scalene": {
+              "acute": "Triangle {{n}} is scalene and acute, so it belongs in that box.",
+              "right": "Triangle {{n}} is scalene and right, so it belongs in that box.",
+              "obtuse": "Triangle {{n}} is scalene and obtuse, so it belongs in that box."
+            },
+            "isosceles": {
+              "acute": "Triangle {{n}} is isosceles and acute, so it belongs in that box.",
+              "right": "Triangle {{n}} is isosceles and right, so it belongs in that box.",
+              "obtuse": "Triangle {{n}} is isosceles and obtuse, so it belongs in that box."
+            },
+            "equilateral": {
+              "acute": "Triangle {{n}} is equilateral and acute, so it belongs in that box."
+            }
+          },
+          "incomplete": "Put every triangle in a box first, then check.",
+          "ok": "Every triangle is in the right box!"
+        },
+        "combo": {
+          "scalene": {
+            "acute": "Yes, it can. A triangle can be scalene and acute.",
+            "right": "Yes, it can. A triangle can be scalene and right.",
+            "obtuse": "Yes, it can. A triangle can be scalene and obtuse."
+          },
+          "isosceles": {
+            "acute": "Yes, it can. A triangle can be isosceles and acute.",
+            "right": "Yes, it can. A triangle can be isosceles and right. For example half of a square.",
+            "obtuse": "Yes, it can. A triangle can be isosceles and obtuse."
+          },
+          "equilateral": {
+            "acute": "Yes, it can. A triangle can be equilateral and acute.",
+            "right": "No. An equilateral triangle has 3 equal angles, and each one is smaller than a right angle. It cannot have a right angle.",
+            "obtuse": "No. An equilateral triangle has 3 equal angles, and each one is smaller than a right angle. It cannot have an obtuse angle."
+          }
+        },
+        "countPossible": {
+          "all": "7 boxes. Only 2 boxes are empty: no triangle is both equilateral and right, and none is both equilateral and obtuse.",
+          "equilateral": "1 box. An equilateral triangle is always acute.",
+          "right": "2 boxes: scalene and right, and isosceles and right. An equilateral triangle cannot be right.",
+          "obtuse": "2 boxes: scalene and obtuse, and isosceles and obtuse. An equilateral triangle cannot be obtuse.",
+          "acute": "3 boxes: scalene, isosceles and equilateral triangles can all be acute."
+        },
+        "construct": {
+          "ok": "Correct! Your triangle fits. Many other triangles would be correct too.",
+          "incomplete": "Tap 3 different grid points to build a triangle.",
+          "degenerate": "These 3 points are on one straight line, so they do not make a triangle.",
+          "your": {
+            "isosceles": {
+              "acute": "Your triangle is isosceles and acute. That does not match what the question asks for.",
+              "right": "Your triangle is isosceles and right. That does not match what the question asks for.",
+              "obtuse": "Your triangle is isosceles and obtuse. That does not match what the question asks for."
+            },
+            "scalene": {
+              "acute": "Your triangle is scalene and acute. That does not match what the question asks for.",
+              "right": "Your triangle is scalene and right. That does not match what the question asks for.",
+              "obtuse": "Your triangle is scalene and obtuse. That does not match what the question asks for."
+            }
+          }
+        }
+      },
+      "matrix": {
+        "row": {
+          "scalene": "Scalene",
+          "isosceles": "Isosceles",
+          "equilateral": "Equilateral"
+        },
+        "col": {
+          "acute": "Acute",
+          "right": "Right",
+          "obtuse": "Obtuse"
+        },
+        "hint": "Tap a triangle, then tap a box in the table. You can also drag it.",
+        "hintSelected": "Triangle {{n}} is selected. Now tap a box.",
+        "trayLabel": "Triangles to place",
+        "tableLabel": "Sides and angles table",
+        "allPlaced": "All the triangles are placed.",
+        "cornerAngles": "angles",
+        "cornerSides": "sides",
+        "inBox": "in the box {{row}}, {{col}}",
+        "notPlaced": "not placed yet",
+        "itemLabel": "Triangle {{n}}, {{where}}",
+        "itemName": "Triangle {{n}}",
+        "cellLabel": "{{row}}, {{col}}: {{count}} triangles here"
+      },
+      "lesson": {
+        "steps": {
+          "what": {
+            "title": "What is a triangle?",
+            "body": "A triangle has 3 sides and 3 corners. The corners are called vertices. Tap a corner or a side."
+          },
+          "turn": {
+            "title": "Turn a triangle",
+            "body": "Turn the triangle as much as you like. Its sides and its angles do not change, so its kind does not change either."
+          },
+          "compare": {
+            "title": "Compare the sides",
+            "body": "Tap two sides to compare their lengths. Sides with the same length get matching marks."
+          },
+          "kinds": {
+            "title": "Three kinds by sides",
+            "body": "Equilateral: 3 equal sides. Isosceles: 2 equal sides. Scalene: no equal sides."
+          },
+          "legs": {
+            "title": "Legs and base",
+            "body": "In an isosceles triangle the two equal sides are called the legs. The third side is the base."
+          },
+          "inclusive": {
+            "title": "An equilateral triangle is isosceles too",
+            "body": "Isosceles means at least 2 equal sides. An equilateral triangle has 3 equal sides, so it is isosceles as well. When we need separate groups, we say “isosceles but not equilateral”."
+          },
+          "angles": {
+            "title": "Three kinds by angles",
+            "body": "Acute: all 3 angles are smaller than a right angle. Right: one angle is a right angle, a square corner. Obtuse: one angle is wider than a right angle."
+          },
+          "move": {
+            "title": "Move a corner",
+            "body": "Drag corner C, tap a point on the grid, or use the arrows. Watch both kinds change. An equilateral triangle cannot sit exactly on grid points, so you will not see one here."
+          },
+          "both": {
+            "title": "Two descriptions at once",
+            "body": "Sides and angles are two different questions about the same triangle. A triangle can be isosceles AND right."
+          },
+          "table": {
+            "title": "The double table",
+            "body": "Sort triangles by sides and by angles. Tap each box to find out whether such a triangle can exist."
+          }
+        },
+        "basics": {
+          "figure": "A triangle with corners A, B and C",
+          "sidesLabel": "Sides",
+          "sideButton": "Side {{side}}",
+          "side": "Side {{side}} joins two corners. A triangle has 3 sides.",
+          "vertex": "Corner {{vertex}} is a vertex. A triangle has 3 vertices.",
+          "none": "Tap a corner or a side."
+        },
+        "turn": {
+          "shapeLabel": "Choose a triangle",
+          "shape": {
+            "isoscelesRight": "Isosceles right",
+            "scaleneObtuse": "Scalene obtuse",
+            "equilateral": "Equilateral"
+          },
+          "figure": "A triangle you can turn",
+          "slider": "Turn: {{degrees}}°",
+          "step": "Turn 45°",
+          "reset": "Back to the start",
+          "readout": "Still the same! By sides: {{sides}}. By angles: {{angles}}."
+        },
+        "compare": {
+          "shapeLabel": "Choose a triangle",
+          "shape": {
+            "scaleneAcute": "Scalene",
+            "isoscelesAcute": "Isosceles",
+            "equilateral": "Equilateral"
+          },
+          "figure": "A triangle with its side lengths",
+          "markers": "Show matching marks",
+          "pick": "Tap two sides to compare them.",
+          "equal": "Sides {{first}} and {{second}} are both {{a}}: the same length. They get the same mark.",
+          "different": "Side {{first}} is {{a}} and side {{second}} is {{b}}: different lengths."
+        },
+        "kinds": {
+          "label": "Kind of triangle",
+          "figure": "A triangle with marks on its sides",
+          "readout": {
+            "equilateral": "All 3 sides have the same mark: 3 equal sides.",
+            "isosceles": "Two sides have the same mark: 2 equal sides. The third side is different.",
+            "scalene": "Every side has a different mark: no equal sides."
+          },
+          "checkThree": "Are there 3 equal sides?",
+          "checkTwo": "Are there at least 2 equal sides?",
+          "yes": "Yes",
+          "no": "No"
+        },
+        "legs": {
+          "figure": "An isosceles triangle",
+          "leg": "leg",
+          "base": "base",
+          "showLegs": "Show the legs",
+          "showBase": "Show the base",
+          "readout": {
+            "none": "Tap a side, or use the buttons.",
+            "legs": "The two equal sides are the legs.",
+            "base": "The third side, the one that is different, is the base."
+          }
+        },
+        "angles": {
+          "label": "Kind of angles",
+          "figure": "A triangle with its angles marked",
+          "readout": {
+            "acute": "All 3 angles are smaller than a right angle.",
+            "right": "The little square marks a right angle: a square corner. The other two angles are smaller.",
+            "obtuse": "The highlighted angle is wider than a right angle: it is obtuse."
+          }
+        },
+        "vertex": {
+          "figure": "A triangle on a grid. Corner C can be moved.",
+          "padLabel": "Move corner C",
+          "up": "Move C up",
+          "down": "Move C down",
+          "left": "Move C left",
+          "right": "Move C right",
+          "presets": "Quick positions for C",
+          "preset": {
+            "isosceles": "Isosceles",
+            "isoscelesRight": "Isosceles right",
+            "scaleneRight": "Scalene right",
+            "scaleneAcute": "Scalene acute",
+            "isoscelesObtuse": "Isosceles obtuse",
+            "scaleneObtuse": "Scalene obtuse"
+          },
+          "bySides": "By sides: {{kind}}.",
+          "byAngles": "By angles: {{kind}}.",
+          "flat": "C is on the line AB, so A, B and C do not make a triangle."
+        },
+        "both": {
+          "exampleLabel": "Choose a triangle",
+          "example": {
+            "isoscelesRight": "Isosceles right",
+            "scaleneObtuse": "Scalene obtuse",
+            "equilateral": "Equilateral"
+          },
+          "figure": "One triangle with two descriptions",
+          "viewLabel": "Describe it",
+          "view": {
+            "sides": "By sides",
+            "angles": "By angles",
+            "both": "Both"
+          },
+          "sidesOnly": "By sides: {{kind}}.",
+          "anglesOnly": "By angles: {{kind}}."
+        },
+        "table": {
+          "label": "Sides and angles table",
+          "cellLabel": "{{sides}}, {{angles}}: {{state}}",
+          "yes": "such a triangle exists",
+          "no": "no such triangle exists",
+          "unknown": "not checked yet",
+          "example": "An example triangle",
+          "none": "Tap a box to find out whether such a triangle can exist.",
+          "reveal": "Show all the boxes",
+          "possible": {
+            "scalene": {
+              "acute": "Yes! This triangle is scalene and acute.",
+              "right": "Yes! This triangle is scalene and right.",
+              "obtuse": "Yes! This triangle is scalene and obtuse."
+            },
+            "isosceles": {
+              "acute": "Yes! This triangle is isosceles and acute.",
+              "right": "Yes! This triangle is isosceles and right.",
+              "obtuse": "Yes! This triangle is isosceles and obtuse."
+            },
+            "equilateral": {
+              "acute": "Yes! This triangle is equilateral and acute."
+            }
+          },
+          "impossible": {
+            "equilateral": {
+              "right": "No such triangle. An equilateral triangle has 3 equal angles, and each one is smaller than a right angle.",
+              "obtuse": "No such triangle. An equilateral triangle has 3 equal angles, so none of them can be obtuse."
+            }
+          }
+        }
+      }
+    }
+  }
+}

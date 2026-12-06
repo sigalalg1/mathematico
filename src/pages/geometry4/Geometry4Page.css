@@ -1,0 +1,22 @@
+.geo4-hub {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5, 24px);
+}
+.geo4-hub-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 var(--space-2, 8px);
+  font-size: var(--text-lg);
+  color: var(--text-h);
+}
+.geo4-hub-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--pastel-lavender) 28%, transparent);
+  color: var(--pastel-lavender);
+}

@@ -1,0 +1,350 @@
+{
+  "geometry4": {
+    "lines": {
+      "title": "Parallel and Perpendicular Lines",
+      "gameName": "Parallel and Perpendicular Lines",
+      "intro": "Learn what parallel and perpendicular lines are, explore them, and practise finding them in figures and on a grid.",
+      "prompt": "Practise parallel and perpendicular lines.",
+      "lessonName": "Learn and understand",
+      "lessonDescription": "Turn, move and extend lines to see what makes them parallel or perpendicular.",
+      "practiceName": "Practice",
+      "practiceDescription": "Find, count and draw parallel and perpendicular lines.",
+      "difficulty": {
+        "basic": "Spot parallel and perpendicular lines and right angles.",
+        "intermediate": "Find all of them in a diagram, in shapes, and when the segments do not touch.",
+        "advanced": "Draw and build with parallel and perpendicular lines, and decide what is true."
+      },
+      "opt": {
+        "parallel": "Parallel",
+        "perpendicular": "Perpendicular",
+        "oblique": "They meet, but not at a right angle",
+        "yes": "Yes",
+        "no": "No",
+        "true": "True",
+        "false": "False"
+      },
+      "note": {
+        "selectTwo": "Choose exactly two segments.",
+        "selectAll": "There may be more than one answer. Tap every one.",
+        "selectAllSegments": "There may be more than one. Segments do not have to touch each other.",
+        "countPairs": "Count each pair once. Segments do not have to touch.",
+        "drawAny": "There are many correct answers. Draw any one of them.",
+        "completeAny": "There are several correct points. Choose any one of them.",
+        "buildAny": "Tap 4 points in order around the shape. Any shape that fits is correct."
+      },
+      "q": {
+        "select": {
+          "parallel": "Select two segments that are parallel.",
+          "perpendicular": "Select two segments that are perpendicular."
+        },
+        "classify": "How are these two lines related?",
+        "classifyTouching": "How are these two segments related?",
+        "rightAngle": "Do the two lines meet at a right angle?",
+        "selectAll": {
+          "parallel": "Select all the segments that are parallel to segment {{seg}}.",
+          "perpendicular": "Select all the segments that are perpendicular to segment {{seg}}."
+        },
+        "count": {
+          "parallel": "How many pairs of parallel segments are there?",
+          "perpendicular": "How many pairs of perpendicular segments are there?"
+        },
+        "poly": {
+          "parallel": "Select all the sides that are parallel to side {{side}}.",
+          "perpendicular": "Select all the sides that are perpendicular to side {{side}}."
+        },
+        "diffLengths": "Which two segments are parallel?",
+        "offset": "Are the two segments parallel?",
+        "supporting": "Imagine each segment continuing as a line. How are the two lines related?",
+        "draw": {
+          "parallelSegment": "Draw a segment parallel to segment {{seg}}. Tap two points on the grid.",
+          "perpendicularSegment": "Draw a segment perpendicular to segment {{seg}}. Tap two points on the grid.",
+          "parallelThrough": "Draw a segment through point {{point}} that is parallel to segment {{seg}}. Tap two points on the grid.",
+          "perpendicularThrough": "Draw a segment through point {{point}} that is perpendicular to segment {{seg}}. Tap two points on the grid."
+        },
+        "complete": {
+          "parallel": "Tap point {{point}} so that ABCD is a four-sided shape and side CD is parallel to side AB.",
+          "perpendicular": "Tap point {{point}} so that ABCD is a four-sided shape and side CD is perpendicular to side BC."
+        },
+        "build": {
+          "a": "Draw a four-sided shape with a pair of parallel sides and a pair of perpendicular sides.",
+          "b": "Draw a four-sided shape with exactly one pair of parallel sides and no perpendicular sides.",
+          "c": "Draw a four-sided shape with two pairs of parallel sides and no perpendicular sides.",
+          "d": "Draw a four-sided shape with no parallel sides, but with a pair of perpendicular sides.",
+          "e": "Draw a four-sided shape with two pairs of parallel sides and a pair of perpendicular sides."
+        },
+        "tf": {
+          "crossPerp": "True or false: Two lines that cross are always perpendicular.",
+          "perpRight": "True or false: Perpendicular lines meet at a right angle.",
+          "parallelSameLength": "True or false: Parallel segments must be the same length.",
+          "parallelNeverMeet": "True or false: Parallel lines never meet.",
+          "horizVertPerp": "True or false: A horizontal line and a vertical line are perpendicular.",
+          "perpMustTouch": "True or false: Two segments that do not touch cannot be perpendicular.",
+          "parallelHorizontal": "True or false: Parallel lines must be horizontal.",
+          "rectanglePairs": "True or false: A rectangle has two pairs of parallel sides.",
+          "rectangleCorners": "True or false: In a rectangle, every side is perpendicular to the sides next to it.",
+          "rotateKeeps": "True or false: If you turn two parallel lines together, they stay parallel.",
+          "figParallel": "True or false: Segment a and segment b are parallel.",
+          "figPerp": "True or false: Segment a and segment b are perpendicular."
+        },
+        "ce": {
+          "crossPerp": "Claim: any two lines that cross are perpendicular. Which picture shows that the claim is wrong?",
+          "sameLength": "Claim: parallel segments always have the same length. Which picture shows that the claim is wrong?",
+          "mustTouch": "Claim: perpendicular segments always touch each other. Which picture shows that the claim is wrong?",
+          "aligned": "Claim: parallel segments are always directly across from each other. Which picture shows that the claim is wrong?",
+          "horizontal": "Claim: parallel lines are always horizontal. Which picture shows that the claim is wrong?"
+        }
+      },
+      "fb": {
+        "needTwo": "Choose exactly two segments.",
+        "pair": {
+          "parallel": {
+            "ok": "Yes. These two segments run in the same direction and never meet. They are parallel.",
+            "perpendicular": "Those two meet at a right angle: they are perpendicular. Parallel lines never meet.",
+            "oblique": "Those two lean toward each other, so their lines would cross. They are not parallel."
+          },
+          "perpendicular": {
+            "ok": "Yes. These two make a right angle, like the corner of a square. They are perpendicular.",
+            "parallel": "Those two are parallel: they never meet. Perpendicular lines meet at a right angle.",
+            "oblique": "Those two lines meet, but not at a right angle. A right angle looks like the corner of a square."
+          }
+        },
+        "is": {
+          "parallel": "These lines run in the same direction and never meet, so they are parallel.",
+          "perpendicular": "These lines meet at a right angle, like the corner of a square, so they are perpendicular.",
+          "oblique": "These lines meet, but not at a right angle, so they are not perpendicular. What matters is the angle between the lines, not how the picture is turned."
+        },
+        "right": {
+          "yes": "Yes. The lines meet at a right angle, so they are perpendicular.",
+          "no": "No. The lines meet, but the angle between them is not a right angle."
+        },
+        "all": {
+          "parallel": {
+            "ok": "Correct. You found every segment that is parallel to it.",
+            "extra": "One of the segments you chose is not parallel to it. Parallel segments run in the same direction as the given segment.",
+            "missing": "You found some, but not all. Check every segment. Parallel segments do not have to be next to each other.",
+            "self": "Do not choose the given segment itself. Look for the other segments that are parallel to it."
+          },
+          "perpendicular": {
+            "ok": "Correct. You found every segment that is perpendicular to it.",
+            "extra": "One of the segments you chose is not perpendicular to it. A perpendicular segment makes a right angle with the given one, even if the segments do not touch.",
+            "missing": "You found some, but not all. Check every segment. Segments can be perpendicular even when they do not touch.",
+            "self": "Do not choose the given segment itself. Look for the other segments that are perpendicular to it."
+          }
+        },
+        "poly": {
+          "parallel": {
+            "ok": "Correct. Those sides are parallel to it: they run in the same direction and never meet.",
+            "extra": "One of the sides you chose is not parallel to it. Parallel sides run in the same direction. Sides next to each other meet at a corner, so they are not parallel.",
+            "missing": "You found some of them. Check every side of the shape.",
+            "self": "Do not choose the given side itself. Look for the other sides that are parallel to it."
+          },
+          "perpendicular": {
+            "ok": "Correct. Those sides make a right angle with it.",
+            "extra": "One of the sides you chose is not perpendicular to it. A perpendicular side makes a right angle, like the corner of a square. Sides do not have to touch.",
+            "missing": "You found some of them. Check every side. A side can be perpendicular to it even if it does not touch it.",
+            "self": "Do not choose the given side itself. Look for the other sides that are perpendicular to it."
+          }
+        },
+        "count": {
+          "parallel": {
+            "ok": "Correct. Every two segments that run in the same direction make one pair.",
+            "wrong": "Group the segments that run in the same direction. Every two segments in a group make a pair, so a group of three makes three pairs."
+          },
+          "perpendicular": {
+            "ok": "Correct. You counted every pair that makes a right angle.",
+            "wrong": "Look for segments that make a right angle with each other, even if they do not touch. Pair each segment with every segment that is perpendicular to it."
+          }
+        },
+        "diffLengths": {
+          "ok": "Yes. Parallel segments can have different lengths. What matters is the direction.",
+          "wrong": "The length does not decide it. Parallel segments run in the same direction and never meet. Compare the directions, not the lengths."
+        },
+        "offset": {
+          "yes": "Yes. These segments run in the same direction, so they are parallel, even though they are not straight across from each other.",
+          "no": "No. These segments lean in different directions, so their lines would meet. They are not parallel."
+        },
+        "ext": {
+          "parallel": "Extend both segments: the lines never meet. They are parallel.",
+          "perpendicular": "Extend both segments: the lines meet at a right angle, outside the segments. So they are perpendicular, even though the segments do not touch.",
+          "oblique": "Extend both segments: the lines meet, but not at a right angle. They are not perpendicular."
+        },
+        "draw": {
+          "needTwo": "Tap two different points on the grid to draw a segment.",
+          "sameLine": "That segment lies on the same line as the given segment. Parallel lines are two different lines.",
+          "missesPoint": "The segment must go through point P.",
+          "parallel": {
+            "ok": "Correct. Your segment goes the same way as the given one, so they are parallel.",
+            "wrong": "That segment is not parallel. Count the steps of the given segment (across, and up or down) and use the same steps."
+          },
+          "perpendicular": {
+            "ok": "Correct. Your segment makes a right angle with the given one.",
+            "wrong": "That segment is not perpendicular. To turn by a right angle, swap the steps: steps across become steps up or down, and steps up or down become steps across."
+          }
+        },
+        "drawThrough": {
+          "parallel": {
+            "ok": "Correct. Your segment goes through P and is parallel to the given segment.",
+            "wrong": "That segment is not parallel to the given segment. Start at P and use the same steps (across, and up or down) as the given segment."
+          },
+          "perpendicular": {
+            "ok": "Correct. Your segment goes through P and is perpendicular to the given segment.",
+            "wrong": "That segment is not perpendicular to the given segment. Start at P and swap the steps of the given segment to turn a right angle."
+          }
+        },
+        "complete": {
+          "needOne": "Tap exactly one point.",
+          "badPoint": "Choose a new point. A, B and C are already part of the shape.",
+          "badShape": "These four points do not make a proper four-sided shape: the sides cross each other or run along each other.",
+          "parallel": {
+            "ok": "Correct. Side CD is parallel to side AB.",
+            "wrong": "Side CD is not parallel to side AB. Start at C and use the same steps as side AB."
+          },
+          "perpendicular": {
+            "ok": "Correct. Side CD is perpendicular to side BC.",
+            "wrong": "Side CD does not meet side BC at a right angle. Start at C and swap the steps of side BC to turn a right angle."
+          }
+        },
+        "build": {
+          "needFour": "Tap exactly 4 points to build the shape.",
+          "badShape": "The 4 points must make a proper four-sided shape: no crossing sides, and no corner that is just a straight line.",
+          "needParallel": "Your shape has no pair of parallel sides, but it needs one.",
+          "tooManyParallel": "Your shape has more than one pair of parallel sides. It should have exactly one pair.",
+          "needTwoParallel": "Your shape needs two pairs of parallel sides.",
+          "noParallelAllowed": "This shape must have no parallel sides, but yours has a pair of parallel sides.",
+          "needPerp": "Your shape needs a pair of perpendicular sides: two sides that make a right angle.",
+          "noPerpAllowed": "This shape must have no perpendicular sides, but yours has two sides that make a right angle.",
+          "a": {
+            "ok": "Correct. Your shape has a pair of parallel sides and a pair of perpendicular sides."
+          },
+          "b": {
+            "ok": "Correct. Your shape has exactly one pair of parallel sides and no perpendicular sides."
+          },
+          "c": {
+            "ok": "Correct. Your shape has two pairs of parallel sides and no perpendicular sides."
+          },
+          "d": {
+            "ok": "Correct. Your shape has no parallel sides and a pair of perpendicular sides."
+          },
+          "e": {
+            "ok": "Correct. Your shape has two pairs of parallel sides and a pair of perpendicular sides."
+          }
+        },
+        "tf": {
+          "crossPerp": "No. Lines that cross can meet at any angle. Only lines that meet at a right angle are perpendicular.",
+          "perpRight": "Yes. That is what perpendicular means: the lines meet at a right angle.",
+          "parallelSameLength": "No. Parallel segments can have different lengths. What matters is that they run in the same direction.",
+          "parallelNeverMeet": "Yes. Parallel lines run in the same direction, so they never meet, however far you extend them.",
+          "horizVertPerp": "Yes. A horizontal line and a vertical line meet at a right angle.",
+          "perpMustTouch": "No. Segments can be perpendicular even if they do not touch. Their lines would meet at a right angle if you extended them.",
+          "parallelHorizontal": "No. Parallel lines can lean in any direction. They only have to run in the same direction as each other.",
+          "rectanglePairs": "Yes. The two long sides are parallel, and the two short sides are parallel.",
+          "rectangleCorners": "Yes. Every corner of a rectangle is a right angle, so each side is perpendicular to the sides next to it.",
+          "rotateKeeps": "Yes. Turning both lines together does not change their direction relative to each other, so they stay parallel.",
+          "figParallel": {
+            "true": "Yes. The segments run in the same direction, so they are parallel, even though they do not touch and are not across from each other.",
+            "false": "No. The segments lean in different directions, so their lines would meet. They are not parallel."
+          },
+          "figPerp": {
+            "true": "Yes. If you extend the segments, their lines meet at a right angle, even though the segments do not touch.",
+            "false": "No. If you extend the segments, their lines meet, but not at a right angle."
+          }
+        },
+        "ce": {
+          "crossPerp": "Two lines can cross without making a right angle. That picture shows lines that cross but are not perpendicular.",
+          "sameLength": "Parallel segments can have different lengths. That picture shows parallel segments of different lengths.",
+          "mustTouch": "Perpendicular segments do not have to touch. That picture shows perpendicular segments that do not touch.",
+          "aligned": "Parallel segments do not have to be straight across from each other. That picture shows parallel segments that are shifted.",
+          "horizontal": "Parallel lines can lean in any direction. That picture shows parallel lines that are tilted."
+        }
+      },
+      "lesson": {
+        "lines": {
+          "title": "Lines and segments",
+          "body": "A line goes on and on in both directions. A segment has two end points, here A and B. Every segment lies on a line.",
+          "figure": "A line and a segment AB"
+        },
+        "crossing": {
+          "title": "Lines that cross",
+          "body": "Two lines that cross meet at exactly one point. They can cross in different ways. Some cross at a right angle, and some do not.",
+          "figure": "Two lines that cross"
+        },
+        "parallel": {
+          "title": "Parallel lines",
+          "body": "Parallel lines run in the same direction. They never meet, even if you extend them forever. The little arrows show that the lines are parallel.",
+          "figure": "Two parallel segments"
+        },
+        "rotate": {
+          "title": "Turn the lines together",
+          "body": "Turn both lines together. Are they still parallel? Parallel lines do not have to be horizontal. They can lean in any direction."
+        },
+        "distance": {
+          "title": "Change the distance",
+          "body": "Move the lines closer or farther apart. Parallel lines stay the same distance apart everywhere, and they never meet. Two parallel segments do not have to be the same length."
+        },
+        "perpendicular": {
+          "title": "Perpendicular lines",
+          "body": "Turn one line. When it makes a right angle, like the corner of a square, a right-angle mark appears. Then the two lines are perpendicular. Move the slider step by step, or press the button."
+        },
+        "extend": {
+          "title": "Extend the segments",
+          "body": "Two segments can be far from each other. Their lines still show whether they are parallel or perpendicular. Press Extend to see the lines. Look at where the lines meet and at the angle between them."
+        },
+        "polygons": {
+          "title": "Sides of shapes",
+          "body": "Tap a side of a shape. You will see which sides are parallel to it and which are perpendicular to it. Sides do not have to touch to be parallel or perpendicular."
+        },
+        "summary": {
+          "title": "Remember",
+          "body": "Parallel lines never meet. Perpendicular lines meet at a right angle. Lines can lean in any direction and still be parallel or perpendicular. Look at the direction and the angle, not at how the picture is turned."
+        },
+        "demo": {
+          "rotateFigure": "Two parallel lines that you can turn",
+          "turnBoth": "Turn both lines",
+          "turnLess": "Turn less",
+          "turnMore": "Turn more",
+          "stillParallel": "The lines turned together. They are still parallel: they run in the same direction and never meet.",
+          "notParallel": "The lines are not parallel.",
+          "distanceFigure": "Two parallel lines whose distance you can change",
+          "distance": "Distance between the lines",
+          "closer": "Move the lines closer",
+          "farther": "Move the lines farther apart",
+          "sameDistance": "The distance changes, but the lines still run in the same direction. Parallel lines never get closer or farther away from each other.",
+          "perpFigure": "Two lines; you can turn one of them",
+          "turnOne": "Turn the second line",
+          "makeRight": "Make a right angle",
+          "isPerpendicular": "A right angle! The lines are perpendicular.",
+          "notPerpendicular": "The lines cross, but the angle is not a right angle. They are not perpendicular.",
+          "extendFigure": "Two separate segments that you can extend",
+          "pickExample": "Choose an example",
+          "example": {
+            "perpendicular": "Example 1",
+            "oblique": "Example 2",
+            "parallel": "Example 3"
+          },
+          "extend": "Extend the segments",
+          "hideExtension": "Hide the extension",
+          "extendHint": "These are two separate segments. Press the button to extend them into lines.",
+          "extended": {
+            "perpendicular": "The lines meet at a right angle, outside the segments. The segments are perpendicular, even though they do not touch.",
+            "oblique": "The lines meet, but not at a right angle. The segments are not perpendicular.",
+            "parallel": "The lines never meet. The segments are parallel."
+          },
+          "pickShape": "Choose a shape",
+          "shape": {
+            "rectangle": "Rectangle",
+            "parallelogram": "Parallelogram",
+            "trapezoid": "Trapezoid",
+            "house": "Pentagon",
+            "lShape": "Hexagon"
+          },
+          "polygonFigure": "A shape whose sides you can tap",
+          "tapSide": "Tap a side of the shape.",
+          "sideChosen": "Side {{side}}",
+          "parallelTo": "Parallel to it: {{sides}}",
+          "perpendicularTo": "Perpendicular to it: {{sides}}",
+          "none": "none"
+        }
+      }
+    }
+  }
+}

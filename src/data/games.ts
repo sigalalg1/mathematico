@@ -149,12 +149,14 @@ const GEOMETRY_GRADE7_PATH = '/grade/7/geometry';
 /**
  * Grade 7 — Angles. Sourced from the attached textbook excerpt (chapters
  * 20–22): rays/vertex/angle identification, the four angle types, angle
- * notation (three-letter names + Greek-letter shorthand), and comparing
- * angle sizes. The construct-an-angle drag lab is this build's own addition
- * (the excerpt only gestures at construction) — see the final report.
- * `anglesConstruct` is deliberately last: it asks a child to *build* an
- * angle only after they can already identify, classify, name and compare
- * one.
+ * notation (three-letter names, the "select all valid names" format, and
+ * Greek-letter shorthand), and comparing angle sizes. The construct-an-angle
+ * drag lab and the measure-an-angle digital protractor are this build's own
+ * additions (the excerpt only gestures at construction, and has no
+ * interactive-protractor mechanic at all) — see the final report.
+ * `anglesConstruct` and `anglesMeasure` are deliberately last: they ask a
+ * child to *build* or *measure* an angle only after they can already
+ * identify, classify, name and compare one.
  */
 export const geometryGrade7Games: Game[] = [
   {
@@ -196,6 +198,14 @@ export const geometryGrade7Games: Game[] = [
     nameKey: 'anglesGrade7.construct.gameName',
     descriptionKey: 'anglesGrade7.construct.gameDescription',
     icon: '✎',
+  },
+  {
+    id: 'anglesMeasure',
+    enabled: true,
+    path: `${GEOMETRY_GRADE7_PATH}/measure-an-angle`,
+    nameKey: 'anglesGrade7.measure.gameName',
+    descriptionKey: 'anglesGrade7.measure.gameDescription',
+    icon: '∡',
   },
 ];
 
@@ -535,3 +545,37 @@ export const allGames: Game[] = [
 export function findGame(gameId: string): Game | undefined {
   return allGames.find((game) => game.id === gameId);
 }
+
+const GEOMETRY4_PATH = '/grade/4/geometry';
+
+/** Grade 4 geometry: five units, each a short "learn and understand" lesson plus a practice activity. */
+export const GEOMETRY4_UNITS = [
+  { id: 'concepts', slug: 'concepts', icon: '△' },
+  { id: 'lines', slug: 'parallel-perpendicular', icon: '∥' },
+  { id: 'polygons', slug: 'polygons', icon: '⬠' },
+  { id: 'triangles', slug: 'triangles', icon: '▲' },
+  { id: 'diagonals', slug: 'diagonals', icon: '◇' },
+] as const;
+
+export type Geometry4UnitId = (typeof GEOMETRY4_UNITS)[number]['id'];
+
+const unitCase = (id: string) => id.charAt(0).toUpperCase() + id.slice(1);
+
+export const geometry4Games: Game[] = GEOMETRY4_UNITS.flatMap((unit) => [
+  {
+    id: `geo4${unitCase(unit.id)}Lesson`,
+    enabled: true,
+    path: `${GEOMETRY4_PATH}/${unit.slug}/learn`,
+    nameKey: `geometry4.${unit.id}.lessonName`,
+    descriptionKey: `geometry4.${unit.id}.lessonDescription`,
+    icon: '💡',
+  },
+  {
+    id: `geo4${unitCase(unit.id)}`,
+    enabled: true,
+    path: `${GEOMETRY4_PATH}/${unit.slug}`,
+    nameKey: `geometry4.${unit.id}.practiceName`,
+    descriptionKey: `geometry4.${unit.id}.practiceDescription`,
+    icon: unit.icon,
+  },
+]);
