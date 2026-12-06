@@ -22,6 +22,8 @@ import {
   type TableAnswerRow,
 } from './question';
 import type { Sign } from './expression';
+import { UNDEFINED_ANSWER, readyPaths } from './exprSolver';
+import { evaluate, isUndefined, pathKey } from './exprTree';
 
 export function canonicalAnswer(question: SignedQuestion): string {
   const r = question.response;
@@ -88,6 +90,16 @@ export function canonicalAnswer(question: SignedQuestion): string {
     }
     case 'bank':
       return encodeBank(bankSolutions(r)[0]);
+    case 'pickOp':
+      return pathKey(readyPaths(r.tree)[0]);
+    case 'solve': {
+      const value = evaluate(r.tree);
+      return isUndefined(value) ? UNDEFINED_ANSWER : formatRational(value, r.style);
+    }
+    case 'open':
+      return JSON.stringify(r.example.map((value) => formatRational(value, r.style)));
+    case 'typedExpr':
+      return r.example;
   }
 }
 

@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { MathExpr } from './MathExpr';
 import { NumberEntry } from './NumberEntry';
 import { SignedLine } from './SignedLine';
+import { ExprView } from './ExprView';
+import { OpenResponse, PickOpResponse, SolveResponse, TypedExprResponse } from './MulDivResponses';
 import { BankResponse, BuildResponse, CellsResponse, Counters, ExpressionResponse, SignsResponse } from './OperationResponses';
 import {
   formatRational,
@@ -59,11 +61,7 @@ export function SignedQuestionView({
       <p className="sn-prompt" data-testid="sn-prompt">
         {t(question.promptKey, isolate(question.promptValues))}
       </p>
-      {question.expression && (
-        <MathExpr className={`sn-expression${question.expression.length > 16 ? ' is-long' : ''}`} size="lg">
-          {question.expression}
-        </MathExpr>
-      )}
+      <QuestionExpression question={question} />
 
       {question.counters && <Counters {...question.counters} />}
 
@@ -105,6 +103,38 @@ export function SignedQuestionView({
   );
 }
 
+/** The maths under the prompt: a drawn tree (fraction bars, brackets), several lines, or one expression. */
+function QuestionExpression({ question }: { question: SignedQuestion }) {
+  const type = question.response.type;
+  // The interactive responses draw the expression themselves, so it can be tapped.
+  if (type === 'solve' || type === 'pickOp') return null;
+  if (question.tree) {
+    return (
+      <div className="sn-tree" data-testid="sn-tree">
+        <ExprView node={question.tree} size="lg" />
+      </div>
+    );
+  }
+  if (!question.expression) return null;
+  const lines = question.expression.split('\n');
+  if (lines.length > 1) {
+    return (
+      <div className="sn-lines" data-testid="sn-lines">
+        {lines.map((line, index) => (
+          <MathExpr key={index} className="sn-line" size="lg">
+            {line}
+          </MathExpr>
+        ))}
+      </div>
+    );
+  }
+  return (
+    <MathExpr className={`sn-expression${question.expression.length > 16 ? ' is-long' : ''}`} size="lg">
+      {question.expression}
+    </MathExpr>
+  );
+}
+
 /** The correct answer, in words where it is a word ("No such number", "True") and as maths otherwise. */
 function AnswerText({ question }: { question: SignedQuestion }) {
   const { t } = useTranslation();
@@ -114,6 +144,7 @@ function AnswerText({ question }: { question: SignedQuestion }) {
     if (option?.labelKey) return <>{t(option.labelKey)}</>;
   }
   if (response.type === 'set' && response.solutions.length === 0) return <>{t('signedFoundation.common.noSolution')}</>;
+  if (question.answerText === 'undefined') return <>{t('signedFoundation.signedMulDiv.undefinedWord')}</>;
   return <MathExpr>{question.answerText}</MathExpr>;
 }
 
@@ -156,6 +187,14 @@ function ResponseArea(props: ResponseAreaProps) {
       return <CellsResponse {...props} spec={spec} />;
     case 'bank':
       return <BankResponse {...props} spec={spec} />;
+    case 'pickOp':
+      return <PickOpResponse {...props} spec={spec} />;
+    case 'solve':
+      return <SolveResponse {...props} spec={spec} />;
+    case 'open':
+      return <OpenResponse {...props} spec={spec} />;
+    case 'typedExpr':
+      return <TypedExprResponse {...props} spec={spec} />;
   }
 }
 

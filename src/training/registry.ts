@@ -13,6 +13,11 @@ import { additionActivity } from '../signedNumbers/units/additionQuestions';
 import { subtractionActivity } from '../signedNumbers/units/subtractionQuestions';
 import { notationActivity } from '../signedNumbers/units/notationQuestions';
 import { addSubReviewActivity } from '../signedNumbers/units/addSubReviewQuestions';
+import { multiplicationActivity } from '../signedNumbers/units/multiplicationQuestions';
+import { divisionActivity } from '../signedNumbers/units/divisionQuestions';
+import { fourOpsActivity } from '../signedNumbers/units/fourOpsQuestions';
+import { precedenceActivity } from '../signedNumbers/units/precedenceQuestions';
+import { mulDivReviewActivity } from '../signedNumbers/units/mulDivReviewQuestions';
 import { signRulesActivity } from '../data/games/signRulesData';
 import { anglesIdentifyActivity } from '../data/games/anglesIdentifyData';
 import { anglesTypesActivity } from '../data/games/anglesTypesData';
@@ -45,6 +50,11 @@ const TRAINING_ACTIVITIES: TrainingActivityDefinition<unknown>[] = [
   subtractionActivity,
   notationActivity,
   addSubReviewActivity,
+  multiplicationActivity,
+  divisionActivity,
+  fourOpsActivity,
+  precedenceActivity,
+  mulDivReviewActivity,
   signRulesActivity,
   anglesIdentifyActivity,
   anglesTypesActivity,

@@ -36,6 +36,8 @@ import {
   type LineScale,
 } from './numberLineModel';
 import { formatAbbreviated } from './expression';
+import { readyPaths } from './exprSolver';
+import { evaluate, isUndefined, variablesOf, contains } from './exprTree';
 import {
   bankSolutions,
   encodeBank,
@@ -263,6 +265,27 @@ export function assertQuestionIsSound(question: SignedQuestion): void {
       if (solution.kind !== 'unique') return fail(`puzzle has ${solution.kind === 'none' ? 'no' : 'more than one'} solution`);
       const typed = Object.fromEntries(Object.entries(solution.values).map(([id, value]) => [id, formatRational(value, response.style)]));
       if (!gradeAnswer(question, encodeCells(typed))) fail('the solved puzzle is not graded correct');
+      break;
+    }
+    case 'pickOp': {
+      if (readyPaths(response.tree).length === 0) fail('no operation to pick');
+      if (contains(response.tree, 'var')) fail('a solver tree cannot hold unknowns');
+      break;
+    }
+    case 'solve': {
+      if (variablesOf(response.tree).length > 0) fail('a solver tree cannot hold unknowns');
+      if (readyPaths(response.tree).length === 0) fail('nothing to evaluate');
+      const value = evaluate(response.tree);
+      if (!isUndefined(value) && !gradeAnswer(question, formatRational(value, response.style))) fail('the value is not graded correct');
+      break;
+    }
+    case 'open': {
+      if (response.example.length !== response.vars.length) fail('example does not match the unknowns');
+      if (!gradeAnswer(question, JSON.stringify(response.example.map((value) => formatRational(value, response.style))))) fail('example does not answer its own task');
+      break;
+    }
+    case 'typedExpr': {
+      if (!gradeAnswer(question, response.example)) fail('example expression is not graded correct');
       break;
     }
     case 'bank': {

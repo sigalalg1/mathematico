@@ -8,6 +8,9 @@ import { formatRational, parseRational, sortAscending, toNumber } from '../signe
 import { intervalCount } from '../signedNumbers/numberLineModel';
 import { blankCellIds, puzzleSolutionKind, rowSolutions, bankSolutions, type SignedQuestion } from '../signedNumbers/question';
 import { formatAbbreviated } from '../signedNumbers/expression';
+import { canonicalAnswer } from '../signedNumbers/answers';
+import { UNDEFINED_ANSWER, readyPaths } from '../signedNumbers/exprSolver';
+import { pathKey } from '../signedNumbers/exprTree';
 
 const type = (testId: string, text: string) => fireEvent.change(screen.getByTestId(testId), { target: { value: text } });
 
@@ -119,6 +122,31 @@ export function answerCorrectly(question: SignedQuestion) {
       for (const id of bankSolutions(spec)[0]) fireEvent.click(screen.getByTestId(`op-tile-${id}`));
       fireEvent.click(screen.getByTestId('sn-check'));
       return;
+    case 'pickOp':
+      fireEvent.click(screen.getByTestId(`ev-op-${pathKey(readyPaths(spec.tree)[0])}`));
+      return;
+    case 'solve': {
+      // The "just the answer" mode is always available before the first step.
+      const switcher = screen.queryByTestId('solver-mode-final');
+      if (switcher && switcher.getAttribute('aria-pressed') !== 'true') fireEvent.click(switcher);
+      const answer = canonicalAnswer(question);
+      if (answer === UNDEFINED_ANSWER) fireEvent.click(screen.getByTestId('solver-final-undefined'));
+      else {
+        type('solver-final-input', answer);
+        fireEvent.click(screen.getByTestId('sn-check'));
+      }
+      return;
+    }
+    case 'open': {
+      const values = JSON.parse(canonicalAnswer(question)) as string[];
+      spec.vars.forEach((name, index) => type(`sn-open-${name}`, values[index]));
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return;
+    }
+    case 'typedExpr':
+      type('sn-expr', spec.example);
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return;
     case 'table':
       spec.rows.forEach((row, index) => {
         const solutions = rowSolutions(row.given);
@@ -182,6 +210,31 @@ export function answerWrongly(question: SignedQuestion): boolean {
       fireEvent.click(screen.getByTestId('sn-check'));
       return true;
     }
+    case 'pickOp': {
+      const ready = readyPaths(spec.tree).map(pathKey);
+      const wrong = Array.from(document.querySelectorAll<HTMLElement>('[data-testid^="ev-op-"]')).find(
+        (element) => !ready.includes((element.dataset.testid ?? '').replace('ev-op-', '')),
+      );
+      if (!wrong) return false;
+      fireEvent.click(wrong);
+      return true;
+    }
+    case 'solve': {
+      const switcher = screen.queryByTestId('solver-mode-final');
+      if (switcher && switcher.getAttribute('aria-pressed') !== 'true') fireEvent.click(switcher);
+      if (canonicalAnswer(question) === UNDEFINED_ANSWER) type('solver-final-input', '9999');
+      else type('solver-final-input', '99999');
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return true;
+    }
+    case 'open':
+      spec.vars.forEach((name) => type(`sn-open-${name}`, '0'));
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return true;
+    case 'typedExpr':
+      type('sn-expr', '1+1');
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return true;
     default:
       return false;
   }

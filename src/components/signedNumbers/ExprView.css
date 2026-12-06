@@ -1,0 +1,139 @@
+/* An expression tree drawn as maths. Always left-to-right. */
+
+.ev {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: safe center;
+  gap: 2px 0;
+  max-width: 100%;
+  overflow-x: auto;
+  color: var(--text-h);
+  font-size: clamp(1.35rem, 6vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.5;
+  unicode-bidi: isolate;
+}
+
+.ev-md {
+  font-size: clamp(1.25rem, 5.2vw, 1.9rem);
+}
+
+.ev-node {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+}
+
+.ev-keep,
+.ev-keep .ev-node {
+  flex-wrap: nowrap;
+}
+
+.ev-node.is-selected {
+  background: var(--primary-bg);
+  box-shadow: 0 0 0 2px var(--primary-tint);
+}
+
+.ev-node.is-highlight {
+  background: var(--secondary-bg);
+  box-shadow: 0 0 0 2px var(--secondary);
+}
+
+.ev-node.is-wrong {
+  background: var(--error-bg);
+  box-shadow: 0 0 0 2px var(--error-border);
+}
+
+.ev-num,
+.ev-paren {
+  padding-inline: 0.06em;
+  white-space: nowrap;
+}
+
+.ev-paren {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.ev-op {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4em;
+  padding-inline: 0.22em;
+  color: var(--primary);
+  font: inherit;
+  font-weight: 850;
+}
+
+.ev-op.is-button {
+  min-width: var(--tap);
+  min-height: var(--tap);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    background 140ms ease;
+}
+
+.ev-op.is-button:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-bg);
+}
+
+.ev-op.is-button:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.ev-op.is-button:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.ev-op-opposite {
+  padding-inline: 0.08em;
+}
+
+.ev-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin-inline: 0.15em;
+}
+
+.ev-frac-part {
+  display: inline-flex;
+  justify-content: center;
+  padding-inline: 0.2em;
+}
+
+.ev-op-bar {
+  display: block;
+  align-self: stretch;
+  min-width: 0;
+  height: 0;
+  padding: 0;
+  border: 0;
+  border-top: 3px solid var(--text-h);
+  border-radius: 0;
+  background: transparent;
+}
+
+.ev-op-bar.is-button {
+  min-width: 0;
+  min-height: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--radius-sm, 6px);
+  background: linear-gradient(var(--primary), var(--primary)) center / 100% 3px no-repeat;
+}
+
+.ev-op-bar.is-button:hover:not(:disabled) {
+  background-color: var(--primary-bg);
+}
