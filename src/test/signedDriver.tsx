@@ -1,0 +1,141 @@
+/**
+ * Test driver: answers a Signed Numbers question through the real UI, the way
+ * a student would (tap, type, order, fill in). Lets a page test play whole
+ * sessions of generated questions without knowing which family comes next.
+ */
+import { fireEvent, screen } from '@testing-library/react';
+import { formatRational, parseRational, sortAscending, toNumber } from '../signedNumbers/rational';
+import { intervalCount } from '../signedNumbers/numberLineModel';
+import { rowSolutions, type SignedQuestion } from '../signedNumbers/question';
+
+const type = (testId: string, text: string) => fireEvent.change(screen.getByTestId(testId), { target: { value: text } });
+
+/** Moves the placement handle to a value by keyboard (Home, then arrows). */
+function placeByKeyboard(question: SignedQuestion, target: string) {
+  const spec = question.response;
+  if (spec.type !== 'place' || !question.line) throw new Error('not a placement question');
+  const scale = question.line.scale;
+  const value = parseRational(target)!;
+  const perTick = Math.max(1, Math.round(toNumber(scale.step) / toNumber(spec.snap)));
+  const steps = (intervalCount(scale) ?? 1) * perTick;
+  const position = Math.round(((toNumber(value) - toNumber(scale.min)) / (toNumber(scale.max) - toNumber(scale.min))) * steps);
+  const handle = screen.getByTestId('number-line-handle');
+  fireEvent.keyDown(handle, { key: 'Home' });
+  for (let step = 0; step < position; step += 1) fireEvent.keyDown(screen.getByTestId('number-line-handle'), { key: 'ArrowRight' });
+}
+
+/** Answer text that is correct for a question, as a student would produce it. */
+export function correctInput(question: SignedQuestion): string {
+  const spec = question.response;
+  if (spec.type === 'numeric') return formatRational(spec.example, spec.style);
+  if (spec.type === 'place') {
+    const example = spec.accept ? spec.target : spec.target;
+    return formatRational(example, spec.style);
+  }
+  return question.answerText;
+}
+
+export function answerCorrectly(question: SignedQuestion) {
+  const spec = question.response;
+  switch (spec.type) {
+    case 'choice':
+      fireEvent.click(screen.getByTestId(`sn-option-${spec.correctIds[0]}`));
+      return;
+    case 'pickPoint': {
+      const point = question.line!.points!.find((candidate) => candidate.id === spec.correctIds[0])!;
+      fireEvent.click(screen.getByRole('button', { name: point.label }));
+      return;
+    }
+    case 'numeric':
+      type('sn-entry', formatRational(spec.example, spec.style));
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return;
+    case 'set':
+      if (spec.solutions.length === 0) {
+        fireEvent.click(screen.getByTestId('sn-none'));
+      } else {
+        for (const solution of spec.solutions) {
+          type('sn-entry', formatRational(solution, spec.style));
+          fireEvent.click(screen.getByTestId('sn-add'));
+        }
+      }
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return;
+    case 'pair':
+      type('sn-entry-a', formatRational(spec.example[0], spec.style));
+      type('sn-entry-b', formatRational(spec.example[1], spec.style));
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return;
+    case 'place':
+      placeByKeyboard(question, formatRational(spec.target, spec.style));
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return;
+    case 'order': {
+      const keys = sortAscending(spec.items.map((item) => item.key));
+      if (spec.direction === 'desc') keys.reverse();
+      const remaining = [...spec.items];
+      for (const key of keys) {
+        const index = remaining.findIndex((item) => item.key.n === key.n && item.key.d === key.d);
+        const [item] = remaining.splice(index, 1);
+        fireEvent.click(screen.getByTestId(`sn-tile-${item.id}`));
+      }
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return;
+    }
+    case 'table':
+      spec.rows.forEach((row, index) => {
+        const solutions = rowSolutions(row.given);
+        if (solutions.length === 0) {
+          fireEvent.click(screen.getByTestId(`sn-none-${index}`));
+          return;
+        }
+        const truth = solutions[0];
+        for (const column of ['number', 'opposite', 'abs'] as const) {
+          if (row.given[column] === undefined) type(`sn-cell-${index}-${column}`, formatRational(truth[column], spec.style));
+        }
+      });
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return;
+  }
+}
+
+/** A wrong submission that is still a valid one, for the retry flow. Returns false if none is available by UI. */
+export function answerWrongly(question: SignedQuestion): boolean {
+  const spec = question.response;
+  switch (spec.type) {
+    case 'choice': {
+      const wrong = spec.options.find((option) => !spec.correctIds.includes(option.id));
+      if (!wrong) return false;
+      fireEvent.click(screen.getByTestId(`sn-option-${wrong.id}`));
+      return true;
+    }
+    case 'pickPoint': {
+      const wrong = (question.line!.points ?? []).find((point) => !spec.correctIds.includes(point.id));
+      if (!wrong) return false;
+      fireEvent.click(screen.getByRole('button', { name: wrong.label }));
+      return true;
+    }
+    case 'numeric': {
+      // Find a value the constraint rejects.
+      for (const candidate of ['9999', '-9999', '12345.5']) {
+        type('sn-entry', candidate);
+        fireEvent.click(screen.getByTestId('sn-check'));
+        return true;
+      }
+      return false;
+    }
+    case 'set':
+      type('sn-entry', '9999');
+      fireEvent.click(screen.getByTestId('sn-add'));
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return true;
+    case 'pair':
+      type('sn-entry-a', '9999');
+      type('sn-entry-b', '8888');
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return true;
+    default:
+      return false;
+  }
+}
+

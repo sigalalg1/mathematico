@@ -199,8 +199,23 @@ export const geometryGrade7Games: Game[] = [
   },
 ];
 
-/** Grade 7 — Signed Numbers, in teaching order: the line, then order, then distance, then the four operations. */
+const SIGNED_NUMBERS_PATH = '/grade/7/signed-numbers';
+
+/**
+ * Grade 7 — Signed Numbers, in teaching order: the number line, absolute value
+ * and opposite numbers (each a short interactive lesson followed by practice),
+ * then the operations. Lessons sit in the same list so each one gets a route
+ * and a card; they never record a session, so they never show a "done" badge.
+ */
 export const signedNumbersGames: Game[] = [
+  {
+    id: 'numberLineLesson',
+    enabled: true,
+    path: `${SIGNED_NUMBERS_PATH}/number-line-lesson`,
+    nameKey: 'signedFoundation.lesson.numberLine.gameName',
+    descriptionKey: 'signedFoundation.lesson.numberLine.gameDescription',
+    icon: '💡',
+  },
   {
     id: 'numberLinePlace',
     enabled: true,
@@ -218,12 +233,44 @@ export const signedNumbersGames: Game[] = [
     icon: '<',
   },
   {
+    id: 'numberLineSkills',
+    enabled: true,
+    path: `${SIGNED_NUMBERS_PATH}/number-line-skills`,
+    nameKey: 'signedFoundation.numberLine.gameName',
+    descriptionKey: 'signedFoundation.numberLine.gameDescription',
+    icon: '⟷',
+  },
+  {
+    id: 'absoluteValueLesson',
+    enabled: true,
+    path: `${SIGNED_NUMBERS_PATH}/absolute-value-lesson`,
+    nameKey: 'signedFoundation.lesson.absolute.gameName',
+    descriptionKey: 'signedFoundation.lesson.absolute.gameDescription',
+    icon: '💡',
+  },
+  {
     id: 'absoluteValue',
     enabled: true,
     path: '/grade/7/signed-numbers/distance-from-zero',
-    nameKey: 'absoluteValue.gameName',
-    descriptionKey: 'absoluteValue.gameDescription',
+    nameKey: 'signedFoundation.absolute.gameName',
+    descriptionKey: 'signedFoundation.absolute.gameDescription',
     icon: '|x|',
+  },
+  {
+    id: 'oppositeNumbersLesson',
+    enabled: true,
+    path: `${SIGNED_NUMBERS_PATH}/opposite-numbers-lesson`,
+    nameKey: 'signedFoundation.lesson.opposite.gameName',
+    descriptionKey: 'signedFoundation.lesson.opposite.gameDescription',
+    icon: '💡',
+  },
+  {
+    id: 'oppositeNumbers',
+    enabled: true,
+    path: `${SIGNED_NUMBERS_PATH}/opposite-numbers`,
+    nameKey: 'signedFoundation.opposite.gameName',
+    descriptionKey: 'signedFoundation.opposite.gameDescription',
+    icon: '↔',
   },
   {
     id: 'signedAddSub',
@@ -241,6 +288,21 @@ export const signedNumbersGames: Game[] = [
     descriptionKey: 'signRules.gameDescription',
     icon: '×',
   },
+];
+
+/** A titled group of Signed Numbers cards on the topic page. */
+export interface SignedNumbersSection {
+  id: string;
+  /** `signedFoundation.nav.sections.<id>.title` / `.subtitle` */
+  gameIds: string[];
+}
+
+/** The topic page's structure: three learning units, then the operations that build on them. */
+export const signedNumbersSections: SignedNumbersSection[] = [
+  { id: 'numberLine', gameIds: ['numberLineLesson', 'numberLinePlace', 'compareSigned', 'numberLineSkills'] },
+  { id: 'absolute', gameIds: ['absoluteValueLesson', 'absoluteValue'] },
+  { id: 'opposite', gameIds: ['oppositeNumbersLesson', 'oppositeNumbers'] },
+  { id: 'operations', gameIds: ['signedAddSub', 'signRules'] },
 ];
 
 const ALGEBRA_PATH = '/grade/7/algebra';

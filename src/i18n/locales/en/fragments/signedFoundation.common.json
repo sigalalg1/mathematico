@@ -1,0 +1,53 @@
+{
+  "signedFoundation": {
+    "difficulty": {
+      "basic": "Basic",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "common": {
+      "true": "True",
+      "false": "False",
+      "yes": "Yes",
+      "no": "No",
+      "noSolution": "No such number",
+      "check": "Check",
+      "enterNumber": "Your answer",
+      "addAnswer": "Add",
+      "removeAnswer": "Remove {{value}}",
+      "yourAnswers": "Your numbers",
+      "tapLine": "Tap the line or drag the dot, then press Check.",
+      "typeNumber": "Type a number (a fraction like -3/2 is fine).",
+      "order": {
+        "pick": "Tap the numbers in order",
+        "undo": "Take the last one back",
+        "slot": "Place {{position}}",
+        "smallest": "smallest",
+        "largest": "largest"
+      },
+      "table": {
+        "number": "Number",
+        "opposite": "Opposite number",
+        "abs": "Absolute value",
+        "noneRow": "No such number"
+      },
+      "correct": "Correct!",
+      "notQuite": "Not quite.",
+      "answerIs": "The answer:",
+      "retryHint": "Try again.",
+      "signKey": "Change sign (plus or minus)",
+      "fractionKey": "Fraction bar",
+      "lineLabel": "Number line",
+      "choices": "Answer choices",
+      "firstNumber": "First number",
+      "secondNumber": "Second number",
+      "placeLabel": "Your point on the number line"
+    },
+    "misconception": {
+      "noneButThereAre": "There is at least one number that works. Think about how far it is from zero.",
+      "missingSolution": "You found some of the numbers, but not all. Is there another number that fits?",
+      "impossibleCondition": "Can this condition ever be true? Check what the words say before you search for a number.",
+      "orderReversed": "You ordered them from the largest to the smallest. Check which end of the line is smaller."
+    }
+  }
+}

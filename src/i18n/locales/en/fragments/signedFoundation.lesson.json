@@ -1,0 +1,83 @@
+{
+  "signedFoundation": {
+    "nav": {
+      "sections": {
+        "numberLine": {
+          "title": "1 · The Number Line",
+          "subtitle": "Read, place, compare and measure on the line."
+        },
+        "absolute": {
+          "title": "2 · Absolute Value",
+          "subtitle": "Distance from zero."
+        },
+        "opposite": {
+          "title": "3 · Opposite Numbers",
+          "subtitle": "Mirror images around zero."
+        },
+        "operations": {
+          "title": "Operations on the line",
+          "subtitle": "Adding, subtracting and the sign rule."
+        }
+      }
+    },
+    "common": {
+      "promptHeading": "Solve the question"
+    },
+    "lesson": {
+      "scaleLabel": "Scale of the number line",
+      "scaleTitle": "One step is worth",
+      "lineLabel": "A number line with a movable point",
+      "handleLabel": "The point. Move it with the arrow keys.",
+      "goalsLabel": "Things to try",
+      "done": "done",
+      "todo": "not yet",
+      "toPractice": "Go to practice",
+      "backToUnits": "Back to the units",
+      "numberLine": {
+        "gameName": "Learn: the number line",
+        "gameDescription": "Move a point and see how values, sides of zero and scales work.",
+        "idea": "On the number line every number has one place. Going right the numbers get bigger; going left they get smaller.",
+        "try": "Drag the point or tap the line. Change the scale and see what one step is worth.",
+        "takeaway": "The number further to the right is the greater one. The third tick is not always 3 — the scale decides.",
+        "positive": "A positive number: it is to the right of zero.",
+        "negative": "A negative number: it is to the left of zero.",
+        "zero": "This is zero, the starting point of the line.",
+        "tickNote": "The point is {{tick}} steps from zero and its value is {{value}}. Steps and value are not always the same.",
+        "goals": {
+          "left": "Move the point three steps left of zero",
+          "right": "Move it two steps right of zero",
+          "zero": "Bring it back to zero"
+        }
+      },
+      "absolute": {
+        "gameName": "Learn: absolute value",
+        "gameDescription": "Move a point and watch its distance from zero.",
+        "idea": "The absolute value of a number is its distance from zero on the number line.",
+        "try": "Move the point and watch how far it is from zero.",
+        "takeaway": "Two opposite numbers are the same distance from zero, so they have the same absolute value.",
+        "distance": "The point is {{distance}} units from zero.",
+        "atZero": "The point is on zero — its distance from zero is 0.",
+        "neverNegative": "A distance is never negative, so an absolute value is never negative.",
+        "goals": {
+          "neg": "Move the point four steps left of zero",
+          "pos": "Now four steps right — what happened to the absolute value?",
+          "zero": "Move it to zero"
+        }
+      },
+      "opposite": {
+        "gameName": "Learn: opposite numbers",
+        "gameDescription": "Move a point and see its opposite appear on the other side of zero.",
+        "idea": "Opposite numbers are the same distance from zero in opposite directions — mirror images around zero.",
+        "try": "Move the point and see where its opposite appears.",
+        "takeaway": "Every number has exactly one opposite, and both have the same absolute value.",
+        "mirror": "The opposite is the same distance, {{distance}} units, on the other side of zero.",
+        "atZero": "Zero is its own opposite, and it is the only number like that.",
+        "goals": {
+          "neg": "Move the point three steps left of zero",
+          "pos": "Move it four steps right of zero",
+          "zero": "Move it to zero — what do you notice?"
+        }
+      }
+    }
+  }
+}
