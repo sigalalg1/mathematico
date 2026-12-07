@@ -41,6 +41,14 @@ import {
   AlgebraVariablePage,
   AlgebraWordsPage,
 } from './pages/AlgebraUnitPages';
+import {
+  AngleBisectorPage,
+  AngleLessonPage,
+  AngleLinearPage,
+  AngleReviewPage,
+  AngleSumPage,
+  AngleVerticalPage,
+} from './pages/AngleUnitPages';
 import { SignedRootsPage } from './pages/SignedRootsPage';
 import {
   CoordinateLessonPage,
@@ -216,6 +224,15 @@ function App() {
         <Route path="/grade/7/geometry/compare-angles" element={<AnglesComparePage />} />
         <Route path="/grade/7/geometry/construct-an-angle" element={<AnglesConstructPage />} />
         <Route path="/grade/7/geometry/measure-an-angle" element={<AnglesMeasurePage />} />
+        <Route path="/grade/7/geometry/angle-sum-lesson" element={<AngleLessonPage mode="sum" />} />
+        <Route path="/grade/7/geometry/angle-sum" element={<AngleSumPage />} />
+        <Route path="/grade/7/geometry/angle-bisector-lesson" element={<AngleLessonPage mode="bis" />} />
+        <Route path="/grade/7/geometry/angle-bisector" element={<AngleBisectorPage />} />
+        <Route path="/grade/7/geometry/linear-pair-lesson" element={<AngleLessonPage mode="lin" />} />
+        <Route path="/grade/7/geometry/linear-pair" element={<AngleLinearPage />} />
+        <Route path="/grade/7/geometry/vertical-angles-lesson" element={<AngleLessonPage mode="vert" />} />
+        <Route path="/grade/7/geometry/vertical-angles" element={<AngleVerticalPage />} />
+        <Route path="/grade/7/geometry/angle-properties-review" element={<AngleReviewPage />} />
         <Route path="/grade/4/decimal-place-value" element={<DecimalExamPrepPage />} />
         <Route path="/grade/4/decimal-place-value/place-value-and-conversions" element={<DecimalPlaceValuePage />} />
         <Route path="/grade/4/decimal-place-value/build-and-break-numbers" element={<DecimalDecompositionPage />} />

@@ -8,6 +8,7 @@ import { OpenResponse, PickOpResponse, SolveResponse, TypedExprResponse } from '
 import { AlgExprResponse, AlgFigureView } from './AlgebraResponses';
 import { MultiResponse, PointsResponse } from './PlaneResponses';
 import { PlaneView } from './PlaneView';
+import { AngleView } from './AngleView';
 import { BankResponse, BuildResponse, CellsResponse, Counters, ExpressionResponse, SignsResponse } from './OperationResponses';
 import {
   formatRational,
@@ -74,6 +75,7 @@ export function SignedQuestionView({
       </p>
       {question.figure && <AlgFigureView figure={question.figure} />}
       {question.plane && !(question.response.type === 'points' && question.response.tap) && <PlaneView figure={question.plane} revealed={answered} />}
+      {question.angle && <AngleView figure={question.angle} revealed={answered} />}
       <QuestionExpression question={question} />
 
       {question.counters && <Counters {...question.counters} />}
