@@ -14,9 +14,14 @@ const SIGNED_NUMBERS_PATH = '/grade/7/signed-numbers';
 export function SignedPracticePage({
   activity,
   titleKey,
+  backTo = SIGNED_NUMBERS_PATH,
+  backLabelKey = 'signedNumbersPage.title',
 }: {
   activity: TrainingActivityDefinition<SignedQuestion>;
   titleKey: string;
+  /** Where the back link goes; defaults to the Signed Numbers topic. */
+  backTo?: string;
+  backLabelKey?: string;
 }) {
   const { t } = useTranslation();
   return (
@@ -25,8 +30,8 @@ export function SignedPracticePage({
       titleKey={titleKey}
       promptKey="signedFoundation.common.promptHeading"
       contextLabel={t('grades.7')}
-      backTo={SIGNED_NUMBERS_PATH}
-      backLabel={t('signedNumbersPage.title')}
+      backTo={backTo}
+      backLabel={t(backLabelKey)}
       renderQuestion={(props) => <SignedQuestionView {...props} />}
       hideBuiltinFeedback
       feedbackTiming={{ correct: 1500, wrong: 3500 }}

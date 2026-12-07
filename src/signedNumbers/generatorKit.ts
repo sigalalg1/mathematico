@@ -196,7 +196,7 @@ export function assertQuestionIsSound(question: SignedQuestion): void {
       if (new Set(ids).size !== ids.length) fail('duplicate options');
       if (response.correctIds.length === 0) fail('no correct option');
       for (const id of response.correctIds) if (!ids.includes(id)) fail('correct option missing from options');
-      const labels = response.options.map((option) => option.label ?? option.labelKey);
+      const labels = response.options.map((option) => option.label ?? `${option.labelKey}${JSON.stringify(option.labelValues ?? {})}`);
       if (new Set(labels).size !== labels.length) fail('two options look identical');
       break;
     }
@@ -286,6 +286,12 @@ export function assertQuestionIsSound(question: SignedQuestion): void {
     }
     case 'typedExpr': {
       if (!gradeAnswer(question, response.example)) fail('example expression is not graded correct');
+      break;
+    }
+    case 'algExpr': {
+      if (response.vars.length === 0) fail('no variables allowed');
+      if (!gradeAnswer(question, response.example)) fail('example expression is not graded correct');
+      for (const trap of question.traps ?? []) if (gradeAnswer(question, trap.answer)) fail(`trap ${trap.answer} is accepted`);
       break;
     }
     case 'bank': {

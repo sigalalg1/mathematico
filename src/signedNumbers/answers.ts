@@ -99,6 +99,7 @@ export function canonicalAnswer(question: SignedQuestion): string {
     case 'open':
       return JSON.stringify(r.example.map((value) => formatRational(value, r.style)));
     case 'typedExpr':
+    case 'algExpr':
       return r.example;
   }
 }

@@ -46,6 +46,21 @@ import {
   type Undefined,
 } from './exprTree';
 import { UNDEFINED_ANSWER, checkFinalAnswer, isReady, whyNotReady } from './exprSolver';
+import { diagnoseAlg, type AlgExprResponse } from './algebra/algExpr';
+import { parseAlgebra } from './algebra/algParse';
+import { polyEquals, polyOf } from './algebra/poly';
+
+export type { AlgExprResponse };
+
+/** A drawing a question carries: a growing dot pattern (fixed and growing parts) or a rectangle split into parts. */
+export type AlgFigure =
+  | {
+      kind: 'dots';
+      /** The number of the first stage shown (stages are numbered from here, and the question says so). */
+      first: number;
+      stages: { cells: [number, number, 'fixed' | 'grow'][] }[];
+    }
+  | { kind: 'rect'; height: string; parts: { label: string; width: number }[] };
 
 export type SignedUnit =
   | 'numberLine'
@@ -61,7 +76,12 @@ export type SignedUnit =
   | 'precedence'
   | 'mulDivReview'
   | 'powers'
-  | 'roots';
+  | 'roots'
+  | 'algVariable'
+  | 'algWords'
+  | 'algPatterns'
+  | 'algSubstitution'
+  | 'algEquality';
 export type SignedDifficulty = 'basic' | 'intermediate' | 'advanced';
 
 // --- constraints ------------------------------------------------------------
@@ -162,6 +182,8 @@ export interface ChoiceOption {
   label?: string;
   /** Translated label, for words ("True", "No solution"). */
   labelKey?: string;
+  /** Values interpolated into the translated label (a phrase such as "{{a}} more than {{v}}"). */
+  labelValues?: Record<string, string | number>;
 }
 
 export interface OrderItem {
@@ -262,7 +284,8 @@ export type ResponseSpec =
   /** Evaluate the whole expression: step by step with the solver, or by typing only the final answer (or "undefined"). */
   | { type: 'solve'; tree: Node; guided: boolean; style: NumberStyle }
   | OpenResponse
-  | TypedExprResponse;
+  | TypedExprResponse
+  | AlgExprResponse;
 
 /** One comparison between two expressions of the open task's unknowns, e.g. `a × b × c = -24`. */
 export interface OpenCondition {
@@ -317,6 +340,8 @@ export interface SignedQuestion {
   difficulty: SignedDifficulty;
   promptKey: string;
   promptValues?: Record<string, string | number>;
+  /** Phrases translated on their own and placed into the prompt (`{{phrase}}`): a sentence such as "twice the sum of x and 3". */
+  promptRefs?: Record<string, { key: string; values?: Record<string, string | number> }>;
   /** Maths shown under the prompt, rendered LTR (`|-7| = ?`, `-8 □ -3`). */
   expression?: string;
   /** A counter model: positive and negative counters (a zero pair is one of each). */
@@ -324,6 +349,8 @@ export interface SignedQuestion {
   line?: LineSpec;
   /** The expression as a tree, drawn with real fraction bars and brackets (and tappable for `pickOp`/`solve`). */
   tree?: Node;
+  /** A dot pattern or a rectangle (algebra units). */
+  figure?: AlgFigure;
   response: ResponseSpec;
   /** Short, child-facing explanation shown after an answer. */
   explanationKey: string;
@@ -651,6 +678,8 @@ export function gradeAnswer(question: SignedQuestion, answer: string): boolean {
     }
     case 'typedExpr':
       return diagnoseTyped(spec, answer) === null;
+    case 'algExpr':
+      return diagnoseAlg(spec, answer) === null;
   }
 }
 
@@ -787,6 +816,7 @@ export function findMisconception(
   question: SignedQuestion,
   answer: string,
 ): { key: string; values?: Record<string, string | number> } | null {
+  if (question.response.type === 'algExpr') return algMisconception(question, question.response, answer);
   const normalised = normaliseForTraps(question.response, answer);
   // A pair is two numbers in either order, written however the student typed them.
   const response = question.response;
@@ -818,6 +848,12 @@ export function findMisconception(
     const values = decodeSet(answer);
     if (values === null || values === 'none') return { key: 'signedFoundation.signedMulDiv.open.count' };
     const problem = diagnoseOpen(spec, values);
+    if (problem === 'condition' && question.unit === 'algEquality') {
+      // A counterexample task: the typed input made both expressions equal.
+      const env = Object.fromEntries(spec.vars.map((name, index) => [name, values[index]]));
+      const same = evaluate(spec.conditions[0].left, env);
+      return { key: 'algebraUnit.fb.notCounter', values: { at: spec.vars.map((name, index) => `${name} = ${formatRational(values[index])}`).join(', ').replace(/-/g, '−'), v: isUndefined(same) ? '?' : formatRational(same) } };
+    }
     if (problem === 'undefined' && spec.conditions.some((condition) => contains(condition.left, 'sqrt') || contains(condition.right, 'sqrt'))) {
       return { key: 'signedFoundation.powers.open.undefinedRoot' };
     }
@@ -852,6 +888,41 @@ export function findMisconception(
     if (gradeOrder(spec, reversed)) return { key: 'signedFoundation.misconception.orderReversed' };
   }
   return null;
+}
+
+/**
+ * Feedback for a typed algebraic expression. A declared trap matches by
+ * equivalence (so `3 + x` is recognised as `x + 3`); otherwise the message
+ * says what is wrong with the text, or names an input where it differs from
+ * the target.
+ */
+function algMisconception(question: SignedQuestion, spec: AlgExprResponse, answer: string): { key: string; values?: Record<string, string | number> } | null {
+  const mine = parseAlgebra(answer, spec.vars);
+  if (mine.ok) {
+    const mineResult = polyOf(mine.node);
+    for (const trap of question.traps ?? []) {
+      const theirs = parseAlgebra(trap.answer, spec.vars);
+      const theirsResult = theirs.ok ? polyOf(theirs.node) : null;
+      if (mineResult.ok && theirsResult?.ok && polyEquals(mineResult.poly, theirsResult.poly)) return { key: trap.messageKey, values: trap.values };
+    }
+  }
+  const diagnosis = diagnoseAlg(spec, answer);
+  if (!diagnosis) return null;
+  const base = 'algebraUnit.fb';
+  switch (diagnosis.problem) {
+    case 'notEquivalent':
+      return diagnosis.counter
+        ? { key: `${base}.notEquivalent`, values: { at: diagnosis.counter.label, yours: diagnosis.counter.yours, target: diagnosis.counter.target } }
+        : { key: `${base}.notEquivalentNoWitness` };
+    case 'notMatching':
+      return { key: `${base}.notMatching`, values: { at: diagnosis.miss!.at, yours: diagnosis.miss!.yours, target: diagnosis.miss!.target } };
+    case 'unknownVariable':
+      return { key: `${base}.unknownVariable`, values: { letter: diagnosis.detail ?? '?', allowed: spec.vars.join(', ') } };
+    case 'degree':
+      return { key: `${base}.degree`, values: { max: diagnosis.detail ?? '2' } };
+    default:
+      return { key: `${base}.${diagnosis.problem}` };
+  }
 }
 
 /** Display text for the right answer when a question has several: the first. */
