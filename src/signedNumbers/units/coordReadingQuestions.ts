@@ -245,7 +245,7 @@ function readFraction(ctx: Ctx): SignedQuestion {
     throw new Error('no coordinate');
   };
   let p = pt(coord(), coord());
-  if (p.x.d === 1 && p.y.d === 1) p = pt(add(p.x, rat(1, denominator)), p.y);
+  if (p.x.d === 1 && p.y.d === 1) p = pt(add(p.x, rat(p.x.n > 0 ? -1 : 1, denominator)), p.y);
   const step = rat(1, denominator);
   return make(ctx, 'readFraction', {
     promptKey: Q('readFraction'),

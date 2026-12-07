@@ -1,0 +1,163 @@
+.av {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  direction: ltr;
+}
+
+.av-svg {
+  width: 100%;
+  max-width: 21rem;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.av.is-drag .av-svg {
+  touch-action: none;
+}
+
+.av-ray line {
+  stroke: var(--text-h);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.av-ray circle {
+  fill: var(--text-h);
+}
+
+.av-ray.is-strong line {
+  stroke: var(--secondary);
+  stroke-width: 2.6;
+  stroke-dasharray: 7 4;
+}
+
+.av-ray.is-strong circle {
+  fill: var(--secondary);
+}
+
+.av-vertex {
+  fill: var(--text-h);
+}
+
+.av-point {
+  fill: var(--text-h);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.av-vertex-name {
+  fill: var(--muted);
+}
+
+.av-arcline {
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.av-arc.av-main .av-arcline,
+.av-arc.av-main .av-tick {
+  stroke: var(--primary);
+}
+
+.av-arc.av-accent .av-arcline,
+.av-arc.av-accent .av-tick {
+  stroke: var(--secondary);
+}
+
+.av-arc.av-alt .av-arcline,
+.av-arc.av-alt .av-tick {
+  stroke: var(--muted);
+}
+
+.av-arc.av-warn .av-arcline,
+.av-arc.av-warn .av-tick {
+  stroke: var(--warning);
+}
+
+.av-tick {
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.av-wedge {
+  fill: var(--primary);
+  fill-opacity: 0.18;
+  stroke: none;
+}
+
+.av-wedge.av-accent {
+  fill: var(--secondary);
+}
+
+.av-wedge.av-alt {
+  fill: var(--muted);
+}
+
+.av-wedge.av-warn {
+  fill: var(--warning);
+}
+
+.av-label {
+  font-size: 12px;
+  font-weight: 800;
+  paint-order: stroke;
+  stroke: var(--surface-sunken);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+
+.av-label.av-main {
+  fill: var(--primary);
+}
+
+.av-label.av-accent {
+  fill: var(--secondary);
+}
+
+.av-label.av-alt {
+  fill: var(--muted);
+}
+
+.av-label.av-warn {
+  fill: var(--warning);
+}
+
+.av-handle {
+  cursor: grab;
+  outline: none;
+}
+
+.av-handle-hit {
+  fill: transparent;
+}
+
+.av-handle-dot {
+  fill: var(--warning);
+  stroke: var(--surface-sunken);
+  stroke-width: 2;
+}
+
+.av-handle:focus-visible .av-handle-hit {
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+
+.av-note {
+  margin-top: var(--space-2);
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+.av-axes line {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}

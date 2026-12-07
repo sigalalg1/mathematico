@@ -1,0 +1,574 @@
+{
+  "angleUnit": {
+    "common": {
+      "true": "True",
+      "false": "False",
+      "notToScale": "Not drawn to scale: decide from the facts, not from the picture.",
+      "kind": { "acute": "Acute", "right": "Right", "obtuse": "Obtuse", "unknown": "Cannot tell" },
+      "kindIs": { "acute": "an acute angle", "right": "a right angle", "obtuse": "an obtuse angle" },
+      "verdict": {
+        "determined": "Yes: there is enough information to find it",
+        "insufficient": "No: something needed is missing",
+        "contradiction": "No: the facts cannot all be true together"
+      },
+      "summary": {
+        "generic": "A diagram of rays from one point with angle arcs",
+        "fan": "Rays from one vertex with the angles marked by arcs",
+        "line": "A straight line through the vertex with rays on one side, angles marked by arcs",
+        "right": "Rays from one vertex inside a right angle",
+        "cross": "Two lines crossing at the vertex, angles marked by arcs",
+        "cross3": "Three lines crossing at one point, angles marked by arcs",
+        "plane": "Rays from the origin of a coordinate plane"
+      }
+    },
+    "sum": {
+      "gameName": "Sum and difference of angles",
+      "gameDescription": "Put angles side by side to find a bigger angle, take a part away from the whole, and write true angle equations.",
+      "prompt": "Read the question carefully and answer.",
+      "intro": "When a ray splits an angle into side-by-side parts, the whole angle is the sum of the parts. Take one part away from the whole to find the other. This works only for parts that sit side by side without overlapping.",
+      "difficulty": {
+        "basic": "Add two parts, take a part from the whole, right and straight angles, and name the whole.",
+        "intermediate": "Choose the true equation, three parts, differences, overlapping sectors and hinge problems.",
+        "advanced": "Angles written with x, enough or not enough information, finding a mistake, and several rays."
+      },
+      "ctx": { "door": "a door", "laptop": "a laptop screen", "scissors": "a pair of scissors", "fan": "a hand fan" },
+      "diagnosis": {
+        "skipped": "It leaves out one of the angles that make up the whole angle.",
+        "notAdjacent": "It adds two angles that are not next to each other.",
+        "swapped": "It puts a part where the whole angle should be.",
+        "fine": "There is no mistake in the equation."
+      },
+      "q": {
+        "sumWhole": "Ray {{ray}} is inside {{whole}}. {{one}} = {{a}} and {{two}} = {{b}}. How many degrees is {{whole}}?",
+        "partFromWhole": "Ray {{ray}} is inside {{whole}}. {{whole}} = {{w}} and {{one}} = {{a}}. How many degrees is {{other}}?",
+        "right": "{{whole}} is a right angle. A ray inside it makes {{one}} = {{a}}. How many degrees is {{other}}?",
+        "straight": "The points {{line}} are on one straight line, so {{whole}} is a straight angle. {{one}} = {{a}}. How many degrees is {{other}}?",
+        "nameWhole": "Putting {{one}} and {{two}} side by side makes one bigger angle. Which angle is it?",
+        "chooseEquation": "The measures of the angles are shown in the picture. Which equation is true?",
+        "overlapCheck": "Is it true that {{whole}} = {{one}} + {{two}}? Check against the numbers in the picture.",
+        "threeParts": "{{whole}} is made of three angles side by side: {{one}} = {{a}}, {{two}} = {{b}} and {{three}} = {{c}}. How many degrees is {{whole}}?",
+        "diffTwo": "{{big}} = {{w}} and {{small}} = {{a}}, and they share an arm. By how many degrees is {{big}} larger than {{small}}?",
+        "hingeMore": "You open {{thing}} until the angle is {{a}} ({{first}}). Then you open it wider, until the angle is {{w}} ({{all}}). By how many degrees did you open it the second time?",
+        "hingeTotal": "You open {{thing}} until the angle is {{a}} ({{first}}). Then you open it {{more}} wider. How many degrees is the angle now ({{all}})?",
+        "eqAngle": "{{whole}} = {{w}}, and the ray splits it into {{one}} = {{e1}} and {{two}} = {{e2}}. Find the size of {{two}} in degrees.",
+        "eqX": "{{whole}} = {{w}}, and the ray splits it into {{one}} = {{e1}} and {{two}} = {{e2}}. Find x.",
+        "determined": {
+          "determined": "Ray {{ray}} is inside {{whole}}. {{one}} = {{a}} and {{two}} = {{b}}. Which is true?",
+          "insufficient": "{{one}} = {{a}} and {{two}} = {{b}}. Nothing says where the rays lie compared with each other. Can {{whole}} be found? Which is true?",
+          "contradiction": "Ray {{ray}} is inside {{whole}}. {{whole}} = {{w}} and {{one}} = {{a}}. Which is true?"
+        },
+        "errorDiagnosis": "A student wrote {{claim}}. This equation is not true in the picture. What is the mistake?",
+        "multiRay": "The rays split {{whole}} = {{w}} into four angles. Three of them are shown. How many degrees is {{target}}?"
+      },
+      "x": {
+        "sumWhole": "The parts are side by side, so the whole is their sum: {{a}} + {{b}} = {{total}}.",
+        "partFromWhole": "The whole is the sum of its parts, so one part is the whole minus the other part: {{whole}} − {{a}} = {{rest}}.",
+        "right": "A right angle is {{total}}. The rest is {{total}} − {{a}} = {{rest}}.",
+        "straight": "A straight angle is {{total}}. The rest is {{total}} − {{a}} = {{rest}}.",
+        "nameWhole": "Side-by-side angles with a common arm make the angle from the outer arm of the first to the outer arm of the second: {{whole}} = {{one}} + {{two}}.",
+        "chooseEquation": "A whole angle equals the sum of the angles that make it up, side by side, one after the other, with none left out and none from elsewhere.",
+        "overlapTrue": "Ray {{ray}} is inside the angle, so the parts do not overlap: {{ab}} + {{bc}} = {{sum}} = {{ac}}.",
+        "overlapBeyond": "Ray {{ray}} is outside the big angle, so the two angles overlap. {{ab}} + {{bc}} = {{sum}}, which is not {{ac}}.",
+        "overlapBefore": "Ray {{ray}} is outside the big angle, so the two angles overlap. {{ab}} + {{bc}} = {{sum}}, which is not {{ac}}.",
+        "threeParts": "Add all three parts: the whole is {{total}}.",
+        "diffTwo": "The difference is what is left of the bigger angle: {{w}} − {{a}} = {{diff}}.",
+        "hingeMore": "The second opening is the difference: {{w}} − {{a}} = {{more}}.",
+        "hingeTotal": "Opening wider adds to the angle: {{a}} + {{more}} = {{w}}.",
+        "eqAngle": "The parts add up to the whole, so the expressions add up to the whole. Solve for x, then put x into the expression of the angle asked: {{second}}.",
+        "eqX": "The parts add up to the whole, so the expressions add up to the whole. Solve the equation: x = {{x}}.",
+        "determined": {
+          "determined": "The ray is inside the angle, so the two parts add up: {{total}}.",
+          "insufficient": "The rays could be on the same side or on different sides of each other, so the whole could be the sum or the difference of the two. It cannot be found.",
+          "contradiction": "A part cannot be bigger than the whole: {{a}} is more than {{w}}. The facts contradict each other."
+        },
+        "diagnosis": {
+          "skipped": "{{claim}} leaves out an angle: the three angles together make the whole.",
+          "notAdjacent": "{{claim}} adds two angles that are not next to each other, so they do not make the whole angle.",
+          "swapped": "{{claim}} makes a part equal to a sum that contains the whole. The whole is the biggest angle and is the sum of the parts."
+        },
+        "multiRay": "The whole minus the three known parts is what is left: {{total}} minus the others is {{middle}}."
+      }
+    },
+    "bis": {
+      "gameName": "Angle bisector",
+      "gameDescription": "A bisector splits an angle into two equal angles. Find half or double, decide from facts whether a ray bisects, and combine bisectors with sums.",
+      "prompt": "Read the question carefully and answer.",
+      "intro": "A ray from the vertex that splits an angle into two equal angles is the angle bisector. Each part is half of the whole. To know that a ray bisects, you need the facts (equal marks or equal measures), not how the picture looks.",
+      "difficulty": {
+        "basic": "Half of an angle, double a part, does the ray bisect, and what a bisector is.",
+        "intermediate": "Angles written with x, a bisector of a bisected angle, which fact is enough, folding paper and reasons.",
+        "advanced": "Bisectors of a straight line, a bisector with sum and difference, not enough information and exact symmetry on the coordinate plane."
+      },
+      "opt": { "yes": "Yes", "no": "No", "unknown": "Cannot tell from the facts" },
+      "what": {
+        "angle": "It is an angle bisector: it splits the angle into two equal angles.",
+        "midpoint": "It is the midpoint of the segment between the ends of the two arms.",
+        "right": "It is perpendicular to one of the arms.",
+        "longer": "It is longer than the two arms."
+      },
+      "fact": {
+        "equalNumbers": "{{one}} = {{p}} and {{two}} = {{p}}",
+        "looks": "In the picture the ray {{ray}} looks as if it is in the middle",
+        "closeNumbers": "{{one}} = {{p}} and {{two}} = {{q}}",
+        "acute": "{{one}} and {{two}} are both acute angles"
+      },
+      "why": {
+        "equalParts": "Because it splits the angle into two equal angles.",
+        "looks": "Because it looks as if it is in the middle.",
+        "touch": "Because the two angles share an arm.",
+        "sum": "Because the two angles add up to the whole angle."
+      },
+      "q": {
+        "halfFromWhole": "Ray {{ray}} bisects {{whole}} = {{w}}. How many degrees is {{part}}?",
+        "wholeFromHalf": "Ray {{ray}} bisects {{whole}}. {{part}} = {{a}}. How many degrees is {{whole}}?",
+        "isBisector": {
+          "equal": "{{one}} = {{a}} and {{two}} = {{b}}. Does ray {{ray}} bisect {{whole}}?",
+          "unequal": "{{one}} = {{a}} and {{two}} = {{b}}. Does ray {{ray}} bisect {{whole}}?",
+          "unknown": "{{one}} = {{a}}. Nothing is said about {{two}}. Does ray {{ray}} bisect {{whole}}?"
+        },
+        "bisectorWhat": "Ray {{ray}} splits {{whole}} into two equal angles. Which statement is true about {{ray}}?",
+        "exprAngle": "Ray {{ray}} bisects {{whole}}. {{one}} = {{e1}} and {{two}} = {{e2}}. How many degrees is {{whole}}?",
+        "exprX": "Ray {{ray}} bisects {{whole}}. {{one}} = {{e1}} and {{two}} = {{e2}}. Find x.",
+        "nestedBisector": "Ray {{first}} bisects {{whole}} = {{w}}. Ray {{second}} bisects {{half}}. How many degrees is {{target}}?",
+        "enoughFacts": "Which fact is enough to be sure that ray {{ray}} bisects {{whole}}?",
+        "foldCorner": "A paper corner is folded so that one edge lies exactly on the other edge. The crease is ray {{crease}} and {{part}} = {{given}}. How many degrees is the corner {{corner}}?",
+        "foldCrease": "A paper corner {{corner}} = {{given}} is folded so that one edge lies exactly on the other edge. The crease is ray {{crease}}. How many degrees is {{part}}?",
+        "reasonWhy": "Ray {{ray}} is inside {{whole}}. {{one}} = {{a}} and {{two}} = {{a}}. Why does ray {{ray}} bisect {{whole}}?",
+        "linearBisectors": "The points {{line}} are on one straight line. Ray {{first}} bisects {{a}} = {{b}}, and ray {{second}} bisects {{c}}. How many degrees is {{target}}?",
+        "bisectorCombined": "Ray {{ray}} bisects {{whole}} = {{w}}. Another ray inside the angle makes {{inner}} = {{d}}. How many degrees is {{target}}?",
+        "determinedBis": {
+          "determined": "Ray {{ray}} bisects {{whole}}. {{one}} = {{a}}. Can {{whole}} be found? Which is true?",
+          "insufficient": "{{one}} = {{a}}. Ray {{ray}} is inside {{whole}}, but it is not said that it bisects the angle. Can {{whole}} be found? Which is true?",
+          "contradiction": "Ray {{ray}} bisects {{whole}}. {{one}} = {{a}} and {{two}} = {{b}}. Which is true?"
+        },
+        "coordSymmetry": "On a coordinate plane: {{p}}, {{q}} and {{r}}. Does ray OR bisect {{whole}}? Decide from the coordinates, not from how the picture looks."
+      },
+      "x": {
+        "halfFromWhole": "A bisector makes two equal parts, so each is half of the whole: {{w}} ÷ 2 = {{half}}.",
+        "wholeFromHalf": "The two parts are equal, so the whole is double one part: {{half}} × 2 = {{w}}.",
+        "isBisector": {
+          "equal": "The two angles are equal ({{a}} and {{b}}), so the ray bisects the angle.",
+          "unequal": "{{a}} and {{b}} are not equal. Close is not equal, so the ray does not bisect the angle, even if the picture looks nearly symmetric.",
+          "unknown": "Only one of the two angles is known, so you cannot tell whether they are equal. You cannot tell from the facts."
+        },
+        "bisectorWhat": "An angle bisector is a ray that splits an angle into two equal angles. It is not about the middle of a segment, a right angle or the length of the ray.",
+        "exprAngle": "A bisector makes the two parts equal, so write the two expressions equal, solve for x, and the whole is twice one part: {{w}}.",
+        "exprX": "A bisector makes the two parts equal, so write the two expressions equal and solve: x = {{x}} (each part is {{half}}).",
+        "nestedQuarter": "Half of {{w}} is {{half}}, and half of that is {{quarter}}.",
+        "nestedThree": "The small part is {{quarter}} (half of half of the whole). The rest of the big angle is the whole minus it: {{three}}.",
+        "enoughFacts": "Only equal measures of the two parts prove that a ray bisects. The look of a picture, two angles that are close, or the type of the angles prove nothing.",
+        "foldCorner": "The crease splits the corner into two equal angles, so the corner is double a part: {{whole}}.",
+        "foldCrease": "When one edge lies on the other, the crease splits the corner into two equal angles: {{whole}} ÷ 2 = {{half}}.",
+        "reasonWhy": "Both angles are {{a}}, so they are equal, and a ray that splits an angle into two equal angles is its bisector.",
+        "linearBisectors": "The bisectors split the two halves of {{b}}: {{half}} and {{halfRest}} are halves of the two angles of a straight angle ({{b}} and {{rest}}), and half of 180 is 90.",
+        "bisectorCombined": "The bisector gives a half of the whole: {{half}}. The angle asked for is that half minus {{d}}: {{answer}}.",
+        "determinedBis": {
+          "determined": "A bisector makes the two parts equal, so the whole is double {{a}}: {{w}}.",
+          "insufficient": "Knowing one part is not enough: without the bisector fact the other part could be anything.",
+          "contradiction": "A bisector makes the two parts equal, but {{a}} and {{w}} are different. The facts cannot all be true."
+        },
+        "coordSymmetry": {
+          "mirror": "The points {{p}} and {{q}} are mirror images in the line y = x (the coordinates are swapped), so the ray along y = x splits the angle into two equal angles.",
+          "notMirror": "The point {{q}} is not the mirror image of {{p}} in the line y = x, so the two angles are not equal.",
+          "offDiagonal": "The point {{r}} is not on the line y = x, so the ray OR does not split the angle into two equal angles."
+        }
+      }
+    },
+    "lin": {
+      "gameName": "Adjacent supplementary angles",
+      "gameDescription": "Two angles with a common arm whose other arms form a straight line add up to 180 degrees. Find the missing angle, recognise the pairs, and reason with ratios and x.",
+      "prompt": "Read the question carefully and answer.",
+      "intro": "Adjacent supplementary angles (a linear pair) have a common vertex and a common arm, and their other two arms are opposite rays that make a straight line. Their sum is 180 degrees. Two angles that only add up to 180 are not a linear pair unless they are next to each other like this.",
+      "difficulty": {
+        "basic": "Find the supplement, recognise a linear pair among several rays, equal pairs and everyday contexts.",
+        "intermediate": "Ratios, angles written with x, acute and obtuse, possible and impossible sizes, and more than or times as big.",
+        "advanced": "Bisectors of a linear pair, angles that add up to 180 but are not adjacent, several rays on a line, and not enough information."
+      },
+      "opt": { "yes": "Yes", "no": "No" },
+      "why": {
+        "halves": "The two bisectors make halves of the two angles of a straight angle, and half of 180 is 90.",
+        "looks": "Because the picture looks like a right angle.",
+        "oneAngle": "Because one of the angles is a right angle.",
+        "whole": "Because the bisectors split the straight angle into equal parts."
+      },
+      "q": {
+        "supplement": "The points {{line}} are on one straight line. {{one}} = {{a}}. How many degrees is {{other}}?",
+        "road": {
+          "junction": "A side street meets a straight road ({{line}}) at a junction. {{one}} = {{a}}. How many degrees is the angle on the other side, {{other}}?",
+          "sign": "A road sign arm {{ray}} is fixed to a straight pole {{line}}. {{one}} = {{a}}. How many degrees is {{other}}?",
+          "door": "A door {{ray}} is hinged on a straight wall {{line}}. The angle on one side is {{one}} = {{a}}. How many degrees is the angle on the other side, {{other}}?"
+        },
+        "isLinearPair": "The points {{line}} are on one straight line. Which two angles are a linear pair (adjacent supplementary angles)?",
+        "equalPair": "The points {{line}} are on one straight line, and the angles {{one}} and {{two}} are equal. How many degrees is {{one}}?",
+        "ratioLarger": "The points {{line}} are on one straight line. {{one}} : {{two}} = {{m}} : {{n}}. How many degrees is the larger angle?",
+        "ratioSmaller": "The points {{line}} are on one straight line. {{one}} : {{two}} = {{m}} : {{n}}. How many degrees is the smaller angle?",
+        "exprLarger": "The points {{line}} are on one straight line. {{one}} = {{e1}} and {{two}} = {{e2}}. How many degrees is the larger angle?",
+        "exprX": "The points {{line}} are on one straight line. {{one}} = {{e1}} and {{two}} = {{e2}}. Find x.",
+        "compareKind": "The points {{line}} are on one straight line. {{one}} is {{kind}}. What kind of angle is {{other}}?",
+        "possible": "Can angles of {{a}} and {{b}} be the two angles of a linear pair?",
+        "more": "The points {{line}} are on one straight line. {{big}} is {{k}} larger than {{small}}. How many degrees is {{ask}}?",
+        "times": "The points {{line}} are on one straight line. {{big}} is {{m}} times as large as {{small}}. How many degrees is {{ask}}?",
+        "bisectorHalf": "The points {{line}} are on one straight line. Ray {{ray}} bisects {{whole}} = {{b}}. How many degrees is {{target}}?",
+        "notAdjacent": "{{one}} = {{a}} and {{two}} = {{b}}, and {{a}} + {{b}} = {{sum}}. Do these two angles make a linear pair?",
+        "threeRaysLine": "The points {{line}} are on one straight line. {{one}} = {{a}} and {{two}} = {{b}}. How many degrees is {{target}}?",
+        "determinedLinear": {
+          "determined": "The points {{line}} are on one straight line. {{one}} = {{a}}. Can {{two}} be found? Which is true?",
+          "insufficient": "{{one}} = {{a}}. It is not said that the points {{line}} are on one straight line. Can {{two}} be found? Which is true?",
+          "contradiction": "The points {{line}} are on one straight line. {{one}} = {{a}} and {{two}} = {{b}}. Which is true?"
+        },
+        "halvesProof": "The points {{line}} are on one straight line. Ray {{first}} bisects {{a}}, and ray {{second}} bisects {{c}}. Why is {{target}} always 90 degrees?"
+      },
+      "x": {
+        "supplement": "The two angles of a linear pair add up to 180, so the other angle is 180 − {{a}} = {{rest}}.",
+        "road": {
+          "junction": "The two angles on a straight road add up to 180: 180 − {{a}} = {{rest}}.",
+          "sign": "The two angles next to the pole add up to 180: 180 − {{a}} = {{rest}}.",
+          "door": "The two angles on the two sides of the door add up to 180: 180 − {{a}} = {{rest}}."
+        },
+        "isLinearPair": "A linear pair has one common arm, and its other two arms are opposite rays, making the straight line {{line}}. Two angles that are only next to each other, or that do not touch, are not a linear pair.",
+        "equalPair": "The two equal angles add up to 180, so each is 180 ÷ 2 = 90: right angles.",
+        "ratioPair": "The ratio has {{parts}} parts, and 180 divided by {{parts}} is {{unit}} for one part. The angles are {{first}} and {{second}}.",
+        "exprLarger": "The angles add up to 180, so solve for x ({{x}}) and then find both: {{first}} and {{second}}. The larger one is the answer.",
+        "exprX": "The angles add up to 180, so write the equation and solve it: x = {{x}}. The angles are {{first}} and {{second}}.",
+        "compareKind": {
+          "acute": "The two angles add up to 180, so if one is less than 90 the other is more than 90: obtuse.",
+          "obtuse": "The two angles add up to 180, so if one is more than 90 the other is less than 90: acute.",
+          "right": "The two angles add up to 180, so if one is 90 the other is 90 too: a right angle."
+        },
+        "possibleYes": "{{a}} + {{b}} = {{sum}}, which is 180, so angles of these sizes can be a linear pair.",
+        "possibleNo": "{{a}} + {{b}} = {{sum}}, not 180, so angles of these sizes cannot be a linear pair.",
+        "more": "If one angle is {{small}} and the other is {{big}}, their sum is 180. Use the sum to find them.",
+        "times": "The angles are {{small}} and {{big}}. Together they make 180.",
+        "bisectorHalf": "The bisector gives a half of {{b}}: {{half}}. The angle asked for is the rest of the straight angle: 180 − {{half}} = {{answer}}.",
+        "notAdjacent": "The sum is 180, but {{one}} and {{two}} do not share an arm. A linear pair must be next to each other with the other arms forming a straight line. The sum alone is not enough.",
+        "threeRaysLine": "All the angles on one side of the line add up to 180: 180 − {{a}} − {{b}} = {{rest}}.",
+        "determinedLinear": {
+          "determined": "The points are on a straight line, so the two angles add up to 180: {{rest}}.",
+          "insufficient": "Without the fact that the points are on one straight line, the angles do not have to add up to 180. It cannot be found.",
+          "contradiction": "{{a}} + {{b}} = {{sum}}, but a linear pair adds up to 180. The facts contradict each other."
+        },
+        "halvesProof": "The half of one angle and the half of the other add up to half of 180, which is 90. This is true whatever the sizes are: {{half}} + {{rest}} = 90."
+      }
+    },
+    "vert": {
+      "gameName": "Vertical angles",
+      "gameDescription": "When two lines cross, the angles facing each other are equal. Find all four angles from one, tell vertical from adjacent, and give the reason for each step.",
+      "prompt": "Read the question carefully and answer.",
+      "intro": "When two straight lines cross, the angles that face each other (their arms are opposite rays) are called vertical angles, and they are equal. The reason: each of them is supplementary to the same angle. Both lines must be full straight lines.",
+      "difficulty": {
+        "basic": "The opposite angle, the neighbouring angle, and which pairs are vertical.",
+        "intermediate": "Angles written with x, right angles, a given sum, rays that are not lines, reasons, and an extra ray.",
+        "advanced": "Three lines through one point, a bisector and its opposite ray, several steps in a row, and not enough information or a contradiction."
+      },
+      "opt": { "yes": "Yes", "no": "No" },
+      "why": {
+        "supplement": "Because each of them, together with the same neighbouring angle, makes a straight angle of 180, so they are equal.",
+        "adjacent": "Because they are next to each other.",
+        "looks": "Because they look equal in the picture.",
+        "sum360": "Because all four angles add up to 360."
+      },
+      "q": {
+        "oppositeEqual": "The lines {{l1}} and {{l2}} cross at the vertex. {{one}} = {{a}}. How many degrees is {{target}}?",
+        "adjacentOfGiven": "The lines {{l1}} and {{l2}} cross at the vertex. {{one}} = {{a}}. How many degrees is {{target}}?",
+        "identifyPair": "The lines {{l1}} and {{l2}} cross at the vertex. Which two angles are vertical angles?",
+        "whichEqual": "The lines {{l1}} and {{l2}} cross at the vertex. {{one}} = {{a}}. Which of these angles must be equal to {{one}}?",
+        "exprAngle": "The lines {{l1}} and {{l2}} cross at the vertex. {{one}} = {{e1}} and {{two}} = {{e2}}, and these are vertical angles. How many degrees is {{one}}?",
+        "exprX": "The lines {{l1}} and {{l2}} cross at the vertex. {{one}} = {{e1}} and {{two}} = {{e2}}, and these are vertical angles. Find x.",
+        "perpendicular": "The lines {{l1}} and {{l2}} cross at the vertex, and {{one}} is a right angle. How many degrees is {{target}}?",
+        "sumTwoVertical": "The lines {{l1}} and {{l2}} cross at the vertex. The vertical angles {{one}} and {{two}} add up to {{sum}}. How many degrees is {{target}}?",
+        "nonexampleFull": "The lines {{l1}} and {{l2}} are two full straight lines that cross at the vertex. Are {{one}} and {{two}} vertical angles?",
+        "nonexampleOne": "{{l1}} is a straight line. The other two rays are not opposite rays: they do not make a straight line. Are {{one}} and {{two}} vertical angles?",
+        "reasonStep": "The lines {{l1}} and {{l2}} cross at the vertex. Why is {{one}} = {{two}}?",
+        "extraRay": "The lines {{l1}} and {{l2}} cross at the vertex. Ray {{ray}} is inside {{one}}, with {{first}} = {{a}} and {{second}} = {{b}}. How many degrees is {{target}}?",
+        "threeLines": "The lines {{l1}}, {{l2}} and {{l3}} cross at one point. {{one}} = {{a}} and {{two}} = {{b}}. How many degrees is {{target}}?",
+        "bisectorVertical": "The lines {{l1}} and {{l2}} cross at the vertex. {{whole}} = {{a}}. Ray {{ray}} bisects {{whole}}, and ray {{opp}} is the opposite ray of {{ray}}. How many degrees is {{target}}?",
+        "determinedVert": {
+          "determined": "The lines {{l1}} and {{l2}} cross at the vertex. {{one}} = {{a}}. Can {{target}} be found? Which is true?",
+          "insufficient": "{{l1}} is a straight line. It is not said that {{l2}} is a straight line. {{one}} = {{a}}. Can {{target}} be found? Which is true?",
+          "contradiction": "The lines {{l1}} and {{l2}} cross at the vertex. {{one}} = {{a}} and {{two}} = {{b}}. Which is true?"
+        },
+        "chainSteps": "The lines {{l1}} and {{l2}} cross at the vertex. {{one}} = {{e1}} and {{two}} = {{e2}}. How many degrees is {{target}}? Start by finding x."
+      },
+      "x": {
+        "oppositeEqual": "The opposite angle is a vertical angle, so it is equal: {{a}}. (The angles beside it are {{rest}}.)",
+        "adjacentOfGiven": "The neighbouring angle and the given angle make a straight angle, so they add up to 180: 180 − {{a}} = {{rest}}.",
+        "identifyPair": "Vertical angles are two angles whose arms are opposite rays. Angles that share an arm are neighbours, not vertical angles.",
+        "whichEqual": "The angle facing {{one}} (its arms are the opposite rays of the arms of {{one}}) is its vertical angle and is also {{a}}. The angles beside {{one}} add up with it to 180.",
+        "exprAngle": "Vertical angles are equal, so set the two expressions equal and solve for x. Then put x into one expression: {{a}}.",
+        "exprX": "Vertical angles are equal, so set the two expressions equal and solve: x = {{x}} (each angle is {{a}}).",
+        "perpendicular": "The neighbouring angle makes a straight angle with the right angle: 180 − 90 = 90, and the vertical angle of a right angle is a right angle. All four angles are 90.",
+        "sumTwoVertical": "Vertical angles are equal, so each is {{sum}} ÷ 2 = {{a}}. The neighbouring angle is 180 − {{a}} = {{rest}}.",
+        "nonexampleFull": "Both lines are full straight lines, so the arms of one angle are the opposite rays of the arms of the other: these are vertical angles.",
+        "nonexampleOne": "Vertical angles need two full straight lines. These two rays are not opposite each other, so the angles are not vertical angles, even if they look alike.",
+        "reasonStep": "{{one}} and {{mid}} make a straight angle, and {{two}} and {{mid}} make a straight angle, so {{one}} and {{two}} are both 180 minus the same angle. They are equal.",
+        "extraRay": "{{target}} is the vertical angle of the whole angle {{a}} + {{b}}, so it equals their sum: {{total}}.",
+        "threeLinesVertical": "The angle asked for is vertical to an angle you can find: it has the same size. The three angles on one side of a line add up to 180: {{a}} + {{b}} + {{c}} = 180.",
+        "threeLinesRest": "The three angles on one side of a line add up to 180: {{a}} + {{b}} + {{c}} = 180.",
+        "threeLinesVerticalRest": "The third angle on one side of a line is 180 − {{a}} − {{b}} = {{c}}, and the angle asked for is its vertical angle, so it is {{c}} too.",
+        "bisectorVerticalSame": "The bisector makes {{half}}. The angle asked for is vertical to one of the halves, so it is also {{answer}}.",
+        "bisectorVerticalSupplement": "The bisector makes {{half}}. The angle asked for is the rest of the straight angle: 180 − {{half}} = {{answer}}.",
+        "determinedVert": {
+          "determined": "Both lines are full lines, so the neighbouring angle is {{rest}} and the vertical angle is {{a}}: it can be found.",
+          "insufficient": "If the second line is not a straight line, the angles do not have to add up to 180. It cannot be found.",
+          "contradiction": "Vertical angles are equal, but {{a}} and the other angle are different. The facts contradict each other."
+        },
+        "chainSteps": "Step 1: the neighbouring angles add up to 180, so solve for x ({{x}}). Step 2: put x into the first expression: {{a}}. Step 3: vertical angles are equal, so the answer is {{a}}."
+      }
+    },
+    "review": {
+      "gameName": "Angle properties: mixed review",
+      "gameDescription": "Questions from all four topics side by side: sum and difference, bisectors, adjacent supplementary angles and vertical angles, with several steps in a row.",
+      "prompt": "Read the question carefully and answer.",
+      "intro": "Decide which idea each question needs: side-by-side angles add up, a bisector splits an angle into two equal angles, a straight angle is 180, and vertical angles are equal.",
+      "difficulty": {
+        "basic": "One idea per question, from each of the four topics.",
+        "intermediate": "More ideas, and questions where two topics meet.",
+        "advanced": "Several steps in a row, and reasoning about whether the information is enough."
+      },
+      "q": {
+        "mixAll": "The lines {{l1}} and {{l2}} cross at the vertex. {{one}} = {{a}}. Ray {{ray}} bisects {{bis}}. How many degrees is {{target}}?"
+      },
+      "x": {
+        "mixAll": "{{bis}} is vertical to the given angle, so it is {{a}}. The bisector halves it: {{half2}} = {{half}}. The points {{line}} are on a straight line, so {{target}} = 180 − {{half}} = {{answer}}."
+      }
+    },
+    "trap": {
+      "subtracted": "You subtracted. The angles are side by side, so they add up.",
+      "added": "You added. The whole is already given, so the other part is the whole minus the part you know.",
+      "wrongTotal": "Check what kind of angle the whole is: a right angle is {{right}} and a straight angle is {{straight}}.",
+      "namedTooMuch": "{{one}} and {{two}} do not reach as far as that angle. Find the angle that starts at the outer arm of one and ends at the outer arm of the other.",
+      "namedShifted": "This angle does not include {{one}}. Put the two angles together: the new angle starts at the first arm of {{one}} and ends at the last arm of {{two}}.",
+      "namedOther": "This angle does not start where {{one}} starts. The sum angle is made from {{one}} and {{two}} only.",
+      "eqGap": "Those two angles are not next to each other: there is another angle between them, so they do not make the whole angle.",
+      "eqMissingPart": "This equation leaves out an angle that is part of the big angle on the left.",
+      "eqPartIsWhole": "The biggest angle is the whole, and it is on the left of the equal sign. Here a part is written as the sum of a bigger angle and another.",
+      "sumNotWhole": "The angles {{ab}} and {{bc}} overlap or the ray is outside the big angle, so their sum is not the big angle {{ac}}.",
+      "leftOut": "You left out one of the three parts. Add all three.",
+      "gaveAngle": "That is the size of an angle in the picture, but not the one asked for.",
+      "gaveX": "That is x. The question asks for the size of an angle, so put x into its expression.",
+      "wrongAngle": "That is the other angle. Put x into the expression of the angle asked for.",
+      "forgotToSubtract": "You added the three known parts. The angle asked for is what is left of the whole after taking them away.",
+      "said": {
+        "determined": "Look again: something needed is missing or the facts do not fit together, so it cannot simply be found.",
+        "insufficient": "Check the facts: is something really missing? Are they all consistent with each other?",
+        "contradiction": "Check whether the facts can all be true together before you decide."
+      },
+      "saidFine": "The equation is not true in the picture, so it has a mistake. Check the angles one by one.",
+      "saidWrongMistake": "That is not the mistake in this equation. Compare it with the picture: which angles does it use?",
+      "bis": {
+        "yes": "Not necessarily. A bisector needs the two angles to be exactly equal, and a picture can look nearly symmetric when it is not.",
+        "no": "Not necessarily: decide from the facts. Equal angles mean a bisector, and when one angle is not known you cannot tell.",
+        "unknown": "Look again at what is given. If both angles are given you can compare them.",
+        "midpoint": "A bisector is about angles, not about the middle of a segment. This statement is about a segment.",
+        "perpendicular": "A bisector is not necessarily perpendicular to an arm. It splits the angle into two equal angles.",
+        "rayLength": "The length of a ray does not matter: a ray goes on forever. What counts is that it splits the angle into equal angles.",
+        "looksEqual": "You cannot decide from how a picture looks. Only equal measures (or equal marks) show that a ray bisects.",
+        "closeNotEqual": "Close is not equal. A bisector needs the two angles to be exactly equal.",
+        "bothAcute": "Both angles can be acute and different, so this does not prove a bisector.",
+        "shareArm": "Two angles that share an arm are next to each other, but they do not have to be equal.",
+        "sumOnly": "The two angles always add up to the whole, whether or not there is a bisector. That does not make them equal.",
+        "coordMirror": "Look again: P and Q have their coordinates swapped, so they are mirror images in the line y = x, and R is on that line.",
+        "coordNotMirror": "Q is not the mirror image of P in the line y = x, so the two angles are not equal.",
+        "coordOff": "R is not on the line y = x, so the two angles are not equal."
+      },
+      "doubled": "Do not double: a bisector makes the angle smaller, each part is half of the whole.",
+      "wholeNotHalf": "That is the whole angle. Each of the two equal parts is half of it.",
+      "gaveHalf": "That is half. Check whether you need a half or the whole, and what the picture asks for.",
+      "halvedAgain": "You halved once too often. Check how many halves are needed.",
+      "gaveGiven": "That number is given in the question. The angle asked for is a different one.",
+      "gaveOtherAngle": "That is a different angle of the picture. Find the angle between the two bisectors.",
+      "forgotHalf": "The bisector gives a half. Use half of the angle before the next step.",
+      "stoppedAtHalf": "You found a half but the question needs one more step.",
+      "wrongPart": "That is a different part of the picture. Check which angle is asked for.",
+      "complementInstead": "You used 90 instead of 180. Two angles that make a straight line add up to 180.",
+      "sameAngle": "The other angle is not the same as the first: the two add up to 180.",
+      "fullTurn": "A full turn is 360, but a straight line is 180. Use 180.",
+      "gaveSum": "That is the sum of the two angles. Check which angle is asked for.",
+      "onePart": "That is one part. Check how many parts the angle has.",
+      "otherAngle": "That is the other angle of the pair. Check which one is asked for.",
+      "splitEvenly": "The two angles are not equal here. Use the ratio, or the given difference, to share the 180.",
+      "pairNotOpposite": "These two angles share an arm, but their other arms are not opposite rays, so they are not a linear pair.",
+      "pairNoCommonArm": "These two angles do not share an arm, so they are not adjacent and not a linear pair.",
+      "leftOutPart": "That leaves out one of the angles on the line. All the angles on one side of the line add up to 180.",
+      "sumIsNotEnough": "A sum of 180 is not enough. A linear pair must also share an arm with the other arms forming a straight line.",
+      "saidUnknownKind": "You can tell: the two angles add up to 180, so the type of one decides the other.",
+      "sameKind": "Two angles that add up to 180 cannot both be the same kind (apart from both being right angles).",
+      "wrongKind": "Check with the sum: the two angles add up to 180.",
+      "saidNoPossible": "The sum is {{sum}}, which is exactly what a linear pair needs: 180. So it is possible.",
+      "saidYesPossible": "The sum is {{sum}}, not 180, so these two cannot be a linear pair.",
+      "lin": {
+        "looksRight": "Do not decide from how a picture looks. The reason has to work for every size of the angles.",
+        "onlyWhenEqual": "The angles of the pair are not right angles in general. The bisectors are perpendicular whatever the sizes are.",
+        "wholeNotHalf": "The bisectors split the two angles, not the straight angle itself. Think about halves of the two angles."
+      },
+      "adjacentValue": "That is the neighbouring angle. A vertical angle faces the given angle and is equal to it.",
+      "restOfCircle": "Do not use 360 here. The vertical angle is simply equal to the given angle.",
+      "sameAsGiven": "The neighbouring angle is not equal to the given angle. Together they make 180.",
+      "pairAdjacent": "These two angles are next to each other: they share an arm. Vertical angles face each other.",
+      "wrongOne": "Check which angle is asked for: that is a different angle in the picture.",
+      "subtractedSum": "Use the sum of the two vertical angles: each one is half of it.",
+      "saidNotVertical": "These are vertical angles: the arms of one are the opposite rays of the arms of the other.",
+      "saidVertical": "Not these: the rays are not opposite rays, so these are not vertical angles.",
+      "vert": {
+        "notAdjacent": "Vertical angles are not next to each other. They face each other.",
+        "looksEqual": "Do not decide from how a picture looks. Give a reason that works for every size.",
+        "notEnough": "All the angles around a point add up to 360, but that does not explain why two of them are equal."
+      }
+    },
+    "lesson": {
+      "sum": {
+        "gameName": "Learn: sum and difference of angles",
+        "gameDescription": "Turn a ray and see that the two parts always add up to the same whole.",
+        "idea": "When a ray splits an angle, the whole angle is the sum of the two parts. Take a part from the whole and you have the other part.",
+        "steps": {
+          "drag": {
+            "title": "Turn the middle ray",
+            "intro": "Drag the end of ray B (or use the arrow keys). A and C stay where they are.",
+            "handle": "Ray B: turn it",
+            "note": "The two parts change, but together they are always {{whole}}: the whole angle stays the same."
+          },
+          "parts": {
+            "title": "Which angles make which",
+            "intro": "Choose a group of side-by-side angles and see the angle they make together.",
+            "pick": "Angles to put together",
+            "two": "The first two",
+            "last": "The last two",
+            "three": "All three",
+            "note": "Side-by-side parts make the bigger angle {{whole}}. Its measure is the sum of the parts."
+          },
+          "difference": {
+            "title": "The whole minus a part",
+            "intro": "The whole angle is 118. Choose the part you know and find the other.",
+            "pick": "The known part",
+            "note": "The other part is the whole minus the known part: {{rest}}."
+          },
+          "overlap": {
+            "title": "Side by side only",
+            "intro": "Move ray B inside the big angle, or outside it, and check the sum.",
+            "pick": "Where is ray B",
+            "inside": "Inside the angle",
+            "outside": "Outside the angle",
+            "works": "B is inside, so the parts are side by side: {{sum}} is the whole angle, {{whole}}.",
+            "fails": "B is outside, so the two angles overlap and the sum {{sum}} is not the angle {{whole}}."
+          }
+        }
+      },
+      "bis": {
+        "gameName": "Learn: the angle bisector",
+        "gameDescription": "Turn a ray and see when it splits the angle into two equal parts.",
+        "idea": "A ray from the vertex that splits an angle into two equal angles is the angle bisector. Equal means exactly equal, not nearly.",
+        "steps": {
+          "drag": {
+            "title": "Find the bisector",
+            "intro": "Drag the end of ray B (or use the arrow keys) until the two angles are equal.",
+            "handle": "Ray B: turn it",
+            "equal": "{{a}} and {{b}} are equal, and each is half of {{half}}. Ray B is the bisector (the equal marks show it).",
+            "unequal": "{{a}} and {{b}} are not equal, so ray B is not the bisector yet. Keep turning."
+          },
+          "half": {
+            "title": "Half of the angle",
+            "intro": "Choose the whole angle. A bisector gives two equal parts.",
+            "pick": "The whole angle",
+            "note": "Each part is half of {{whole}}: {{half}}."
+          },
+          "looks": {
+            "title": "Numbers, not looks",
+            "intro": "Choose a picture. Which of these rays is really a bisector?",
+            "pick": "The picture",
+            "near": "Nearly in the middle",
+            "equal": "Exactly in the middle",
+            "far": "Clearly not in the middle",
+            "yes": "{{a}} = {{b}}: this ray is a bisector.",
+            "no": "{{a}} and {{b}} are not equal, so this ray is not a bisector, even if it looks close."
+          },
+          "kind": {
+            "title": "Angle or segment",
+            "intro": "Bisecting an angle and bisecting a segment are different things.",
+            "pick": "What is bisected",
+            "angle": "An angle",
+            "segment": "A segment",
+            "angleNote": "An angle bisector is a ray from the vertex that splits the angle into two equal angles.",
+            "segmentNote": "Bisecting a segment means a point cuts it into two equal lengths. That is about lengths, not angles."
+          }
+        }
+      },
+      "lin": {
+        "gameName": "Learn: adjacent supplementary angles",
+        "gameDescription": "Turn the common ray on a straight line and see that the two angles always add up to 180.",
+        "idea": "Two angles that share a vertex and an arm, with their other arms forming a straight line, add up to 180 degrees.",
+        "steps": {
+          "drag": {
+            "title": "Turn the common ray",
+            "intro": "A, O and C are on a straight line. Drag the end of ray B (or use the arrow keys).",
+            "handle": "Ray B: turn it",
+            "note": "One angle grows, the other shrinks, and together they stay {{a}} and {{rest}}: always 180."
+          },
+          "definition": {
+            "title": "What makes a linear pair",
+            "intro": "Choose two angles and check the two conditions.",
+            "pick": "The two angles",
+            "pair": "Side by side on the line",
+            "extra": "Side by side, but not on the line",
+            "apart": "Not next to each other",
+            "checkArm": "A common arm",
+            "checkOpposite": "The other arms are opposite rays",
+            "pairNote": "Both conditions hold: a linear pair. The sum is {{sum}}.",
+            "extraNote": "They share an arm, but the other arms do not make a straight line, so they are not a linear pair. The sum is {{sum}}.",
+            "apartNote": "They do not share an arm, so they are not a linear pair, even if the sum is {{sum}}."
+          },
+          "equal": {
+            "title": "When the two are equal",
+            "intro": "Choose the size of the first angle and compare the two.",
+            "pick": "The first angle",
+            "equal": "Equal angles: {{a}} and {{rest}}. Each is half of 180, a right angle.",
+            "unequal": "{{a}} and {{rest}} are not equal. Equal angles of a linear pair must be 90."
+          },
+          "halves": {
+            "title": "The two bisectors",
+            "intro": "Each angle of the pair has its own bisector. Choose the first angle.",
+            "pick": "The first angle",
+            "note": "The halves are {{half}} and {{rest}}, and they add up to half of 180: the bisectors always make 90."
+          }
+        }
+      },
+      "vert": {
+        "gameName": "Learn: vertical angles",
+        "gameDescription": "Turn one line and see which angles stay equal and which add up to 180.",
+        "idea": "When two lines cross, the angles that face each other are equal. They are called vertical angles.",
+        "steps": {
+          "drag": {
+            "title": "Turn one line",
+            "intro": "Two lines cross. Drag the end of ray B (or use the arrow keys): the line B-D turns.",
+            "handle": "Ray B: turn the line",
+            "note": "The angles that face each other are always equal ({{a}} and {{a}}, {{rest}} and {{rest}}). The angles next to each other add up to 180."
+          },
+          "pairs": {
+            "title": "Which pairs",
+            "intro": "Choose a pair of angles and compare them.",
+            "pick": "The pair",
+            "first": "Facing each other (first pair)",
+            "second": "Facing each other (second pair)",
+            "adjacent": "Next to each other",
+            "noteVertical": "Their arms are opposite rays: vertical angles, and they are equal.",
+            "noteAdjacent": "They share an arm: they are next to each other, not vertical. Together they make {{sum}}."
+          },
+          "why": {
+            "title": "Why are they equal",
+            "intro": "Choose the size of the angle and follow the reason.",
+            "pick": "The angle",
+            "note": "Both {{a}} and the other angle are 180 minus the same angle ({{rest}}), so they are equal."
+          },
+          "lines": {
+            "title": "Two full lines",
+            "intro": "The angles are equal only when both lines are full straight lines.",
+            "pick": "What crosses",
+            "lines": "Two full lines",
+            "rays": "A line and a ray that is not opposite",
+            "linesNote": "Two straight lines: {{a}} and {{b}} are vertical angles, so they are equal.",
+            "raysNote": "The ray is not opposite to the other: {{a}} and {{b}} are not vertical angles, and they are not equal."
+          }
+        }
+      }
+    }
+  }
+}

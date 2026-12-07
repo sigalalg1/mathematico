@@ -227,6 +227,28 @@ export const geometryGrade7Games: Game[] = [
     descriptionKey: 'anglesGrade7.measure.gameDescription',
     icon: '∡',
   },
+  ...(
+    [
+      ['angleSumLesson', 'angle-sum-lesson', 'angleUnit.lesson.sum', '💡'],
+      ['angleSum', 'angle-sum', 'angleUnit.sum', '∠+∠'],
+      ['angleBisectorLesson', 'angle-bisector-lesson', 'angleUnit.lesson.bis', '💡'],
+      ['angleBisector', 'angle-bisector', 'angleUnit.bis', '∠½'],
+      ['angleLinearLesson', 'linear-pair-lesson', 'angleUnit.lesson.lin', '💡'],
+      ['angleLinear', 'linear-pair', 'angleUnit.lin', '180°'],
+      ['angleVerticalLesson', 'vertical-angles-lesson', 'angleUnit.lesson.vert', '💡'],
+      ['angleVertical', 'vertical-angles', 'angleUnit.vert', '✕'],
+      ['angleReview', 'angle-properties-review', 'angleUnit.review', '∠∠'],
+    ] as const
+  ).map(
+    ([id, slug, prefix, icon]): Game => ({
+      id,
+      enabled: true,
+      path: `${GEOMETRY_GRADE7_PATH}/${slug}`,
+      nameKey: `${prefix}.gameName`,
+      descriptionKey: `${prefix}.gameDescription`,
+      icon,
+    }),
+  ),
 ];
 
 const SIGNED_NUMBERS_PATH = '/grade/7/signed-numbers';

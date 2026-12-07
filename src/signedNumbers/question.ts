@@ -63,6 +63,8 @@ import {
   type ShapeRule,
 } from './plane/planeModel';
 
+import type { AngleFigure } from './angles/angleModel';
+
 export type { AlgExprResponse };
 
 /** Points the student gives: one point meeting a rule, every point meeting it, or the ordered vertices of a shape. */
@@ -125,7 +127,12 @@ export type SignedUnit =
   | 'coordSegments'
   | 'coordPerimArea'
   | 'coordQuadrants'
-  | 'coordReading';
+  | 'coordReading'
+  | 'angleSum'
+  | 'angleBisector'
+  | 'angleLinear'
+  | 'angleVertical'
+  | 'angleReview';
 export type SignedDifficulty = 'basic' | 'intermediate' | 'advanced';
 
 // --- constraints ------------------------------------------------------------
@@ -399,6 +406,8 @@ export interface SignedQuestion {
   figure?: AlgFigure;
   /** A coordinate plane with points, segments and shapes (coordinate units). */
   plane?: PlaneFigure;
+  /** An angle diagram built from the semantic ray model (angle units). */
+  angle?: AngleFigure;
   response: ResponseSpec;
   /** Short, child-facing explanation shown after an answer. */
   explanationKey: string;

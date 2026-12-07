@@ -36,6 +36,7 @@ import {
   type LineScale,
 } from './numberLineModel';
 import { figureProblems, encodePoints, uniquePoints } from './plane/planeModel';
+import { figureProblems as angleFigureProblems } from './angles/angleModel';
 import { formatAbbreviated } from './expression';
 import { readyPaths } from './exprSolver';
 import { evaluate, isUndefined, variablesOf, contains } from './exprTree';
@@ -175,6 +176,11 @@ export function assertQuestionIsSound(question: SignedQuestion): void {
   if (!question.promptKey || !question.explanationKey) fail('missing copy keys');
   if (question.plane) {
     const problems = figureProblems(question.plane);
+    if (problems.length > 0) fail(problems.join('; '));
+  }
+
+  if (question.angle) {
+    const problems = angleFigureProblems(question.angle);
     if (problems.length > 0) fail(problems.join('; '));
   }
 

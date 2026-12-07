@@ -29,6 +29,11 @@ import { segmentsActivity } from '../signedNumbers/units/coordSegmentsQuestions'
 import { perimAreaActivity } from '../signedNumbers/units/coordPerimAreaQuestions';
 import { quadrantsActivity } from '../signedNumbers/units/coordQuadrantsQuestions';
 import { readingActivity } from '../signedNumbers/units/coordReadingQuestions';
+import { sumActivity } from '../signedNumbers/units/angleSumQuestions';
+import { bisectorActivity } from '../signedNumbers/units/angleBisectorQuestions';
+import { linearActivity } from '../signedNumbers/units/angleLinearQuestions';
+import { verticalActivity } from '../signedNumbers/units/angleVerticalQuestions';
+import { reviewActivity } from '../signedNumbers/units/angleReviewQuestions';
 import { signRulesActivity } from '../data/games/signRulesData';
 import { anglesIdentifyActivity } from '../data/games/anglesIdentifyData';
 import { anglesTypesActivity } from '../data/games/anglesTypesData';
@@ -77,6 +82,11 @@ const TRAINING_ACTIVITIES: TrainingActivityDefinition<unknown>[] = [
   perimAreaActivity,
   quadrantsActivity,
   readingActivity,
+  sumActivity,
+  bisectorActivity,
+  linearActivity,
+  verticalActivity,
+  reviewActivity,
   signRulesActivity,
   anglesIdentifyActivity,
   anglesTypesActivity,
