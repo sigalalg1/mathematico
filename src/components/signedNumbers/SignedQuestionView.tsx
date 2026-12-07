@@ -6,6 +6,8 @@ import { SignedLine } from './SignedLine';
 import { ExprView } from './ExprView';
 import { OpenResponse, PickOpResponse, SolveResponse, TypedExprResponse } from './MulDivResponses';
 import { AlgExprResponse, AlgFigureView } from './AlgebraResponses';
+import { MultiResponse, PointsResponse } from './PlaneResponses';
+import { PlaneView } from './PlaneView';
 import { BankResponse, BuildResponse, CellsResponse, Counters, ExpressionResponse, SignsResponse } from './OperationResponses';
 import {
   formatRational,
@@ -15,7 +17,8 @@ import {
   type NumberStyle,
   type Rational,
 } from '../../signedNumbers/rational';
-import { superscripts } from '../../signedNumbers/exprTree';
+import { display, superscripts } from '../../signedNumbers/exprTree';
+import { ptText } from '../../signedNumbers/plane/planeModel';
 import { intervalCount } from '../../signedNumbers/numberLineModel';
 import {
   NO_SOLUTION,
@@ -70,6 +73,7 @@ export function SignedQuestionView({
         {superscripts(t(question.promptKey, { ...isolate(question.promptValues), ...resolveRefs(question.promptRefs, t) }))}
       </p>
       {question.figure && <AlgFigureView figure={question.figure} />}
+      {question.plane && !(question.response.type === 'points' && question.response.tap) && <PlaneView figure={question.plane} revealed={answered} />}
       <QuestionExpression question={question} />
 
       {question.counters && <Counters {...question.counters} />}
@@ -102,7 +106,12 @@ export function SignedQuestionView({
             )}
             {wrong && (
               <p className="sn-feedback-answer">
-                {t(question.response.type === 'algExpr' ? 'algebraUnit.common.oneAnswer' : 'signedFoundation.common.answerIs')} <AnswerText question={question} />
+                {t(
+                  question.response.type === 'algExpr' || (question.response.type === 'points' && question.response.mode !== 'set' && question.response.rule?.kind !== 'is')
+                    ? 'algebraUnit.common.oneAnswer'
+                    : 'signedFoundation.common.answerIs',
+                )}{' '}
+                <AnswerText question={question} />
               </p>
             )}
           </div>
@@ -152,6 +161,21 @@ function AnswerText({ question }: { question: SignedQuestion }) {
     const option = response.options.find((candidate) => candidate.id === response.correctIds[0]);
     if (option?.labelKey) return <>{superscripts(t(option.labelKey, isolate(option.labelValues)))}</>;
   }
+  if (response.type === 'multi') {
+    const right = response.options.filter((candidate) => response.correctIds.includes(candidate.id));
+    return (
+      <>
+        {right.map((option, index) => (
+          <span key={option.id}>
+            {index > 0 && '; '}
+            {option.labelKey ? superscripts(t(option.labelKey, isolate(option.labelValues))) : <MathExpr>{option.label ?? option.id}</MathExpr>}
+          </span>
+        ))}
+      </>
+    );
+  }
+  if (response.type === 'points' && response.mode === 'set') return <MathExpr>{display(response.example.map(ptText).join('  '))}</MathExpr>;
+  if (response.type === 'points') return <MathExpr>{display(question.answerText)}</MathExpr>;
   if (response.type === 'set' && response.solutions.length === 0) return <>{t('signedFoundation.common.noSolution')}</>;
   if (question.answerText === 'undefined') return <>{t('signedFoundation.signedMulDiv.undefinedWord')}</>;
   return <MathExpr>{question.answerText}</MathExpr>;
@@ -206,6 +230,10 @@ function ResponseArea(props: ResponseAreaProps) {
       return <TypedExprResponse {...props} spec={spec} />;
     case 'algExpr':
       return <AlgExprResponse {...props} spec={spec} />;
+    case 'points':
+      return <PointsResponse {...props} spec={spec} />;
+    case 'multi':
+      return <MultiResponse {...props} spec={spec} />;
   }
 }
 

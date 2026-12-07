@@ -35,6 +35,7 @@ import {
   labeledIndices,
   type LineScale,
 } from './numberLineModel';
+import { figureProblems, encodePoints, uniquePoints } from './plane/planeModel';
 import { formatAbbreviated } from './expression';
 import { readyPaths } from './exprSolver';
 import { evaluate, isUndefined, variablesOf, contains } from './exprTree';
@@ -172,6 +173,10 @@ export function assertQuestionIsSound(question: SignedQuestion): void {
 
   if (!question.answerText) fail('missing answer text');
   if (!question.promptKey || !question.explanationKey) fail('missing copy keys');
+  if (question.plane) {
+    const problems = figureProblems(question.plane);
+    if (problems.length > 0) fail(problems.join('; '));
+  }
 
   if (line) {
     if (!isValidScale(line.scale)) fail('scale step does not divide the span');
@@ -292,6 +297,22 @@ export function assertQuestionIsSound(question: SignedQuestion): void {
       if (response.vars.length === 0) fail('no variables allowed');
       if (!gradeAnswer(question, response.example)) fail('example expression is not graded correct');
       for (const trap of question.traps ?? []) if (gradeAnswer(question, trap.answer)) fail(`trap ${trap.answer} is accepted`);
+      break;
+    }
+    case 'points': {
+      if (!gradeAnswer(question, encodePoints(response.example))) fail('example points are not graded correct');
+      if (response.mode === 'set' && (response.solutions ?? []).length === 0) fail('an empty solution set');
+      if (response.mode === 'set' && uniquePoints(response.solutions ?? []).length !== (response.solutions ?? []).length) fail('duplicate solution points');
+      if (response.mode === 'list' && !response.shape) fail('a list answer needs a shape rule');
+      if (response.mode === 'one' && !response.rule) fail('a point answer needs a rule');
+      break;
+    }
+    case 'multi': {
+      const ids = response.options.map((option) => option.id);
+      if (new Set(ids).size !== ids.length) fail('duplicate options');
+      if (response.correctIds.length === 0) fail('nothing to choose');
+      for (const id of response.correctIds) if (!ids.includes(id)) fail('correct option missing from options');
+      if (response.correctIds.length === ids.length) fail('every option is correct');
       break;
     }
     case 'bank': {

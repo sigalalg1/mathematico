@@ -11,6 +11,7 @@ import {
   encodeBank,
   encodeBuild,
   encodeCells,
+  encodeMulti,
   encodePair,
   encodeSet,
   encodeSigns,
@@ -22,6 +23,7 @@ import {
   type TableAnswerRow,
 } from './question';
 import type { Sign } from './expression';
+import { encodePoints } from './plane/planeModel';
 import { UNDEFINED_ANSWER, readyPaths } from './exprSolver';
 import { evaluate, isUndefined, pathKey } from './exprTree';
 
@@ -101,6 +103,10 @@ export function canonicalAnswer(question: SignedQuestion): string {
     case 'typedExpr':
     case 'algExpr':
       return r.example;
+    case 'points':
+      return encodePoints(r.example);
+    case 'multi':
+      return encodeMulti(r.correctIds);
   }
 }
 
