@@ -33,6 +33,14 @@ import { SignedAddSubReviewPage } from './pages/SignedAddSubReviewPage';
 import { SignedMultiplicationPage } from './pages/SignedMultiplicationPage';
 import { SignedDivisionPage } from './pages/SignedDivisionPage';
 import { SignedPowersPage } from './pages/SignedPowersPage';
+import {
+  AlgebraEqualityPage,
+  AlgebraLessonPage,
+  AlgebraPatternsRulesPage,
+  AlgebraSubstitutePage,
+  AlgebraVariablePage,
+  AlgebraWordsPage,
+} from './pages/AlgebraUnitPages';
 import { SignedRootsPage } from './pages/SignedRootsPage';
 import { SignedFourOpsPage } from './pages/SignedFourOpsPage';
 import { SignedPrecedencePage } from './pages/SignedPrecedencePage';
@@ -165,6 +173,16 @@ function App() {
         <Route path="/grade/7/signed-numbers/mul-div-review" element={<SignedMulDivReviewPage />} />
         <Route path="/grade/7/signed-numbers/powers-lesson" element={<SignedOpsLessonPage mode="powers" />} />
         <Route path="/grade/7/signed-numbers/powers" element={<SignedPowersPage />} />
+        <Route path="/grade/7/algebra/variable-meaning-lesson" element={<AlgebraLessonPage mode="variable" />} />
+        <Route path="/grade/7/algebra/variable-meaning" element={<AlgebraVariablePage />} />
+        <Route path="/grade/7/algebra/words-to-expressions-lesson" element={<AlgebraLessonPage mode="words" />} />
+        <Route path="/grade/7/algebra/words-to-expressions" element={<AlgebraWordsPage />} />
+        <Route path="/grade/7/algebra/number-patterns-lesson" element={<AlgebraLessonPage mode="patterns" />} />
+        <Route path="/grade/7/algebra/number-patterns" element={<AlgebraPatternsRulesPage />} />
+        <Route path="/grade/7/algebra/substituting-lesson" element={<AlgebraLessonPage mode="substitution" />} />
+        <Route path="/grade/7/algebra/substituting" element={<AlgebraSubstitutePage />} />
+        <Route path="/grade/7/algebra/equal-expressions-lesson" element={<AlgebraLessonPage mode="equality" />} />
+        <Route path="/grade/7/algebra/equal-expressions" element={<AlgebraEqualityPage />} />
         <Route path="/grade/7/signed-numbers/square-roots-lesson" element={<SignedOpsLessonPage mode="roots" />} />
         <Route path="/grade/7/signed-numbers/square-roots" element={<SignedRootsPage />} />
         <Route path="/grade/7/signed-numbers/the-sign-rule" element={<SignRulesPage />} />

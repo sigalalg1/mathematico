@@ -6,7 +6,7 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { formatRational, parseRational, sortAscending, toNumber } from '../signedNumbers/rational';
 import { intervalCount } from '../signedNumbers/numberLineModel';
-import { blankCellIds, puzzleSolutionKind, rowSolutions, bankSolutions, type SignedQuestion } from '../signedNumbers/question';
+import { blankCellIds, gradeAnswer, puzzleSolutionKind, rowSolutions, bankSolutions, type SignedQuestion } from '../signedNumbers/question';
 import { formatAbbreviated } from '../signedNumbers/expression';
 import { canonicalAnswer } from '../signedNumbers/answers';
 import { UNDEFINED_ANSWER, readyPaths } from '../signedNumbers/exprSolver';
@@ -55,6 +55,8 @@ export function answerCorrectly(question: SignedQuestion) {
       fireEvent.click(screen.getByTestId('sn-check'));
       return;
     case 'set':
+      // A retry starts from what the student left: take any earlier answers away first.
+      for (const chip of Array.from(document.querySelectorAll<HTMLElement>('.sn-chip'))) fireEvent.click(chip);
       if (spec.solutions.length === 0) {
         fireEvent.click(screen.getByTestId('sn-none'));
       } else {
@@ -147,6 +149,10 @@ export function answerCorrectly(question: SignedQuestion) {
       type('sn-expr', spec.example);
       fireEvent.click(screen.getByTestId('sn-check'));
       return;
+    case 'algExpr':
+      type('sn-alg', spec.example);
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return;
     case 'table':
       spec.rows.forEach((row, index) => {
         const solutions = rowSolutions(row.given);
@@ -227,14 +233,28 @@ export function answerWrongly(question: SignedQuestion): boolean {
       fireEvent.click(screen.getByTestId('sn-check'));
       return true;
     }
-    case 'open':
-      spec.vars.forEach((name) => type(`sn-open-${name}`, '0'));
+    case 'open': {
+      // A counterexample task may accept almost anything: look for a value the question really refuses.
+      let values = spec.vars.map(() => '0');
+      if (!spec.holds) {
+        const refused = Array.from({ length: 19 }, (_, index) => String(index - 9)).find((candidate) => !gradeAnswer(question, JSON.stringify(spec.vars.map(() => candidate))));
+        if (refused === undefined) return false;
+        values = spec.vars.map(() => refused);
+      }
+      spec.vars.forEach((name, index) => type(`sn-open-${name}`, values[index]));
       fireEvent.click(screen.getByTestId('sn-check'));
       return true;
+    }
     case 'typedExpr':
       type('sn-expr', '1+1');
       fireEvent.click(screen.getByTestId('sn-check'));
       return true;
+    case 'algExpr': {
+      const letter = spec.vars[0];
+      type('sn-alg', `${letter}^6+7`);
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return true;
+    }
     default:
       return false;
   }

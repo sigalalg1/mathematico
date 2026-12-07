@@ -5,6 +5,7 @@ import { NumberEntry } from './NumberEntry';
 import { SignedLine } from './SignedLine';
 import { ExprView } from './ExprView';
 import { OpenResponse, PickOpResponse, SolveResponse, TypedExprResponse } from './MulDivResponses';
+import { AlgExprResponse, AlgFigureView } from './AlgebraResponses';
 import { BankResponse, BuildResponse, CellsResponse, Counters, ExpressionResponse, SignsResponse } from './OperationResponses';
 import {
   formatRational,
@@ -37,7 +38,13 @@ const PDI = '⁩';
 
 /** Wraps interpolated maths in a left-to-right isolate so a `-3` can never be bidi-reordered inside a Hebrew sentence. */
 function isolate(values: Record<string, string | number> | undefined): Record<string, string> {
-  return Object.fromEntries(Object.entries(values ?? {}).map(([key, value]) => [key, `${LRI}${value}${PDI}`]));
+  // A hyphen in front of a number is printed as a real minus sign, as everywhere else in the app.
+  return Object.fromEntries(Object.entries(values ?? {}).map(([key, value]) => [key, `${LRI}${String(value).replace(/(^|[^\p{L}\p{N}])-(?=\d)/gu, '$1−')}${PDI}`]));
+}
+
+/** Phrases a prompt embeds (`{{phrase}}`), each translated with its own maths isolated. */
+function resolveRefs(refs: SignedQuestion['promptRefs'], t: (key: string, values?: Record<string, string>) => string): Record<string, string> {
+  return Object.fromEntries(Object.entries(refs ?? {}).map(([name, ref]) => [name, t(ref.key, isolate(ref.values))]));
 }
 
 /** The text of `value` in a given style, or the raw text when it is not a number. */
@@ -60,8 +67,9 @@ export function SignedQuestionView({
   return (
     <section className="sn-scene" data-family={question.family} data-unit={question.unit} data-testid="sn-scene">
       <p className="sn-prompt" data-testid="sn-prompt">
-        {superscripts(t(question.promptKey, isolate(question.promptValues)))}
+        {superscripts(t(question.promptKey, { ...isolate(question.promptValues), ...resolveRefs(question.promptRefs, t) }))}
       </p>
+      {question.figure && <AlgFigureView figure={question.figure} />}
       <QuestionExpression question={question} />
 
       {question.counters && <Counters {...question.counters} />}
@@ -94,7 +102,7 @@ export function SignedQuestionView({
             )}
             {wrong && (
               <p className="sn-feedback-answer">
-                {t('signedFoundation.common.answerIs')} <AnswerText question={question} />
+                {t(question.response.type === 'algExpr' ? 'algebraUnit.common.oneAnswer' : 'signedFoundation.common.answerIs')} <AnswerText question={question} />
               </p>
             )}
           </div>
@@ -142,7 +150,7 @@ function AnswerText({ question }: { question: SignedQuestion }) {
   const { response } = question;
   if (response.type === 'choice') {
     const option = response.options.find((candidate) => candidate.id === response.correctIds[0]);
-    if (option?.labelKey) return <>{t(option.labelKey)}</>;
+    if (option?.labelKey) return <>{superscripts(t(option.labelKey, isolate(option.labelValues)))}</>;
   }
   if (response.type === 'set' && response.solutions.length === 0) return <>{t('signedFoundation.common.noSolution')}</>;
   if (question.answerText === 'undefined') return <>{t('signedFoundation.signedMulDiv.undefinedWord')}</>;
@@ -196,6 +204,8 @@ function ResponseArea(props: ResponseAreaProps) {
       return <OpenResponse {...props} spec={spec} />;
     case 'typedExpr':
       return <TypedExprResponse {...props} spec={spec} />;
+    case 'algExpr':
+      return <AlgExprResponse {...props} spec={spec} />;
   }
 }
 
@@ -209,8 +219,8 @@ function Line({ question, answered, ...rest }: { question: SignedQuestion; answe
 
 // --- choice ----------------------------------------------------------------
 
-function optionLabel(option: ChoiceOption, t: (key: string) => string) {
-  return option.labelKey ? t(option.labelKey) : <MathExpr>{option.label ?? option.id}</MathExpr>;
+function optionLabel(option: ChoiceOption, t: (key: string, values?: Record<string, string>) => string) {
+  return option.labelKey ? superscripts(t(option.labelKey, isolate(option.labelValues))) : <MathExpr>{option.label ?? option.id}</MathExpr>;
 }
 
 function ChoiceResponse({ question, spec, answered, locked, lastValue, submit }: Props<'choice'>) {

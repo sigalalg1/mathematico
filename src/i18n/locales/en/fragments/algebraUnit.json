@@ -1,0 +1,712 @@
+{
+  "algebraUnit": {
+    "common": {
+      "typeHint": "Type an expression using {{vars}}. For example {{ex1}} or {{ex2}}.",
+      "inputLabel": "Your expression",
+      "keys": "Expression keys",
+      "backspace": "Delete the last character",
+      "readAs": "Read as",
+      "stage": "Stage {{n}}",
+      "legendGrow": "grows each stage",
+      "legendFixed": "stays the same",
+      "rectLabel": "A rectangle split into two parts",
+      "oneAnswer": "One correct answer:"
+    },
+    "fb": {
+      "empty": "Type an expression first.",
+      "syntax": "I could not read “{{letter}}”. Use letters, numbers, + − × ÷ and brackets.",
+      "brackets": "The brackets do not match: every opening bracket needs a closing one.",
+      "number": "I could not read the number “{{letter}}”.",
+      "unknownVariable": "The letter {{letter}} is not part of this question. Use: {{allowed}}.",
+      "unsupported": "Use a single letter for each unknown, for example x.",
+      "ambiguous": "I cannot be sure what this means. Write the multiplication sign (for example 3 × x), or put the number before the letter.",
+      "exponent": "A power must be a whole number from 2 to 6, for example x² or x^2.",
+      "notExpression": "This is not an expression. Do not use = or < >. Write only the expression.",
+      "tooLong": "This expression is too long. Write a shorter one.",
+      "notPolynomial": "Use only +, −, × and powers of the letters here. Dividing by a letter is not allowed.",
+      "divisionByZero": "You cannot divide by zero.",
+      "tooBig": "The numbers or powers are too big. Write something smaller.",
+      "sameForm": "This is the same expression, written the same way. Write a different one that is still equal.",
+      "formNoBrackets": "Your expression still has brackets. Write it without brackets.",
+      "formHasBrackets": "Write it with brackets.",
+      "degree": "Use powers of the letter up to {{max}} only.",
+      "notEquivalent": "Not equal for every value. At {{at}}, yours gives {{yours}} but the target gives {{target}}.",
+      "notEquivalentNoWitness": "These two expressions are not equal for every value.",
+      "notMatching": "Your rule gives {{yours}} at stage {{at}}, but the pattern has {{target}}.",
+      "notCounter": "At {{at}} both sides are equal (both {{v}}). Find a value where they differ."
+    },
+    "variable": {
+      "gameName": "What is a variable?",
+      "gameDescription": "Practise the meaning of a letter in algebra: variable, constant and coefficient, number machines, the same letter with the same value, and 3x, x + 3 and x³.",
+      "intro": "A variable is a letter that stands for a number that can change. In 3x + 2 the letter x is the variable, 3 is the coefficient and 2 is the constant. 3x, x + 3 and x³ are three different things.",
+      "difficulty": {
+        "basic": "The parts of an expression, what an expression means in a story, and following a number machine.",
+        "intermediate": "Writing the rule of a machine, finding the input, the same letter with the same value and different letters.",
+        "advanced": "Diagnosing mistakes with 3x, x + 3 and x³, which values are allowed, and what changes in a story."
+      },
+      "prompt": "Read the question carefully and answer."
+    },
+    "words": {
+      "gameName": "From words to expressions",
+      "gameDescription": "Turn phrases and stories into algebraic expressions, and expressions back into words. Watch the order: 5 − x is not x − 5.",
+      "intro": "A phrase such as “5 less than x” becomes x − 5. “x less than 5” becomes 5 − x. Brackets show what is multiplied: twice the sum of x and 3 is 2(x + 3), not 2x + 3.",
+      "difficulty": {
+        "basic": "Simple phrases (sum, less than, twice, a half, squared) and short stories.",
+        "intermediate": "Two-step phrases with brackets, perimeter and area, and number machines as expressions.",
+        "advanced": "Longer stories with two letters, which values make sense, and writing the expression yourself."
+      },
+      "prompt": "Read the question carefully and answer."
+    },
+    "patterns": {
+      "gameName": "Patterns and rules",
+      "gameDescription": "Find the rule of a growing dot pattern: count a stage, split the dots into a fixed part and a growing part, use a table, reach far stages, and say whether two rules describe the same pattern.",
+      "intro": "Look at what grows and what stays the same. If 2 dots are added each stage and 1 dot is always there, stage n has 2n + 1 dots. Always check which stage number the first picture has.",
+      "difficulty": {
+        "basic": "Counting a stage, completing a table, splitting the dots into a growing part and a fixed part.",
+        "intermediate": "Writing the rule, far stages and reverse questions, equivalent rules, and rules for a sequence.",
+        "advanced": "Square and other shapes, any rule that fits the numbers, comparing two patterns and checking if a stage exists."
+      },
+      "prompt": "Read the question carefully and answer."
+    },
+    "substitution": {
+      "gameName": "Substituting values",
+      "gameDescription": "Replace every letter by its value and calculate: negative numbers in brackets, two letters, powers, fractions, tables, expressions that are undefined, and stories with units.",
+      "intro": "To substitute, replace every occurrence of the letter by its value and put a negative value in brackets. For 2x² − 3x at x = −2: 2 × (−2)² − 3 × (−2) = 8 + 6 = 14.",
+      "difficulty": {
+        "basic": "One letter, whole numbers and negative numbers, which line replaces every letter, and a table of values.",
+        "intermediate": "Two letters, powers, fractions and decimals, comparing outputs, undefined values and stories.",
+        "advanced": "Step by step with the solver, undefined fractions, finding a student's mistake, equal outputs and limits."
+      },
+      "prompt": "Read the question carefully and answer."
+    },
+    "equality": {
+      "gameName": "Are two expressions equal?",
+      "gameDescription": "Decide whether two expressions are equal for every value, only for some or never. Find counterexamples, match and build equivalent expressions and spot wrong steps.",
+      "intro": "Two expressions are equal when they give the same value for every input. One example is not a proof, but one counterexample shows they are different. 3(x + 2) = 3x + 6 for every x, but x² is not 2x.",
+      "difficulty": {
+        "basic": "One example is not a proof, matching equivalent expressions, always, sometimes or never.",
+        "intermediate": "Splitting a rectangle, building an equivalent expression, finding a wrong step and counterexamples.",
+        "advanced": "Brackets with a minus, expressions that cancel, two students, and showing a statement is false."
+      },
+      "prompt": "Read the question carefully and answer."
+    },
+    "lesson": {
+      "variable": {
+        "gameName": "Learn: what is a variable?",
+        "gameDescription": "A short lesson: a number machine, the parts of an expression, and why 3x, x + 3 and x³ are different.",
+        "idea": "A variable is a letter that can stand for different numbers. The expression tells you what to do with the number.",
+        "steps": {
+          "machine": {
+            "title": "A number machine",
+            "intro": "Choose an input x. The machine multiplies it by 3 and then adds 2. The letter x can be any number you choose.",
+            "pick": "Choose x",
+            "note": "Different inputs give different outputs. The rule 3x + 2 stays the same; x is what changes."
+          },
+          "roles": {
+            "title": "Variable, coefficient, constant",
+            "intro": "In {{expr}} each part has a name. Choose a name to see the part.",
+            "pick": "Which part?",
+            "coefficient": "Coefficient",
+            "variable": "Variable",
+            "constant": "Constant",
+            "note": {
+              "coefficient": "The coefficient is the number that multiplies the letter. Here it is 5.",
+              "variable": "The variable is the letter. It can take different values.",
+              "constant": "The constant is the number on its own. It never changes. Here it is 3."
+            }
+          },
+          "three": {
+            "title": "3x, x + 3 and x³",
+            "intro": "These look alike but mean different things. Choose x and compare.",
+            "pick": "Choose x",
+            "note": "When x = {{x}}: 3x = {{times}} (multiply), x + 3 = {{plus}} (add) and x³ = {{power}} (x times itself three times)."
+          },
+          "same": {
+            "title": "The same letter, the same value",
+            "intro": "In one expression, a letter has one value everywhere it appears. Different letters may have different values, or equal ones.",
+            "pickX": "Value of x",
+            "pickY": "Value of y",
+            "note": "Every x is replaced by {{x}} and y by {{y}}, so x + x + y has one value."
+          }
+        }
+      },
+      "words": {
+        "gameName": "Learn: from words to expressions",
+        "gameDescription": "A short lesson: translate phrases, mind the order, use brackets and check with numbers.",
+        "idea": "Translate a phrase piece by piece. Words like “less than” change the order, and “the sum of” may need brackets.",
+        "steps": {
+          "translate": {
+            "title": "Phrases become expressions",
+            "intro": "Choose a phrase to see its expression.",
+            "pick": "Phrase",
+            "note": "Check: when x = 4 this expression is {{value}}."
+          },
+          "order": {
+            "title": "The order matters",
+            "intro": "“5 less than x” and “x less than 5” are not the same. Choose a value for x and compare 5 − x with x − 5.",
+            "pick": "Choose x",
+            "different": "When x = {{x}}, the two expressions give different numbers. Subtraction depends on the order.",
+            "sameHere": "When x = {{x}} they happen to give the same number. They are not equal for other values."
+          },
+          "brackets": {
+            "title": "Brackets",
+            "intro": "“Twice the sum of x and 3” and “the sum of twice x and 3” are different. Choose x.",
+            "pick": "Choose x",
+            "twiceSum": "Twice the sum of x and 3",
+            "sumTwice": "The sum of twice x and 3",
+            "note": "The brackets multiply the whole sum: {{a}} against {{b}}."
+          },
+          "context": {
+            "title": "Stories",
+            "intro": "A rectangle is x wide and x + 3 long. Its perimeter is 2x + 2(x + 3). Both ways of writing it agree: 4x + 6.",
+            "pick": "Choose x",
+            "note": "With x = {{value}} the two expressions give the same perimeter."
+          }
+        }
+      },
+      "patterns": {
+        "gameName": "Learn: patterns and rules",
+        "gameDescription": "A short lesson: count stages, split into a growing and a fixed part, check the stage numbering and compare rules.",
+        "idea": "Look for what grows and what stays. The rule tells you how many dots there are at stage n.",
+        "steps": {
+          "stages": {
+            "title": "Stages",
+            "intro": "Each stage adds two dots and one dot always stays. Choose a stage.",
+            "pick": "Stage",
+            "stage": "Stage",
+            "dots": "Dots",
+            "note": "Stage {{n}} has {{count}} dots."
+          },
+          "decompose": {
+            "title": "Growing part and fixed part",
+            "intro": "At stage n there are 2n growing dots and 1 fixed dot: 2n + 1. Choose n.",
+            "pick": "Choose n",
+            "note": "At stage {{n}} there are {{grow}} growing dots and 1 fixed dot."
+          },
+          "numbering": {
+            "title": "Where do the stages start?",
+            "intro": "The same pictures can be numbered from 1 or from 0. The rule changes with the numbering.",
+            "pick": "First stage",
+            "from": "The first picture is stage {{first}}",
+            "stage": "Stage",
+            "dots": "Dots",
+            "note": "Always read which number the first picture has before you write the rule."
+          },
+          "same": {
+            "title": "Two rules, one pattern",
+            "intro": "2n + 2 and 2(n + 1) look different. Choose n and compare.",
+            "pick": "Choose n",
+            "note": "For n = {{n}} both give the same number. They describe the same pattern for every n."
+          }
+        }
+      },
+      "substitution": {
+        "gameName": "Learn: substituting values",
+        "gameDescription": "A short lesson: replace every letter, use brackets for negative values, undefined fractions and tables.",
+        "idea": "Replace every occurrence of the letter by its value. A negative value goes in brackets.",
+        "steps": {
+          "replace": {
+            "title": "Replace every letter",
+            "intro": "Choose an expression and a value. The highlighted parts show where the letter was replaced.",
+            "pickExpr": "Expression",
+            "pickValue": "Value of x",
+            "note": "Number of times the letter appears: {{count}}. Every one is replaced by {{value}}. The answer is {{answer}}."
+          },
+          "brackets": {
+            "title": "Negative values in brackets",
+            "intro": "Compare squaring −2 with and without brackets.",
+            "pick": "Which?",
+            "with": "With brackets",
+            "without": "Without brackets",
+            "note": {
+              "with": "(−2)² means (−2) × (−2) = 4. The brackets mean the whole number −2 is squared.",
+              "without": "−2² means −(2 × 2) = −4. Only the 2 is squared. This is why a negative value goes in brackets."
+            }
+          },
+          "undefined": {
+            "title": "When the value is undefined",
+            "intro": "Look at 6 ÷ (x − 2). Choose x.",
+            "pick": "Choose x",
+            "undefined": "The denominator is 0 and you cannot divide by 0: the expression is undefined here.",
+            "defined": "The denominator is not 0, so the expression has a value."
+          },
+          "table": {
+            "title": "A table of values",
+            "intro": "Show the output for each input of 2x² − 3x.",
+            "reveal": "Show",
+            "note": "A table lists the output for each input. Check each row the same way: replace every x."
+          }
+        }
+      },
+      "equality": {
+        "gameName": "Learn: are two expressions equal?",
+        "gameDescription": "A short lesson: one example is not a proof, counterexamples, and why 3(x + 2) = 3x + 6.",
+        "idea": "Two expressions are equal if they give the same value for every x. A single counterexample shows they are not.",
+        "steps": {
+          "explore": {
+            "title": "x² and 2x",
+            "intro": "Try different values of x and compare x² with 2x.",
+            "pick": "Choose x",
+            "same": "When x = {{x}} they are equal. But this is only one value.",
+            "differ": "When x = {{x}} they are different, so x² and 2x are not equal for every x."
+          },
+          "counter": {
+            "title": "Finding a counterexample",
+            "intro": "Is 3x + 1 equal to 2x + 3? Try values of x. One value where they differ is enough.",
+            "pick": "Try x",
+            "found": "At x = {{x}} the sides are {{a}} and {{b}}. They differ, so the statement is false.",
+            "notFound": "At x = {{x}} both sides are {{a}}. Equal here, but try another value.",
+            "note": "Equal at some values does not mean equal at all values."
+          },
+          "structure": {
+            "title": "x + x = 2x",
+            "intro": "x + x is two x's. This is true for every x. Choose x to see the dots.",
+            "pick": "Choose x",
+            "note": "With x = {{x}}: x + x makes {{total}}, and so does 2x."
+          },
+          "distribute": {
+            "title": "3(x + 2) = 3x + 6",
+            "intro": "A rectangle of height 3 is split into widths x and 2. The whole area is 3(x + 2), and it is also 3x + 6.",
+            "pick": "Choose x",
+            "note": "With x = {{x}} both ways give the same area. The 3 multiplies both x and 2."
+          }
+        }
+      }
+    },
+    "q": {
+      "role": {
+        "coefficient": "Which part of {{expr}} is the coefficient (the number that multiplies the letter)?",
+        "constant": "Which part of {{expr}} is the constant (the number that never changes)?",
+        "variable": "Which part of {{expr}} is the variable (the letter that can change)?"
+      },
+      "unitOf": {
+        "tickets": "A ticket costs {{a}} shekels and {{v}} is the number of tickets. What does {{expr}} stand for?",
+        "walk": "A walker covers {{a}} metres every minute and {{v}} is the number of minutes. What does {{expr}} stand for?"
+      },
+      "machineOut": "A number machine gets the input {{x}}. Follow the steps in order. What is the output?",
+      "machineRule": "What expression describes the whole machine? The input is x.",
+      "machineReverse": "The machine gave the output {{out}}. Which input did it get?",
+      "repeatedVar": "x = {{x}} and y = {{y}}. Find the value of the expression.",
+      "differentVars": "x + y = {{s}}. Which pair of values fits? (Different letters may have different values.)",
+      "threeWays": "When x = {{x}}, one of these expressions equals {{value}}. Which one?",
+      "errorDiagnose": "A student says that when x = {{x}}, {{expr}} = {{claimed}}. What idea led to this mistake?",
+      "allowed": {
+        "cars": "x is the number of cars in a parking lot that holds at most {{max}} cars. Which value of x makes sense?",
+        "pens": "x is the number of pens in a box that holds at most {{max}} pens. Which value of x makes sense?"
+      },
+      "vc": {
+        "shop": {
+          "constant": "A shop charges a fixed delivery fee of 10 shekels plus 5 shekels for each item. Which quantity stays the same whatever you buy?",
+          "dependent": "A shop charges a fixed delivery fee of 10 shekels plus 5 shekels for each item. Which quantity depends on how many items you buy?"
+        },
+        "walk": {
+          "constant": "Dan walks at a steady speed of 4 km per hour. Which quantity stays the same during the walk?",
+          "dependent": "Dan walks at a steady speed of 4 km per hour. Which quantity depends on the time he walks?"
+        }
+      },
+      "wordToExpr": "Which expression matches “{{phrase}}”?",
+      "exprToWord": "Which phrase describes the expression below?",
+      "phraseType": "Write “{{phrase}}” as an expression in {{v}}.",
+      "machineExpr": "Write one expression for the whole machine. The input is x.",
+      "story": {
+        "pens": "One pen costs {{a}} shekels and n is the number of pens. What expression gives the total price, in shekels?",
+        "older": "Dan is x years old. His sister is {{a}} years older than he is. What expression gives her age?",
+        "younger": "Dan is x years old. His sister is {{a}} years younger than he is. What expression gives her age?",
+        "discount": "A shirt costs p shekels. A coupon takes {{a}} shekels off the price. What expression gives the price after the coupon?",
+        "taxi": "A taxi ride costs {{a}} shekels for each km plus a fixed fee of {{b}} shekels. The ride is k km. What expression gives the cost, in shekels?",
+        "perimeter": "A rectangle is x cm wide and (x + {{a}}) cm long. What expression gives its perimeter, in cm?",
+        "area": "A rectangle is x cm wide and (x + {{a}}) cm long. What expression gives its area, in square cm?",
+        "twoItems": "A pencil costs a shekels and a pen costs b shekels. Maya buys 3 pencils and 2 pens. What expression gives the total cost?",
+        "ageSum": "Noa is x years old and her father is 3 times as old as she is. What expression gives the sum of their ages in {{a}} years?"
+      },
+      "possibleValue": "A bike rental costs a fixed {{c}} shekels plus {{r}} shekels for each hour, for at most {{max}} whole hours (n = 0, 1, …, {{max}}). Which total price is possible?",
+      "countStage": "The pictures show stages {{stages}}. How many dots are in stage {{stage}}?",
+      "completeTable": "The pictures show the first stages, starting at stage {{first}}. Complete the table.",
+      "decomposeChoice": "Look at the growing dots and the fixed dots. Stage numbers start at {{first}}. Which rule gives the number of dots at stage n?",
+      "nextTerm": "The sequence goes up by the same amount each time. What is term number {{position}}? (The first term is term 1.)",
+      "ruleType": "The pictures show stages {{stages}}. Write a rule for the number of dots at stage n. (The first picture is stage {{first}}.)",
+      "distantStage": "Stage numbers start at {{first}}. How many dots are in stage {{stage}}? There are too many to draw: use the rule.",
+      "reverseStage": "Stage numbers start at {{first}}. One stage has {{count}} dots. Which stage is it?",
+      "samePattern": "Stage numbers start at {{first}}. Two students write rules for the number of dots at stage n: A is {{a}} and B is {{b}}. Which rules match the pattern?",
+      "sequenceRule": "A sequence starts {{start}} and goes up by {{d}} each time. Term 1 is {{start}}. Write a rule for term n.",
+      "anyRule": "A pattern has {{t1}}, {{t2}} and {{t3}} dots at stages 1, 2 and 3. Write any rule in n that gives these three numbers. Any rule that fits is accepted.",
+      "compare": {
+        "equal": "Pattern A has {{a}} dots at stage n and pattern B has {{b}} dots. At which stage n do they have the same number of dots?",
+        "firstMore": "Pattern A has {{a}} dots at stage n and pattern B has {{b}} dots. At which stage n does A first have more dots than B?"
+      },
+      "isThereStage": "The number of dots at stage n is given by the rule below (n = 1, 2, 3, …). Is there a stage with exactly {{count}} dots? Choose the stage, or say there is none.",
+      "sub": "Substitute {{vals}} and find the value of the expression.",
+      "valueTable": "Complete the table: each output is the value of the expression for the input in its row.",
+      "highlightOcc": "Substitute {{vals}}. Which line replaces every letter, with the negative value in brackets?",
+      "subStepSolve": "Substitute {{vals}} in {{expr}}, then calculate step by step.",
+      "undefinedSub": "Substitute {{vals}} in the fraction. Find its value, or say that it is undefined.",
+      "errorFind": "A student substituted {{vals}}. What went wrong in the second line?",
+      "compareOutputs": "Which input gives the greater output of the expression: x = {{x1}} or x = {{x2}}?",
+      "validInput": "For which of these values of x is the expression undefined?",
+      "boundedTrial": "Try the whole numbers x from {{lo}} to {{hi}}. For which of them does the expression equal {{target}}? Add all of them, or choose none.",
+      "ctxSub": {
+        "taxi": "A taxi ride costs {{a}} shekels for each km plus a fixed fee of {{b}} shekels. The expression below is the cost of a ride of k km. What is the cost of a {{k}} km ride, in shekels?",
+        "rect": "A rectangle is x cm wide and (x + {{a}}) cm long. The expression below is its perimeter. What is the perimeter, in cm, when x = {{k}}?"
+      },
+      "constraintInput": "A trip costs a fixed {{c}} shekels plus {{r}} shekels for each of n friends (n = 0 to {{max}}). The budget is {{budget}} shekels. What is the largest whole number n you can afford?",
+      "outputsEqual": "For which whole numbers x from −4 to 4 do {{a}} and {{b}} give the same output? Add all of them, or choose none.",
+      "oneExample": "When x = {{x}}, both {{a}} and {{b}} equal {{v}}. What does this show?",
+      "alwaysSometimesNever": "Is {{a}} = {{b}} true for every value of x, for some values, or for none?",
+      "matchEquivalent": "Which expression is equal to {{expr}} for every value of x?",
+      "constructNoBrackets": "Write an expression that is equal to {{expr}} for every x, without brackets.",
+      "constructDifferent": "Write a different expression that is equal to {{expr}} for every x.",
+      "rectDecomp": "The rectangle is split into two parts. Which expression gives its total area?",
+      "erroneousStep": "Three of these lines are true for every x. Which line is not?",
+      "counterexample": "Find a value of x for which {{a}} and {{b}} are not equal.",
+      "showFalse": "Which value of x shows that {{a}} = {{b}} is not always true?",
+      "twoStudents": "Two students simplify {{expr}}. Student 1 gets {{a}} and student 2 gets {{b}}. Who is right?"
+    },
+    "ph": {
+      "sum": "the sum of {{v}} and {{a}}",
+      "more": "{{a}} more than {{v}}",
+      "minus": "{{a}} less than {{v}}",
+      "minusRev": "{{v}} less than {{a}}",
+      "twice": "twice {{v}}",
+      "times": "{{a}} times {{v}}",
+      "half": "half of {{v}}",
+      "quotient": "{{v}} divided by {{a}}",
+      "square": "{{v}} squared",
+      "cube": "{{v}} cubed",
+      "prodSum": "{{a}} times the sum of {{v}} and {{b}}",
+      "sumProd": "{{a}} times {{v}}, plus {{b}}",
+      "twiceMinus": "twice {{v}}, minus {{a}}",
+      "lessTwice": "{{a}} less than twice {{v}}",
+      "diffTimes": "{{a}} times the number that is {{b}} less than {{v}}",
+      "halfSum": "half of the sum of {{v}} and {{a}}"
+    },
+    "opt": {
+      "asn": {
+        "always": "Always true (for every x)",
+        "sometimes": "Sometimes true (only for some x)",
+        "never": "Never true"
+      },
+      "compare": {
+        "input": "x = {{x}}",
+        "same": "The same output"
+      },
+      "noStage": "There is no such stage",
+      "pair": {
+        "both": "Both",
+        "first": "Only the first",
+        "second": "Only the second",
+        "neither": "Neither"
+      },
+      "proof": {
+        "proved": "They are equal for every x",
+        "only": "They are equal at x = {{x}}. This does not show that they are equal for other values.",
+        "differ": "They are different at x = {{x}}"
+      },
+      "unit": {
+        "tickets": {
+          "total": "The total price of the tickets",
+          "count": "The number of tickets",
+          "rate": "The price of one ticket"
+        },
+        "walk": {
+          "total": "The distance walked, in metres",
+          "count": "The number of minutes",
+          "rate": "The distance walked in one minute"
+        }
+      },
+      "vc": {
+        "shop": {
+          "fixed": "The delivery fee",
+          "count": "The number of items",
+          "total": "The total price"
+        },
+        "walk": {
+          "fixed": "The speed",
+          "count": "The time walked",
+          "total": "The distance walked"
+        }
+      }
+    },
+    "err": {
+      "powerAsTimes": "Multiplied x by the exponent instead of multiplying x by itself",
+      "timesAsPlus": "Added the number to x instead of multiplying",
+      "timesAsDigits": "Wrote the number and the value side by side, like a two-digit number",
+      "plusAsTimes": "Multiplied by the number instead of adding it",
+      "powerAsPlus": "Added the exponent to x",
+      "timesAsPower": "Used the number as an exponent",
+      "line": {
+        "correct": "Nothing: the line is correct",
+        "dropSign": "The negative sign was lost",
+        "noBrackets": "The negative value should be in brackets",
+        "oneOccurrence": "One occurrence of the letter was not replaced"
+      }
+    },
+    "x": {
+      "role": "In {{expr}}: {{v}} is the variable, a letter that can change. {{a}} is the coefficient: it multiplies the letter. {{b}} is the constant: it never changes.",
+      "unitOf": {
+        "tickets": "{{a}}{{v}} is {{a}} shekels times {{v}} tickets: the total price of the tickets.",
+        "walk": "{{a}}{{v}} is {{a}} metres for each of {{v}} minutes: the total distance walked."
+      },
+      "machineOut": "Start with {{x}} and do {{steps}} in this order. The output is {{answer}}.",
+      "machineRule": "Do the steps on x in order: the whole machine is {{answer}}.",
+      "machineReverse": "Check: {{x}} through {{steps}} gives {{out}}.",
+      "machineExpr": "Do the steps on x in order: {{answer}}, which is the same as {{simplified}}.",
+      "repeatedVar": "x has the same value, {{x}}, everywhere it appears. The value is {{answer}}.",
+      "differentVars": "{{answer}} is the pair that adds up to {{s}}.",
+      "three": {
+        "times": "{{k}}x means {{k}} × x: {{k}} × {{x}} = {{value}}.",
+        "plus": "x + {{k}} means add {{k}} to x: {{x}} + {{k}} = {{value}}.",
+        "power": "x with the exponent {{k}} means x multiplied by itself {{k}} times: the value is {{value}}."
+      },
+      "errorDiagnose": "The correct value of {{expr}} when x = {{x}} is {{answer}}, not {{claimed}}.",
+      "allowed": "A count is a whole number from 0 up to the limit {{max}}. {{answer}} is the only value that fits.",
+      "vc": {
+        "constant": "A constant keeps the same value. The other quantities change as the story goes on.",
+        "dependent": "The total depends on the other quantity: when one changes, the other changes with it."
+      },
+      "wordToExpr": "Translate piece by piece: {{answer}}.",
+      "exprToWord": "Read {{expr}} part by part to find the phrase.",
+      "phraseType": "The phrase becomes {{answer}}. An equal expression is also correct.",
+      "story": {
+        "pens": "The price of one pen times the number of pens: {{answer}}.",
+        "older": "Older means more: {{answer}}.",
+        "younger": "Younger means less: {{answer}}.",
+        "discount": "Taking {{a}} off the price: {{answer}}.",
+        "taxi": "The price per km times the km, plus the fixed fee: {{answer}}.",
+        "perimeter": "Two widths and two lengths: {{answer}}, which simplifies to {{simplified}}.",
+        "area": "Width times length: {{answer}}.",
+        "twoItems": "3 pencils cost 3a and 2 pens cost 2b: {{answer}}.",
+        "ageSum": "In {{a}} years Noa is x + {{a}} and her father is 3x + {{a}}. The sum is {{answer}}, which simplifies to {{simplified}}."
+      },
+      "possibleValue": "{{answer}} = {{c}} + {{r}} × {{n}}: the price for {{n}} hours. The number of hours must be a whole number from 0 to {{max}}.",
+      "countStage": "Stage {{stage}} has {{answer}} dots. The rule is {{rule}}, where n is the stage number.",
+      "completeTable": "The number of dots at stage n is {{rule}}.",
+      "decomposeChoice": "The growing dots and the fixed dots together give {{answer}}.",
+      "nextTerm": "Each term is {{d}} more than the one before. Term {{position}} is {{start}} + {{d}} × ({{position}} − 1) = {{answer}}.",
+      "ruleType": "A rule that works is {{simplified}}. Any equal expression is also correct.",
+      "nonLinearRule": "A rule that works is {{simplified}}. Any equal expression is also correct.",
+      "distantStage": "Use the rule {{rule}} with n = {{stage}}: {{answer}} dots.",
+      "reverseStage": "The rule {{rule}} equals {{count}} at stage {{answer}}.",
+      "same": {
+        "both": "{{a}} and {{b}} are both equal to {{simplified}}.",
+        "first": "Only {{a}} is equal to the correct rule, {{simplified}}.",
+        "second": "Only {{b}} is equal to the correct rule, {{simplified}}.",
+        "neither": "The correct rule is {{simplified}}. Neither {{a}} nor {{b}} is equal to it."
+      },
+      "sequenceRule": "Each term is {{d}} more than the one before, so the rule has {{d}}n. Term 1 must be {{start}}, so the rule is {{answer}}.",
+      "anyRule": "For example {{answer}} gives {{t1}}, {{t2}} and {{t3}} at stages 1, 2 and 3. Many rules fit three numbers: only these stages are checked.",
+      "compare": {
+        "equal": "At stage {{answer}} both patterns have {{countA}} dots.",
+        "firstMore": "At stage {{stage}} they are equal ({{countA}} and {{countB}} dots). From stage {{answer}} on, A has more."
+      },
+      "isThereStage": {
+        "yes": "{{g}} × {{stage}} + {{f}} = {{count}}, so stage {{stage}} has {{count}} dots.",
+        "no": "Stage {{near}} has fewer than {{count}} dots and stage {{near}} + 1 has more. A stage number must be a whole number, so no stage has exactly {{count}} dots."
+      },
+      "sub": "Replace every letter by its value, with negative values in brackets, and calculate in order. The value is {{answer}}.",
+      "valueTable": "The outputs are {{answer}}.",
+      "highlightOcc": "Every occurrence of the letter is replaced, and the negative value is in brackets.",
+      "errorFind": {
+        "correct": "This line is a correct substitution: {{answer}}.",
+        "noBrackets": "The negative value goes in brackets: {{answer}}.",
+        "oneOccurrence": "Every occurrence of the letter must be replaced: {{answer}}.",
+        "dropSign": "The value is negative, so keep the sign: {{answer}}."
+      },
+      "compareOutputs": "At x = {{x1}} the output is {{v1}} and at x = {{x2}} it is {{v2}}.",
+      "validInput": "At x = {{x}} the denominator {{den}} is 0. You cannot divide by 0, so the expression is undefined.",
+      "boundedTrial": {
+        "some": "Checking each whole number in the range: the expression equals {{target}} only for x = {{answer}}.",
+        "none": "No whole number in the range gives {{target}}."
+      },
+      "ctxSub": {
+        "taxi": "{{a}} × {{k}} + {{b}} = {{answer}} shekels.",
+        "rect": "2 × {{k}} + 2 × ({{k}} + {{a}}) = {{answer}} cm."
+      },
+      "constraintInput": "With n = {{n}} the cost is {{price}} shekels, within the budget. With n = {{n}} + 1 it would be {{next}}, more than {{budget}}.",
+      "outputsEqual": {
+        "some": "Checking every whole number from −4 to 4: the outputs are the same only for x = {{answer}}.",
+        "none": "For whole numbers from −4 to 4 the outputs are never the same."
+      },
+      "undefinedSub": {
+        "undefined": "At x = {{x}} the denominator {{den}} is 0. You cannot divide by 0, so the expression is undefined.",
+        "value": "At x = {{x}} the denominator {{den}} is not 0, so the value is {{answer}}."
+      },
+      "oneExample": {
+        "same": "These two are equal for every x: both are {{simplified}}. But checking x = {{x}} alone does not show that. You need a reason, not an example.",
+        "differ": "They agree at x = {{x}}, but at x = {{at}} one gives {{va}} and the other gives {{vb}}. They are not equal for every x."
+      },
+      "asn": {
+        "always": "Both sides simplify to {{simplified}}, so they are equal for every x.",
+        "sometimes": "The sides differ by {{difference}}. They are equal for some x (for example x = {{holds}}) and different for others (for example x = {{fails}}).",
+        "never": "The sides always differ by {{difference}}, which is never 0. They are never equal."
+      },
+      "eq": {
+        "distribute": "{{left}} = {{answer}}: the {{a}} multiplies both terms inside the brackets.",
+        "distributeMinus": "{{left}} = {{answer}}: the {{a}} multiplies both terms inside the brackets, including the minus.",
+        "double": "{{left}} = {{answer}}: x + x is two x's.",
+        "like": "{{left}} = {{answer}}: add the numbers in front of x.",
+        "collect": "{{left}} = {{answer}}: collect the x terms and keep the number.",
+        "minusBracket": "{{left}} = {{answer}}: taking away a bracket changes the sign of every term inside it.",
+        "cancel": "{{left}} = {{answer}}: the x terms cancel, so only a number is left."
+      },
+      "eqWrong": "At x = {{at}}, {{left}} gives {{va}} but {{wrong}} gives {{vb}}. They are not equal.",
+      "rectDecomp": "The area is {{a}} × x + {{a}} × {{b}} = {{a}}x + {{ab}}, which is also {{a}}(x + {{b}}). So the total is {{answer}}.",
+      "counterexample": "At x = {{x}} the first gives {{va}} and the second gives {{vb}}. They differ, so they are not equal for every x. One such value is enough.",
+      "showFalse": "At x = {{x}} the sides are {{va}} and {{vb}}: different, so the statement is false. Some other values happen to give equal results.",
+      "twoStudents": "The correct result is {{simplified}}. Check each answer against it."
+    },
+    "trap": {
+      "role": {
+        "coefficient": "{{a}} is the coefficient: the number that multiplies the letter {{v}}.",
+        "constant": "{{b}} is the constant: it stands alone and never changes.",
+        "variable": "{{v}} is the variable: the letter whose value can change.",
+        "term": "{{expr}} is a whole term: the coefficient times the variable."
+      },
+      "unit": {
+        "count": "The letter {{v}} alone is the count. Multiplying by {{a}} turns it into a total.",
+        "rate": "{{a}} alone is the amount for one. Multiplied by {{v}} it becomes the total."
+      },
+      "machineOrder": "Do the steps in the order shown, one after the other. A different order gives a different result.",
+      "machineAddAll": "Each step works on the result of the step before it. The numbers are not all added to x.",
+      "machineGlue": "Two numbers written side by side make one bigger number. They are not two steps.",
+      "reverseWrong": "Check: running {{x}} through the machine gives {{got}}, not {{out}}.",
+      "repeatedDropped": "Every x in the expression is replaced by {{x}}, including the ones that repeat.",
+      "pairSum": "This pair adds up to {{got}}, not {{s}}.",
+      "three": {
+        "times": "{{expr}} means {{k}} times x. When x = {{x}} it is {{got}}.",
+        "plus": "{{expr}} means x plus {{k}}: you add, you do not multiply. When x = {{x}} it is {{got}}.",
+        "power": "{{expr}} is x multiplied by itself {{k}} times. When x = {{x}} it is {{got}}.",
+        "minus": "{{expr}} means {{k}} is taken away from x. When x = {{x}} it is {{got}}."
+      },
+      "errNot": "That is not the idea behind this wrong value. Check how the student's number could have been produced.",
+      "allowedNegative": "A count cannot be negative.",
+      "allowedFraction": "A count of whole things is a whole number.",
+      "allowedTooBig": "There is no room for more than {{max}}.",
+      "vc": {
+        "fixed": "This quantity never changes: it is the constant, so it does not depend on anything.",
+        "count": "This quantity changes freely: it is the variable, not the constant and not the one that depends on it.",
+        "total": "This quantity changes when the other one changes: it depends on it, so it is not a constant."
+      },
+      "phraseNot": "That phrase describes {{expr}}, not the expression shown.",
+      "word": {
+        "timesForSum": "{{expr}} multiplies. “Sum” and “more than” mean adding.",
+        "minusForSum": "{{expr}} subtracts. A sum means adding.",
+        "orderSwapped": "{{expr}} has the right parts in the wrong order. Subtraction depends on the order: check what is taken away from what.",
+        "plusForMinus": "{{expr}} adds, but the phrase says to take away.",
+        "plusForTimes": "{{expr}} adds, but the phrase is about multiplying.",
+        "squareForTwice": "{{expr}} multiplies the letter by itself. Twice means two times the letter.",
+        "twiceForSquare": "{{expr}} is two times the letter. A square is the letter times itself.",
+        "powerForTimes": "{{expr}} is a power: the letter multiplied by itself. “A number times the letter” means multiplying by that number.",
+        "timesForCube": "{{expr}} is three times the letter. A cube is the letter multiplied by itself three times.",
+        "doubleForHalf": "{{expr}} doubles. Half means dividing by 2.",
+        "minusForHalf": "{{expr}} subtracts 2. Half means dividing by 2.",
+        "timesForQuotient": "{{expr}} multiplies. “Divided by” means division.",
+        "noBrackets": "In {{expr}} only part of the phrase is multiplied. When a whole sum or difference is multiplied, use brackets.",
+        "extraBrackets": "{{expr}} multiplies the whole thing. The phrase multiplies only the first part and then adds or subtracts.",
+        "wrongPart": "{{expr}} does not match the parts of the phrase. Match them one at a time."
+      },
+      "story": {
+        "addInstead": "{{expr}} adds the number of items to the price. The total is the price times the number.",
+        "divideInstead": "{{expr}} divides. Several items cost more together: multiply.",
+        "subtractInstead": "{{expr}} subtracts. Several items cost more together: multiply.",
+        "timesForMore": "{{expr}} multiplies. “More than” and “older” mean adding a number.",
+        "signSlip": "{{expr}} goes the wrong way. Check whether the quantity grows or shrinks.",
+        "orderSwapped": "{{expr}} subtracts the other way round. Check what is taken away from what.",
+        "bracketWrong": "{{expr}} multiplies the fixed fee too. The fee is paid once.",
+        "ratesAdded": "{{expr}} multiplies the fixed fee by the number of km. The fee is paid once.",
+        "addAll": "{{expr}} only adds. The price for each km must be multiplied by the number of km.",
+        "halfPerimeter": "{{expr}} counts only part of the way round. The perimeter adds all four sides.",
+        "areaForPerimeter": "{{expr}} is an area: width times length. The perimeter adds all four sides.",
+        "perimeterForArea": "{{expr}} is a perimeter. The area is width times length.",
+        "distributeSlip": "{{expr}} is not the product. The x multiplies both parts inside the brackets.",
+        "sameCount": "{{expr}} counts the same number of each item. Count each item on its own.",
+        "productAll": "{{expr}} multiplies everything together. The costs of different items are added.",
+        "lostCount": "{{expr}} lost some of the items. Count all of each kind.",
+        "wrongPart": "{{expr}} does not match the story. Check each part of it."
+      },
+      "possible": {
+        "offByOne": "Prices go up in steps of {{r}} from {{c}}, so this value is between two possible prices.",
+        "noFee": "The fixed fee {{c}} is always paid, so the price can never be only the hourly part.",
+        "tooMany": "This would need more than {{max}} hours."
+      },
+      "pattern": {
+        "forgotFixed": "This leaves out the dots that are in every stage (the fixed part).",
+        "swapped": "{{expr}} swaps the fixed part and the growing part.",
+        "addedParts": "{{expr}} treats the fixed dots as if they grew too.",
+        "offByOne": "{{expr}} has one dot too many or too few. Count the fixed dots again.",
+        "forgotCoefficient": "{{expr}} counts too few dots added each stage. Check how many dots are added each time.",
+        "squareAsDouble": "{{expr}} is not what the picture shows. Count the rows and the dots in each row.",
+        "numbering": "This rule is right when the stages are numbered from 1. Here the stages are numbered differently, so n does not mean the same.",
+        "positionOff": "This is the term after the one asked. Term 1 is the start, so term k adds the step k − 1 times.",
+        "reverseForgotFixed": "The fixed dots are part of the total. Take them away before dividing by the number added each stage.",
+        "noShift": "Check term 1: the rule must give {{start}} when n = 1.",
+        "compareOff": "Calculate both rules at this stage and compare the two numbers.",
+        "stageDots": "Stage {{stage}} has {{dots}} dots.",
+        "stageExists": "There is such a stage: check stage {{stage}}."
+      },
+      "pair": {
+        "wrong": "Test each rule on a stage from the pictures. A rule is right only if it gives the correct number of dots every time."
+      },
+      "sub": {
+        "timesAsPlus": "A number next to a letter means multiplication, not addition.",
+        "order": "Multiplication comes before subtraction: calculate the product first.",
+        "brackets": "The number outside the brackets multiplies everything inside them.",
+        "powerAsTimes": "x² means x × x, not 2 × x.",
+        "powerBeforeTimes": "In 3x² only the x is squared. Square first, then multiply by 3.",
+        "swapped": "The values went into the wrong letters. Check which letter has which value.",
+        "droppedSign": "Keep the negative sign: put a negative value in brackets and then calculate.",
+        "negSquare": "(−3)² and −3² are different. When you substitute a negative number, put it in brackets: (−3)² = 9."
+      },
+      "line": {
+        "noBrackets": "A negative value must go in brackets. Without them the sign gets mixed up with the power or the product.",
+        "oneOccurrence": "The letter appears more than once. Every occurrence must be replaced.",
+        "dropSign": "The negative sign was lost. The value is negative."
+      },
+      "compare": {
+        "wrong": "Calculate both: x = {{x1}} gives {{v1}} and x = {{x2}} gives {{v2}}."
+      },
+      "valid": {
+        "defined": "At x = {{x}} the denominator is {{den}}, not 0, so the expression is defined there."
+      },
+      "ctxSub": {
+        "taxi": "The fixed fee is paid once: multiply the price by the km first, then add the fee.",
+        "rect": "That is the area: width times length. The perimeter adds all four sides."
+      },
+      "constraint": {
+        "over": "That costs {{price}} shekels, which is more than the budget of {{budget}}."
+      },
+      "proof": {
+        "proved": "One example is not a proof. Two expressions can agree at x = {{x}} and differ at other values.",
+        "differ": "At x = {{x}} they give the same value, so they are not different there."
+      },
+      "asn": {
+        "always": {
+          "never": "They are equal at x = {{holds}}, so “never” is wrong. In fact both sides simplify to {{simplified}}.",
+          "sometimes": "Both sides simplify to {{simplified}}: they match for every x, not only for some."
+        },
+        "never": {
+          "always": "At x = {{fails}} the sides differ. They always differ by {{difference}}.",
+          "sometimes": "The sides always differ by {{difference}}, so no value of x makes them equal."
+        },
+        "sometimes": {
+          "always": "At x = {{fails}} the sides differ, so it is not true for every x.",
+          "never": "At x = {{holds}} the sides are equal, so it is not true for no x."
+        }
+      },
+      "eq": {
+        "forgotDistribute": "{{expr}}: the number outside the brackets must multiply every term inside.",
+        "wrongTerm": "{{expr}} multiplies the wrong term.",
+        "addedNumbers": "{{expr}} adds the numbers instead of multiplying them.",
+        "combinedUnlike": "{{expr}} combines terms that are not alike. x terms and plain numbers cannot be added together.",
+        "keptX": "{{expr}} still has x, but the x terms cancel.",
+        "multipliedCoefficients": "{{expr}} multiplies the numbers in front of x. Like terms are added.",
+        "squareForDouble": "{{expr}} has a square. Adding x terms does not make x².",
+        "plusTwo": "{{expr}} adds 2. x + x is x counted twice: 2x.",
+        "signSlip": "{{expr}} has a sign slip. Taking away a bracket changes the sign of everything inside it.",
+        "thisIsTrue": "This line is true for every x. Look for the line that is not."
+      },
+      "show": {
+        "agrees": "At x = {{x}} both sides equal {{v}}. They agree here, so this does not show the statement is false."
+      }
+    }
+  }
+}
