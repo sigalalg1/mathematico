@@ -1,0 +1,664 @@
+{
+  "coordUnit": {
+    "common": {
+      "typeHint": "Type the two coordinates: x first, then y.",
+      "tapHint": "Tap the plane to place the point, or type its coordinates: x first, then y.",
+      "xField": "The x-coordinate",
+      "yField": "The y-coordinate",
+      "addPoint": "Add this point",
+      "yourPoints": "Your points",
+      "removePoint": "Remove the point {{point}}",
+      "pointsCount": "{{have}} of {{need}} points",
+      "multiHint": "Choose every answer that fits. There may be one or several."
+    },
+    "fb": {
+      "swapped": "You wrote the coordinates the other way round. The first number is x (left or right) and the second is y (up or down).",
+      "unreadable": "I could not read that. Type a number for x and a number for y.",
+      "multiMissing": "All of these are right, but there is at least one more that fits.",
+      "multiExtra": "You chose everything that fits, but also something that does not.",
+      "points": {
+        "count": "Give the right number of points.",
+        "rule": "This point does not meet the conditions of the question. Check each condition one by one.",
+        "missing": "Every point you gave is right, but there are more points that fit.",
+        "extra": "You found all of them, but one of your points does not fit.",
+        "wrongSet": "Some of your points do not fit and some that fit are missing.",
+        "notRectangle": "These four points do not make a rectangle with sides parallel to the axes. Opposite vertices share an x or a y.",
+        "wrongArea": "This is a rectangle, but its area is not the one asked for.",
+        "wrongPerimeter": "This is a rectangle, but its perimeter is not the one asked for.",
+        "notSquare": "This is a rectangle, but its sides are not equal, so it is not a square.",
+        "missingVertex": "The shape must have the point named in the question as one of its vertices.",
+        "wrongPolygon": "These are not the vertices of the drawn shape, taken in order around it.",
+        "selfIntersecting": "These points, taken in this order, make a shape whose sides cross. Go around the shape one vertex after the next.",
+        "degenerate": "These points do not make a real shape: sides overlap or the shape has no inside.",
+        "diagonal": "A side of this shape is slanted. Every side must be horizontal or vertical.",
+        "duplicate": "Two of your points are the same point. A shape needs different vertices.",
+        "tooFew": "A rectangle needs four vertices."
+      }
+    },
+    "plane": {
+      "summary": {
+        "generic": "A coordinate plane",
+        "segKind": "A coordinate plane with a segment between the points A and B",
+        "countGrid": "A coordinate plane with a segment between the points A and B on the grid",
+        "lengthScaled": "A coordinate plane whose tick marks are worth more than 1, with a segment AB",
+        "endpoint": "A coordinate plane with the starting point P",
+        "allEndpoints": "A coordinate plane with the starting point P",
+        "rectangle": "A rectangle drawn on a coordinate plane",
+        "square": "A square drawn on a coordinate plane",
+        "lShape": "An L-shaped figure drawn on a coordinate plane",
+        "threeVertices": "A coordinate plane with three vertices of a rectangle and the sides between them",
+        "missingFromArea": "A coordinate plane with two vertices of a rectangle, A and B",
+        "blank": "An empty coordinate plane",
+        "garden": "A rectangular garden on a coordinate map",
+        "quadrantPlot": "A coordinate plane with a point P",
+        "readPoint": "A coordinate plane with a point P",
+        "axisDistance": "A coordinate plane with a point P",
+        "crossing": "A coordinate plane with a segment AB that crosses an axis",
+        "spanRect": "A rectangle on a coordinate plane that stretches across the axes",
+        "fourPoints": "A coordinate plane with several labelled points",
+        "axesOnly": "Two number axes with tick marks and numbers, and no points",
+        "missingTick": "A horizontal axis with some tick numbers missing and one tick marked with a question mark",
+        "polygon": "A shape on a coordinate plane without the coordinates of its vertices",
+        "pointAndRect": "A rectangle and a point P on a coordinate plane",
+        "triangle": "A coordinate plane with two vertices of a triangle, A and B",
+        "contextGraph": "A graph with separate points for a situation, not joined by lines"
+      }
+    },
+    "ctx": {
+      "walk": { "x": "Hours", "y": "Kilometres walked" },
+      "temp": { "x": "Day", "y": "Temperature (°C)" }
+    },
+    "seg": {
+      "gameName": "Lengths of segments on the plane",
+      "gameDescription": "Find how long horizontal and vertical segments are from their coordinates: also across zero, with fractions, on scaled axes, and find missing endpoints.",
+      "prompt": "Read the question carefully and answer.",
+      "intro": "The length of a horizontal or vertical segment is the number of units from one end to the other. Only the coordinate that changes matters: it is the absolute value of the difference. A length is never negative. This works only for horizontal and vertical segments.",
+      "difficulty": {
+        "basic": "Is the segment horizontal or vertical, counting units on a grid, and lengths from coordinates.",
+        "intermediate": "Different signs and zero, scaled axes, fractions, equal lengths and a missing coordinate.",
+        "advanced": "Endpoints from a length and a direction, all possible endpoints, impossible conditions and coordinate versus change versus length."
+      },
+      "kind": { "horizontal": "Horizontal", "vertical": "Vertical", "neither": "Neither horizontal nor vertical" },
+      "compare": { "AB": "AB is longer", "CD": "CD is longer", "equal": "They are equally long" },
+      "q": {
+        "segKind": "Is the segment AB horizontal, vertical, or neither?",
+        "countGrid": "Count the units. How long is the segment AB?",
+        "lengthCoords": "{{A}} and {{B}}. How long is the segment AB?",
+        "lengthReversed": "{{A}} and {{B}}. How long is the segment {{seg}}?",
+        "lengthSignsZero": "{{A}} and {{B}}. How long is the segment AB?",
+        "lengthScaled": "Read the numbers on the axes. How long is the segment AB?",
+        "lengthFraction": "{{A}} and {{B}}. How long is the segment AB?",
+        "equalLengths": "{{A}} and {{B}} are the ends of a segment. Choose every segment that is as long as AB.",
+        "missingOne": {
+          "right": "The segment AB is horizontal and {{len}} units long. {{A}} and {{B}}, where B is to the right of A. What is the missing {{axis}}-coordinate?",
+          "left": "The segment AB is horizontal and {{len}} units long. {{A}} and {{B}}, where B is to the left of A. What is the missing {{axis}}-coordinate?",
+          "up": "The segment AB is vertical and {{len}} units long. {{A}} and {{B}}, where B is above A. What is the missing {{axis}}-coordinate?",
+          "down": "The segment AB is vertical and {{len}} units long. {{A}} and {{B}}, where B is below A. What is the missing {{axis}}-coordinate?"
+        },
+        "endpoint": {
+          "right": "{{P}} is one end of a horizontal segment {{len}} units long. The other end Q is to the right of P. Give the point Q.",
+          "left": "{{P}} is one end of a horizontal segment {{len}} units long. The other end Q is to the left of P. Give the point Q.",
+          "up": "{{P}} is one end of a vertical segment {{len}} units long. The other end Q is above P. Give the point Q.",
+          "down": "{{P}} is one end of a vertical segment {{len}} units long. The other end Q is below P. Give the point Q."
+        },
+        "allEndpoints": {
+          "any": "{{P}} is one end of a segment {{len}} units long that is horizontal or vertical. Find every possible other end.",
+          "h": "{{P}} is one end of a horizontal segment {{len}} units long. Find every possible other end.",
+          "v": "{{P}} is one end of a vertical segment {{len}} units long. Find every possible other end."
+        },
+        "missingAll": "The segment AB has length {{len}}. {{A}} and {{B}}. Find every possible value of the {{axis}}-coordinate of B.",
+        "impossible": {
+          "equals": "{{P}}. How many points Q on the horizontal line through P are {{len}} units from P and have x = {{x}}?",
+          "greater": "{{P}}. How many points Q on the horizontal line through P are {{len}} units from P and have x greater than {{x}}?",
+          "less": "{{P}}. How many points Q on the horizontal line through P are {{len}} units from P and have x less than {{x}}?"
+        },
+        "compare": "{{A}}, {{B}}, {{C}} and {{D}}. AB and CD are both horizontal or both vertical. Which is longer?",
+        "displacement": {
+          "x": "{{A}} and {{B}}. Moving from A to B, by how much does the x-coordinate change? A decrease is negative.",
+          "y": "{{A}} and {{B}}. Moving from A to B, by how much does the y-coordinate change? A decrease is negative."
+        }
+      },
+      "x": {
+        "segKind": {
+          "horizontal": "{{A}} and {{B}} have the same y, so the segment does not go up or down. It is horizontal.",
+          "vertical": "{{A}} and {{B}} have the same x, so the segment does not go left or right. It is vertical.",
+          "neither": "{{A}} and {{B}} differ in both x and y. The segment is slanted: neither horizontal nor vertical."
+        },
+        "countGrid": "Count the units from {{A}} to {{B}}, not the tick marks: there are {{len}} units.",
+        "coordsH": "{{A}} and {{B}} have the same y, so only x changes. The length is the difference of the x-coordinates, never negative: {{len}}.",
+        "coordsV": "{{A}} and {{B}} have the same x, so only y changes. The length is the difference of the y-coordinates, never negative: {{len}}.",
+        "reversed": "The length of {{seg}} is {{len}}. The length does not depend on which end you start from, and it is never negative.",
+        "crossZero": "{{A}} and {{B}} are on opposite sides of zero. The distance is the two parts added together, which is the same as the absolute difference of the {{axis}}-coordinates: {{len}}.",
+        "sameSideOrZero": "Only the {{axis}}-coordinate changes. The absolute difference gives {{len}}. Taking the distances {{p}} and {{q}} from zero away from each other is a different calculation and gives a different number.",
+        "scaled": "{{squares}} squares, and each square is worth {{step}}. The length is {{len}}.",
+        "fraction": "Subtract the coordinate that changes and take the absolute value: {{len}}.",
+        "equalLengths": "A segment is as long as AB when its length is {{len}}. Work out the absolute difference for each one, in either order.",
+        "missingOne": "Move {{len}} units from the {{axis}}-coordinate in the stated direction. The other direction would give {{other}}, which is on the wrong side.",
+        "endpoint": "From {{P}} go {{len}} units in that direction to get {{Q}}.",
+        "allEndpoints": {
+          "any": "Go {{len}} units from {{P}} to the right, to the left, up and down. All four are different points: {{list}}.",
+          "h": "Go {{len}} units from {{P}} to the right and to the left. Two points: {{list}}.",
+          "v": "Go {{len}} units from {{P}} up and down. Two points: {{list}}."
+        },
+        "missingAll": "The coordinate can be {{p}} or {{q}}: both are {{len}} units from the other end, on opposite sides.",
+        "impossibleNone": "The only candidates are {{p}} and {{q}}. None of them meets the extra condition, so there is no such point: the answer is 0.",
+        "impossibleSome": "The only candidates are {{p}} and {{q}}. Check each against the extra condition: {{count}} of them meet it.",
+        "compare": "AB is {{ab}} units long and CD is {{cd}} units long. Compare the lengths, not the coordinates.",
+        "displacement": "The change is the end value minus the start value: {{change}}. The sign shows the direction; the length is {{len}}, which is never negative."
+      },
+      "trap": {
+        "kind": {
+          "horizontal": { "vertical": "Horizontal means the same y, so it does not go up or down.", "neither": "The two ends have the same y, so it is not slanted. It is horizontal." },
+          "vertical": { "horizontal": "Vertical means the same x, so it does not go left or right.", "neither": "The two ends have the same x, so it is not slanted. It is vertical." },
+          "neither": { "horizontal": "The two ends have different y, so it is not horizontal.", "vertical": "The two ends have different x, so it is not vertical." }
+        },
+        "countTicks": "You counted the tick marks including both ends. Count the units between them.",
+        "addedCoords": "You added the coordinates. The length is how far apart they are: subtract.",
+        "negative": "A length is never negative. Take the absolute value of the difference.",
+        "subtractedMagnitudes": "You took the sizes of the numbers away from each other. Use the numbers themselves with their signs, then the absolute value.",
+        "countSquares": "You counted squares, but one square is worth more than 1 here. Multiply by what one square is worth.",
+        "wrongDirection": "That is on the wrong side. Check whether the question says to the right or left, up or down.",
+        "lengthAsCoordinate": "You gave the length. The question asks for a coordinate: the place where the end is.",
+        "oppositeDirection": "That point is {{len}} units away but in the opposite direction.",
+        "ignoredCondition": "You counted both candidates, but the extra condition rules some of them out.",
+        "compare": {
+          "AB": "Compare the lengths, not the size of the coordinates. AB is not the longer one.",
+          "CD": "Compare the lengths, not the size of the coordinates. CD is not the longer one.",
+          "equal": "The lengths are not equal."
+        },
+        "lengthNotChange": "You gave the length. The change has a direction: a decrease is negative.",
+        "coordinateNotChange": "You gave the final coordinate. The change is how much it moved: end minus start."
+      }
+    },
+    "pa": {
+      "gameName": "Perimeter and area on the plane",
+      "gameDescription": "Find the sides, perimeter and area of rectangles, squares and L-shapes from their vertices, find missing vertices, and compare shapes.",
+      "prompt": "Read the question carefully and answer.",
+      "intro": "Read the side lengths from the coordinates. The perimeter is the length around the outside and is measured in length units. The area is how many unit squares cover the shape and is measured in square units. Count only the outer sides for the perimeter.",
+      "difficulty": {
+        "basic": "Sides, perimeter and area of a rectangle or a square from its vertices.",
+        "intermediate": "L-shapes, a missing vertex, comparing shapes, moving a vertex and units.",
+        "advanced": "A missing vertex from the area, building shapes with given measures, same area or same perimeter, multi-step and everyday problems."
+      },
+      "compare": { "first": "The first rectangle", "second": "The second rectangle", "equal": "They are equal" },
+      "q": {
+        "sides": "A rectangle has the vertices {{list}}. How long is the side {{side}}?",
+        "perimeter": "A rectangle has the vertices {{list}}. What is its perimeter?",
+        "area": "A rectangle has the vertices {{list}}. What is its area?",
+        "squareArea": "A square has the vertices {{list}}. What is its area?",
+        "squarePerimeter": "A square has the vertices {{list}}. What is its perimeter?",
+        "lPerimeter": "An L-shape has the vertices {{list}}, in order. What is its perimeter?",
+        "lArea": "An L-shape has the vertices {{list}}, in order. What is its area?",
+        "fourthVertex": "{{A}}, {{B}} and {{C}} are three consecutive vertices of a rectangle ABCD with sides parallel to the axes. Give the vertex D.",
+        "compareArea": "Rectangle R has opposite vertices {{R}}. Rectangle S has opposite vertices {{S}}. All sides are parallel to the axes. Which has the larger area?",
+        "comparePerimeter": "Rectangle R has opposite vertices {{R}}. Rectangle S has opposite vertices {{S}}. All sides are parallel to the axes. Which has the larger perimeter?",
+        "moveArea": "A rectangle has the vertices {{list}}. The vertices C and D move up by {{k}} units. What is the area of the new rectangle?",
+        "movePerimeter": "A rectangle has the vertices {{list}}. The vertices C and D move up by {{k}} units. What is the perimeter of the new rectangle?",
+        "unitsArea": "One unit on the plane is 1 {{unit}}. A rectangle has the vertices {{list}}. In which unit is its area measured?",
+        "unitsPerimeter": "One unit on the plane is 1 {{unit}}. A rectangle has the vertices {{list}}. In which unit is its perimeter measured?",
+        "missingFromArea": "ABCD is a rectangle with sides parallel to the axes and vertices in the order A, B, C, D. {{A}} and {{B}}. Its area is {{area}}. Find every possible position of C.",
+        "constructBoth": "Give the four vertices, in order, of a rectangle with sides parallel to the axes, area {{area}} and perimeter {{perimeter}}. Any such rectangle is right.",
+        "constructThrough": "Give the four vertices, in order, of a rectangle with sides parallel to the axes, area {{area}} and perimeter {{perimeter}}, that has {{P}} as one of its vertices.",
+        "constructSquare": "Give the four vertices, in order, of a square with sides parallel to the axes and area {{area}}, that has {{A}} as one of its vertices.",
+        "sameAreaDiffPerimeter": "Rectangle R has opposite vertices {{R}}. Which rectangle has the same area as R but a different perimeter?",
+        "samePerimeterDiffArea": "Rectangle R has opposite vertices {{R}}. Which rectangle has the same perimeter as R but a different area?",
+        "stepsPerimeterGiven": "ABCD is a rectangle with sides parallel to the axes. {{A}} and {{B}} are neighbouring vertices. The perimeter is {{given}}. What is the area?",
+        "stepsAreaGiven": "ABCD is a rectangle with sides parallel to the axes. {{A}} and {{B}} are neighbouring vertices. The area is {{given}}. What is the perimeter?",
+        "gardenFence": "A garden is the rectangle {{list}}. One unit is 1 metre. A fence costs {{price}} shekels per metre and goes all around the garden. What does the fence cost?",
+        "gardenPaving": "A garden is the rectangle {{list}}. One unit is 1 metre. Paving costs {{price}} shekels per square metre and covers the whole garden. What does the paving cost?"
+      },
+      "x": {
+        "sidesAB": "A and B have the same y, so AB is a horizontal side. Its length is the difference of the x-coordinates: {{len}}.",
+        "sidesBC": "B and C have the same x, so BC is a vertical side. Its length is the difference of the y-coordinates: {{len}}.",
+        "perimeter": "The sides are {{w}} and {{h}}. Add all four sides: {{perimeter}} units of length.",
+        "area": "The sides are {{w}} and {{h}}. The shape holds {{h}} rows of {{w}} unit squares: {{area}} square units.",
+        "squareArea": "The side is {{s}}. {{s}} rows of {{s}} unit squares make {{answer}} square units.",
+        "squarePerimeter": "The side is {{s}}. Four equal sides make {{answer}} units of length.",
+        "lPerimeter": "Count only the outer sides. The L-shape has the same perimeter as the whole {{W}} by {{H}} rectangle, because the notch moves two sides inward without changing the total: {{perimeter}}.",
+        "lArea": "Take the whole {{W}} by {{H}} rectangle and cut away the {{w}} by {{h}} corner: {{area}} square units. You can also split the shape into two rectangles.",
+        "fourthVertex": "D completes the rectangle: it is under or over A with the same x, and level with C with the same y. D is {{D}}.",
+        "compareArea": "The areas are {{m1}} and {{m2}} ({{a1}} and {{a2}}). The perimeters are {{other1}} and {{other2}}. The one with the larger area is not always the one with the larger perimeter.",
+        "comparePerimeter": "The perimeters are {{m1}} and {{m2}}. The areas are {{other1}} and {{other2}}. The one with the larger perimeter is not always the one with the larger area.",
+        "moveArea": "The width stays {{w}} and the height becomes {{h}}. The new area is {{answer}} (before: {{old}}).",
+        "movePerimeter": "The width stays {{w}} and the height becomes {{h}}. The new perimeter is {{answer}} (before: {{old}}).",
+        "unitsArea": "The area counts squares of 1 {{unit}} by 1 {{unit}}, so it is measured in square units: {{unit}}².",
+        "unitsPerimeter": "The perimeter is a length around the shape, so it is measured in length units: {{unit}}.",
+        "missingFromArea": "The width AB is {{w}}, so the height is {{area}} ÷ {{w}} = {{h}}. C is {{h}} units above or below B: {{C1}} or {{C2}}.",
+        "constructBoth": "Two sides {{w}} and {{h}}: {{w}} × {{h}} = {{area}} and 2 × ({{w}} + {{h}}) = {{perimeter}}. One such rectangle is {{V}}. Other positions and the turned rectangle also work.",
+        "constructThrough": "Sides {{w}} and {{h}} give area {{area}} and perimeter {{perimeter}}. One such rectangle is {{V}}. Other rectangles with that vertex also work.",
+        "constructSquare": "The side is {{s}}, because {{s}} × {{s}} = {{area}}. One such square is {{V}}. Other squares with that vertex also work.",
+        "sameAreaDiffPerimeter": "R has area {{sameValue}} and perimeter {{otherValue}}. The right answer is {{right}}: area {{rightSame}} and perimeter {{rightOther}}.",
+        "samePerimeterDiffArea": "R has perimeter {{sameValue}} and area {{otherValue}}. The right answer is {{right}}: perimeter {{rightSame}} and area {{rightOther}}.",
+        "stepsPerimeterGiven": "Half the perimeter is {{half}}, which is one width plus one height. The width is {{w}}, so the height is {{h}} and the area is {{answer}}.",
+        "stepsAreaGiven": "The width is {{w}} and the area is {{given}}, so the height is {{h}}. Then the perimeter is {{answer}}.",
+        "gardenFence": "The fence goes around the garden: {{measure}} metres at {{price}} shekels each, so {{cost}} shekels.",
+        "gardenPaving": "The paving covers the garden: {{measure}} square metres at {{price}} shekels each, so {{cost}} shekels."
+      },
+      "trap": {
+        "otherSide": "You gave the other side. Check which two vertices make the side.",
+        "areaForSide": "You gave the area. The question asks for the length of one side.",
+        "areaForPerimeter": "You gave the area. The perimeter is the distance around the shape.",
+        "halfPerimeter": "You added one width and one height only. The perimeter goes all the way around: add all four sides.",
+        "perimeterForArea": "You gave the perimeter. The area counts the unit squares inside.",
+        "addedSides": "You added the sides. The area is the product: rows times squares in a row.",
+        "doubledSide": "You doubled the side. A square has four equal sides.",
+        "forgotNotch": "You left out the sides of the notch. Every outer side counts, including the ones inside the corner.",
+        "innerEdges": "You counted edges that are inside the shape. The perimeter counts only the outer boundary.",
+        "boundingBox": "That is the area of the whole rectangle around the shape. Take away the corner that is missing.",
+        "compare": {
+          "area": {
+            "first": "Compare the areas. The first rectangle is not larger.",
+            "second": "Compare the areas. The second rectangle is not larger.",
+            "equal": "The areas are not equal. Look at width times height for each."
+          },
+          "perimeter": {
+            "first": "Compare the perimeters. The first rectangle is not larger.",
+            "second": "Compare the perimeters. The second rectangle is not larger.",
+            "equal": "The perimeters are not equal. Add the four sides of each."
+          }
+        },
+        "unchanged": "Some sides changed, so the value changed too.",
+        "addedMove": "You added the move to the old value. Work out the new sides first, then the measure again.",
+        "unit": {
+          "area": { "length": "An area counts squares, so a length unit is not enough.", "square": "Right kind of unit.", "cube": "A cube unit measures space. The plane has no thickness." },
+          "perimeter": { "length": "Right kind of unit.", "square": "A perimeter is a length, not a number of squares.", "cube": "A cube unit measures space. A perimeter is only a length." }
+        },
+        "pick": {
+          "area": "This rectangle does not have the same area as R, or it has the same perimeter too.",
+          "perimeter": "This rectangle does not have the same perimeter as R, or it has the same area too."
+        },
+        "repeatedGiven": "You gave the number from the question. Find the other measure.",
+        "forgotHalf": "The perimeter is two widths plus two heights. Half of it is one width plus one height.",
+        "unitSideMixed": "You used the area as if it were a side. Divide the area by the width to find the height.",
+        "forgotPrice": "You found the length or the area, but not the cost yet. Multiply by the price."
+      }
+    },
+    "quad": {
+      "gameName": "The four quadrants",
+      "gameDescription": "Signs of coordinates and quadrants, lengths and rectangles that stretch across the axes, and all points that fit several conditions.",
+      "prompt": "Read the question carefully and answer.",
+      "intro": "The axes split the plane into four quadrants, numbered I to IV against the clock starting at the top right. The signs of x and y decide the quadrant. Points on an axis, and the origin, are in no quadrant. Lengths, perimeters and areas use differences of coordinates, so they work across the axes too.",
+      "difficulty": {
+        "basic": "Quadrant from signs or from a drawing, signs from a quadrant, reading and placing points with negative coordinates.",
+        "intermediate": "Points in a quadrant, lengths with negative numbers, segments that cross an axis, and sign changes.",
+        "advanced": "The fourth vertex across quadrants, perimeter and area across the axes, all points at given distances, which quadrants a shape fills, and several conditions."
+      },
+      "opt": {
+        "q1": "Quadrant I",
+        "q2": "Quadrant II",
+        "q3": "Quadrant III",
+        "q4": "Quadrant IV",
+        "none": "None: it is on an axis",
+        "axesOnly": "Only the axes"
+      },
+      "stmt": {
+        "dIs": "D is {{D}}",
+        "perimeterIs": "The perimeter is {{n}}",
+        "areaIs": "The area is {{n}}",
+        "originInside": "The origin is inside the rectangle",
+        "occupiesAll": "The inside of the rectangle reaches all four quadrants",
+        "dInQuadrant": "{{D}} is in quadrant {{q}}",
+        "abHorizontal": "The side AB is horizontal"
+      },
+      "q": {
+        "fromSigns": "In which quadrant is the point {{P}}?",
+        "fromPlot": "In which quadrant is the point P?",
+        "signsFromQuadrant": "A point is in quadrant {{q}}. Which pair gives the signs of (x, y)?",
+        "readNegative": "Write the coordinates of the point P.",
+        "plotNegative": "Place the point {{P}}.",
+        "classify": "Choose every point that is in quadrant {{q}}.",
+        "pick": "Give any point that is in quadrant {{q}}.",
+        "pickWithY": "Give a point that is in quadrant {{q}} and has y = {{y}}.",
+        "lengthNegative": "{{A}} and {{B}}. How long is the segment AB?",
+        "distanceToYAxis": "{{P}}. How far is P from the y-axis? Use the horizontal segment from P to the axis.",
+        "distanceToXAxis": "{{P}}. How far is P from the x-axis? Use the vertical segment from P to the axis.",
+        "crossPart": {
+          "x": {
+            "below": "{{A}} and {{B}}. The segment AB crosses the x-axis. How long is the part of AB below the x-axis?",
+            "above": "{{A}} and {{B}}. The segment AB crosses the x-axis. How long is the part of AB above the x-axis?"
+          },
+          "y": {
+            "left": "{{A}} and {{B}}. The segment AB crosses the y-axis. How long is the part of AB to the left of the y-axis?",
+            "right": "{{A}} and {{B}}. The segment AB crosses the y-axis. How long is the part of AB to the right of the y-axis?"
+          }
+        },
+        "crossTotal": {
+          "x": "{{A}} and {{B}}. How long is the whole segment AB? It crosses the x-axis.",
+          "y": "{{A}} and {{B}}. How long is the whole segment AB? It crosses the y-axis."
+        },
+        "signChange": {
+          "negateX": "A point is in quadrant {{q}}. Its x-coordinate is replaced by the opposite number and y stays the same. In which quadrant is the new point?",
+          "negateY": "A point is in quadrant {{q}}. Its y-coordinate is replaced by the opposite number and x stays the same. In which quadrant is the new point?",
+          "negateBoth": "A point is in quadrant {{q}}. Both its coordinates are replaced by their opposites. In which quadrant is the new point?"
+        },
+        "completeAcross": "{{A}}, {{B}} and {{C}} are three consecutive vertices of a rectangle ABCD with sides parallel to the axes. Give the vertex D.",
+        "spanArea": "A rectangle has the vertices {{list}}. What is its area?",
+        "spanPerimeter": "A rectangle has the vertices {{list}}. What is its perimeter?",
+        "distancesAll": "Find every point that is {{px}} units from the y-axis and {{py}} units from the x-axis.",
+        "distancesQuadrant": "A point is {{px}} units from the y-axis and {{py}} units from the x-axis, and it is in quadrant {{q}}. Give the point.",
+        "shapeQuadrants": "A rectangle has the vertices {{list}}. In which quadrants is there part of the inside of the rectangle?",
+        "multiConstraint": "{{A}}, {{B}} and {{C}} are consecutive vertices of a rectangle ABCD with sides parallel to the axes. Choose every true statement.",
+        "reverseCross": {
+          "right": "{{P}} is one end of a horizontal segment {{len}} units long. The other end Q is to the right of P. Give the point Q.",
+          "left": "{{P}} is one end of a horizontal segment {{len}} units long. The other end Q is to the left of P. Give the point Q.",
+          "up": "{{P}} is one end of a vertical segment {{len}} units long. The other end Q is above P. Give the point Q.",
+          "down": "{{P}} is one end of a vertical segment {{len}} units long. The other end Q is below P. Give the point Q."
+        }
+      },
+      "x": {
+        "quadrant1": "Both coordinates of {{P}} are positive, so it is in quadrant I (top right).",
+        "quadrant2": "x is negative and y is positive for {{P}}, so it is in quadrant II (top left).",
+        "quadrant3": "Both coordinates of {{P}} are negative, so it is in quadrant III (bottom left).",
+        "quadrant4": "x is positive and y is negative for {{P}}, so it is in quadrant IV (bottom right).",
+        "axisPoint": "{{P}} has a coordinate that is 0, so it is on an axis. Points on the axes are in no quadrant.",
+        "readNegative": "Read x along the horizontal axis and y along the vertical axis, with the scale of each axis. The point is {{P}}.",
+        "plotNegative": "Go along x first, then along y. The point {{P}} is marked.",
+        "classify": "In quadrant {{q}} the signs of (x, y) are {{signs}}. A point on an axis, or with swapped signs, is not in it.",
+        "pick": "In quadrant {{q}} the signs fix which side of each axis you are on. For example {{P}} works. Many points work.",
+        "pickWithY": "Choose x with the right sign for quadrant {{q}}. For example {{P}} works. Many points work.",
+        "lengthNegative": "Subtract the coordinate that changes and take the absolute value: {{len}}.",
+        "distanceToYAxis": "The distance to the y-axis is the absolute value of x: {{len}}.",
+        "distanceToXAxis": "The distance to the x-axis is the absolute value of y: {{len}}.",
+        "crossPart": "The part on one side of the axis is the absolute value of that coordinate: {{neg}} on the negative side and {{pos}} on the positive side. Together {{total}}.",
+        "crossTotal": "The two parts are {{neg}} and {{pos}}. Together {{total}}, which is also the absolute difference of the coordinates.",
+        "signChange": "For example {{from}} becomes {{to}}, which is in quadrant {{result}}. Changing a sign moves the point across an axis.",
+        "completeAcross": "D lines up with A and C in the two ways a rectangle needs: D is {{D}}.",
+        "spanArea": "The width is {{w}} and the height is {{h}}. The area is {{answer}}. Work out each side as a difference of coordinates.",
+        "spanPerimeter": "The width is {{w}} and the height is {{h}}. The perimeter is {{answer}}. Work out each side as a difference of coordinates.",
+        "distancesAll": "Distance {{px}} from the y-axis means x = {{px}} or x = −{{px}}. Distance {{py}} from the x-axis means y = {{py}} or y = −{{py}}. Four points: {{list}}.",
+        "distancesQuadrant": "The distances give four points. The signs of quadrant {{q}} choose one: {{P}}.",
+        "shapeQuadrants": "The inside of the rectangle is in these quadrants: {{list}} ({{count}}). A side that lies on an axis is not inside a quadrant.",
+        "shapeQuadrantsInside": "The inside reaches these quadrants: {{list}} ({{count}}). The vertices on the axes belong to no quadrant, but the inside of the rectangle still lies in quadrants.",
+        "multiConstraint": "D is {{D}}. The sides are {{w}} and {{h}}, so the perimeter is {{perimeter}} and the area is {{area}}. Check each statement with these.",
+        "reverseCross": "Go {{len}} units from {{P}} in that direction, across the axis, to {{Q}}."
+      },
+      "trap": {
+        "notOnAxis": "Both coordinates are not zero, so the point is not on an axis. It is in a quadrant.",
+        "axisHasNoQuadrant": "A point on an axis is in no quadrant.",
+        "swappedSigns": "You swapped the two signs. The first sign is for x (left or right) and the second for y (up or down).",
+        "numbering": "The quadrants are numbered against the clock: I top right, II top left, III bottom left, IV bottom right.",
+        "wrongQuadrant": "Check the sign of x, then the sign of y.",
+        "wrongSigns": "Check the quadrant: I is (+, +), II is (−, +), III is (−, −), IV is (+, −).",
+        "sumOfNegatives": "You added the coordinates. The length is how far apart they are.",
+        "negativeLength": "A length is never negative.",
+        "sameSideMagnitudes": "That is the right idea only when you use the signed numbers. Subtract the numbers themselves, then take the absolute value.",
+        "otherCoordinate": "You used the other coordinate. For the distance to the y-axis use x; for the x-axis use y.",
+        "wholeForPart": "You gave the whole segment. The question asks for the part on one side of the axis.",
+        "partForWhole": "You gave one part. The whole segment is both parts together.",
+        "subtractedAcross": "You subtracted the sizes of the numbers. Across the axis the two parts add up.",
+        "subtractedMagnitudes": "You took the sizes of the coordinates away from each other. Subtract the coordinates themselves, then take the absolute value.",
+        "perimeterForArea": "You gave the perimeter. The area is width times height.",
+        "areaForPerimeter": "You gave the area. The perimeter is the distance around."
+      }
+    },
+    "read": {
+      "gameName": "Reading the coordinate plane",
+      "gameDescription": "Axes and scales, missing tick numbers, which number is x and which is y, points on a common line, sparse grids, shapes and graphs about a situation.",
+      "prompt": "Read the question carefully and answer.",
+      "intro": "Check the axes before you read: equal gaps must stand for equal amounts, and the two axes may use different scales. The first number of a pair is x, the second is y. A graph of separate measurements shows points that are not joined.",
+      "difficulty": {
+        "basic": "Valid axes, a missing tick number, points on the axes, equal coordinates and x versus y.",
+        "intermediate": "Sparse grids, fractional coordinates, a missing coordinate, comparing coordinates, different axis scales and tables.",
+        "advanced": "Inside, on the edge or outside, the vertices of a shape, building rectangles and triangles, graphs about a situation and descriptions."
+      },
+      "axes": { "valid": "A valid axis", "invalid": "Not a valid axis" },
+      "move": {
+        "rightUp": "{{h}} to the right, {{v}} up",
+        "rightDown": "{{h}} to the right, {{v}} down",
+        "leftUp": "{{h}} to the left, {{v}} up",
+        "leftDown": "{{h}} to the left, {{v}} down"
+      },
+      "where": { "interior": "Inside the rectangle", "boundary": "On the edge of the rectangle", "exterior": "Outside the rectangle" },
+      "q": {
+        "validAxes": "Look at both axes. Are the axes valid?",
+        "missingTick": "What number belongs at the tick marked with the question mark?",
+        "onXAxis": "Which point is on the x-axis?",
+        "onYAxis": "Which point is on the y-axis?",
+        "sameY": "{{list}}. Two of these points are on the same horizontal line. Which two?",
+        "sameX": "{{list}}. Two of these points are on the same vertical line. Which two?",
+        "xVsY": "How do you get from the origin to the point {{P}}?",
+        "readSparse": "Write the coordinates of the point P. Not every tick has a number.",
+        "readFraction": "Write the coordinates of the point P.",
+        "missing": {
+          "sameHorizontal": "{{Q}}. The point {{P}} is on the same horizontal line as Q. What is the missing y-coordinate?",
+          "sameVertical": "{{Q}}. The point {{P}} is on the same vertical line as Q. What is the missing x-coordinate?",
+          "onXAxis": "The point {{P}} is on the x-axis. What is the missing y-coordinate?",
+          "onYAxis": "The point {{P}} is on the y-axis. What is the missing x-coordinate?"
+        },
+        "compare": {
+          "right": "{{list}}. Which point is farthest to the right?",
+          "left": "{{list}}. Which point is farthest to the left?",
+          "highest": "{{list}}. Which point is the highest?",
+          "lowest": "{{list}}. Which point is the lowest?"
+        },
+        "scaleRead": "The two axes use different scales. Write the coordinates of the point P.",
+        "tableToPoints": "A table lists the points as rows (x | y). Which row is the point {{name}}?",
+        "insideOutside": "A rectangle has the vertices {{list}}, and {{P}} is another point. Where is P?",
+        "polygonVertices": "Type the {{n}} vertices of the shape, in order, going around it. You may start anywhere and go either way.",
+        "completeRect": "{{A}}, {{B}} and {{C}} are three consecutive vertices of a rectangle ABCD with sides parallel to the axes. Give the vertex D.",
+        "triangleUp": "{{A}} and {{B}}. The triangle ABC has a right angle at B, the side AB is horizontal, and BC is vertical, {{len}} units long, with C above B. Give the point C.",
+        "triangleDown": "{{A}} and {{B}}. The triangle ABC has a right angle at B, the side AB is horizontal, and BC is vertical, {{len}} units long, with C below B. Give the point C.",
+        "ctx": {
+          "walk": {
+            "read": "The points show how far a family walked at the end of each hour. How many kilometres had they walked after {{x}} hours?",
+            "greatest": "The points show how far a family walked at the end of each hour. After which hour had they walked the most?",
+            "change": "The points show how far a family walked at the end of each hour. How many kilometres did the distance change between hour {{x1}} and hour {{x2}}?"
+          },
+          "temp": {
+            "read": "The points show the temperature at noon on several days. What was the temperature on day {{x}}?",
+            "greatest": "The points show the temperature at noon on several days. On which day was the temperature the highest?",
+            "change": "The points show the temperature at noon on several days. By how much did the temperature change from day {{x1}} to day {{x2}}? A fall is negative."
+          }
+        },
+        "desc": {
+          "rightUp": "Which point is {{h}} units to the right of the y-axis and {{v}} units above the x-axis?",
+          "rightDown": "Which point is {{h}} units to the right of the y-axis and {{v}} units below the x-axis?",
+          "leftUp": "Which point is {{h}} units to the left of the y-axis and {{v}} units above the x-axis?",
+          "leftDown": "Which point is {{h}} units to the left of the y-axis and {{v}} units below the x-axis?"
+        }
+      },
+      "x": {
+        "axes": {
+          "unit": "Each gap stands for 1 on both axes: a valid pair of axes.",
+          "scaled": "Each gap stands for the same amount all along each axis: valid. The numbers may count in 2s, 5s or 10s.",
+          "independent": "Each axis has equal gaps for equal amounts. The two axes may use different scales, so this is valid. Read each axis with its own numbers.",
+          "skip": "On the {{axis}}-axis the numbers jump, so equal gaps do not stand for equal amounts. This axis is not valid.",
+          "repeat": "On the {{axis}}-axis a number is repeated, so equal gaps do not stand for equal amounts. This axis is not valid."
+        },
+        "missingTick": "Use two numbered ticks to find how much one gap is worth: {{step}}. Then count gaps to the marked tick: {{answer}}.",
+        "onXAxis": "A point on the x-axis has y = 0. Look for the point with no height.",
+        "onYAxis": "A point on the y-axis has x = 0. Look for the point with no sideways distance.",
+        "sameY": "Points on the same horizontal line have the same y: {{value}}.",
+        "sameX": "Points on the same vertical line have the same x: {{value}}.",
+        "xVsY": "x says how far left or right and y says how far up or down. The first number is x.",
+        "readSparse": "Work out what one gap is worth from the numbered ticks, then count gaps. The point is {{P}}.",
+        "readFraction": "One gap is worth {{step}}. Count gaps from each axis: {{P}}.",
+        "missing": {
+          "sameHorizontal": "On a horizontal line the y-coordinate stays the same: {{value}}.",
+          "sameVertical": "On a vertical line the x-coordinate stays the same: {{value}}.",
+          "onXAxis": "On the x-axis the y-coordinate is {{value}}.",
+          "onYAxis": "On the y-axis the x-coordinate is {{value}}."
+        },
+        "compare": {
+          "right": "Farthest right is the largest x-coordinate. It is the point {{point}}.",
+          "left": "Farthest left is the smallest x-coordinate, with its sign. It is the point {{point}}.",
+          "highest": "The highest is the largest y-coordinate. It is the point {{point}}.",
+          "lowest": "The lowest is the smallest y-coordinate, with its sign. It is the point {{point}}."
+        },
+        "scaleRead": "On this plane one gap is worth {{sx}} on the horizontal axis and {{sy}} on the vertical axis. The point is {{P}}.",
+        "tableToPoints": "The point is {{P}}: the first number of the row is x and the second is y.",
+        "where": {
+          "interior": "The point {{P}} is inside: strictly between the sides on every side.",
+          "boundary": "The point {{P}} is on a side of the rectangle: on the edge, not inside.",
+          "exterior": "The point {{P}} is outside the rectangle."
+        },
+        "polygonVertices": "The vertices, in order, are {{list}}. Any starting vertex and either direction gives the same shape.",
+        "completeRect": "D has the x-coordinate of A and the y-coordinate of C: {{D}}. Remember the scale of the axes.",
+        "triangle": "C is {{len}} units from B straight up or down, so it has the x-coordinate of B: C is {{C}}.",
+        "ctx": {
+          "read": "Read the value on the vertical axis: {{answer}}.",
+          "greatest": "The highest point is above hour or day {{answer}}.",
+          "change": "The change is the later value minus the earlier value: {{answer}}."
+        },
+        "desc": "{{P}} is the point {{name}}: the horizontal distance to the y-axis comes from x and the vertical distance to the x-axis from y."
+      },
+      "trap": {
+        "axes": {
+          "saidValid": {
+            "skip": "Look at the numbers along each axis. They must go up by the same amount every gap.",
+            "repeat": "Look at the numbers along each axis. They must go up by the same amount every gap."
+          },
+          "saidInvalid": {
+            "unit": "Each gap stands for the same amount, so the axes are valid.",
+            "scaled": "Numbers may go up by 2, 5 or 10 each gap. What matters is that the amount is the same every gap.",
+            "independent": "The two axes may have different scales. What matters is that each axis is the same all along."
+          }
+        },
+        "assumedOne": "You counted each gap as 1. Use the numbered ticks to find what a gap is worth.",
+        "otherAxis": "That point is on the other axis. The x-axis is the horizontal one: points on it have y = 0.",
+        "notOnAxis": "That point is not on an axis. Look for a coordinate that is 0.",
+        "sharedOtherCoordinate": "These share the other coordinate. Look at the coordinate the question is about.",
+        "sharedNothing": "These two do not share that coordinate.",
+        "swappedMove": "You swapped the numbers. x is the first number: it tells left or right.",
+        "wrongHorizontalDirection": "The sign of x tells the direction: a negative x goes to the left.",
+        "wrongVerticalDirection": "The sign of y tells the direction: a negative y goes down.",
+        "wrongCoordinate": "You used the other coordinate of the point. Think about which one stays the same.",
+        "usedOtherCoordinate": "You compared the other coordinate. Right and left use x; up and down use y.",
+        "wrongExtreme": "Compare the right coordinate of every point, with their signs.",
+        "swappedRow": "That row has x and y swapped. The first number is x.",
+        "signRow": "Check the signs: left of the y-axis is negative x, below the x-axis is negative y.",
+        "where": {
+          "interior": { "boundary": "The point is inside, not on a side.", "exterior": "The point is inside, not outside." },
+          "boundary": { "interior": "The point is on a side, not inside: it is on the edge.", "exterior": "The point is on a side, so it is not outside." },
+          "exterior": { "interior": "The point is outside the rectangle.", "boundary": "The point is not on a side: it is outside." }
+        },
+        "ctx": {
+          "read": "You gave the number from the horizontal axis. The question asks for the value on the vertical axis.",
+          "greatest": "You gave the highest value, but the question asks where it happens: the number on the horizontal axis.",
+          "change": "You gave the later value. The change is the later value minus the earlier one."
+        },
+        "wrongSideOfAxis": "Check which side of each axis the point is on."
+      }
+    },
+    "lesson": {
+      "segments": {
+        "gameName": "Learn: lengths of segments",
+        "gameDescription": "Drag an endpoint and see why the length is a difference of one coordinate.",
+        "idea": "To find the length of a horizontal or vertical segment, look at the one coordinate that changes and find the distance between its two values.",
+        "steps": {
+          "drag": {
+            "title": "Drag an endpoint",
+            "intro": "Drag B, or choose a place for it. A stays where it is.",
+            "pick": "Place of B",
+            "orientation": "Direction of the segment",
+            "horizontal": "Horizontal",
+            "vertical": "Vertical",
+            "note": "Only the {{axis}}-coordinate changes: from {{a}} to {{b}}. The length is {{len}} units."
+          },
+          "order": {
+            "title": "Change and length",
+            "intro": "Go from one end to the other. The change has a direction. The length does not.",
+            "pick": "Walk",
+            "aToB": "From A to B",
+            "bToA": "From B to A",
+            "change": "The x-coordinate changes by {{change}}.",
+            "note": "The change is {{change}}, with a sign for the direction. The length is {{len}}: never negative, the same both ways."
+          },
+          "cross": {
+            "title": "Crossing zero",
+            "intro": "Move B across zero and watch the two parts.",
+            "pick": "Place of B",
+            "crossed": "The segment crosses the y-axis. Left part {{left}} and right part {{right}} added: {{total}}. The absolute difference gives {{total}} too.",
+            "same": "Both ends are on the same side of zero. The absolute difference gives the length: {{total}}."
+          },
+          "diagonal": {
+            "title": "Only straight segments",
+            "intro": "This way of finding a length is only for segments that go straight along or straight up.",
+            "pick": "Segment",
+            "horizontal": "Horizontal",
+            "vertical": "Vertical",
+            "slanted": "Slanted",
+            "works": "This segment is straight along one axis direction. The difference of the changing coordinate is its length: {{len}}.",
+            "notFor": "This segment is slanted. The differences of x and y are not its length, so we do not use this method here."
+          }
+        }
+      },
+      "perimArea": {
+        "gameName": "Learn: perimeter and area",
+        "gameDescription": "See the sides, the way around and the unit squares of a rectangle and an L-shape.",
+        "idea": "The perimeter is the length around the outside. The area is the number of unit squares inside. Length units and square units are different.",
+        "steps": {
+          "sides": {
+            "title": "The sides",
+            "intro": "Choose the width and the height of a rectangle.",
+            "width": "Width",
+            "height": "Height",
+            "note": "A horizontal side has the same y, so its length is a difference of x: {{w}}. A vertical side has the same x, so its length is a difference of y: {{h}}."
+          },
+          "perimeter": {
+            "title": "The way around",
+            "intro": "Add the outer sides: this is the perimeter, in units of length.",
+            "width": "Width",
+            "height": "Height",
+            "note": "The perimeter is {{p}} units of length."
+          },
+          "area": {
+            "title": "The unit squares",
+            "intro": "Fill the rectangle with unit squares. Count them: rows times squares in a row.",
+            "width": "Width",
+            "height": "Height",
+            "note": "{{h}} rows of {{w}} squares make {{a}} square units. This is the area."
+          },
+          "lshape": {
+            "title": "An L-shape",
+            "intro": "Cut a corner out of a 5 by 4 rectangle. What happens to the perimeter and to the area?",
+            "pick": "Size of the cut-out corner",
+            "note": "The perimeter stays {{p}}: the cut moves two sides inward without changing the total. The area is 20 − {{notch}} = {{a}}."
+          }
+        }
+      },
+      "quadrants": {
+        "gameName": "Learn: the four quadrants",
+        "gameDescription": "Move a point around the plane and see how the signs decide the quadrant.",
+        "idea": "The signs of x and y tell which quadrant a point is in. On an axis a point is in no quadrant. Lengths, perimeters and areas still use differences.",
+        "steps": {
+          "signs": {
+            "title": "Signs and quadrants",
+            "intro": "Drag the point P, or choose a place.",
+            "pick": "Place of P",
+            "q1": "{{P}}: x is positive and y is positive. Quadrant I.",
+            "q2": "{{P}}: x is negative and y is positive. Quadrant II.",
+            "q3": "{{P}}: x is negative and y is negative. Quadrant III.",
+            "q4": "{{P}}: x is positive and y is negative. Quadrant IV.",
+            "axis": "{{P}}: one coordinate is 0. The point is on an axis, in no quadrant."
+          },
+          "axes": {
+            "title": "Points on the axes",
+            "intro": "Choose a point.",
+            "pick": "Point",
+            "axis": "{{P}} has a coordinate that is 0. It is on an axis, so it belongs to no quadrant.",
+            "quadrant": "{{P}} has two coordinates that are not 0, so it is in quadrant {{q}}."
+          },
+          "across": {
+            "title": "A rectangle across the axes",
+            "intro": "The rectangle starts at x = −3 and y = −2 and goes up to y = 3. Choose where it ends on the right.",
+            "pick": "Right side at x =",
+            "width": "Width: {{right}} − (−3) = {{w}}.",
+            "height": "Height: 3 − (−2) = 5.",
+            "note": "Perimeter {{p}}, area {{a}}. A rectangle across the axes is measured the same way: with differences."
+          },
+          "inside": {
+            "title": "Which quadrants are inside",
+            "intro": "Choose a rectangle. The vertices are marked on the plane.",
+            "pick": "Rectangle",
+            "one": "One quadrant",
+            "two": "Two quadrants",
+            "four": "All four",
+            "edge": "Along an axis",
+            "note": "The inside reaches quadrants {{list}}. Vertices on an axis are in no quadrant, but the inside of the rectangle can still be in quadrants."
+          }
+        }
+      }
+    }
+  }
+}

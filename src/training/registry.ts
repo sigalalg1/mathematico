@@ -25,6 +25,10 @@ import { patternsActivity } from '../signedNumbers/units/algPatternsQuestions';
 import { substitutionActivity } from '../signedNumbers/units/algSubstitutionQuestions';
 import { equalityActivity } from '../signedNumbers/units/algEqualityQuestions';
 import { rootsActivity } from '../signedNumbers/units/rootsQuestions';
+import { segmentsActivity } from '../signedNumbers/units/coordSegmentsQuestions';
+import { perimAreaActivity } from '../signedNumbers/units/coordPerimAreaQuestions';
+import { quadrantsActivity } from '../signedNumbers/units/coordQuadrantsQuestions';
+import { readingActivity } from '../signedNumbers/units/coordReadingQuestions';
 import { signRulesActivity } from '../data/games/signRulesData';
 import { anglesIdentifyActivity } from '../data/games/anglesIdentifyData';
 import { anglesTypesActivity } from '../data/games/anglesTypesData';
@@ -69,6 +73,10 @@ const TRAINING_ACTIVITIES: TrainingActivityDefinition<unknown>[] = [
   substitutionActivity,
   equalityActivity,
   rootsActivity,
+  segmentsActivity,
+  perimAreaActivity,
+  quadrantsActivity,
+  readingActivity,
   signRulesActivity,
   anglesIdentifyActivity,
   anglesTypesActivity,

@@ -42,6 +42,13 @@ import {
   AlgebraWordsPage,
 } from './pages/AlgebraUnitPages';
 import { SignedRootsPage } from './pages/SignedRootsPage';
+import {
+  CoordinateLessonPage,
+  CoordinatePerimAreaPage,
+  CoordinateQuadrantsPage,
+  CoordinateReadingPage,
+  CoordinateSegmentsPage,
+} from './pages/CoordinateUnitPages';
 import { SignedFourOpsPage } from './pages/SignedFourOpsPage';
 import { SignedPrecedencePage } from './pages/SignedPrecedencePage';
 import { SignedMulDivReviewPage } from './pages/SignedMulDivReviewPage';
@@ -146,6 +153,13 @@ function App() {
         <Route path="/grade/7/coordinate-system/coordinate-mission" element={<CoordinateMissionPage />} />
         <Route path="/grade/7/coordinate-system/draw-by-coordinates" element={<DrawByCoordinatesPage />} />
         <Route path="/grade/7/coordinate-system/coordinate-scale" element={<CoordinateScalePage />} />
+        <Route path="/grade/7/coordinate-system/segment-lengths-lesson" element={<CoordinateLessonPage mode="segments" />} />
+        <Route path="/grade/7/coordinate-system/segment-lengths" element={<CoordinateSegmentsPage />} />
+        <Route path="/grade/7/coordinate-system/perimeter-area-lesson" element={<CoordinateLessonPage mode="perimArea" />} />
+        <Route path="/grade/7/coordinate-system/perimeter-area" element={<CoordinatePerimAreaPage />} />
+        <Route path="/grade/7/coordinate-system/four-quadrants-lesson" element={<CoordinateLessonPage mode="quadrants" />} />
+        <Route path="/grade/7/coordinate-system/four-quadrants" element={<CoordinateQuadrantsPage />} />
+        <Route path="/grade/7/coordinate-system/read-the-plane" element={<CoordinateReadingPage />} />
         <Route path="/grade/7/signed-numbers" element={<SignedNumbersPage />} />
         <Route path="/grade/7/signed-numbers/number-line-lesson" element={<SignedLessonPage mode="numberLine" />} />
         <Route path="/grade/7/signed-numbers/absolute-value-lesson" element={<SignedLessonPage mode="absolute" />} />

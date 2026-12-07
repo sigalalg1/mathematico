@@ -1,0 +1,190 @@
+.plane {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+  direction: ltr;
+}
+
+.plane-svg {
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.plane.is-interactive .plane-svg {
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+.plane.is-drag .plane-svg {
+  touch-action: none;
+  cursor: grab;
+}
+
+.pl-bg {
+  fill: transparent;
+}
+
+.pl-grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.pl-axis {
+  stroke: var(--text-h);
+  stroke-width: 1.8;
+}
+
+.pl-arrow {
+  fill: var(--text-h);
+}
+
+.pl-tick {
+  stroke: var(--text-h);
+  stroke-width: 1.2;
+}
+
+.pl-num {
+  fill: var(--text);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.pl-num.is-unknown {
+  fill: var(--primary);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.pl-axisname,
+.pl-title {
+  fill: var(--muted);
+  font-size: 11px;
+  font-style: italic;
+  font-weight: 700;
+}
+
+.pl-title {
+  font-style: normal;
+}
+
+.pl-point {
+  fill: var(--primary);
+  stroke: var(--surface-sunken);
+  stroke-width: 1.5;
+}
+
+.pl-point.pl-alt {
+  fill: var(--muted);
+}
+
+.pl-point.pl-accent {
+  fill: var(--success);
+}
+
+.pl-point.is-ring {
+  fill: transparent;
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+
+.pl-label {
+  fill: var(--text-h);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.pl-pair {
+  fill: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.pl-segment {
+  stroke: var(--primary);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.pl-segment.pl-alt {
+  stroke: var(--muted);
+}
+
+.pl-segment.pl-accent {
+  stroke: var(--success);
+}
+
+.pl-segment.is-dimension {
+  stroke-dasharray: 5 4;
+  stroke-width: 4;
+  opacity: 0.85;
+}
+
+.pl-polygon {
+  fill: transparent;
+  stroke: var(--primary);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+
+.pl-polygon.pl-accent {
+  stroke: var(--success);
+  stroke-dasharray: 6 4;
+}
+
+.pl-cell {
+  fill: var(--primary);
+  fill-opacity: 0.22;
+  stroke: var(--primary);
+  stroke-opacity: 0.45;
+  stroke-width: 0.8;
+}
+
+.pl-picked {
+  fill: transparent;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+/* --- answer controls --------------------------------------------------------- */
+
+.sn-points {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.sn-points-fields {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  direction: ltr;
+}
+
+.sn-multi {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.sn-multi .sn-option {
+  text-align: start;
+}
+
+.sn-option.is-picked {
+  border-color: var(--primary);
+  background: var(--accent-bg);
+}
+
+.sn-multi-box {
+  font-size: 1.15em;
+}

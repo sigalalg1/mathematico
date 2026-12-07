@@ -28,6 +28,15 @@ function placeByKeyboard(question: SignedQuestion, target: string) {
   for (let step = 0; step < position; step += 1) fireEvent.keyDown(screen.getByTestId('number-line-handle'), { key: 'ArrowRight' });
 }
 
+/** Takes every point the student has already listed away (the chips re-number, so look again each time). */
+function clearPointChips() {
+  for (let guard = 0; guard < 50; guard += 1) {
+    const chip = document.querySelector<HTMLElement>('[data-testid^="sn-pt-chip-"]');
+    if (!chip) return;
+    fireEvent.click(chip);
+  }
+}
+
 /** Answer text that is correct for a question, as a student would produce it. */
 export function correctInput(question: SignedQuestion): string {
   const spec = question.response;
@@ -153,6 +162,24 @@ export function answerCorrectly(question: SignedQuestion) {
       type('sn-alg', spec.example);
       fireEvent.click(screen.getByTestId('sn-check'));
       return;
+    case 'points': {
+      // A retry starts from what the student left: take any earlier points away first.
+      clearPointChips();
+      const answer = spec.mode === 'set' ? spec.solutions! : spec.example;
+      for (const point of spec.mode === 'one' ? answer.slice(0, 1) : answer) {
+        type('sn-pt-x', formatRational(point.x));
+        type('sn-pt-y', formatRational(point.y));
+        if (spec.mode !== 'one') fireEvent.click(screen.getByTestId('sn-pt-add'));
+      }
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return;
+    }
+    case 'multi':
+      // A retry keeps the earlier choices: switch off whatever is on first.
+      for (const on of Array.from(document.querySelectorAll<HTMLElement>('[data-testid^="sn-multi-"][aria-pressed="true"]'))) fireEvent.click(on);
+      for (const id of spec.correctIds) fireEvent.click(screen.getByTestId(`sn-multi-${id}`));
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return;
     case 'table':
       spec.rows.forEach((row, index) => {
         const solutions = rowSolutions(row.given);
@@ -252,6 +279,25 @@ export function answerWrongly(question: SignedQuestion): boolean {
     case 'algExpr': {
       const letter = spec.vars[0];
       type('sn-alg', `${letter}^6+7`);
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return true;
+    }
+    case 'points':
+      clearPointChips();
+      // Far outside every figure: never part of an answer, so always wrong.
+      for (let index = 0; index < (spec.mode === 'list' ? (spec.count ?? 4) : 1); index += 1) {
+        type('sn-pt-x', String(9000 + index));
+        type('sn-pt-y', '9001');
+        if (spec.mode !== 'one') fireEvent.click(screen.getByTestId('sn-pt-add'));
+      }
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return true;
+    case 'multi': {
+      // Choosing nothing is not allowed, so pick one wrong option alone (or a partial answer when all are correct).
+      const wrong = spec.options.find((option) => !spec.correctIds.includes(option.id));
+      if (wrong) fireEvent.click(screen.getByTestId(`sn-multi-${wrong.id}`));
+      else if (spec.correctIds.length > 1) fireEvent.click(screen.getByTestId(`sn-multi-${spec.correctIds[0]}`));
+      else return false;
       fireEvent.click(screen.getByTestId('sn-check'));
       return true;
     }

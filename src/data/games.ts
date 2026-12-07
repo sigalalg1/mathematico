@@ -140,6 +140,26 @@ export const coordinateSystemGames: Game[] = [
     descriptionKey: 'coordinateScale.gameDescription',
     icon: '↕',
   },
+  ...(
+    [
+      ['coordSegmentsLesson', 'segment-lengths-lesson', 'coordUnit.lesson.segments', '↔'],
+      ['coordSegments', 'segment-lengths', 'coordUnit.seg', '|—|'],
+      ['coordPerimAreaLesson', 'perimeter-area-lesson', 'coordUnit.lesson.perimArea', '▭'],
+      ['coordPerimArea', 'perimeter-area', 'coordUnit.pa', 'P·A'],
+      ['coordQuadrantsLesson', 'four-quadrants-lesson', 'coordUnit.lesson.quadrants', '⊞'],
+      ['coordQuadrants', 'four-quadrants', 'coordUnit.quad', '±'],
+      ['coordReading', 'read-the-plane', 'coordUnit.read', '(?,?)'],
+    ] as const
+  ).map(
+    ([id, slug, prefix, icon]): Game => ({
+      id,
+      enabled: true,
+      path: `/grade/7/coordinate-system/${slug}`,
+      nameKey: `${prefix}.gameName`,
+      descriptionKey: `${prefix}.gameDescription`,
+      icon,
+    }),
+  ),
 ];
 
 export const divisionWithRemainderGames: Game[] = [];

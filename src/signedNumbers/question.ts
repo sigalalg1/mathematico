@@ -49,8 +49,48 @@ import { UNDEFINED_ANSWER, checkFinalAnswer, isReady, whyNotReady } from './expr
 import { diagnoseAlg, type AlgExprResponse } from './algebra/algExpr';
 import { parseAlgebra } from './algebra/algParse';
 import { polyEquals, polyOf } from './algebra/poly';
+import {
+  decodePoints,
+  diagnoseShape,
+  samePointSet,
+  satisfiesPoint,
+  swapPt,
+  uniquePoints,
+  type PlaneFigure,
+  type PointRule,
+  type Pt,
+  type ShapeProblem,
+  type ShapeRule,
+} from './plane/planeModel';
 
 export type { AlgExprResponse };
+
+/** Points the student gives: one point meeting a rule, every point meeting it, or the ordered vertices of a shape. */
+export interface PointsResponse {
+  type: 'points';
+  mode: 'one' | 'set' | 'list';
+  /** `one`: any point meeting this rule is right. */
+  rule?: PointRule;
+  /** `set`: this is the complete set (the order never matters). */
+  solutions?: Pt[];
+  /** `list`: the points, in order, form a shape meeting this rule. */
+  shape?: ShapeRule;
+  /** `list`: how many vertices to give. */
+  count?: number;
+  /** One right answer, for the explanation and for tests. */
+  example: Pt[];
+  /** Offer to place the point by tapping the plane (mode `one`). */
+  tap?: boolean;
+}
+
+/** Choose every statement that is true (or every item that fits). */
+export interface MultiResponse {
+  type: 'multi';
+  options: ChoiceOption[];
+  correctIds: string[];
+}
+
+export const encodeMulti = (ids: string[]): string => [...ids].sort().join(',');
 
 /** A drawing a question carries: a growing dot pattern (fixed and growing parts) or a rectangle split into parts. */
 export type AlgFigure =
@@ -81,7 +121,11 @@ export type SignedUnit =
   | 'algWords'
   | 'algPatterns'
   | 'algSubstitution'
-  | 'algEquality';
+  | 'algEquality'
+  | 'coordSegments'
+  | 'coordPerimArea'
+  | 'coordQuadrants'
+  | 'coordReading';
 export type SignedDifficulty = 'basic' | 'intermediate' | 'advanced';
 
 // --- constraints ------------------------------------------------------------
@@ -285,7 +329,9 @@ export type ResponseSpec =
   | { type: 'solve'; tree: Node; guided: boolean; style: NumberStyle }
   | OpenResponse
   | TypedExprResponse
-  | AlgExprResponse;
+  | AlgExprResponse
+  | PointsResponse
+  | MultiResponse;
 
 /** One comparison between two expressions of the open task's unknowns, e.g. `a × b × c = -24`. */
 export interface OpenCondition {
@@ -351,6 +397,8 @@ export interface SignedQuestion {
   tree?: Node;
   /** A dot pattern or a rectangle (algebra units). */
   figure?: AlgFigure;
+  /** A coordinate plane with points, segments and shapes (coordinate units). */
+  plane?: PlaneFigure;
   response: ResponseSpec;
   /** Short, child-facing explanation shown after an answer. */
   explanationKey: string;
@@ -680,7 +728,33 @@ export function gradeAnswer(question: SignedQuestion, answer: string): boolean {
       return diagnoseTyped(spec, answer) === null;
     case 'algExpr':
       return diagnoseAlg(spec, answer) === null;
+    case 'points':
+      return diagnosePoints(spec, answer) === null;
+    case 'multi': {
+      const chosen = answer.split(',').filter(Boolean);
+      return new Set(chosen).size === chosen.length && chosen.length === spec.correctIds.length && chosen.every((id) => spec.correctIds.includes(id));
+    }
   }
+}
+
+export type PointsProblem = 'unreadable' | 'count' | 'rule' | 'missing' | 'extra' | 'wrongSet' | ShapeProblem;
+
+/** `null` when the points answer the task; otherwise the first thing wrong. */
+export function diagnosePoints(spec: PointsResponse, answer: string): PointsProblem | null {
+  const points = decodePoints(answer);
+  if (!points) return 'unreadable';
+  if (spec.mode === 'one') return points.length === 1 && spec.rule && satisfiesPoint(points[0], spec.rule) ? null : points.length === 1 ? 'rule' : 'count';
+  if (spec.mode === 'set') {
+    const wanted = spec.solutions ?? [];
+    if (points.length === 0) return 'count';
+    if (samePointSet(points, wanted)) return null;
+    const given = uniquePoints(points);
+    const inWanted = given.filter((p) => wanted.some((q) => satisfiesPoint(p, { kind: 'is', points: [q] })));
+    if (inWanted.length === given.length) return 'missing';
+    return inWanted.length === wanted.length ? 'extra' : 'wrongSet';
+  }
+  if (points.length !== (spec.count ?? 4)) return 'count';
+  return diagnoseShape(spec.shape!, points);
 }
 
 // --- open tasks and typed expressions -------------------------------------------------------------
@@ -817,6 +891,16 @@ export function findMisconception(
   answer: string,
 ): { key: string; values?: Record<string, string | number> } | null {
   if (question.response.type === 'algExpr') return algMisconception(question, question.response, answer);
+  if (question.response.type === 'points') return pointsMisconception(question, question.response, answer);
+  if (question.response.type === 'multi') {
+    const declared = question.traps?.find((trap) => trap.answer === encodeMulti(answer.split(',').filter(Boolean)));
+    if (declared) return { key: declared.messageKey, values: declared.values };
+    const chosen = answer.split(',').filter(Boolean);
+    const right = question.response.correctIds;
+    if (chosen.every((id) => right.includes(id)) && chosen.length < right.length) return { key: 'coordUnit.fb.multiMissing' };
+    if (right.every((id) => chosen.includes(id)) && chosen.length > right.length) return { key: 'coordUnit.fb.multiExtra' };
+    return null;
+  }
   const normalised = normaliseForTraps(question.response, answer);
   // A pair is two numbers in either order, written however the student typed them.
   const response = question.response;
@@ -888,6 +972,21 @@ export function findMisconception(
     if (gradeOrder(spec, reversed)) return { key: 'signedFoundation.misconception.orderReversed' };
   }
   return null;
+}
+
+/** Feedback for typed or tapped points: swapped x and y, a missing or extra point, or what is wrong with a shape. */
+function pointsMisconception(question: SignedQuestion, spec: PointsResponse, answer: string): { key: string; values?: Record<string, string | number> } | null {
+  const declared = question.traps?.find((trap) => trap.answer === answer);
+  if (declared) return { key: declared.messageKey, values: declared.values };
+  const problem = diagnosePoints(spec, answer);
+  if (!problem) return null;
+  const points = decodePoints(answer);
+  if (problem === 'unreadable' || !points) return { key: 'coordUnit.fb.unreadable' };
+  if (spec.mode === 'one' && problem === 'rule' && spec.rule && satisfiesPoint(swapPt(points[0]), spec.rule)) return { key: 'coordUnit.fb.swapped' };
+  if (spec.mode === 'set' && points.length > 0 && !(problem === 'missing' || problem === 'extra') && points.every((p) => satisfiesPoint(swapPt(p), { kind: 'is', points: spec.solutions ?? [] }))) {
+    return { key: 'coordUnit.fb.swapped' };
+  }
+  return { key: `coordUnit.fb.points.${problem}` };
 }
 
 /**
