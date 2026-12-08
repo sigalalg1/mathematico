@@ -64,6 +64,7 @@ import {
 } from './plane/planeModel';
 
 import type { AngleFigure } from './angles/angleModel';
+import type { PolyFigure } from './polygons/polyModel';
 
 export type { AlgExprResponse };
 
@@ -132,7 +133,12 @@ export type SignedUnit =
   | 'angleBisector'
   | 'angleLinear'
   | 'angleVertical'
-  | 'angleReview';
+  | 'angleReview'
+  | 'triEquilateral'
+  | 'triIsosceles'
+  | 'triAngleSum'
+  | 'quadAngleSum'
+  | 'triReview';
 export type SignedDifficulty = 'basic' | 'intermediate' | 'advanced';
 
 // --- constraints ------------------------------------------------------------
@@ -408,6 +414,8 @@ export interface SignedQuestion {
   plane?: PlaneFigure;
   /** An angle diagram built from the semantic ray model (angle units). */
   angle?: AngleFigure;
+  /** A triangle or quadrilateral drawn from real coordinates (G7A-09 units). */
+  poly?: PolyFigure;
   response: ResponseSpec;
   /** Short, child-facing explanation shown after an answer. */
   explanationKey: string;

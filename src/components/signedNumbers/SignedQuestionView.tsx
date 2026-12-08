@@ -9,6 +9,7 @@ import { AlgExprResponse, AlgFigureView } from './AlgebraResponses';
 import { MultiResponse, PointsResponse } from './PlaneResponses';
 import { PlaneView } from './PlaneView';
 import { AngleView } from './AngleView';
+import { PolyView } from './PolyView';
 import { BankResponse, BuildResponse, CellsResponse, Counters, ExpressionResponse, SignsResponse } from './OperationResponses';
 import {
   formatRational,
@@ -35,6 +36,7 @@ import {
   type TableColumn,
 } from '../../signedNumbers/question';
 import type { TrainingQuestionRenderProps } from '../../training/components/TrainingPlayScreen';
+import { isolateRuns } from './isolateRuns';
 import './SignedQuestionView.css';
 
 const LRI = '⁦';
@@ -71,11 +73,12 @@ export function SignedQuestionView({
   return (
     <section className="sn-scene" data-family={question.family} data-unit={question.unit} data-testid="sn-scene">
       <p className="sn-prompt" data-testid="sn-prompt">
-        {superscripts(t(question.promptKey, { ...isolate(question.promptValues), ...resolveRefs(question.promptRefs, t) }))}
+        {superscripts(isolateRuns(question.promptKey, t(question.promptKey, { ...isolate(question.promptValues), ...resolveRefs(question.promptRefs, t) })))}
       </p>
       {question.figure && <AlgFigureView figure={question.figure} />}
       {question.plane && !(question.response.type === 'points' && question.response.tap) && <PlaneView figure={question.plane} revealed={answered} />}
       {question.angle && <AngleView figure={question.angle} revealed={answered} />}
+      {question.poly && <PolyView figure={question.poly} revealed={answered} />}
       <QuestionExpression question={question} />
 
       {question.counters && <Counters {...question.counters} />}
@@ -95,8 +98,8 @@ export function SignedQuestionView({
         {answered && lastAnswer && (
           <div className={`sn-feedback ${right ? 'is-correct' : 'is-wrong'}`} data-testid="sn-feedback">
             <p className="sn-feedback-title">{t(right ? 'signedFoundation.common.correct' : 'signedFoundation.common.notQuite')}</p>
-            {misconception && <p className="sn-feedback-misconception">{superscripts(t(misconception.key, isolate(misconception.values)))}</p>}
-            <p className="sn-feedback-explain">{superscripts(t(question.explanationKey, isolate(question.explanationValues)))}</p>
+            {misconception && <p className="sn-feedback-misconception">{superscripts(isolateRuns(misconception.key, t(misconception.key, isolate(misconception.values))))}</p>}
+            <p className="sn-feedback-explain">{superscripts(isolateRuns(question.explanationKey, t(question.explanationKey, isolate(question.explanationValues))))}</p>
             {question.steps && question.steps.length > 0 && (
               <ul className="sn-steps">
                 {question.steps.map((step, index) => (
@@ -161,7 +164,7 @@ function AnswerText({ question }: { question: SignedQuestion }) {
   const { response } = question;
   if (response.type === 'choice') {
     const option = response.options.find((candidate) => candidate.id === response.correctIds[0]);
-    if (option?.labelKey) return <>{superscripts(t(option.labelKey, isolate(option.labelValues)))}</>;
+    if (option?.labelKey) return <>{superscripts(isolateRuns(option.labelKey, t(option.labelKey, isolate(option.labelValues))))}</>;
   }
   if (response.type === 'multi') {
     const right = response.options.filter((candidate) => response.correctIds.includes(candidate.id));
@@ -170,7 +173,7 @@ function AnswerText({ question }: { question: SignedQuestion }) {
         {right.map((option, index) => (
           <span key={option.id}>
             {index > 0 && '; '}
-            {option.labelKey ? superscripts(t(option.labelKey, isolate(option.labelValues))) : <MathExpr>{option.label ?? option.id}</MathExpr>}
+            {option.labelKey ? superscripts(isolateRuns(option.labelKey, t(option.labelKey, isolate(option.labelValues)))) : <MathExpr>{option.label ?? option.id}</MathExpr>}
           </span>
         ))}
       </>
@@ -250,7 +253,7 @@ function Line({ question, answered, ...rest }: { question: SignedQuestion; answe
 // --- choice ----------------------------------------------------------------
 
 function optionLabel(option: ChoiceOption, t: (key: string, values?: Record<string, string>) => string) {
-  return option.labelKey ? superscripts(t(option.labelKey, isolate(option.labelValues))) : <MathExpr>{option.label ?? option.id}</MathExpr>;
+  return option.labelKey ? superscripts(isolateRuns(option.labelKey, t(option.labelKey, isolate(option.labelValues)))) : <MathExpr>{option.label ?? option.id}</MathExpr>;
 }
 
 function ChoiceResponse({ question, spec, answered, locked, lastValue, submit }: Props<'choice'>) {

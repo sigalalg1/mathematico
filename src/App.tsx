@@ -49,6 +49,7 @@ import {
   AngleSumPage,
   AngleVerticalPage,
 } from './pages/AngleUnitPages';
+import { QuadAngleSumPage, TriAngleSumPage, TriEquilateralPage, TriIsoscelesPage, TriReviewPage, TriangleLessonPage } from './pages/TriangleUnitPages';
 import { SignedRootsPage } from './pages/SignedRootsPage';
 import {
   CoordinateLessonPage,
@@ -233,6 +234,15 @@ function App() {
         <Route path="/grade/7/geometry/vertical-angles-lesson" element={<AngleLessonPage mode="vert" />} />
         <Route path="/grade/7/geometry/vertical-angles" element={<AngleVerticalPage />} />
         <Route path="/grade/7/geometry/angle-properties-review" element={<AngleReviewPage />} />
+        <Route path="/grade/7/geometry/equilateral-triangle-lesson" element={<TriangleLessonPage mode="eq" />} />
+        <Route path="/grade/7/geometry/equilateral-triangle" element={<TriEquilateralPage />} />
+        <Route path="/grade/7/geometry/isosceles-triangle-lesson" element={<TriangleLessonPage mode="iso" />} />
+        <Route path="/grade/7/geometry/isosceles-triangle" element={<TriIsoscelesPage />} />
+        <Route path="/grade/7/geometry/triangle-angle-sum-lesson" element={<TriangleLessonPage mode="sum" />} />
+        <Route path="/grade/7/geometry/triangle-angle-sum" element={<TriAngleSumPage />} />
+        <Route path="/grade/7/geometry/quadrilateral-angle-sum-lesson" element={<TriangleLessonPage mode="quad" />} />
+        <Route path="/grade/7/geometry/quadrilateral-angle-sum" element={<QuadAngleSumPage />} />
+        <Route path="/grade/7/geometry/triangles-quadrilaterals-review" element={<TriReviewPage />} />
         <Route path="/grade/4/decimal-place-value" element={<DecimalExamPrepPage />} />
         <Route path="/grade/4/decimal-place-value/place-value-and-conversions" element={<DecimalPlaceValuePage />} />
         <Route path="/grade/4/decimal-place-value/build-and-break-numbers" element={<DecimalDecompositionPage />} />

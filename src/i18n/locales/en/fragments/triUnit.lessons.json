@@ -1,0 +1,163 @@
+{
+  "triUnit": {
+    "lesson": {
+      "cm": "cm",
+      "eq": {
+        "gameName": "Learn: the equilateral triangle",
+        "gameDescription": "Place triangles round a point and see why all three angles are 60 degrees.",
+        "idea": "In an equilateral triangle all three sides are equal, and so all three angles are equal: each one is 60°.",
+        "steps": {
+          "around": {
+            "title": "Six triangles round a point",
+            "intro": "Press the button to add equilateral triangles round one point, side to side, with no gaps.",
+            "add": "Add a triangle",
+            "remove": "Remove a triangle",
+            "full": "Six triangles fill the whole turn exactly, with no gap and no overlap.",
+            "left": "A gap of {{gap}} is still open.",
+            "reason": "A full turn is 360°. Six equal angles fill it, so each angle is 360° ÷ 6 = 60°."
+          },
+          "sizes": {
+            "title": "Any size",
+            "intro": "Choose a side length. The angles do not change, only the lengths do.",
+            "pick": "Side length",
+            "note": "Every side is {{s}} cm, so the perimeter is 3 × {{s}} = {{p}} cm. The angles are still 60°."
+          },
+          "turn": {
+            "title": "Any direction",
+            "intro": "Turn the triangle. It is the same triangle in a different position.",
+            "pick": "Turn",
+            "note": "The sides are still equal and the angles are still 60°. Turning changes nothing."
+          },
+          "non": {
+            "title": "Is it equilateral?",
+            "intro": "Choose three side lengths and look at the triangle that they make.",
+            "pick": "Sides",
+            "yes": "The sides {{sides}} are all equal: the triangle is equilateral.",
+            "no": "The sides {{sides}} are not all equal: the triangle is not equilateral."
+          }
+        }
+      },
+      "iso": {
+        "gameName": "Learn: the isosceles triangle",
+        "gameDescription": "Fold a triangle along its axis and see that the base angles are equal.",
+        "idea": "An isosceles triangle has two equal sides, the legs. The angles opposite them, at the base, are equal too.",
+        "steps": {
+          "parts": {
+            "title": "Legs, base and apex",
+            "intro": "The two equal sides are the legs. The third side is the base. The corner between the legs is the apex.",
+            "pick": "Position",
+            "up": "Apex up",
+            "down": "Apex down",
+            "side": "On its side",
+            "legs": "The legs: {{legs}}",
+            "base": "The base: {{base}}",
+            "apex": "The apex: {{apex}}",
+            "note": "The names belong to the shape, not to the way it is turned."
+          },
+          "fold": {
+            "title": "Fold along the axis",
+            "intro": "Drag the slider to fold the left half over the dashed axis.",
+            "slider": "Fold",
+            "partial": "The two halves are not on top of each other yet.",
+            "done": "The halves fit exactly: the two base angles land on each other, so they are equal.",
+            "reason": "Folding is an experiment that shows it. The reason is that the two halves are mirror images of each other."
+          },
+          "inclusive": {
+            "title": "Is it isosceles?",
+            "intro": "Choose three side lengths. A triangle with at least two equal sides is isosceles.",
+            "pick": "Sides",
+            "equilateral": "The sides {{sides}} are all equal. It has two equal sides, so it is isosceles, and also equilateral.",
+            "isosceles": "The sides {{sides}} have exactly two equal: the triangle is isosceles.",
+            "scalene": "The sides {{sides}} are all different: the triangle is not isosceles."
+          }
+        }
+      },
+      "sum": {
+        "gameName": "Learn: the angle sum of a triangle",
+        "gameDescription": "Arrange the three angles on a straight line and find the missing angle.",
+        "idea": "The three angles of a triangle always add up to 180°.",
+        "steps": {
+          "cut": {
+            "title": "Three angles on a line",
+            "intro": "Choose a triangle. Then arrange its three angles side by side at one point.",
+            "pick": "Angles",
+            "arrange": "Arrange the angles",
+            "back": "Back to the triangle",
+            "corners": "These are the three corners of the triangle.",
+            "straight": "The three angles together fill a straight line: 180°.",
+            "experiment": "This is an experiment with three triangles. It shows what happens and makes it believable, but it is not a proof."
+          },
+          "third": {
+            "title": "Find the third angle",
+            "intro": "Hide one angle and find it from the other two.",
+            "pick": "Angles",
+            "hide": "Hidden angle",
+            "note": "The third angle is {{answer}}."
+          },
+          "exterior": {
+            "title": "The exterior angle",
+            "intro": "Extend one side. The new angle outside the triangle is the exterior angle.",
+            "pick": "Inside angle at B",
+            "note": "The exterior angle is {{ext}}. It is equal to the sum of the two other inside angles."
+          },
+          "possible": {
+            "title": "Can it be a triangle?",
+            "intro": "Choose three angles and check them.",
+            "pick": "Angles",
+            "ok": "The sum is 180° and every angle is positive: this can be a triangle.",
+            "positive": "An angle must be greater than 0°, so this cannot be a triangle.",
+            "sum": "The sum is {{sum}}, not 180°: this cannot be a triangle."
+          }
+        }
+      },
+      "quad": {
+        "gameName": "Learn: the angle sum of a quadrilateral",
+        "gameDescription": "Split a quadrilateral with a diagonal into two triangles and find the sum of its angles.",
+        "idea": "The four angles of a quadrilateral add up to 360°, because a diagonal that lies inside splits it into two triangles.",
+        "steps": {
+          "kinds": {
+            "title": "Kinds of quadrilaterals",
+            "intro": "Choose a shape and look at its angles and its sides.",
+            "pick": "Shape",
+            "convex": "Convex",
+            "concave": "Concave",
+            "crossing": "Crossing sides",
+            "note_convex": "All four angles are less than 180°, and the whole shape lies on one side of each side.",
+            "note_concave": "One angle is more than 180°, a reflex angle, and the shape is dented in.",
+            "note_crossing": "The sides cross each other. This is not a quadrilateral, so the rule of 360° does not apply."
+          },
+          "diagonal": {
+            "title": "Choose a diagonal",
+            "intro": "A diagonal joins two opposite corners. Choose a shape and a diagonal.",
+            "pickShape": "Shape",
+            "pickDiagonal": "Diagonal",
+            "convex": "Convex",
+            "concave": "Concave",
+            "inside": "The diagonal {{diag}} lies inside the shape. It splits it into two triangles.",
+            "outside": "The diagonal {{diag}} goes outside the shape. It does not split it into two triangles. Choose the other diagonal."
+          },
+          "sum": {
+            "title": "The sum is 360°",
+            "intro": "Add the four angles, in a convex and in a concave quadrilateral.",
+            "pick": "Shape",
+            "convex": "Convex",
+            "concave": "Concave",
+            "convexNote": "Two triangles with 180° each give 360°.",
+            "reflex": "The reflex angle {{reflex}} counts too. The sum is still 360°."
+          },
+          "both": {
+            "title": "Both diagonals",
+            "intro": "A convex quadrilateral has two diagonals. See what happens when you use both.",
+            "pick": "Step",
+            "step0": "Four triangles",
+            "step1": "The middle",
+            "step2": "Take it away",
+            "note0": "Both diagonals together cut it into four triangles. They have 4 × 180° = 720°.",
+            "note1": "The four angles round the meeting point of the diagonals fill a full turn: 360°.",
+            "note2": "Take away the full turn and 720° − 360° = 360° is left for the four angles of the quadrilateral."
+          }
+        }
+      }
+    }
+  }
+}

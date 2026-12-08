@@ -34,6 +34,11 @@ import { bisectorActivity } from '../signedNumbers/units/angleBisectorQuestions'
 import { linearActivity } from '../signedNumbers/units/angleLinearQuestions';
 import { verticalActivity } from '../signedNumbers/units/angleVerticalQuestions';
 import { reviewActivity } from '../signedNumbers/units/angleReviewQuestions';
+import { eqActivity } from '../signedNumbers/units/triEquilateralQuestions';
+import { isoActivity } from '../signedNumbers/units/triIsoscelesQuestions';
+import { triSumActivity } from '../signedNumbers/units/triAngleSumQuestions';
+import { quadActivity } from '../signedNumbers/units/quadAngleSumQuestions';
+import { triReviewActivity } from '../signedNumbers/units/triReviewQuestions';
 import { signRulesActivity } from '../data/games/signRulesData';
 import { anglesIdentifyActivity } from '../data/games/anglesIdentifyData';
 import { anglesTypesActivity } from '../data/games/anglesTypesData';
@@ -87,6 +92,11 @@ const TRAINING_ACTIVITIES: TrainingActivityDefinition<unknown>[] = [
   linearActivity,
   verticalActivity,
   reviewActivity,
+  eqActivity,
+  isoActivity,
+  triSumActivity,
+  quadActivity,
+  triReviewActivity,
   signRulesActivity,
   anglesIdentifyActivity,
   anglesTypesActivity,
