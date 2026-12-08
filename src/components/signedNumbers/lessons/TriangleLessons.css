@@ -1,0 +1,89 @@
+.tl-fig {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+  direction: ltr;
+}
+
+.tl-svg {
+  width: 100%;
+  max-width: 21rem;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+}
+
+.tl-tri {
+  stroke: var(--text-h);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.tl-tone-0 {
+  fill: var(--primary);
+  fill-opacity: 0.22;
+}
+
+.tl-tone-1 {
+  fill: var(--secondary);
+  fill-opacity: 0.3;
+}
+
+.tl-tone-2 {
+  fill: var(--warning);
+  fill-opacity: 0.28;
+}
+
+.tl-sector {
+  stroke: var(--text-h);
+  stroke-width: 1.5;
+}
+
+.tl-angle {
+  fill: var(--text-h);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.tl-name {
+  fill: var(--muted);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.tl-axis {
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+
+.tl-dot {
+  fill: var(--text-h);
+}
+
+.tl-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.tl-buttons .btn {
+  min-height: 2.75rem;
+}
+
+.tl-slider {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: stretch;
+  color: var(--text-h);
+  font-weight: 700;
+}
+
+.tl-slider input {
+  width: 100%;
+  min-height: 2.75rem;
+}

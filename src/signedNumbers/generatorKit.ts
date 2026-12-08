@@ -37,6 +37,7 @@ import {
 } from './numberLineModel';
 import { figureProblems, encodePoints, uniquePoints } from './plane/planeModel';
 import { figureProblems as angleFigureProblems } from './angles/angleModel';
+import { figureProblems as polyFigureProblems } from './polygons/polyModel';
 import { formatAbbreviated } from './expression';
 import { readyPaths } from './exprSolver';
 import { evaluate, isUndefined, variablesOf, contains } from './exprTree';
@@ -181,6 +182,11 @@ export function assertQuestionIsSound(question: SignedQuestion): void {
 
   if (question.angle) {
     const problems = angleFigureProblems(question.angle);
+    if (problems.length > 0) fail(problems.join('; '));
+  }
+
+  if (question.poly) {
+    const problems = polyFigureProblems(question.poly);
     if (problems.length > 0) fail(problems.join('; '));
   }
 
