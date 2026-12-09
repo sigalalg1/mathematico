@@ -31,6 +31,7 @@ import {
   type Random,
 } from './geometry';
 import { TRUE_FALSE_STATEMENTS } from './statements';
+import { VERTEX_FAMILIES } from './vertexFamilies';
 
 const K = (s: string) => `geometry4.diagonals.${s}`;
 const FB = (s: string) => K(`fb.${s}`);
@@ -978,9 +979,10 @@ export const FAMILIES: Geo4Family[] = [
   findWrongSegment,
   completeDrawing,
   correctTheClaim,
+  ...VERTEX_FAMILIES,
 ];
 
-export const geo4DiagonalsActivity = defineGeo4Activity({ id: 'geo4Diagonals', i18nPrefix: 'geometry4.diagonals', rulesVersion: 1, families: FAMILIES });
+export const geo4DiagonalsActivity = defineGeo4Activity({ id: 'geo4Diagonals', i18nPrefix: 'geometry4.diagonals', rulesVersion: 2, families: FAMILIES });
 
 export function generateDiagonalsQuestions({ difficulty, count, seed }: { difficulty: Geo4Difficulty; count: number; seed?: number }) {
   return buildGeo4Session(FAMILIES, { difficulty, count, seed });

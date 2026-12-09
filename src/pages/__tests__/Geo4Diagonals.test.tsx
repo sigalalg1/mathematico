@@ -31,7 +31,9 @@ function answerBadly(question: Geo4Question): () => void {
   }
   if (response.type === 'select') {
     const solution = decodeIds(question.solution);
-    const pick = question.scene!.segments!.map((s) => s.id).find((id) => !solution.includes(id))!;
+    // Segments for segment questions; vertices for the "tap the vertices" question.
+    const tappable = response.target === 'point' ? question.scene!.points.filter((p) => p.label).map((p) => p.id) : question.scene!.segments!.map((s) => s.id);
+    const pick = tappable.find((id) => !solution.includes(id))!;
     fireEvent.click(screen.getByTestId(`geo-hit-${pick}`));
     fireEvent.click(screen.getByTestId('geo4-check'));
     return () => fireEvent.click(screen.getByTestId(`geo-hit-${pick}`));
@@ -197,13 +199,13 @@ describe('Diagonals lesson', () => {
     await resetLanguage();
   });
 
-  it.each(['en', 'he'] as const)('renders and steps through all nine steps in %s without raw keys', async (language) => {
+  it.each(['en', 'he'] as const)('renders and steps through all ten steps in %s without raw keys', async (language) => {
     await useLanguage(language);
     renderWithProviders(<DiagonalsLessonPage />);
-    for (let i = 0; i < 9; i += 1) {
+    for (let i = 0; i < 10; i += 1) {
       expect(screen.getByTestId('geo4-step-title').textContent!.length).toBeGreaterThan(3);
-      expect(document.body.textContent).not.toMatch(/geometry4\.|\{\{/);
-      if (i < 8) next();
+      expect(document.body.textContent).not.toMatch(/geometry4\.|g4g01\.|\{\{/);
+      if (i < 9) next();
     }
     expect(screen.getByTestId('geo4-finish')).toBeInTheDocument();
   });
