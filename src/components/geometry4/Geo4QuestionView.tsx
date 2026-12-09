@@ -6,6 +6,7 @@ import { encodeGridPoints, encodeIds, type Evaluation, type Geo4Question } from 
 import { segmentKey } from '../../geometry4/math';
 import { ltr } from '../../geometry4/format';
 import { GeoCanvas, type DrawnSegment } from './GeoCanvas';
+import { ComposeBlock } from './ComposeBlock';
 import { MatchBlock } from './MatchBlock';
 import { MatrixBlock } from './MatrixBlock';
 import type { BlockProps } from './blockTypes';
@@ -68,6 +69,8 @@ function renderBlock(block: BlockProps) {
       return <MatchBlock {...block} />;
     case 'matrix':
       return <MatrixBlock {...block} />;
+    case 'compose':
+      return <ComposeBlock {...block} />;
     default:
       return null;
   }

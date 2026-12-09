@@ -1,0 +1,421 @@
+{
+  "geometry4": {
+    "hub": {
+      "subtitle": "Concepts, lines, polygons, triangles, diagonals and quadrilaterals — learn, explore and practise."
+    },
+    "quadrilaterals": {
+      "title": "Quadrilaterals",
+      "gameName": "Quadrilaterals",
+      "intro": "Rectangles, squares and the other four-sided shapes: learn what makes each one special, check it exactly, build them and make them from triangles.",
+      "prompt": "Solve the quadrilateral question.",
+      "lessonName": "Learn and understand",
+      "lessonDescription": "Sides and corners, the families of quadrilaterals and how they fit inside each other, exact right angles, and shapes made from triangles.",
+      "practiceName": "Practice",
+      "practiceDescription": "Name quadrilaterals, find rectangles and squares in any turn, build them on a grid and make them from triangles.",
+      "difficulty": {
+        "basic": "Read the markings, name opposite and adjacent sides, and count right angles and parallel sides.",
+        "intermediate": "Pick the most exact name, select a whole family, check exact right angles on a grid and make shapes from triangles.",
+        "advanced": "Build rectangles and squares in any turn, complete them, make shapes from three or four triangles and check a classmate's claim."
+      },
+      "names": {
+        "square": "Square",
+        "rectangle": "Rectangle",
+        "rhombus": "Rhombus",
+        "parallelogram": "Parallelogram",
+        "trapezoid": "Trapezoid",
+        "kite": "Kite",
+        "other": "Quadrilateral"
+      },
+      "claim": {
+        "square": "a square",
+        "rectangle": "a rectangle",
+        "rhombus": "a rhombus",
+        "parallelogram": "a parallelogram",
+        "trapezoid": "a trapezoid"
+      },
+      "goals": {
+        "anyQuad": "any four-sided shape",
+        "square": "a square",
+        "rectangleNotSquare": "a rectangle that is not a square",
+        "parallelogramNotRectangle": "a parallelogram that is not a rectangle",
+        "trapezoid": "a trapezoid"
+      },
+      "opt": {
+        "true": "True",
+        "false": "False",
+        "yes": "Yes",
+        "no": "No",
+        "square": "A square",
+        "rectangleOnly": "A rectangle that is not a square",
+        "neither": "Neither",
+        "justQuad": "Just a quadrilateral",
+        "claimRight": "Right",
+        "claimWrong": "Not right",
+        "shapeA": "Shape A",
+        "shapeB": "Shape B",
+        "same": "The same"
+      },
+      "q": {
+        "identify": "What is this shape?",
+        "opposite": "Tap the side that is opposite to side {{side}}.",
+        "adjacent": "Tap the two sides that are next to side {{side}} (adjacent sides).",
+        "countRight": "How many right angles does this quadrilateral have?",
+        "countParallel": "How many pairs of parallel sides does this quadrilateral have?",
+        "name": "Choose the most exact name for this shape.",
+        "nameGrid": "The corners are on grid points and there are no markings. Choose the most exact name for this shape.",
+        "selectKind": {
+          "parallelogram": "Select ALL the parallelograms.",
+          "rectangle": "Select ALL the rectangles.",
+          "rhombus": "Select ALL the rhombi (shapes with four equal sides).",
+          "trapezoid": "Select ALL the trapezoids."
+        },
+        "statement": "Is this statement true? {{text}}",
+        "checkRect": "Is this shape a rectangle?",
+        "checkSquare": "Is this shape a square?",
+        "tapRight": "Tap every corner that is a right angle.",
+        "claim": "{{who}} says: “This shape is {{what}}.” Is {{who}} right?",
+        "compose": "Use exactly {{n}} triangles to make {{goal}}.",
+        "comparePerimeter": "Both shapes are made from the same 4 triangles. Which shape has the longer outline (the longer way around)?",
+        "compareArea": "Both shapes are made from the same 4 triangles. Which shape covers more space?",
+        "build": {
+          "square": "Build a square on the grid. Tap its four corners.",
+          "tiltedSquare": "Build a tilted square: none of its sides may be horizontal or vertical.",
+          "rectNotSquare": "Build a rectangle that is not a square.",
+          "tiltedRect": "Build a tilted rectangle: none of its sides may be horizontal or vertical.",
+          "thinRect": "Build a thin rectangle: its long side must be at least 3 times as long as its short side.",
+          "parNotRect": "Build a parallelogram that is not a rectangle.",
+          "rhombusNotSquare": "Build a rhombus that is not a square.",
+          "trapezoid": "Build a trapezoid (exactly one pair of parallel sides).",
+          "twoRight": "Build a quadrilateral with exactly two right angles."
+        },
+        "complete": {
+          "threeCorners": "Corners A, B and C of rectangle ABCD are marked, and the angle at B is a right angle. Tap the fourth corner D.",
+          "diagonal": "A and C are opposite corners of a rectangle. Tap the other two corners.",
+          "squareSide": "AB is one side of a square. Tap the other two corners of the square.",
+          "rectSide": "AB is one side of a rectangle that is not a square. Tap the other two corners."
+        }
+      },
+      "note": {
+        "markings": "A square marker means a right angle (exactly 90°). Sides with the same number of ticks are equal.",
+        "sidesTap": "Opposite sides are across from each other. Adjacent sides share a corner.",
+        "gridSteps": "The corners are on grid points. Look at how many steps each side goes across and up or down.",
+        "parallelSteps": "Parallel sides go the same way: the same number of steps across for the same number of steps up or down.",
+        "name": "Choose the most exact name. A square is also a rectangle, a rhombus and a parallelogram. In this book a trapezoid has exactly one pair of parallel sides.",
+        "selectAllKinds": "Select all that fit. A shape can have more than one name.",
+        "trapezoid": "In this book a trapezoid has exactly one pair of parallel sides, so a parallelogram is not a trapezoid.",
+        "statement": "Think about the example shown, then about all the shapes of that kind.",
+        "exactCheck": "A corner that is almost a right angle is not a right angle. Check each corner on the grid.",
+        "claim": "Check the markings and the figure itself.",
+        "compose": "Tap a square to put in a triangle. Tap again to turn it. After four turns you get two triangles that fill the square, and then it is empty again. Whole sides must meet.",
+        "composeRect": "Tip: two triangles can make a whole square. A square is a rectangle too.",
+        "composeTrapezoid": "In this book a trapezoid has exactly one pair of parallel sides.",
+        "compare": "A long side of a triangle is longer than a short side, but shorter than two short sides together.",
+        "buildAny": "Tap the corners one after the other, going around the shape. Any correct shape is accepted.",
+        "buildTrapezoid": "In this book a trapezoid has exactly one pair of parallel sides. Any correct shape is accepted.",
+        "completeOne": "Only one point is correct.",
+        "completeAny": "There can be many correct answers. Any correct shape is accepted."
+      },
+      "fb": {
+        "identify": {
+          "square": "This shape has 4 right angles and 4 equal sides: a square. A square is also a rectangle.",
+          "rectangle": "This shape has 4 right angles, but its sides are not all equal: it is a rectangle that is not a square.",
+          "neither": "Only {{n}} of its 4 corners are right angles, so it is not a rectangle and not a square."
+        },
+        "sides": {
+          "ok": {
+            "opposite": "Yes. Side {{a}} is across from side {{side}}: they are opposite sides.",
+            "adjacent": "Yes. Sides {{a}} and {{b}} meet side {{side}} at a corner: they are adjacent sides."
+          },
+          "self": "Side {{side}} is the side you started from. Look for the sides in relation to it.",
+          "wrong": {
+            "opposite": "The opposite side is the one across from side {{side}}, the one that does not touch it. It is side {{a}}.",
+            "adjacent": "Adjacent sides touch side {{side}} at a corner. They are sides {{a}} and {{b}}."
+          }
+        },
+        "countRight": {
+          "none": "No right angles here. A right angle is a square corner, a quarter turn.",
+          "some": "Right angles: {{n}} (at {{corners}})."
+        },
+        "countParallel": {
+          "none": "No pair of sides is parallel.",
+          "some": "Pairs of parallel sides: {{n}} ({{pairs}})."
+        },
+        "name": {
+          "square": "4 right angles and 4 equal sides: a square. It is also a rectangle, a rhombus and a parallelogram, but square is its most exact name.",
+          "rectangle": "4 right angles, but the sides are not all equal: a rectangle. It is also a parallelogram.",
+          "rhombus": "4 equal sides, but no right angles: a rhombus. It is also a parallelogram.",
+          "parallelogram": "2 pairs of parallel sides, but the sides are not all equal and there are no right angles: a parallelogram.",
+          "trapezoid": "Exactly one pair of parallel sides: a trapezoid, as we use the word in this book.",
+          "kite": "Two pairs of equal sides that meet at corners, and no parallel sides: a kite.",
+          "other": "No special name fits: it is just a quadrilateral."
+        },
+        "sel": {
+          "parallelogram": {
+            "ok": "Right. You found every shape with two pairs of parallel sides: squares, rectangles and rhombi are parallelograms too.",
+            "extra": "Figure {{fig}} is: {{name}}. It does not have two pairs of parallel sides, so it is not a parallelogram.",
+            "missed": "You missed figure {{fig}}: {{name}}. It has two pairs of parallel sides, so it is a parallelogram. Squares, rectangles and rhombi are parallelograms too."
+          },
+          "rectangle": {
+            "ok": "Right. A rectangle has four right angles. Every square has four right angles, so it is a rectangle too.",
+            "extra": "Figure {{fig}} is: {{name}}. A rectangle needs four right angles, and this shape does not have them.",
+            "missed": "You missed figure {{fig}}: {{name}}. It has four right angles, so it is a rectangle. A square is a rectangle too."
+          },
+          "rhombus": {
+            "ok": "Right. A rhombus has four equal sides. A square has four equal sides, so it is a rhombus too.",
+            "extra": "Figure {{fig}} is: {{name}}. A rhombus needs four equal sides, and this shape does not have them.",
+            "missed": "You missed figure {{fig}}: {{name}}. It has four equal sides, so it is a rhombus. A square is a rhombus too."
+          },
+          "trapezoid": {
+            "ok": "Right. In this book a trapezoid has exactly one pair of parallel sides.",
+            "extra": "Figure {{fig}} is: {{name}}. In this book a trapezoid has exactly one pair of parallel sides. This shape has none, or it has two pairs.",
+            "missed": "You missed figure {{fig}}: {{name}}. It has exactly one pair of parallel sides, so it is a trapezoid."
+          }
+        },
+        "check": {
+          "rectangleYes": "Yes. All four corners are exact right angles, so it is a rectangle.",
+          "squareYes": "Yes. All four corners are exact right angles and the four sides are equal, so it is a square.",
+          "notRight": "No. The corner at {{v}} is about {{deg}}°, not a right angle. A corner that is only close to a right angle does not count.",
+          "notSquare": "No. All four corners are right angles, so it is a rectangle, but the sides are not all equal. A square needs four equal sides."
+        },
+        "tapRight": {
+          "ok": "Right. Right angles: {{n}} (at {{corners}}).",
+          "extra": "The corner at {{v}} is about {{deg}}°. It is not a right angle.",
+          "missed": "You missed a right angle: look at corner {{v}}. There are {{n}} right angles in this shape."
+        },
+        "compose": {
+          "invalid": "Something is wrong with the pieces. Clear the board and try again.",
+          "empty": "Place {{n}} triangles on the board first.",
+          "overlap": "Two triangles cover the same space. Pieces must not overlap.",
+          "count": "Use exactly {{n}} triangles. You used {{used}}.",
+          "separate": "The triangles must make one shape, with whole sides meeting. Some pieces are apart or there is a hole.",
+          "touching": "Some pieces touch only at a corner. Whole sides must meet.",
+          "notQuad": "Your shape has {{corners}} corners. A quadrilateral has 4 corners.",
+          "wrongShape": "You made: {{name}}. The task asks for {{goal}}.",
+          "ok": "Right. You made: {{name}}, from {{n}} triangles."
+        },
+        "cmp": {
+          "area": "The same. Both shapes are made from the same 4 triangles, so they cover the same space.",
+          "perimeter": {
+            "A": "Shape A has the longer outline. Count the sides of the outline: A has {{al}} short and {{ad}} long sides, B has {{bl}} short and {{bd}} long sides. A long side is shorter than two short sides together.",
+            "B": "Shape B has the longer outline. Count the sides of the outline: A has {{al}} short and {{ad}} long sides, B has {{bl}} short and {{bd}} long sides. A long side is shorter than two short sides together.",
+            "same": "The outlines are equally long. A has {{al}} short and {{ad}} long sides, and B has {{bl}} short and {{bd}} long sides."
+          }
+        },
+        "build": {
+          "needFour": "Tap exactly four corners of the shape.",
+          "notRight": "Only {{n}} of the 4 corners are right angles. A rectangle needs 4.",
+          "notEqual": "The sides are not all equal. A square (and a rhombus) needs four equal sides.",
+          "axisSide": "This shape is correct, but one of its sides is horizontal or vertical. Build it tilted.",
+          "isSquare": "That is a square. This task asks for a shape that is not a square.",
+          "notThin": "It is a rectangle, but its long side is not yet 3 times as long as its short side.",
+          "isRect": "That is a rectangle. This task asks for a parallelogram that is not a rectangle.",
+          "notParallel": "This shape has {{n}} pairs of parallel sides. Check which sides are parallel.",
+          "twoPairs": "This shape has two pairs of parallel sides, so it is a parallelogram. A trapezoid has exactly one pair in this book.",
+          "rightCount": "This shape has {{n}} right angles. The task needs exactly 2.",
+          "ok": {
+            "square": "Right. 4 right angles and 4 equal sides: a square.",
+            "tiltedSquare": "Right. A tilted square: 4 right angles, 4 equal sides, and no horizontal or vertical side.",
+            "rectNotSquare": "Right. 4 right angles and unequal sides: a rectangle that is not a square.",
+            "tiltedRect": "Right. A tilted rectangle: 4 right angles and no horizontal or vertical side.",
+            "thinRect": "Right. 4 right angles, and the long side is at least 3 times the short side.",
+            "parNotRect": "Right. Two pairs of parallel sides, and the corners are not all right angles: a parallelogram that is not a rectangle.",
+            "rhombusNotSquare": "Right. 4 equal sides, and the corners are not right angles: a rhombus that is not a square.",
+            "trapezoid": "Right. Exactly one pair of parallel sides: a trapezoid.",
+            "twoRight": "Right. Exactly two right angles."
+          }
+        },
+        "complete": {
+          "need1": "Tap one point.",
+          "need2": "Tap two points.",
+          "notShape": "These points do not make a four-sided shape together with the marked points (sides cross or points repeat).",
+          "notRight": "These corners do not make a rectangle: only {{n}} of the 4 corners are right angles.",
+          "notEqual": "The corners are right angles, but the sides are not all equal. A square needs four equal sides.",
+          "isSquare": "That is a square. This task needs a rectangle that is not a square.",
+          "ok": {
+            "threeCorners": "Right. The fourth corner is the only point that makes four right angles.",
+            "diagonal": "Right. Many rectangles have these two opposite corners, and yours is one of them.",
+            "squareSide": "Right. A square with the side AB can be on either side of AB.",
+            "rectSide": "Right. Any rectangle that has the side AB and is not a square works."
+          }
+        },
+        "claim": {
+          "yes": {
+            "square": "Right. This shape has 4 right angles and 4 equal sides: it is a square.",
+            "rectangle": "Right. This shape has 4 right angles, so it is a rectangle (a square is a rectangle too).",
+            "rhombus": "Right. This shape has 4 equal sides, so it is a rhombus (a square is a rhombus too).",
+            "parallelogram": "Right. This shape has 2 pairs of parallel sides, so it is a parallelogram (rectangles, rhombi and squares are too).",
+            "trapezoid": "Right. This shape has exactly one pair of parallel sides, so it is a trapezoid in this book."
+          },
+          "no": {
+            "notRight": "Not right. Only {{n}} of this shape's 4 corners are right angles.",
+            "notEqual": "Not right. The sides of this shape are not all equal.",
+            "notParallel": "Not right. This shape has {{n}} pairs of parallel sides, but it needs 2.",
+            "twoPairs": "Not right. This shape has two pairs of parallel sides. In this book a trapezoid has exactly one pair.",
+            "noPair": "Not right. This shape has no pair of parallel sides, so it is not a trapezoid."
+          }
+        }
+      },
+      "st": {
+        "squareRect": {
+          "text": "Every square is a rectangle.",
+          "why": "True. A square has four right angles, and that is what makes a rectangle. A square also has four equal sides, so it is a special rectangle."
+        },
+        "rectSquare": {
+          "text": "Every rectangle is a square.",
+          "why": "False. A rectangle has four right angles, but its sides do not have to be equal. A rectangle that is longer than it is wide is not a square."
+        },
+        "someRectNotSquare": {
+          "text": "Some rectangles are not squares.",
+          "why": "True. A rectangle needs four right angles. A square also needs four equal sides, so a long thin rectangle is a rectangle and not a square."
+        },
+        "squareRhombus": {
+          "text": "Every square is a rhombus.",
+          "why": "True. A rhombus is a shape with four equal sides, and every square has four equal sides."
+        },
+        "rhombusSquare": {
+          "text": "Every rhombus is a square.",
+          "why": "False. A rhombus has four equal sides, but its corners do not have to be right angles. A leaning rhombus is not a square."
+        },
+        "rectRhombus": {
+          "text": "Every rectangle is a rhombus.",
+          "why": "False. A rhombus has four equal sides, and a rectangle that is longer than it is wide does not."
+        },
+        "rectParallelogram": {
+          "text": "Every rectangle is a parallelogram.",
+          "why": "True. The opposite sides of a rectangle are parallel, so it has two pairs of parallel sides."
+        },
+        "parallelogramRect": {
+          "text": "Every parallelogram is a rectangle.",
+          "why": "False. A parallelogram has two pairs of parallel sides, but it can lean and have no right angles."
+        },
+        "rhombusParallelogram": {
+          "text": "Every rhombus is a parallelogram.",
+          "why": "True. The opposite sides of a rhombus are parallel, so it has two pairs of parallel sides."
+        },
+        "squareParallelogram": {
+          "text": "Every square is a parallelogram.",
+          "why": "True. The opposite sides of a square are parallel, so it has two pairs of parallel sides."
+        },
+        "someRhombusNotSquare": {
+          "text": "Some rhombi are not squares.",
+          "why": "True. A rhombus has four equal sides. A square also needs right angles, and a leaning rhombus has none."
+        },
+        "parallelogramTrapezoid": {
+          "text": "Every parallelogram is a trapezoid.",
+          "why": "False in this book. A trapezoid has exactly one pair of parallel sides, and a parallelogram has two pairs."
+        },
+        "rectTrapezoid": {
+          "text": "Every rectangle is a trapezoid.",
+          "why": "False in this book. A trapezoid has exactly one pair of parallel sides, and a rectangle has two pairs."
+        },
+        "trapezoidParallelogram": {
+          "text": "Every trapezoid is a parallelogram.",
+          "why": "False. A trapezoid has exactly one pair of parallel sides, and a parallelogram needs two pairs."
+        }
+      },
+      "board": {
+        "label": "Board for placing triangles",
+        "hint": "Tap a square to place a triangle. Tap it again to turn it, and again for two triangles that fill the square.",
+        "count": "Triangles placed: {{used}} of {{n}}",
+        "cell": "Square {{col}}, row {{row}}: {{state}}",
+        "state": {
+          "0": "empty",
+          "1": "triangle with the right angle at the top left",
+          "2": "triangle with the right angle at the top right",
+          "3": "triangle with the right angle at the bottom right",
+          "4": "triangle with the right angle at the bottom left",
+          "5": "two triangles, split from the top right to the bottom left",
+          "6": "two triangles, split from the top left to the bottom right"
+        }
+      },
+      "lesson": {
+        "parts": {
+          "title": "Sides and corners",
+          "body": "A quadrilateral has 4 sides and 4 corners. Two sides that do not touch are opposite sides. Two sides that share a corner are adjacent sides. Tap a side to see them."
+        },
+        "explore": {
+          "title": "Look at the families",
+          "body": "Pick a shape and look at its markings: right angles, equal sides and parallel sides. Turn it, or get another one. Turning a shape never changes what it is."
+        },
+        "family": {
+          "title": "A square is also a rectangle",
+          "body": "A shape can have more than one name. Every square has 4 right angles, so it is a rectangle. It has 4 equal sides, so it is a rhombus. It has 2 pairs of parallel sides, so it is a parallelogram. We choose the most exact name, but the other names are true too."
+        },
+        "trapezoid": {
+          "title": "The trapezoid in this book",
+          "body": "In this book a trapezoid is a quadrilateral with exactly one pair of parallel sides. So a parallelogram, a rectangle or a square, which have two pairs, are not trapezoids here. Look at the facts for a trapezoid."
+        },
+        "precise": {
+          "title": "Is it exactly a right angle?",
+          "body": "A corner is a right angle only when it is exactly a quarter turn. Move corner D with the arrows and watch. A corner that is a little more or a little less is not a right angle, so the shape stops being a rectangle."
+        },
+        "compose": {
+          "title": "Making shapes from triangles",
+          "body": "Right triangles with two equal sides can be put together. Tap a square to put in a triangle, tap again to turn it. Try to make a square from two triangles, then other four-sided shapes from three or four."
+        },
+        "triangles": {
+          "title": "Triangles have their own lesson",
+          "body": "Classifying triangles by their sides and their angles, together, is in the triangles unit."
+        }
+      },
+      "demo": {
+        "sides": {
+          "canvas": "A quadrilateral ABCD. Tap a side.",
+          "chosen": "Side {{side}} is chosen.",
+          "opposite": "The opposite side, across from it, is {{side}}.",
+          "adjacent": "The adjacent sides, which share a corner with it, are {{a}} and {{b}}."
+        },
+        "explore": {
+          "pick": "Pick a shape.",
+          "turn": "Turn it",
+          "another": "Another one",
+          "showMarks": "Show the markings",
+          "hideMarks": "Hide the markings",
+          "right": "Right angles: {{n}}",
+          "parallel": "Pairs of parallel sides: {{n}}",
+          "equal": {
+            "all": "All 4 sides are equal.",
+            "opposite": "Opposite sides are equal.",
+            "none": "No two sides are equal."
+          },
+          "fits": "The names that fit this shape:",
+          "trapezoidRule": "In this book a trapezoid has exactly one pair of parallel sides.",
+          "squareIsRect": "A square is also a rectangle, a rhombus and a parallelogram."
+        },
+        "precise": {
+          "canvas": "A quadrilateral on a grid. Corner D can move.",
+          "move": "Move corner D",
+          "up": "Move D up",
+          "down": "Move D down",
+          "left": "Move D left",
+          "right": "Move D right",
+          "invalid": "These four points do not make a proper quadrilateral: the sides cross or a corner is flat.",
+          "corner": "Corner {{v}}: about {{deg}}°.",
+          "isRight": "Exactly a right angle.",
+          "notRight": "Not a right angle.",
+          "verdict": {
+            "square": "All four corners are right angles and all sides are equal: a square.",
+            "rectangle": "All four corners are right angles: a rectangle.",
+            "rhombus": "Four equal sides, but not four right angles: a rhombus, not a rectangle.",
+            "parallelogram": "Two pairs of parallel sides, but not four right angles: a parallelogram, not a rectangle.",
+            "trapezoid": "One pair of parallel sides: a trapezoid, not a rectangle.",
+            "kite": "A kite, not a rectangle.",
+            "other": "Not a rectangle."
+          }
+        },
+        "compose": {
+          "empty": "The board is empty. Tap a square to place a triangle.",
+          "made": "{{n}} triangles make: {{name}}.",
+          "corners": "{{n}} triangles make a shape with {{corners}} corners. A quadrilateral has 4.",
+          "placed": "Triangles placed: {{n}}"
+        },
+        "trianglesLink": "Go to the triangles lesson"
+      }
+    }
+  },
+  "topics": {
+    "geometry4": {
+      "description": "Basic concepts, parallel and perpendicular lines, polygons, triangles, diagonals and quadrilaterals."
+    }
+  }
+}

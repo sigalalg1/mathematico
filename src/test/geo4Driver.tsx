@@ -11,6 +11,8 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { decodeGridPoints, decodeIds, type Geo4Question } from '../geometry4/question';
 import { splitSegmentKey } from '../geometry4/math';
+import { parsePieces } from '../geometry4/trianglePieces';
+import { cellState } from '../components/geometry4/units/quadrilaterals/pieceCells';
 
 type Handler = (question: Geo4Question, value: string) => void;
 const extra = new Map<string, Handler>();
@@ -48,6 +50,17 @@ export function answerWith(question: Geo4Question, value: string): void {
       fireEvent.change(screen.getByTestId('geo4-count-input'), { target: { value } });
       submit();
       return;
+    case 'compose': {
+      // Each cell cycles empty -> 4 turns -> two whole-cell splits; tap it until it shows the wanted state.
+      const pieces = parsePieces(value, { cols: response.cols, rows: response.rows }) ?? [];
+      const cells = new Set(pieces.map((p) => `${p.x},${p.y}`));
+      for (const cell of cells) {
+        const [x, y] = cell.split(',').map(Number);
+        for (let i = 0; i < cellState(pieces, x, y); i += 1) fireEvent.click(screen.getByTestId(`cell-${x}-${y}`));
+      }
+      submit();
+      return;
+    }
     case 'match':
     case 'matrix': {
       const handler = extra.get(response.type);

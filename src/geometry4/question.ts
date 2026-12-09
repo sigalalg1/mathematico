@@ -35,6 +35,7 @@ export interface ChoiceOption {
  *  - draw   : the drawn segment keys (`A-C`, ids sorted within a key), sorted, joined with ","
  *  - grid   : the tapped grid points in order, "x,y;x,y;…" in grid units
  *  - count  : the typed whole number
+ *  - compose: the placed pieces "x,y,o" (cell column, cell row, right-angle corner 0-3), sorted, joined with ";"
  *  - match  : "left:right" pairs sorted and joined with ","
  *  - matrix : "item:side/angle" assignments sorted and joined with ","
  */
@@ -58,6 +59,8 @@ export type Geo4Response =
       closed?: boolean;
     }
   | { type: 'count'; max?: number }
+  /** Place right isosceles triangles (half grid cells) on a board: "x,y,o;x,y,o;…" (see trianglePieces.ts). */
+  | { type: 'compose'; cols: number; rows: number; pieces: number }
   | {
       type: 'match';
       left: ChoiceOption[];
