@@ -118,6 +118,33 @@ function BoxSvg({ figure, revealed, label, onPick, picked }: { figure: BoxFigure
           />
         );
       })}
+      {figure.water && (
+        <g data-testid="sv-water" data-fraction={figure.water.fraction}>
+          {FACES.filter((face) => faceVisible(face, figure.view)).map((face) => {
+            const level = boxVertices([draw[0], draw[1], draw[2] * figure.water!.fraction]).map((p) => fitted.at(project(p, figure.view)));
+            return <polygon key={face.name} className="sv-water" points={face.verts.map((i) => level[i].map(f).join(',')).join(' ')} />;
+          })}
+          {figure.water.was !== undefined && (
+            <polygon
+              className="sv-water-was"
+              data-testid="sv-water-was"
+              points={FACES[5].verts
+                .map((i) => fitted.at(project(boxVertices([draw[0], draw[1], draw[2] * figure.water!.was!])[i], figure.view)).map(f).join(','))
+                .join(' ')}
+            />
+          )}
+          {figure.water.object && (
+            <ellipse
+              className="sv-object"
+              data-testid="sv-object"
+              cx={f(fitted.at(project([draw[0] / 2, draw[1] / 2, draw[2] * 0.08], figure.view))[0])}
+              cy={f(fitted.at(project([draw[0] / 2, draw[1] / 2, draw[2] * 0.08], figure.view))[1])}
+              rx={f(fitted.scale * Math.min(draw[0], draw[1]) * 0.22)}
+              ry={f(fitted.scale * Math.min(draw[0], draw[1]) * 0.15)}
+            />
+          )}
+        </g>
+      )}
       {EDGES.map((edge) => {
         const [x1, y1] = at(edge.from);
         const [x2, y2] = at(edge.to);

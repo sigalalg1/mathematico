@@ -40,7 +40,8 @@ Game ids: `cuboidSolidLesson`, `cbSolid`, `cuboidNetLesson`, `cbNet`, `cuboidSur
 | V4 volume by layers, V = abc, litres and ml, packing, hidden cubes, composite, scaling, painted cubes, cut-outs, reverse building | FULLY |
 | Nets of solids other than cuboids and cubes (prisms, pyramids) | NOT COVERED (out of scope per spec) |
 | Lessons with free-drag rotation of the solid | PARTIAL (turn button, from above and below, and tap targets) |
-| Cubic-unit and capacity conversions | PARTIAL (m3, cm3, litres, ml only) |
+| Water level, pouring and displacement (ch. 34 D, ex. 35, 43-46): height of water from volume and base, litres and the cubic decimetre (1 litre = 1 dm³ = 1000 cm³), stone dropped into a tank (level before and after), pouring one tank into another, a tap filling at litres per minute. Families `levelFromVolume`, `levelLitres`, `dm3Convert`, `displacement`, `pourBetween`, `fillRate` in cbVolume and the review; the tank is drawn with the water at its true level (new `water` option of the box figure); copy in `geomWater.json`; tests in `geomContextUnits.test.ts` | FULLY for these contexts (stone is drawn as a symbol only; objects other than a fully submerged stone are not covered) |
+| Cubic-unit and capacity conversions | m3, cm3, dm3, litres, ml covered |
 | Free-text justification | NOT COVERED |
 | Hebrew copy reviewed by a native teacher | UNVERIFIED |
 | Textbook chapter 34, pages 381 to 402, scope and notation | UNVERIFIED |

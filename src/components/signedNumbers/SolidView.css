@@ -39,6 +39,28 @@
   fill: none;
 }
 
+.sv-water {
+  fill: var(--primary);
+  fill-opacity: 0.32;
+  stroke: var(--primary);
+  stroke-opacity: 0.5;
+  stroke-width: 1;
+}
+
+.sv-water-was {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 3;
+}
+
+.sv-object {
+  fill: var(--muted);
+  fill-opacity: 0.85;
+  stroke: var(--text-h);
+  stroke-width: 1.4;
+}
+
 .sv-rim {
   stroke: var(--secondary);
   stroke-width: 3;

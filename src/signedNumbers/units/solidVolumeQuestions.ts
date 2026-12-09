@@ -10,6 +10,7 @@ import { display, bin, num as lit, vr } from '../exprTree';
 import type { OpenCondition, SignedDifficulty, SignedQuestion } from '../question';
 import { outsideFacesOf, surfaceOf, visibleVoxels, voxelsFromPlan, voxelsOfBox, type Vec, type Voxel } from '../solids/solidModel';
 import { defineAlgUnit } from './algKit';
+import { WATER_SKILLS, waterBuilders } from './solidWaterQuestions';
 import {
   K,
   T,
@@ -42,9 +43,9 @@ const Q = (name: string): string => K(`volume.q.${name}`);
 const X = (name: string): string => K(`volume.x.${name}`);
 
 export const VOLUME_FAMILIES: Record<SignedDifficulty, string[]> = {
-  basic: ['volumeBasic', 'layerCount', 'cubeVolume', 'missingDimV'],
-  intermediate: ['hiddenCubes', 'capacity', 'packing', 'compositeVolume', 'unitConvert'],
-  advanced: ['scaleVolume', 'reverseBoxes', 'equalVolumeSurface', 'cubesPainted', 'cutout', 'compositeVolume'],
+  basic: ['volumeBasic', 'layerCount', 'cubeVolume', 'missingDimV', 'levelFromVolume'],
+  intermediate: ['hiddenCubes', 'capacity', 'packing', 'compositeVolume', 'unitConvert', 'levelLitres', 'dm3Convert'],
+  advanced: ['scaleVolume', 'reverseBoxes', 'equalVolumeSurface', 'cubesPainted', 'cutout', 'compositeVolume', 'displacement', 'pourBetween', 'fillRate'],
 };
 export const FLUENCY_FAMILIES: string[] = [];
 
@@ -63,6 +64,7 @@ export const VOLUME_SKILLS: Record<string, string> = {
   equalVolumeSurface: 'Boxes of the same volume: which has the smallest surface area',
   cubesPainted: 'A painted cube cut into unit cubes: how many have 0, 1, 2 or 3 painted faces',
   cutout: 'A cuboid cut out of a corner: the volume that is left',
+  ...WATER_SKILLS,
 };
 
 // --- basic -----------------------------------------------------------------------------------------------------------------
@@ -439,7 +441,7 @@ function cutout(ctx: Ctx): SignedQuestion {
   });
 }
 
-const builders: Record<string, (ctx: Ctx) => SignedQuestion> = { volumeBasic, layerCount, cubeVolume, missingDimV, hiddenCubes, capacity, packing, compositeVolume, unitConvert, scaleVolume, reverseBoxes, equalVolumeSurface, cubesPainted, cutout };
+const builders: Record<string, (ctx: Ctx) => SignedQuestion> = { volumeBasic, layerCount, cubeVolume, missingDimV, hiddenCubes, capacity, packing, compositeVolume, unitConvert, scaleVolume, reverseBoxes, equalVolumeSurface, cubesPainted, cutout, ...waterBuilders(make) };
 
 export const volumeUnit = defineAlgUnit({
   id: 'cbVolume',
