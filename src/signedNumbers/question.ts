@@ -72,14 +72,14 @@ export type { AlgExprResponse };
 /** Points the student gives: one point meeting a rule, every point meeting it, or the ordered vertices of a shape. */
 export interface PointsResponse {
   type: 'points';
-  mode: 'one' | 'set' | 'list';
-  /** `one`: any point meeting this rule is right. */
+  mode: 'one' | 'set' | 'list' | 'many';
+  /** `one`: any point meeting this rule is right. `many`: every one of `count` different points must meet it. */
   rule?: PointRule;
   /** `set`: this is the complete set (the order never matters). */
   solutions?: Pt[];
   /** `list`: the points, in order, form a shape meeting this rule. */
   shape?: ShapeRule;
-  /** `list`: how many vertices to give. */
+  /** `list`: how many vertices to give. `many`: how many different points to give. */
   count?: number;
   /** One right answer, for the explanation and for tests. */
   example: Pt[];
@@ -789,6 +789,10 @@ export function diagnosePoints(spec: PointsResponse, answer: string): PointsProb
     return inWanted.length === wanted.length ? 'extra' : 'wrongSet';
   }
   if (points.length !== (spec.count ?? 4)) return 'count';
+  if (spec.mode === 'many') {
+    if (uniquePoints(points).length !== points.length) return 'duplicate';
+    return spec.rule && points.every((p) => satisfiesPoint(p, spec.rule!)) ? null : 'rule';
+  }
   return diagnoseShape(spec.shape!, points);
 }
 
@@ -1018,6 +1022,7 @@ function pointsMisconception(question: SignedQuestion, spec: PointsResponse, ans
   const points = decodePoints(answer);
   if (problem === 'unreadable' || !points) return { key: 'coordUnit.fb.unreadable' };
   if (spec.mode === 'one' && problem === 'rule' && spec.rule && satisfiesPoint(swapPt(points[0]), spec.rule)) return { key: 'coordUnit.fb.swapped' };
+  if (spec.mode === 'many' && problem === 'rule' && spec.rule && points.every((p) => satisfiesPoint(swapPt(p), spec.rule!))) return { key: 'coordUnit.fb.swapped' };
   if (spec.mode === 'set' && points.length > 0 && !(problem === 'missing' || problem === 'extra') && points.every((p) => satisfiesPoint(swapPt(p), { kind: 'is', points: spec.solutions ?? [] }))) {
     return { key: 'coordUnit.fb.swapped' };
   }
