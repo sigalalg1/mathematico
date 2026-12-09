@@ -151,6 +151,42 @@ export interface AngleConstructChallenge {
 
 // --- 6. Measure-the-angle digital protractor (the exam's third skill: measuring — own build, see report) --------
 
+/**
+ * Chapter 23's central trap: the two-scale protractor (inner/outer scale, zero
+ * line). The figure is fixed by the true angle `degrees`; every family is
+ * graded from it, never from hand-drawn input.
+ */
+export type AngleScaleFamily = 'read' | 'scaleChoice' | 'verify' | 'diagnose';
+export type AngleScaleName = 'inner' | 'outer';
+
+export interface AngleScaleChallenge {
+  id: string;
+  kind: 'scale';
+  family: AngleScaleFamily;
+  difficulty: 'scales';
+  vertex: { x: number; y: number };
+  /** Ray (1): lies on the zero line, on the zero end of `zeroScale`. */
+  fixedThrough: { x: number; y: number };
+  /** Ray (2): the ray whose angle from ray (1) is `degrees`. */
+  measuredThrough: { x: number; y: number };
+  /** Direction (drawn degrees) of the inner scale's zero end. */
+  innerZeroDeg: number;
+  /** +1 / -1: rotational direction in which the inner scale counts up. */
+  sweep: 1 | -1;
+  /** The scale whose 0 sits on ray (1). */
+  zeroScale: AngleScaleName;
+  /** The true angle between the two rays, in degrees. */
+  degrees: number;
+  /** What the other scale shows at ray (2): 180 - degrees. */
+  wrongReading: number;
+  /** verify / diagnose: the number the (fictional) student wrote. */
+  studentReading?: number;
+  answer: string;
+  options: string[];
+  promptKey: string;
+  feedbackKey: string;
+}
+
 export interface AngleMeasureChallenge {
   id: string;
   kind: 'measure';

@@ -1,3 +1,12 @@
+/* Two-scale (inner/outer) protractor level: the short legend under the figure. */
+.angles7-scale-legend {
+  margin: 0;
+  max-width: 560px;
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
 /* The "measure the angle" digital-protractor activity's own reading controls. */
 .angles7-measure-controls {
   display: flex;
