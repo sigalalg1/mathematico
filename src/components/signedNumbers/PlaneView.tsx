@@ -226,8 +226,20 @@ export function PlaneView({ figure, revealed = false, interaction, className, te
         {layers.map((layer, layerIndex) => (
           <g key={`layer${layerIndex}`}>
             {(layer.polygons ?? []).map((polygon, i) => (
-              <polygon key={`poly${i}`} points={polygon.vertices.map((v) => at(v).join(',')).join(' ')} className={`pl-polygon ${toneClass(polygon.tone)}`} />
+              <polygon key={`poly${i}`} points={polygon.vertices.map((v) => at(v).join(',')).join(' ')} className={`pl-polygon ${toneClass(polygon.tone)}${polygon.tint ? ' is-tint' : ''}`} />
             ))}
+            {(layer.polygons ?? [])
+              .filter((polygon) => polygon.label)
+              .map((polygon, i) => {
+                const spots = polygon.vertices.map(at);
+                const cx = spots.reduce((sum, s) => sum + s[0], 0) / spots.length;
+                const cy = spots.reduce((sum, s) => sum + s[1], 0) / spots.length;
+                return (
+                  <text key={`polylabel${i}`} x={cx} y={cy} textAnchor="middle" dominantBaseline="central" className={`pl-shapename ${toneClass(polygon.tone)}`} data-testid="plane-shape-label">
+                    {polygon.label}
+                  </text>
+                );
+              })}
             {(layer.segments ?? []).map((segment, i) => {
               const [x1, y1] = at(segment.from);
               const [x2, y2] = at(segment.to);

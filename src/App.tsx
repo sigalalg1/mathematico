@@ -49,6 +49,7 @@ import {
   AngleSumPage,
   AngleVerticalPage,
 } from './pages/AngleUnitPages';
+import { CongruentPage, ReflectionPage, RotationPage, TransformLessonPage, TransformReviewPage, TranslationPage } from './pages/TransformUnitPages';
 import { QuadAngleSumPage, TriAngleSumPage, TriEquilateralPage, TriIsoscelesPage, TriReviewPage, TriangleLessonPage } from './pages/TriangleUnitPages';
 import { SignedRootsPage } from './pages/SignedRootsPage';
 import {
@@ -243,6 +244,15 @@ function App() {
         <Route path="/grade/7/geometry/quadrilateral-angle-sum-lesson" element={<TriangleLessonPage mode="quad" />} />
         <Route path="/grade/7/geometry/quadrilateral-angle-sum" element={<QuadAngleSumPage />} />
         <Route path="/grade/7/geometry/triangles-quadrilaterals-review" element={<TriReviewPage />} />
+        <Route path="/grade/7/geometry/congruent-shapes-lesson" element={<TransformLessonPage mode="cong" />} />
+        <Route path="/grade/7/geometry/congruent-shapes" element={<CongruentPage />} />
+        <Route path="/grade/7/geometry/translation-lesson" element={<TransformLessonPage mode="tr" />} />
+        <Route path="/grade/7/geometry/translation" element={<TranslationPage />} />
+        <Route path="/grade/7/geometry/reflection-lesson" element={<TransformLessonPage mode="rf" />} />
+        <Route path="/grade/7/geometry/reflection" element={<ReflectionPage />} />
+        <Route path="/grade/7/geometry/rotation-lesson" element={<TransformLessonPage mode="rot" />} />
+        <Route path="/grade/7/geometry/rotation" element={<RotationPage />} />
+        <Route path="/grade/7/geometry/congruence-transformations-review" element={<TransformReviewPage />} />
         <Route path="/grade/4/decimal-place-value" element={<DecimalExamPrepPage />} />
         <Route path="/grade/4/decimal-place-value/place-value-and-conversions" element={<DecimalPlaceValuePage />} />
         <Route path="/grade/4/decimal-place-value/build-and-break-numbers" element={<DecimalDecompositionPage />} />

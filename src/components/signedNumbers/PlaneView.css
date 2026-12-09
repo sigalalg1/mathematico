@@ -138,6 +138,33 @@
   stroke-dasharray: 6 4;
 }
 
+.pl-polygon.pl-alt {
+  stroke: var(--warning);
+}
+
+.pl-polygon.is-tint {
+  fill: var(--primary);
+  fill-opacity: 0.2;
+}
+
+.pl-polygon.is-tint.pl-alt {
+  fill: var(--warning);
+}
+
+.pl-polygon.is-tint.pl-accent {
+  fill: var(--success);
+}
+
+.pl-shapename {
+  fill: var(--text-h);
+  font-size: 13px;
+  font-weight: 800;
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: var(--surface-sunken);
+  stroke-width: 3px;
+}
+
 .pl-cell {
   fill: var(--primary);
   fill-opacity: 0.22;

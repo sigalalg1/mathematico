@@ -39,6 +39,11 @@ import { isoActivity } from '../signedNumbers/units/triIsoscelesQuestions';
 import { triSumActivity } from '../signedNumbers/units/triAngleSumQuestions';
 import { quadActivity } from '../signedNumbers/units/quadAngleSumQuestions';
 import { triReviewActivity } from '../signedNumbers/units/triReviewQuestions';
+import { congruentActivity } from '../signedNumbers/units/transCongruentQuestions';
+import { translateActivity } from '../signedNumbers/units/transTranslateQuestions';
+import { reflectActivity } from '../signedNumbers/units/transReflectQuestions';
+import { rotateActivity } from '../signedNumbers/units/transRotateQuestions';
+import { transReviewActivity } from '../signedNumbers/units/transReviewQuestions';
 import { signRulesActivity } from '../data/games/signRulesData';
 import { anglesIdentifyActivity } from '../data/games/anglesIdentifyData';
 import { anglesTypesActivity } from '../data/games/anglesTypesData';
@@ -97,6 +102,11 @@ const TRAINING_ACTIVITIES: TrainingActivityDefinition<unknown>[] = [
   triSumActivity,
   quadActivity,
   triReviewActivity,
+  congruentActivity,
+  translateActivity,
+  reflectActivity,
+  rotateActivity,
+  transReviewActivity,
   signRulesActivity,
   anglesIdentifyActivity,
   anglesTypesActivity,
