@@ -108,7 +108,8 @@ describe.each(UNITS)('$name unit', (unit) => {
       for (const family of unit.families[level]) {
         for (let seed = 0; seed < 60; seed += 1) {
           const q = make(unit, family, level, seed);
-          check(q.promptKey, q.promptValues);
+          check(q.promptKey, { ...q.promptValues, ...Object.fromEntries(Object.keys(q.promptRefs ?? {}).map((name) => [name, true])) });
+          for (const ref of Object.values(q.promptRefs ?? {})) check(ref.key, ref.values);
           check(q.explanationKey, q.explanationValues);
           for (const trap of q.traps ?? []) check(trap.messageKey, trap.values);
           if (q.response.type === 'choice' || q.response.type === 'multi') for (const option of q.response.options) check(option.labelKey, option.labelValues);

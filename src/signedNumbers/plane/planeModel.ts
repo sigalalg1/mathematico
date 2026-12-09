@@ -237,6 +237,8 @@ export type PointRule =
   | { kind: 'yEquals'; value: Rational }
   /** On an axis-parallel segment of this length from `from`, optionally in one direction. */
   | { kind: 'axisParallel'; from: Pt; length: Rational; direction: Direction }
+  /** A relation between the two coordinates: a·x + b·y = c (x = y, x + y = 7, y = x + 1, y = 2x). */
+  | { kind: 'relation'; a: Rational; b: Rational; c: Rational }
   | { kind: 'all'; of: PointRule[] }
   | { kind: 'not'; of: PointRule };
 
@@ -277,6 +279,8 @@ export function satisfiesPoint(p: Pt, rule: PointRule): boolean {
           return horizontal || vertical;
       }
     }
+    case 'relation':
+      return eq(add(mul(rule.a, p.x), mul(rule.b, p.y)), rule.c);
     case 'all':
       return rule.of.every((part) => satisfiesPoint(p, part));
     case 'not':
