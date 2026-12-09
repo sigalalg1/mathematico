@@ -1,0 +1,445 @@
+{
+  "coordUnit": {
+    "plane": {
+      "summary": {
+        "shapes": "A coordinate plane with labelled shapes",
+        "pieces": "Grid squares of a shape, coloured in two pieces",
+        "point": "A coordinate plane with labelled points",
+        "mirror": "A coordinate plane with a dashed mirror line",
+        "turn": "A coordinate plane for a turn about a centre"
+      }
+    }
+  },
+  "transUnit": {
+    "common": {
+      "yes": "Yes",
+      "no": "No",
+      "move": {
+        "right": "{{h}} to the right",
+        "left": "{{h}} to the left",
+        "up": "{{v}} up",
+        "down": "{{v}} down",
+        "rightUp": "{{h}} to the right and {{v}} up",
+        "rightDown": "{{h}} to the right and {{v}} down",
+        "leftUp": "{{h}} to the left and {{v}} up",
+        "leftDown": "{{h}} to the left and {{v}} down"
+      },
+      "stepMove": {
+        "right": "slide it {{h}} to the right",
+        "left": "slide it {{h}} to the left",
+        "up": "slide it {{v}} up",
+        "down": "slide it {{v}} down",
+        "rightUp": "slide it {{h}} to the right and {{v}} up",
+        "rightDown": "slide it {{h}} to the right and {{v}} down",
+        "leftUp": "slide it {{h}} to the left and {{v}} up",
+        "leftDown": "slide it {{h}} to the left and {{v}} down"
+      },
+      "stepFlip": {
+        "xAxis": "reflect it in the x-axis",
+        "yAxis": "reflect it in the y-axis"
+      },
+      "stepTurn": {
+        "t1": "turn it 90° counterclockwise about the origin",
+        "t2": "turn it 180° about the origin",
+        "t3": "turn it 90° clockwise about the origin"
+      },
+      "turn": {
+        "t0": "No change: it ends where it started",
+        "t1": "a quarter turn (90°) counterclockwise",
+        "t2": "a half turn (180°)",
+        "t3": "a quarter turn (90°) clockwise"
+      }
+    },
+    "trap": {
+      "biggerCopy": "That shape has the same form but it is bigger. Congruent shapes must have the same size as well as the same shape.",
+      "oneCornerMoved": "Look closely: one corner is in a different place, so a side or an angle is not the same. This shape is not congruent.",
+      "samePlace": "Corresponding corners are matched by the motion (a slide, a flip or a turn), not by where they sit in the picture.",
+      "otherSide": "A side corresponds to the side that its two corners moved to. Follow both corners of the side.",
+      "otherMeasure": "That is the other measure. Check whether the question asks for the perimeter (all the way round) or the area (the inside).",
+      "piecesDiffer": "The two pieces do not have the same shape: turning or flipping one of them cannot make it fit exactly on the other.",
+      "areaNotEnoughYes": "These two shapes can be turned or flipped to fit exactly on each other, so they are congruent. Imagine turning one of them.",
+      "areaEqualMeansCongruent": "The same area does not make shapes congruent. A 2 by 6 rectangle and a 3 by 4 rectangle both cover 12 squares, but they are different shapes.",
+      "pairingBreaksLength": "That pairing does not keep the side lengths: some side would have to match a side of a different length.",
+      "wrongLeg": "Check the lengths: the sides of DEF must be the same lengths as the sides of ABC.",
+      "saidCannotTell": "The facts do fix both rectangles, so you can decide. Work out the sides of each one first.",
+      "saidCongruentTooSoon": "Not necessarily. Check whether the facts could also describe two different rectangles, or whether the sides really differ.",
+      "saidNotCongruentTooSoon": "Not necessarily. Check whether the facts could still describe the very same rectangle, only turned.",
+      "signOfShift": "Check the directions: right and up add to a coordinate; left and down subtract.",
+      "swappedShift": "The horizontal shift changes x and the vertical shift changes y. They were mixed up.",
+      "onlyOnePart": "The point moves in both directions: the horizontal shift changes x and the vertical shift changes y.",
+      "flippedNotSlide": "This picture is flipped over. A slide never flips a shape.",
+      "turnedNotSlide": "This picture is turned. A slide never turns a shape: every side stays parallel to the original.",
+      "wentForward": "To go back, undo the shift: move the other way.",
+      "reversedShift": "That is the shift from P′ back to P. Count from P to P′.",
+      "countedOriginal": "That counts the corners of the original shape. Move every corner first, then count.",
+      "saidSlide": "This is not a plain slide: the shape was turned (its sides are no longer parallel to the original) or flipped.",
+      "saidFlipped": "Compare the order of the corners going round. A flip reverses it; a slide or a turn keeps it.",
+      "saidTurned": "A turn changes the direction of the sides. Compare a side with its image: if they stay parallel, there was no turn.",
+      "onlyLast": "That is only the second shift. Add both shifts.",
+      "onlyFirst": "That is only the first shift. Add both shifts.",
+      "subtracted": "Add the two shifts, keeping each sign: right and up are positive, left and down are negative.",
+      "differentShifts": "A slide moves every point by the same shift. Compare the two shifts: they are not the same, so no single slide does both.",
+      "sameShiftBoth": "Compare the two shifts: they are the same, so one slide does both.",
+      "wrongAxis": "Check the mirror: reflecting in the y-axis changes only the sign of x; reflecting in the x-axis changes only the sign of y.",
+      "bothSigns": "Changing both signs is a half turn about the origin, not a reflection.",
+      "swappedCoordinates": "Swapping x and y is a reflection in the line y = x, not in an axis.",
+      "onlyHalfTheGap": "That is the distance from P to the mirror. P′ is on the other side at the same distance, so the gap between P and P′ is twice as much.",
+      "usedTheAxis": "That reflects in an axis through the origin. This mirror line is somewhere else: measure the distance from the mirror line itself.",
+      "stoppedAtMirror": "That point is on the mirror. The image goes the same distance beyond it.",
+      "wrongWayRound": "The image is on the other side of the mirror, not farther along on the same side.",
+      "notTheMiddle": "The mirror line must be exactly halfway between P and P′, and at a right angle to the segment joining them.",
+      "wrongDiagonal": "Check the diagonal: for y = x the coordinates swap; for y = −x they swap and both change sign.",
+      "diagonalsAreNotAxes": "The diagonals of this shape are not axes of symmetry: folding along a diagonal does not make the two halves match.",
+      "differentSlip": "That slip would give a different point. Apply it to P and compare.",
+      "onlyFirstReflection": "That is the image after the first reflection only. Reflect it again in the second line.",
+      "onlySecondReflection": "The second mirror reflects the image from the first reflection, not the original point.",
+      "wrongDirection": "Check the direction: counterclockwise is the way opposite to the hands of a clock.",
+      "reflectedInstead": "That is a reflection. A turn does not flip the shape over.",
+      "halfTurnInstead": "Changing both signs is a half turn. A quarter turn also swaps x and y.",
+      "wrongAngle": "Check the angle: a quarter turn, a half turn and a three-quarter turn each give a different place.",
+      "distanceMovedNotFromCenter": "That is how far P moved. The question asks how far P′ is from the centre, which is the same as for P.",
+      "usedOrigin": "The centre of this turn is C, not the origin. Measure from C.",
+      "midpointOnlyHalfTurn": "The midpoint of P and P′ is the centre only for a half turn.",
+      "centreNotOrigin": "The centre is not the origin. The centre must be the same distance from P and from P′.",
+      "turnedAgain": "The point P′ is already turned. To find P, turn back the other way.",
+      "turnedPreimage": "That turns the wrong way. To undo a turn, turn by the same angle in the opposite direction.",
+      "quarterNeeded": "A quarter turn does not fit this shape back onto itself. A half turn does.",
+      "halfNeeded": "Even a half turn does not fit this shape back onto itself. Only a full turn (360°) does.",
+      "smallerExists": "A smaller turn works: a quarter turn (90°) fits this shape onto itself.",
+      "addedWrong": "Add the turns: counterclockwise adds and clockwise takes away. A full turn is 360° and changes nothing.",
+      "wrongOrder": "The steps must be done in the order given, the first one first.",
+      "onlyTheTurn": "That is the point after the turn only. Do the flip as well.",
+      "onlyTheFlip": "That flips the original point. Do the turn first, then the flip.",
+      "stoppedEarly": "That is the point after two of the three steps. Do the last step too.",
+      "skippedFirst": "That skips the first step. Start from P and do every step in order."
+    },
+    "cong": {
+      "gameName": "Congruent shapes",
+      "gameDescription": "Shapes with the same size and shape: slide, flip or turn one onto the other.",
+      "prompt": "Read the question carefully and answer.",
+      "intro": "Congruent shapes can be moved onto each other exactly by a slide, a flip or a turn. Find congruent shapes, match their corners and sides, and cut shapes into congruent pieces.",
+      "difficulty": {
+        "basic": "Spot a congruent shape, what stays the same, and matching corners.",
+        "intermediate": "Pairs of congruent shapes, equal area that is not enough, and the right pairing of corners.",
+        "advanced": "Every congruent cut, building a congruent triangle, and what the facts really tell you."
+      },
+      "preserved": {
+        "lengths": "The lengths of the sides",
+        "angles": "The angles",
+        "area": "The area",
+        "orientation": "The way round the corners go (clockwise stays clockwise)",
+        "position": "The place of the shape"
+      },
+      "verdict": {
+        "congruent": "Congruent",
+        "notCongruent": "Not congruent",
+        "cannotTell": "Cannot tell from these facts"
+      },
+      "rect": {
+        "sides": "sides {{w}} and {{h}}",
+        "area": "an area of {{a}}",
+        "perim": "a perimeter of {{p}}",
+        "sideArea": "one side of {{s}} and an area of {{a}}",
+        "sidePerim": "one side of {{s}} and a perimeter of {{p}}"
+      },
+      "q": {
+        "sameShape": "Which of the shapes B, C and D is congruent to shape A?",
+        "sameShapeFlip": "Which of the shapes B, C and D is congruent to shape A? A flipped copy also counts.",
+        "preserved": {
+          "slide": "Shape A is slid to the new place A′. Choose everything that stays the same.",
+          "flip": "Shape A is flipped over to the new place A′. Choose everything that stays the same.",
+          "turn": "Shape A is turned to the new place A′. Choose everything that stays the same."
+        },
+        "matchVertex": "The triangle ABC was moved onto the triangle PQR. Which corner of PQR is where the corner {{vertex}} went?",
+        "matchSide": "The triangle ABC was moved onto the triangle PQR. Which side of PQR is where the side {{side}} went?",
+        "imageMeasure": {
+          "perimeter": {
+            "slide": "The shape A has a perimeter of {{value}}. It is slid to A′. What is the perimeter of A′?",
+            "flip": "The shape A has a perimeter of {{value}}. It is flipped to A′. What is the perimeter of A′?",
+            "turn": "The shape A has a perimeter of {{value}}. It is turned to A′. What is the perimeter of A′?"
+          },
+          "area": {
+            "slide": "The shape A covers {{value}} squares. It is slid to A′. How many squares does A′ cover?",
+            "flip": "The shape A covers {{value}} squares. It is flipped to A′. How many squares does A′ cover?",
+            "turn": "The shape A covers {{value}} squares. It is turned to A′. How many squares does A′ cover?"
+          }
+        },
+        "partitionPick": "A shape made of {{squares}} squares is cut into two pieces in three ways. In which picture are the two pieces congruent?",
+        "partitionAll": "The same shape is cut into two pieces in four ways. Choose every picture where the two pieces are congruent.",
+        "pairsCongruent": "Four shapes are drawn. Choose every pair that is congruent.",
+        "areaNotEnough": "Both shapes A and B cover {{squares}} squares. Are they congruent?",
+        "corrList": "The triangle ABC was moved onto the triangle with the corners P, Q and R. Which pairing of corners is correct?",
+        "corrAll": "The triangle ABC has two equal sides. It was moved onto the triangle with the corners P, Q and R. Choose every pairing of corners that is correct.",
+        "buildCongruent": "The triangle ABC has a right angle at A, with sides {{a}} and {{b}} next to it. The triangle DEF must be congruent to ABC, with {{D}} and {{E}} as shown and DE of length {{a}}. Give a place for F. Any correct place is accepted.",
+        "verdict": "Rectangle P has {{p}}. Rectangle Q has {{q}}. All the sides are whole numbers. Are P and Q congruent?"
+      },
+      "x": {
+        "sameShape": "{{answer}} is the same shape and size as A, only moved. The others are bigger or have a corner in a different place.",
+        "sameShapeFlipped": "{{answer}} is congruent to A: it is a flipped copy. A flipped (mirror) copy is still congruent, because flipping keeps every length and angle.",
+        "preserved": {
+          "slide": "A slide keeps lengths, angles, area and the way round. It changes only the place.",
+          "flip": "A flip keeps lengths, angles and area. It changes the place and reverses the way round the corners go.",
+          "turn": "A turn keeps lengths, angles, area and the way round. It changes the place."
+        },
+        "matchVertex": "{{vertex}} moved to {{answer}}. Follow the motion to see where a corner went: corresponding corners are not decided by where they sit.",
+        "matchSide": "The side {{side}} moved to {{answer}}: both of its corners moved there.",
+        "imageMeasure": {
+          "perimeter": "A slide, a flip and a turn keep every length, so the perimeter is still {{value}}.",
+          "area": "A slide, a flip and a turn keep the area, so it is still {{value}} squares."
+        },
+        "partitionPick": "In picture {{answer}} the two pieces can be turned or flipped to fit exactly on each other. In the others they cannot.",
+        "partitionAll": "A cut is good when the two pieces are congruent: one can be turned or flipped to fit exactly on the other. There can be more than one good cut.",
+        "pairsCongruent": "Congruent shapes have the same size and shape; one may be turned or flipped. A bigger copy or a shape with one corner changed is not congruent.",
+        "pairsCongruentAdv": "Rectangles with the same area are not congruent unless their sides are the same two lengths. A rectangle turned a quarter turn is congruent to the original.",
+        "areaNotEnoughYes": "Yes: one shape is the other turned or flipped, so the shapes are congruent (and so of course the areas are equal).",
+        "areaNotEnoughNo": "No. The areas are equal ({{squares}} squares) but the shapes are different, and no turn or flip makes one fit on the other.",
+        "corrList": "The pairing {{answer}} keeps every side length: each side of the first triangle lands on a side of the same length.",
+        "corrAll": "This triangle has two equal sides, so two pairings keep every length: the one the motion gave and the one that swaps the two corners at the ends of the equal sides.",
+        "buildCongruent": "The right angle can be at D or at E, and the third corner can be above or below the line DE. That gives {{count}} places where F makes DEF congruent to ABC (the other leg has length {{b}}).",
+        "verdict": {
+          "congruent": "The facts force the sides of both rectangles to be the same two lengths, so they are congruent (one is the other turned).",
+          "notCongruent": "The facts force different sides for the two rectangles, so they cannot be congruent.",
+          "cannotTell": "Different rectangles fit these facts: some pairs are congruent and some are not. The facts are not enough to decide."
+        }
+      }
+    },
+    "tr": {
+      "gameName": "Translation (slide)",
+      "gameDescription": "Slide a shape without turning or flipping it: every point moves by the same shift.",
+      "prompt": "Read the question carefully and answer.",
+      "intro": "In a translation every point moves the same distance in the same direction. Find images and preimages, read the shift, and tell a slide from a flip or a turn. One square is one unit.",
+      "difficulty": {
+        "basic": "Shift a point or a shape, read a shift, and pick the slide.",
+        "intermediate": "Go back to the preimage, infer a shift, shapes that cross the axes.",
+        "advanced": "The inverse shift, two shifts in a row, and what a slide never does."
+      },
+      "classify": {
+        "slide": "It is a slide (a translation)",
+        "flipped": "It is a flip (a reflection)",
+        "turned": "It is a turn (a rotation)"
+      },
+      "props": {
+        "sameVector": "Every corner moved by the same shift",
+        "sidesParallel": "Every side is parallel to the side it came from",
+        "orientation": "The corners go round the same way as before",
+        "fixedCorner": "Some corner stayed where it was",
+        "turned": "The shape was turned"
+      },
+      "q": {
+        "imagePoint": "The point {{P}} is slid {{move}}. Where is its image {{Q}}?",
+        "readVector": "The point {{P}} is slid to {{Q}}. How was it moved?",
+        "imageShape": "The shape {{name}} is slid {{move}}. Give the corners of the image, in any order.",
+        "pickTranslation": "The shape F is moved in three different ways to give the pictures 1, 2 and 3. Which picture is a slide?",
+        "preimage": "After a slide of {{move}} the point lands on {{Q}}. Where was the point before? Give {{P}}.",
+        "inferShift": "A slide takes {{P}} to {{Q}}. Give the shift as a pair: x is the move to the right (negative for left), y is the move up (negative for down).",
+        "crossAxes": "The shape {{name}} is slid {{move}}. How many corners of the image are in quadrant {{quadrant}}?",
+        "crossAxesOnAxis": "The shape {{name}} is slid {{move}}. How many corners of the image are on an axis?",
+        "classifyOne": "The shape F is moved to F′. What kind of move is this?",
+        "inverseShift": "A slide takes {{A}} to {{A2}}. The same slide takes B to {{B2}}. Where is B?",
+        "composeShifts": "A point is slid {{first}}, and then slid {{second}}. Give the single shift from the start to the end: x to the right (negative for left), y up (negative for down).",
+        "consistent": "Is there one slide that takes {{A}} to {{A2}} and also takes {{B}} to {{B2}}?",
+        "translateProps": "The shape was slid. Choose every statement that is true."
+      },
+      "x": {
+        "imagePoint": "Right and up add to a coordinate, left and down subtract. {{P}} goes to {{Q}}.",
+        "readVector": "x went from {{x1}} to {{x2}}, a change of {{dx}}; y went from {{y1}} to {{y2}}, a change of {{dy}}.",
+        "imageShape": "Move every corner by the same shift ({{dx}} in x, {{dy}} in y). The shape keeps its size and its way round.",
+        "pickTranslation": "Picture {{answer}} is the shape moved without turning or flipping: every side stays parallel to the original and the corners go round the same way.",
+        "preimage": "Undo the shift: move the other way. {{Q}} came from {{P}}.",
+        "inferShift": "Subtract the starting coordinates from the end ones: {{x2}} − ({{x1}}) = {{dx}} and {{y2}} − ({{y1}}) = {{dy}}.",
+        "crossAxes": "The image corners are {{list}}. Count the ones in quadrant {{quadrant}} (a point on an axis is in no quadrant): {{answer}}.",
+        "crossAxesOnAxis": "The image corners are {{list}}. Those with x = 0 or y = 0 are on an axis: {{answer}}.",
+        "classifyOne": {
+          "slide": "It is a slide: every side is parallel to the side it came from and the corners go round the same way.",
+          "flipped": "It is a flip: the corners go round the other way, as in a mirror.",
+          "turned": "It is a turn: the sides have changed direction, but the corners go round the same way as before."
+        },
+        "inverseShift": "From A to A′ the slide is ({{dx}}, {{dy}}). B went to {{B2}} by the same slide, so B is {{B2}} moved back by {{back}}: {{B}}.",
+        "composeShifts": "Add the right-left parts: {{a}} + {{c}} = {{sx}}. Add the up-down parts: {{b}} + {{d}} = {{sy}}. The order of the two shifts does not matter.",
+        "consistentYes": "The slide from A to A′ is {{va}} and from B to B′ is {{vb}}. They are the same, so one slide does both.",
+        "consistentNo": "The slide from A to A′ is {{va}} but from B to B′ is {{vb}}. They differ, so no single slide does both: every point of a slide moves by the same shift.",
+        "translateProps": "In a slide every corner moves by the same shift ({{dx}}, {{dy}}), so each side stays parallel to the side it came from, the corners go round the same way, no corner stays in place and nothing is turned."
+      }
+    },
+    "rf": {
+      "gameName": "Reflection (flip)",
+      "gameDescription": "Flip a point or a shape in a mirror line, and find lines of symmetry.",
+      "prompt": "Read the question carefully and answer.",
+      "intro": "In a reflection every point and its image are the same distance from the mirror line, on opposite sides. A point on the mirror stays where it is. Reflect points and shapes, find the mirror and the axes of symmetry.",
+      "difficulty": {
+        "basic": "Reflect in the axes, points on the mirror, the distance to the mirror.",
+        "intermediate": "Mirror lines away from the origin, finding the mirror, the diagonals, completing a symmetric shape.",
+        "advanced": "Axes of symmetry, spotting the slip, and two reflections in a row."
+      },
+      "slip": {
+        "wrongAxis": "Reflected in the x-axis instead of the y-axis",
+        "halfTurn": "Turned a half turn about the origin instead of reflecting",
+        "swap": "Swapped x and y (reflected in the line y = x)",
+        "swapNeg": "Swapped x and y and changed both signs (reflected in y = −x)"
+      },
+      "q": {
+        "reflectAxis": {
+          "yAxis": "Reflect the point {{P}} in the y-axis. Where is its image?",
+          "xAxis": "Reflect the point {{P}} in the x-axis. Where is its image?"
+        },
+        "fixedPoints": "The points are reflected in the dashed line {{line}}. Choose every point that stays where it is.",
+        "mirrorShape": "Reflect the shape {{name}} in the dashed line {{line}}. Give the corners of the image, in any order.",
+        "distanceMirror": "The point {{P}} is {{d}} units from the mirror line {{line}}. How far apart are the point and its image?",
+        "offAxis": "Reflect the point {{P}} in the line {{line}}. Where is its image?",
+        "findMirror": "The point {{P}} is reflected to {{Q}}. Which line is the mirror?",
+        "diagonal": "Reflect the point {{P}} in the line {{line}}. Where is its image?",
+        "completeSym": "A shape is symmetric about the dashed line {{line}}. Half of it is drawn. Give the {{n}} missing corners, in any order.",
+        "axesCount": "How many axes of symmetry does this shape have?",
+        "multiAxes": "Choose every line that is an axis of symmetry of the shape.",
+        "diagnoseReflect": "A student reflected {{P}} in the y-axis and wrote {{Q}}. What did the student do?",
+        "composeParallel": "The point {{P}} is reflected in {{m1}}, and the image is reflected in {{m2}}. Where does it end?",
+        "composeAxes": "The point {{P}} is reflected in the y-axis, and the image is reflected in the x-axis. Where does it end?"
+      },
+      "x": {
+        "reflectAxis": {
+          "yAxis": "The y-axis is a vertical mirror: x changes sign and y stays. {{P}} goes to {{Q}}.",
+          "xAxis": "The x-axis is a horizontal mirror: y changes sign and x stays. {{P}} goes to {{Q}}."
+        },
+        "fixedPoints": "A point on the mirror line {{line}} is its own image. A point off the line moves to the other side.",
+        "mirrorShape": "Reflect each corner in {{line}}: the same distance from the mirror, on the other side. The shape is the same size, but its corners go round the other way.",
+        "distanceMirror": "P is {{d}} from the mirror, so P′ is {{d}} on the other side. Together: {{d}} + {{d}} = {{answer}}.",
+        "offAxisV": "The mirror is vertical, so y stays. For x: x′ = 2 · ({{c}}) − x. {{P}} goes to {{Q}}.",
+        "offAxisH": "The mirror is horizontal, so x stays. For y: y′ = 2 · ({{c}}) − y. {{P}} goes to {{Q}}.",
+        "findMirror": "The mirror is halfway between P and P′ and at a right angle to the segment PP′: {{line}}.",
+        "findMirrorDiag": "The mirror is halfway between P and P′ and at a right angle to PP′, which is a diagonal here: {{line}}.",
+        "diagonalUp": "In the line y = x the coordinates swap: {{P}} goes to {{Q}}.",
+        "diagonalDown": "In the line y = −x the coordinates swap and both change sign: {{P}} goes to {{Q}}.",
+        "diagonalUpC": "In this mirror line the image has x′ = y − ({{c}}) and y′ = x + ({{c}}): {{P}} goes to {{Q}}.",
+        "diagonalDownC": "In this mirror line the image has x′ = ({{c}}) − y and y′ = ({{c}}) − x: {{P}} goes to {{Q}}.",
+        "completeSym": "Reflect each drawn corner that is not on the mirror in the line {{line}}. A corner on the line is its own image.",
+        "axesCount": {
+          "rectangle": "A rectangle that is not a square has 2 axes: the two lines through the middles of opposite sides. Its diagonals are not axes.",
+          "square": "A square has 4 axes: two through the middles of opposite sides and the two diagonals.",
+          "isosceles": "An isosceles triangle has 1 axis, through the apex and the middle of the base.",
+          "rhombus": "A rhombus that is not a square has 2 axes: its two diagonals.",
+          "kite": "A kite has 1 axis: the line through its two corners where equal sides meet.",
+          "parallelogram": "A parallelogram that is not a rectangle or a rhombus has no axis of symmetry. Its diagonals are not axes.",
+          "trapezoid": "An isosceles trapezoid has 1 axis, through the middles of its two parallel sides.",
+          "scalene": "A triangle with three different sides has no axis of symmetry.",
+          "house": "This shape has 1 axis, the vertical line through the peak.",
+          "rightIsosceles": "A right triangle with two equal sides has 1 axis, through the right angle and the middle of the long side."
+        },
+        "multiAxes": "A line is an axis when reflecting in it carries the shape exactly onto itself. Check each line by reflecting the corners: all of them must land on corners.",
+        "diagnoseReflect": {
+          "wrongAxis": "{{P}} reflected in the y-axis is {{correct}}. The student wrote {{said}}, which changes the sign of y: that is a reflection in the x-axis.",
+          "halfTurn": "{{P}} reflected in the y-axis is {{correct}}. The student wrote {{said}}, which changes both signs: that is a half turn about the origin.",
+          "swap": "{{P}} reflected in the y-axis is {{correct}}. The student wrote {{said}}: x and y were swapped, a reflection in y = x.",
+          "swapNeg": "{{P}} reflected in the y-axis is {{correct}}. The student wrote {{said}}: x and y were swapped and both signs changed, a reflection in y = −x."
+        },
+        "composeParallel": "Reflect twice, one step at a time: {{P}} goes to {{M}} and then to {{E}}. Two reflections in parallel lines make a slide (here {{shift}}).",
+        "composeAxes": "Reflect twice, one step at a time: {{P}} goes to {{M}} and then to {{E}}. Two reflections in the two axes make a half turn about the origin."
+      }
+    },
+    "rot": {
+      "gameName": "Rotation (turn)",
+      "gameDescription": "Turn a point or a shape about a centre by a quarter, half or three-quarter turn.",
+      "prompt": "Read the question carefully and answer.",
+      "intro": "In a rotation the centre stays where it is and every point keeps its distance from the centre. Direction matters: clockwise and counterclockwise are different. Turn about the origin and about other points, find the centre or the angle, and find the symmetry of a shape.",
+      "difficulty": {
+        "basic": "Turn a point about the origin, which turn it was, and distance from the centre.",
+        "intermediate": "Turn about another centre, find the angle or the centre, undo a turn, smallest turn of a shape.",
+        "advanced": "Which points can be an image, every symmetry turn, spotting the slip, two turns, a turn and a flip."
+      },
+      "slip": {
+        "clockwise": "Turned clockwise instead of counterclockwise",
+        "halfTurn": "Turned a half turn instead of a quarter turn",
+        "swap": "Swapped x and y (a reflection in y = x)",
+        "negX": "Changed the sign of x only (a reflection in the y-axis)"
+      },
+      "symTurn": {
+        "c1": "A quarter turn (90°) about its centre",
+        "c2": "A half turn (180°) about its centre",
+        "c3": "A three-quarter turn (270°) about its centre",
+        "corner": "A half turn (180°) about the corner A"
+      },
+      "q": {
+        "quarterOrigin": "The point {{P}} is turned {{turn}} about the origin. Where is its image?",
+        "directionPick": "The point {{P}} is turned about the origin and lands on {{Q}}. Which turn is it?",
+        "rotateShape": "The shape {{name}} is turned {{turn}} about the origin. Give the corners of the image, in any order.",
+        "distanceCenter": "The centre of the turn is {{C}}. The point {{P}} is {{d}} units from the centre. It is turned {{turn}}. How far is the image from the centre?",
+        "offCenter": "The point {{P}} is turned {{turn}} about the centre {{C}}. Where is its image?",
+        "findAngle": "The point {{P}} is turned about the centre {{C}} and lands on {{Q}}. Which turn is it?",
+        "findCenter": "A turn of {{turn}} takes {{P}} to {{Q}}. Where is the centre of the turn?",
+        "reversePre": "After a turn of {{turn}} about the centre {{C}} the point lands on {{Q}}. Where was it before?",
+        "reversePreOrigin": "After a turn of {{turn}} about the origin the point lands on {{Q}}. Where was it before?",
+        "symOrder": "What is the smallest turn in degrees (more than 0) about its centre that fits this shape exactly onto itself? A full turn of 360° always works.",
+        "sameDistance": "A turn about the origin O takes the point {{A}} to one of the other points. Choose every point that could be its image under some turn about O.",
+        "symmetricTurns": "Choose every turn that fits the shape exactly onto itself.",
+        "diagnoseRot": "A student turned {{P}} by 90° counterclockwise about the origin and wrote {{Q}}. What did the student do?",
+        "composeRot": "The point {{P}} is turned {{first}} about the centre {{C}}, and then turned {{second}} about the same centre. What single turn takes the start to the end?",
+        "combinedX": "The point {{P}} is turned {{turn}} about the origin, and the image is then reflected in the x-axis. Where does it end?",
+        "combinedY": "The point {{P}} is turned {{turn}} about the origin, and the image is then reflected in the y-axis. Where does it end?"
+      },
+      "x": {
+        "quarterOrigin": {
+          "t1": "A 90° counterclockwise turn about the origin takes (x, y) to (−y, x). {{P}} goes to {{Q}}.",
+          "t2": "A half turn about the origin takes (x, y) to (−x, −y). {{P}} goes to {{Q}}.",
+          "t3": "A 90° clockwise turn about the origin takes (x, y) to (y, −x). {{P}} goes to {{Q}}."
+        },
+        "directionPick": {
+          "t1": "Only the 90° counterclockwise turn takes {{P}} to {{Q}}: (x, y) goes to (−y, x).",
+          "t2": "Only the half turn takes {{P}} to {{Q}}: (x, y) goes to (−x, −y).",
+          "t3": "Only the 90° clockwise turn takes {{P}} to {{Q}}: (x, y) goes to (y, −x)."
+        },
+        "rotateShape": {
+          "t1": "Turn every corner 90° counterclockwise: (x, y) goes to (−y, x). The shape keeps its size and its way round.",
+          "t2": "Turn every corner by a half turn: (x, y) goes to (−x, −y). The shape keeps its size and its way round.",
+          "t3": "Turn every corner 90° clockwise: (x, y) goes to (y, −x). The shape keeps its size and its way round."
+        },
+        "distanceCenter": "A turn keeps every point at the same distance from the centre, so the image is {{d}} from the centre.",
+        "offCenter": "Measure from the centre {{C}}: P is ({{dx}}, {{dy}}) from it. Turn that step, then add it back to the centre. {{P}} goes to {{Q}}.",
+        "findAngle": {
+          "t1": "From the centre {{C}}, {{P}} goes to {{Q}} by a quarter turn counterclockwise.",
+          "t2": "From the centre {{C}}, {{P}} goes to {{Q}} by a half turn.",
+          "t3": "From the centre {{C}}, {{P}} goes to {{Q}} by a quarter turn clockwise."
+        },
+        "findCenter": "The centre is the same distance from P and P′, and the turn is a quarter turn, so the centre is where the lines at a right angle through the middles of the segments meet: {{C}}.",
+        "findCenterHalf": "For a half turn the centre is the midpoint of P and P′: {{C}}.",
+        "reversePre": "Undo the turn by turning the same angle the other way. {{Q}} came from {{P}}.",
+        "symOrder": {
+          "90": "This shape fits onto itself after a quarter turn (90°), the smallest turn that works.",
+          "180": "This shape fits onto itself after a half turn (180°), but not after a quarter turn.",
+          "360": "This shape does not fit onto itself after a quarter, a half or a three-quarter turn. Only the full turn of 360° works."
+        },
+        "sameDistance": "A turn about the origin keeps the distance from the origin. {{A}} has squared distance {{sq}}, so the possible images are exactly the points with squared distance {{sq}}.",
+        "symmetricTurns": {
+          "square": "A square fits onto itself after a quarter, a half and a three-quarter turn about its centre, but not after a turn about a corner.",
+          "rectangle": "A rectangle that is not a square fits onto itself after a half turn about its centre only.",
+          "rhombus": "A rhombus that is not a square fits onto itself after a half turn about its centre only.",
+          "parallelogram": "A parallelogram that is not a rectangle fits onto itself after a half turn about its centre only."
+        },
+        "diagnoseRot": {
+          "clockwise": "A 90° counterclockwise turn gives {{correct}}. The student wrote {{said}}: that is the 90° clockwise turn.",
+          "halfTurn": "A 90° counterclockwise turn gives {{correct}}. The student wrote {{said}}: that is a half turn.",
+          "swap": "A 90° counterclockwise turn gives {{correct}}. The student wrote {{said}}: x and y were only swapped, which is a reflection.",
+          "negX": "A 90° counterclockwise turn gives {{correct}}. The student wrote {{said}}: only the sign of x changed, which is a reflection."
+        },
+        "composeRot": "{{first}}° + {{second}}° = {{total}}°. Turns about the same centre add.",
+        "composeRotNone": "{{first}}° + {{second}}° is a full turn: the point is back where it started.",
+        "combined": "Turn first: {{P}} goes to {{M}}. Then reflect: {{M}} goes to {{E}}. Doing the reflection first would end at {{S}}, so the order matters."
+      }
+    },
+    "review": {
+      "gameName": "Congruence and transformations: mixed review",
+      "gameDescription": "Questions from all four topics, and a chain of a slide, a flip and a turn.",
+      "prompt": "Read the question carefully and answer.",
+      "intro": "A mix of congruence, slides, reflections and turns. Decide which idea to use, and keep to the order of the steps.",
+      "difficulty": {
+        "basic": "One idea at a time: slide, flip, turn, congruent shapes.",
+        "intermediate": "Undoing a move, mirrors off the axes, other centres, and which pairs are congruent.",
+        "advanced": "A chain of three steps, two reflections or turns in a row, and axes and turn symmetry."
+      },
+      "q": {
+        "mixChain": "The point {{P}} is moved in three steps. Step 1: {{s1}}. Step 2: {{s2}}. Step 3: {{s3}}. Where does it end?"
+      },
+      "x": {
+        "mixChain": "Do the steps one at a time, in order: {{P}} goes to {{A}}, then to {{B}}, then to {{E}}. A different order can end somewhere else."
+      }
+    }
+  }
+}

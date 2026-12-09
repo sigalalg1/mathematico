@@ -247,6 +247,15 @@ export const geometryGrade7Games: Game[] = [
       ['quadAngleSumLesson', 'quadrilateral-angle-sum-lesson', 'triUnit.lesson.quad', '💡'],
       ['quadAngleSum', 'quadrilateral-angle-sum', 'triUnit.quad', '360°'],
       ['triReview', 'triangles-quadrilaterals-review', 'triUnit.review', '△▱'],
+      ['congLesson', 'congruent-shapes-lesson', 'transUnit.lesson.cong', '💡'],
+      ['transCongruent', 'congruent-shapes', 'transUnit.cong', '≅'],
+      ['translationLesson', 'translation-lesson', 'transUnit.lesson.tr', '💡'],
+      ['transTranslation', 'translation', 'transUnit.tr', '→'],
+      ['reflectionLesson', 'reflection-lesson', 'transUnit.lesson.rf', '💡'],
+      ['transReflection', 'reflection', 'transUnit.rf', '⇋'],
+      ['rotationLesson', 'rotation-lesson', 'transUnit.lesson.rot', '💡'],
+      ['transRotation', 'rotation', 'transUnit.rot', '↻'],
+      ['transformReview', 'congruence-transformations-review', 'transUnit.review', '≅↻'],
     ] as const
   ).map(
     ([id, slug, prefix, icon]): Game => ({

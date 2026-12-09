@@ -369,7 +369,10 @@ export interface PlanePolygon {
   /** Fill with unit squares drawn lightly (an area picture). */
   fill?: boolean;
   tone?: 'main' | 'alt' | 'accent';
+  /** Written in the middle of the shape (the shape's own name). */
   label?: string;
+  /** Tint the inside with the shape's colour (congruence and transformation figures). */
+  tint?: boolean;
 }
 
 export interface PlaneLayer {

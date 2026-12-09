@@ -138,7 +138,12 @@ export type SignedUnit =
   | 'triIsosceles'
   | 'triAngleSum'
   | 'quadAngleSum'
-  | 'triReview';
+  | 'triReview'
+  | 'transCongruent'
+  | 'transTranslate'
+  | 'transReflect'
+  | 'transRotate'
+  | 'transReview';
 export type SignedDifficulty = 'basic' | 'intermediate' | 'advanced';
 
 // --- constraints ------------------------------------------------------------
