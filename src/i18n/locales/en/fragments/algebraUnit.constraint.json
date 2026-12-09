@@ -1,0 +1,71 @@
+{
+  "algebraUnit": {
+    "constraint": {
+      "q": {
+        "other": {
+          "numbers": "The sum of two numbers is {{S}}. The first number is {{v}}. Write an algebraic expression for the second number.",
+          "pupils": "A class has {{S}} pupils, and {{v}} of them are boys. Write an algebraic expression for the number of girls.",
+          "ribbon": "A ribbon {{S}} cm long is cut into two pieces. The first piece is {{v}} cm long. Write an algebraic expression for the length of the second piece.",
+          "pockets": "Dana has {{S}} shekels altogether in her two pockets. There are {{v}} shekels in the right pocket. Write an algebraic expression for the amount of money in the left pocket.",
+          "beds": "In an agricultural study, {{S}} seedlings were planted in two different greenhouses. In greenhouse A, {{v}} seedlings were planted. Write an algebraic expression for the number of seedlings planted in greenhouse B.",
+          "diff": "The sum of two numbers is {{S}}. The first number is {{v}}. Write an algebraic expression for the difference between the first number and the second number (the first minus the second).",
+          "product": "The sum of two numbers is {{S}}. The first number is {{v}}. Write an algebraic expression for the product of the two numbers.",
+          "times": "The sum of two numbers is {{S}}. The first number is {{v}}. Write an algebraic expression for the number that is {{k}} times as great as the second number."
+        },
+        "total": {
+          "beds": "In an agricultural study, {{N}} strawberry seedlings were planted in two greenhouses. In greenhouse A, {{v}} seedlings were planted. Each seedling in greenhouse A gave {{p}} kg of strawberries and each seedling in greenhouse B gave {{q}} kg. Write an algebraic expression for the weight of strawberries (in kg) that all the seedlings in both greenhouses gave together.",
+          "tickets": "{{N}} tickets to a film were sold. {{v}} of them are children's tickets and the rest are adults' tickets. A child's ticket costs {{p}} shekels and an adult's ticket costs {{q}} shekels. Write an algebraic expression for the money received for all the tickets.",
+          "pens": "A shop bought {{N}} pens. {{v}} of them are blue and the rest are red. A blue pen costs {{p}} shekels and a red pen costs {{q}} shekels. Write an algebraic expression for the price of all the pens."
+        },
+        "consecutive": "Three {{kind}} are given. {{given}}. Write an algebraic expression for {{ask}}."
+      },
+      "consecutive": {
+        "kind": {
+          "consecutive": "consecutive whole numbers",
+          "even": "consecutive even numbers",
+          "odd": "consecutive odd numbers"
+        },
+        "given": {
+          "smallest": "The smallest of them is {{e}}",
+          "middle": "The middle one is {{e}}",
+          "largest": "The largest of them is {{e}}"
+        },
+        "ask": {
+          "smallest": "the smallest number",
+          "middle": "the middle number",
+          "largest": "the largest number",
+          "sum": "the sum of the three numbers"
+        }
+      },
+      "x": {
+        "typed": "The expression is {{answer}}. Any expression that is equal to it for every substitution is correct too."
+      },
+      "trap": {
+        "onlySecond": "That is only an expression for the second number. The expression asked for uses both numbers.",
+        "reversedDifference": "Here you worked out the second minus the first. The difference asked for is the first minus the second.",
+        "noBrackets": "The second number is an expression with several terms, so it goes in brackets. Without brackets the operation applies only to the first term.",
+        "forgotRest": "The second group does not have the whole amount, only what is left after the first group. Write that amount as a difference.",
+        "added": "When the total is given, the second part is what is left after taking away the first: subtraction, not addition.",
+        "multipliedFirst": "The multiplication applies to the whole second number, not to the first number.",
+        "swapped": "The order matters in subtraction: take the known part away from the total, not the other way round.",
+        "timesInstead": "The second part is what is left of the total after the first part, not a product of them.",
+        "sameCount": "The two groups do not have the same amount. The second group has what is left of the whole amount.",
+        "swappedPrices": "The prices have been swapped. The price of the first group is multiplied by its own amount, and the price of the second group by its own amount.",
+        "stepOne": "These numbers differ by 2, not by 1. Add 2 at every step.",
+        "wrongDirection": "Check which way you are going: a smaller number comes from subtracting, a greater number from adding.",
+        "bracketAnchor": "Add the difference to the whole given expression, not to the variable alone.",
+        "allEqual": "The three numbers are different from each other. Write each one separately and add them.",
+        "productForSum": "Sum means adding, not multiplying."
+      },
+      "lesson": {
+        "title": "Building an expression from a condition",
+        "intro": "The total is known: 50 seedlings in two greenhouses. If greenhouse A has a seedlings, greenhouse B has what is left: 50 − a. Choose how many seedlings are in greenhouse A.",
+        "pick": "Seedlings in greenhouse A",
+        "bedA": "Greenhouse A",
+        "bedB": "Greenhouse B",
+        "total": "Weight of strawberries (kg)",
+        "note": "With {{a}} seedlings in greenhouse A, {{rest}} are left for greenhouse B. Each seedling in A gave 2 kg and each in B gave 3 kg, so the total weight is {{calc}} kg."
+      }
+    }
+  }
+}

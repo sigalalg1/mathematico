@@ -1,0 +1,39 @@
+{
+  "algebraUnit": {
+    "compound": {
+      "q": {
+        "sub": "{{u}} and {{v}} are two variables. Given: {{given}}. Find the value of the expression below.",
+        "known": "{{u}} and {{v}} are two variables. Given: {{given}}. For which expression can you find the value without knowing {{u}} and {{v}} separately?",
+        "story": {
+          "tickets": "A child's ticket costs {{u}} shekels and an adult's ticket costs {{v}} shekels. Given: {{given}}. How many shekels does a family with {{p}} adults and {{p}} children pay?",
+          "pens": "A pen costs {{u}} shekels and a notebook costs {{v}} shekels. Given: {{given}}. How many shekels do {{p}} pens and {{p}} notebooks cost?",
+          "boxes": "A box of apples weighs {{u}} kg and a box of pears weighs {{v}} kg. Given: {{given}}. How many kg do {{p}} boxes of apples and {{p}} boxes of pears weigh?"
+        }
+      },
+      "x": {
+        "sub": "You can put the given value in place of the whole expression: {{given}}. There is no need to find the two variables separately. The value is {{answer}}.",
+        "known": "The value of {{answer}} can be found, because it is built from the given expression as a whole ({{given}}). The value is {{result}}. The other expressions change with the numbers you choose.",
+        "story": "The price of one pair is the given sum, so multiply it by {{p}}: {{p}} times {{value}} is {{answer}}."
+      },
+      "trap": {
+        "plusInstead": "A number next to a bracket or a letter means multiplication. Multiply it by the value; do not add.",
+        "swapped": "The bracket is what gets divided and the number is the divisor. Divide in that order.",
+        "unfinished": "You found the value of the given expression, but one operation is still left. Carry on to the end.",
+        "signLost": "This expression is the opposite of the given one, so its value is the opposite number.",
+        "orderOfOps": "Multiplication comes before subtraction: work out the product first, then subtract it.",
+        "powerAsTimes": "A power means the base multiplied by itself, not multiplied by the exponent.",
+        "minusBlock": "A minus sign in front of a bracket applies to the value of the whole bracket: subtract it.",
+        "notReciprocal": "Turning the division round gives the reciprocal of the given value, not the same value.",
+        "storyOnce": "That is the price of one pair only. Multiply it by the number of pairs.",
+        "notDetermined": "Not this one. Both {{one}} and {{two}} fit the given, but {{expr}} is {{r1}} for one and {{r2}} for the other. So its value cannot be known."
+      },
+      "lesson": {
+        "title": "Substituting a whole expression",
+        "intro": "Given a + b = 3. There is no need to find a and b: you can put the value 3 in place of the whole expression a + b. Choose a pair of numbers that fits the given.",
+        "pick": "Choose a pair",
+        "blockLabel": "The given expression",
+        "note": "In every pair the value of {{block}} is {{three}}, so the value of {{twice}} is always {{six}}. The expression {{mixed}} is not built from the given expression as a whole, and its value changes: here it is {{value}}."
+      }
+    }
+  }
+}
