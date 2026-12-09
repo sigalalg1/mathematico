@@ -51,6 +51,7 @@ import {
   type Random,
 } from '../generatorKit';
 import type { TrainingMode } from '../../types/training';
+import { STORY_FAMILIES, storyBuilders, storyFamilyInfo } from './debtStoryQuestions';
 import {
   SCENARIOS,
   SIGN_OPTIONS,
@@ -83,8 +84,9 @@ const key = (name: string): string => `${PREFIX}.${name}`;
 const make = factory('precedence');
 
 export const PRECEDENCE_FAMILIES: Record<SignedDifficulty, string[]> = {
-  basic: ['nextOp', 'equalPrecedence', 'nextStepValue', 'finalValue', 'minusBeforeParens', 'stepSolve'],
+  basic: ['nextOp', 'equalPrecedence', 'nextStepValue', 'finalValue', 'minusBeforeParens', 'stepSolve', ...STORY_FAMILIES.precedence.basic],
   intermediate: [
+    ...STORY_FAMILIES.precedence.intermediate,
     'nextOp',
     'independentGroups',
     'equalPrecedence',
@@ -117,6 +119,7 @@ export const PRECEDENCE_FAMILIES: Record<SignedDifficulty, string[]> = {
     'stepSolve',
     'contextEval',
     'signPredict',
+    ...STORY_FAMILIES.precedence.advanced,
   ],
 };
 
@@ -152,6 +155,7 @@ export const FAMILIES: FamilyInfo[] = [
   { family: 'errorFirstStep', skill: 'Identify the first erroneous step', response: 'choice' },
   { family: 'errorFix', skill: 'Correct the erroneous step', response: 'numeric' },
   { family: 'construct', skill: 'Build an expression from given numbers and operations to reach a target (open, bounded enumeration)', response: 'typedExpr' },
+  ...storyFamilyInfo('precedence'),
 ];
 
 // --- configurations ---------------------------------------------------------------------------------------------
@@ -1019,6 +1023,7 @@ const BUILDERS: Record<string, (ctx: Ctx) => SignedQuestion> = {
   errorFirstStep,
   errorFix,
   construct,
+  ...storyBuilders('precedence'),
 };
 
 export function buildPrecedenceQuestion(input: { family: string; difficulty: SignedDifficulty; random: Random; id: string }): SignedQuestion {

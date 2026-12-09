@@ -253,6 +253,8 @@ export interface ChoiceOption {
   id: string;
   /** Verbatim text, rendered as math (`<`, `|-3|`, `-7`). */
   label?: string;
+  /** Draws the option as an expression tree (real fraction bars); `label` stays its plain-text identity. */
+  tree?: Node;
   /** Translated label, for words ("True", "No solution"). */
   labelKey?: string;
   /** Values interpolated into the translated label (a phrase such as "{{a}} more than {{v}}"). */
@@ -407,6 +409,19 @@ export interface Trap {
   values?: Record<string, string | number>;
 }
 
+/** One cell of a story table: plain maths text (`+200`, `400`), or a translated word (`deposit`, `Day 2`). */
+export interface StoryCell {
+  text?: string;
+  key?: string;
+  values?: Record<string, string | number>;
+}
+
+/** A small table a word problem carries (bank days, shop profits). Heads are translation keys. */
+export interface StoryLedger {
+  heads: string[];
+  rows: StoryCell[][];
+}
+
 export interface SignedQuestion {
   id: string;
   unit: SignedUnit;
@@ -422,6 +437,8 @@ export interface SignedQuestion {
   /** A counter model: positive and negative counters (a zero pair is one of each). */
   counters?: { positive: number; negative: number; caption?: string };
   line?: LineSpec;
+  /** A table the story refers to (bank movements by day, profit and loss of two shops). */
+  ledger?: StoryLedger;
   /** The expression as a tree, drawn with real fraction bars and brackets (and tappable for `pickOp`/`solve`). */
   tree?: Node;
   /** A dot pattern or a rectangle (algebra units). */

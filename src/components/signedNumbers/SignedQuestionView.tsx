@@ -4,6 +4,7 @@ import { MathExpr } from './MathExpr';
 import { NumberEntry } from './NumberEntry';
 import { SignedLine } from './SignedLine';
 import { ExprView } from './ExprView';
+import { StoryLedgerTable } from './StoryLedgerTable';
 import { OpenResponse, PickOpResponse, SolveResponse, TypedExprResponse } from './MulDivResponses';
 import { AlgExprResponse, AlgFigureView } from './AlgebraResponses';
 import { MultiResponse, PointsResponse } from './PlaneResponses';
@@ -82,6 +83,7 @@ export function SignedQuestionView({
       {question.poly && <PolyView figure={question.poly} revealed={answered} />}
       {question.solid && <SolidView figure={question.solid} revealed={answered} />}
       <QuestionExpression question={question} />
+      {question.ledger && <StoryLedgerTable ledger={question.ledger} />}
 
       {question.counters && <Counters {...question.counters} />}
 
@@ -167,6 +169,7 @@ function AnswerText({ question }: { question: SignedQuestion }) {
   if (response.type === 'choice') {
     const option = response.options.find((candidate) => candidate.id === response.correctIds[0]);
     if (option?.labelKey) return <>{superscripts(isolateRuns(option.labelKey, t(option.labelKey, isolate(option.labelValues))))}</>;
+    if (option?.tree) return <ExprView node={option.tree} size="md" />;
   }
   if (response.type === 'multi') {
     const right = response.options.filter((candidate) => response.correctIds.includes(candidate.id));
@@ -255,6 +258,7 @@ function Line({ question, answered, ...rest }: { question: SignedQuestion; answe
 // --- choice ----------------------------------------------------------------
 
 function optionLabel(option: ChoiceOption, t: (key: string, values?: Record<string, string>) => string) {
+  if (option.tree) return <ExprView node={option.tree} size="md" />;
   return option.labelKey ? superscripts(isolateRuns(option.labelKey, t(option.labelKey, isolate(option.labelValues)))) : <MathExpr>{option.label ?? option.id}</MathExpr>;
 }
 
