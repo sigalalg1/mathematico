@@ -7,6 +7,7 @@
  * back by `figureProblems`; every answer is computed from the construction.
  */
 import { eq, mul, rat } from '../rational';
+import { DIM_TIMES } from '../../i18n/mathOps';
 import { display, bin, num as lit, vr } from '../exprTree';
 import type { AlgExprResponse, OpenCondition, SignedDifficulty, SignedQuestion } from '../question';
 import { pt, rectilinearProperties, isPolygonProblem } from '../plane/planeModel';
@@ -539,7 +540,7 @@ function sameDiff(ctx: Ctx): SignedQuestion {
       if (!wrong.some((d) => d[0] === candidate[0] && d[1] === candidate[1])) wrong.push(candidate);
     }
     const all = [right, ...wrong];
-    const labels = all.map((d) => display(`${d[0]} × ${d[1]}`));
+    const labels = all.map((d) => display(`${d[0]} ${DIM_TIMES} ${d[1]}`));
     if (new Set(labels).size !== labels.length) continue;
     const { u } = unitsOf(random);
     const options: Option[] = all.map((d, i) => ({

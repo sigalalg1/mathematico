@@ -36,7 +36,7 @@
         "hintCount": "Choose exactly {{count}} numbers from the bank that add up to the target. Each number can be used once."
       },
       "counters": {
-        "label": "{{positive}} positive counters and {{negative}} negative counters"
+        "label": "{{positive}} blue (positive) counters and {{negative}} red (negative) counters"
       }
     },
     "misconception": {

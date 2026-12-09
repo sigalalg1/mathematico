@@ -84,14 +84,14 @@ describe('Subtraction lesson', () => {
       // a zero pair never changes the value
       expect(screen.getByTestId('sl-counters-status')).toHaveTextContent(/show \W?2\W?\./);
     }
-    expect(screen.getByTestId('op-counters')).toHaveAttribute('aria-label', '5 positive counters and 3 negative counters');
+    expect(screen.getByTestId('op-counters')).toHaveAttribute('aria-label', '5 blue (positive) counters and 3 red (negative) counters');
     for (let i = 0; i < 3; i += 1) fireEvent.click(screen.getByTestId('sl-take-negative'));
     expect(screen.getByTestId('sl-counters-status')).toHaveTextContent(/show \W?5\W?\./);
     expect(screen.getByTestId('sl-counters-done')).toHaveTextContent('2 - (-3) = 5');
     expect(screen.getByTestId('sl-add-pair')).toBeDisabled();
     fireEvent.click(screen.getByTestId('sl-reset-counters'));
     expect(screen.queryByTestId('sl-counters-done')).not.toBeInTheDocument();
-    expect(screen.getByTestId('op-counters')).toHaveAttribute('aria-label', '2 positive counters and 0 negative counters');
+    expect(screen.getByTestId('op-counters')).toHaveAttribute('aria-label', '2 blue (positive) counters and 0 red (negative) counters');
   });
 
   it('step 5: swapping or regrouping changes the result', async () => {

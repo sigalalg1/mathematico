@@ -6,6 +6,7 @@
  * away. Counts of cubes are made by counting cubes, never from a formula alone.
  */
 import { rat } from '../rational';
+import { DIM_TIMES } from '../../i18n/mathOps';
 import { display, bin, num as lit, vr } from '../exprTree';
 import type { OpenCondition, SignedDifficulty, SignedQuestion } from '../question';
 import { outsideFacesOf, surfaceOf, visibleVoxels, voxelsFromPlan, voxelsOfBox, type Vec, type Voxel } from '../solids/solidModel';
@@ -368,7 +369,7 @@ function equalVolumeSurface(ctx: Ctx): SignedQuestion {
     const areas = options.map((d) => n(surfaceOf(rat(d[0]), rat(d[1]), rat(d[2]))));
     const least = Math.min(...areas);
     if (areas.filter((a) => a === least).length !== 1) throw new Error('the smallest must be unique');
-    const text = (d: Vec) => `${d[0]} × ${d[1]} × ${d[2]}`;
+    const text = (d: Vec) => `${d[0]} ${DIM_TIMES} ${d[1]} ${DIM_TIMES} ${d[2]}`;
     const choices: Option[] = options.map((d, i) => ({ id: text(d), right: areas[i] === least, why: areas[i] === least ? undefined : T('longestSurface') }));
     const picked = choiceOf(choices, random);
     const { u3, u2 } = unitsOf(random, 0);

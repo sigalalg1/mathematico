@@ -9,6 +9,7 @@ import { ExprView } from './ExprView';
 import { NumberEntry } from './NumberEntry';
 import { StepSolver } from './StepSolver';
 import { MathExpr } from './MathExpr';
+import { localizeMathOps } from '../../i18n/mathOps';
 import { parseRational } from '../../signedNumbers/rational';
 import { parsePathKey, pathKey, display, type Path } from '../../signedNumbers/exprTree';
 import { readyPaths } from '../../signedNumbers/exprSolver';
@@ -102,7 +103,7 @@ export function OpenResponse({ spec, answered, right, locked, submit }: Props<'o
 const KEYS = ['+', '−', '×', '÷', '(', ')'];
 
 export function TypedExprResponse({ spec, answered, right, locked, submit }: Props<'typedExpr'>) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [text, setText] = useState('');
   const input = useRef<HTMLInputElement>(null);
   const insert = (key: string) => {
@@ -127,7 +128,7 @@ export function TypedExprResponse({ spec, answered, right, locked, submit }: Pro
           value={text}
           disabled={locked}
           aria-label={t('signedFoundation.precedence.construct.label')}
-          placeholder="(8 − 3) × 2"
+          placeholder={localizeMathOps('(8 − 3) × 2', i18n.language)}
           onChange={(event) => setText(event.target.value)}
           onKeyDown={(event) => {
             if (event.key === 'Enter') {
@@ -138,8 +139,8 @@ export function TypedExprResponse({ spec, answered, right, locked, submit }: Pro
         />
         <div className="sn-expr-keys" role="group" aria-label={t('signedFoundation.precedence.construct.keys')}>
           {KEYS.map((key) => (
-            <button key={key} type="button" className="sn-entry-key" disabled={locked} onClick={() => insert(key)} data-testid={`sn-expr-key-${key}`}>
-              {key}
+            <button key={key} type="button" className="sn-entry-key" disabled={locked} onClick={() => insert(localizeMathOps(key, i18n.language))} data-testid={`sn-expr-key-${key}`}>
+              {localizeMathOps(key, i18n.language)}
             </button>
           ))}
           <button type="button" className="sn-entry-key" disabled={locked || text === ''} onClick={() => setText((current) => current.slice(0, -1))} aria-label={t('signedFoundation.precedence.construct.backspace')}>

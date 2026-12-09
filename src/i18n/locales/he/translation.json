@@ -196,30 +196,30 @@
   "exercises": {
     "meetTheAxes": {
       "name": "מכירים את הצירים",
-      "description": "לומדים על ציר X וציר Y",
+      "description": "לומדים על ציר ה-x וציר ה-y",
       "questions": {
         "horizontalAxis": {
           "prompt": "איזה ציר הוא אופקי?",
-          "explanation": "ציר X הוא האופקי"
+          "explanation": "ציר ה-x הוא האופקי"
         },
         "verticalAxis": {
           "prompt": "איזה ציר הוא אנכי?",
-          "explanation": "ציר Y הוא האנכי"
+          "explanation": "ציר ה-y הוא האנכי"
         },
         "xIncrease": {
-          "prompt": "לאיזה כיוון X גדל?",
-          "explanation": "X גדל ימינה"
+          "prompt": "לאיזה כיוון x גדל?",
+          "explanation": "x גדל ימינה"
         },
         "yIncrease": {
-          "prompt": "לאיזה כיוון Y גדל?",
-          "explanation": "Y גדל למעלה"
+          "prompt": "לאיזה כיוון y גדל?",
+          "explanation": "y גדל למעלה"
         },
         "xNegative": {
-          "prompt": "איפה X שלילי?",
+          "prompt": "איפה x שלילי?",
           "explanation": "שלילי משמאל ל-0"
         },
         "yNegative": {
-          "prompt": "איפה Y שלילי?",
+          "prompt": "איפה y שלילי?",
           "explanation": "שלילי מתחת ל-0"
         }
       },
@@ -243,16 +243,16 @@
         "recallPrompt": "מהי מערכת צירים?"
       },
       "xAxis": {
-        "term": "ציר X",
+        "term": "ציר ה-x",
         "definition": "הציר האופקי",
         "riddle": "אני הולך שמאלה וימינה. איזה ציר אני?",
-        "recallPrompt": "איפה ציר X?"
+        "recallPrompt": "איפה ציר ה-x?"
       },
       "yAxis": {
-        "term": "ציר Y",
+        "term": "ציר ה-y",
         "definition": "הציר האנכי",
         "riddle": "אני הולך למעלה ולמטה. איזה ציר אני?",
-        "recallPrompt": "איפה ציר Y?"
+        "recallPrompt": "איפה ציר ה-y?"
       },
       "horizontal": {
         "term": "אופקי",
@@ -285,16 +285,16 @@
         "recallPrompt": "מהם שיעורי נקודה?"
       },
       "xCoordinate": {
-        "term": "שיעור X",
+        "term": "שיעור ה-x",
         "definition": "המספר הראשון בזוג",
         "riddle": "אני המספר הראשון בזוג הסדור. מה אני?",
-        "recallPrompt": "מהו שיעור X?"
+        "recallPrompt": "מהו שיעור ה-x?"
       },
       "yCoordinate": {
-        "term": "שיעור Y",
+        "term": "שיעור ה-y",
         "definition": "המספר השני בזוג",
         "riddle": "אני המספר השני בזוג הסדור. מה אני?",
-        "recallPrompt": "מהו שיעור Y?"
+        "recallPrompt": "מהו שיעור ה-y?"
       },
       "orderedPair": {
         "term": "זוג סדור",
@@ -310,36 +310,36 @@
       }
     },
     "prompts": {
-      "clickXAxis": "איפה ציר X?",
-      "clickYAxis": "איפה ציר Y?",
+      "clickXAxis": "איפה ציר ה-x?",
+      "clickYAxis": "איפה ציר ה-y?",
       "clickOrigin": "איפה ראשית הצירים?",
       "whichAxisHorizontal": "איזה ציר הוא אופקי?",
       "whichAxisVertical": "איזה ציר הוא אנכי?",
-      "xCoordinateOfPoint": "מהו שיעור ה-X?",
-      "yCoordinateOfPoint": "מהו שיעור ה-Y?"
+      "xCoordinateOfPoint": "מהו שיעור ה-x?",
+      "yCoordinateOfPoint": "מהו שיעור ה-y?"
     },
     "targets": {
-      "xAxis": "ציר X",
-      "yAxis": "ציר Y",
+      "xAxis": "ציר ה-x",
+      "yAxis": "ציר ה-y",
       "origin": "ראשית הצירים"
     },
     "letters": {
-      "x": "X",
-      "y": "Y"
+      "x": "x",
+      "y": "y"
     },
     "explanations": {
-      "xAxis": "ציר X הוא האופקי",
-      "yAxis": "ציר Y הוא האנכי",
+      "xAxis": "ציר ה-x הוא האופקי",
+      "yAxis": "ציר ה-y הוא האנכי",
       "origin": "זו הנקודה (0,0)",
-      "xThenY": "X קודם, Y אחריו"
+      "xThenY": "x קודם, y אחריו"
     }
   },
   "hitTheTarget": {
     "prompt": "מהם שיעורי המטרה?",
     "progress": "מטרה {{current}} מתוך {{total}}",
     "inputs": {
-      "x": "X",
-      "y": "Y"
+      "x": "x",
+      "y": "y"
     },
     "actions": {
       "fire": "🎯 פגיעה!",
@@ -366,10 +366,10 @@
         "פגיעה! 🎯",
         "יש! 🎯"
       ],
-      "xSign": "כמעט! המטרה {{direction}} ל-0, לכן X {{sign}}.",
-      "ySign": "כמעט! המטרה {{direction}} ל-0, לכן Y {{sign}}.",
-      "swapped": "כמעט — קודם X, אחר כך Y.",
-      "other": "בדקו שוב: קודם X, ואז Y."
+      "xSign": "כמעט! המטרה {{direction}} ל-0, לכן x {{sign}}.",
+      "ySign": "כמעט! המטרה {{direction}} ל-0, לכן y {{sign}}.",
+      "swapped": "כמעט — קודם x, אחר כך y.",
+      "other": "בדקו שוב: קודם x, ואז y."
     },
     "words": {
       "left": "משמאל",
@@ -408,14 +408,14 @@
       }
     },
     "feedback": {
-      "xDone": "X מוכן! עכשיו Y",
+      "xDone": "x מוכן! עכשיו y",
       "correctMessages": [
         "יש! 🚀",
         "הגענו!",
         "בדיוק!"
       ],
       "directMistake": "כמעט! {{axis}} {{sign}} — טסים {{direction}}.",
-      "swapped": "קודם X, אחר כך Y.",
+      "swapped": "קודם x, אחר כך y.",
       "other": "כמעט! ננסה שוב."
     },
     "hints": {
@@ -459,7 +459,7 @@
         "intro": ""
       },
       "stage2": {
-        "name": "שלב 2 — קואורדינטות ← רביע",
+        "name": "שלב 2 — שיעורי הנקודה ← רביע",
         "intro": "עכשיו רק מהמספרים."
       },
       "stage3": {
@@ -480,13 +480,13 @@
       "quadrant2": "רביע II",
       "quadrant3": "רביע III",
       "quadrant4": "רביע IV",
-      "xAxis": "על ציר X",
-      "yAxis": "על ציר Y",
+      "xAxis": "על ציר ה-x",
+      "yAxis": "על ציר ה-y",
       "origin": "ראשית הצירים"
     },
     "signLabels": {
-      "x": "X",
-      "y": "Y",
+      "x": "x",
+      "y": "y",
       "plus": "+",
       "minus": "−"
     },
@@ -513,9 +513,9 @@
     "legendTarget": "הנקודה האמיתית",
     "legendWrong": "הניחוש של החבר",
     "categories": {
-      "swappedXY": "החליף בין X ל-Y",
-      "xSignError": "טעה בסימן של X",
-      "ySignError": "טעה בסימן של Y",
+      "swappedXY": "החליף בין x ל-y",
+      "xSignError": "טעה בסימן של x",
+      "ySignError": "טעה בסימן של y",
       "axisConfusion": "בלבל נקודה על ציר עם רביע",
       "zeroConfusion": "התבלבל עם האפס"
     },
@@ -545,7 +545,7 @@
     },
     "stages": {
       "stage1": {
-        "name": "שלב 1 — קואורדינטות חיוביות",
+        "name": "שלב 1 — שיעורים חיוביים",
         "intro": ""
       },
       "stage2": {
@@ -553,8 +553,8 @@
         "intro": "עכשיו הקטע חוצה את האפס."
       },
       "stage3": {
-        "name": "שלב 3 — קואורדינטות שליליות",
-        "intro": "הפעם עם קואורדינטות שליליות."
+        "name": "שלב 3 — שיעורים שליליים",
+        "intro": "הפעם עם שיעורים שליליים."
       },
       "stage4": {
         "name": "שלב 4 — קטעים מעורבים",
@@ -577,7 +577,7 @@
   },
   "shapesOnPlane": {
     "gameName": "צורות על מערכת הצירים",
-    "gameDescription": "בונים ומודדים צורות לפי קואורדינטות",
+    "gameDescription": "בונים ומודדים צורות לפי שיעורי הנקודות",
     "progress": "צורה {{current}} מתוך {{total}}",
     "shapeNames": {
       "rectangle": "מלבן",
@@ -625,7 +625,7 @@
         "כל הכבוד!"
       ],
       "incorrectHintPoint": "שימו לב כמה רחוק D צריכה להיות מ-A, B ו-C.",
-      "incorrectHintNumber": "השתמשו בקואורדינטות של הקודקודים כדי לבדוק שוב."
+      "incorrectHintNumber": "השתמשו בשיעורי הקודקודים כדי לבדוק שוב."
     },
     "completion": {
       "title": "📐 סיימת את צורות על מערכת הצירים!",
@@ -638,7 +638,7 @@
     "gameDescription": "משימה אחרונה קצרה שמשלבת הכל",
     "progress": "משימה {{current}} מתוך {{total}}",
     "prompts": {
-      "identifyAxis": "לחצו על ציר Y.",
+      "identifyAxis": "לחצו על ציר ה-y.",
       "readCoordinate": "מהם השיעורים של הנקודה הזו?",
       "placePoint": "לחצו על המקום הנכון עבור הנקודה הזו.",
       "quadrant": "באיזה רביע נמצאת הנקודה הזו?",
@@ -693,10 +693,10 @@
         "נכון לגמרי!"
       ],
       "youClicked": "לחצתם על:",
-      "xSign": "בדקו את X — המטרה {{direction}} ל-0, לכן X {{sign}}.",
-      "ySign": "בדקו את Y — המטרה {{direction}} ל-0, לכן Y {{sign}}.",
-      "swapped": "בדקו שוב — קודם X, אחר כך Y.",
-      "other": "בדקו שוב — השוו בעיון בין ערכי ה-X וה-Y."
+      "xSign": "בדקו את x — המטרה {{direction}} ל-0, לכן x {{sign}}.",
+      "ySign": "בדקו את y — המטרה {{direction}} ל-0, לכן y {{sign}}.",
+      "swapped": "בדקו שוב — קודם x, אחר כך y.",
+      "other": "בדקו שוב — השוו בעיון בין ערכי ה-x וה-y."
     },
     "words": {
       "left": "משמאל",
@@ -727,9 +727,9 @@
       "star": "כוכב"
     },
     "feedback": {
-      "checkX": "בדקו שוב את X.",
-      "checkY": "בדקו שוב את Y.",
-      "checkBoth": "קודם X, אחר כך Y."
+      "checkX": "בדקו שוב את x.",
+      "checkY": "בדקו שוב את y.",
+      "checkBoth": "קודם x, אחר כך y."
     },
     "completion": {
       "title": "🎨 גיליתם את הציור!",
@@ -752,8 +752,8 @@
       "trailing": "?"
     },
     "axisNames": {
-      "x": "X",
-      "y": "Y"
+      "x": "x",
+      "y": "y"
     },
     "feedback": {
       "correctMessages": [
@@ -763,7 +763,7 @@
       ],
       "youClicked": "לחצתם על:",
       "scaleExplained": "הסתכלו על הציר: מ-0 עד {{to}} יש {{squares}} משבצות, כלומר משבצת אחת שווה {{unit}}.",
-      "swapped": "קודם זזים על ציר X, ורק אחר כך על ציר Y.",
+      "swapped": "קודם זזים על ציר ה-x, ורק אחר כך על ציר ה-y.",
       "signError": "בדקו את הסימן — באיזה צד של 0 צריך להיות הערך?"
     },
     "completion": {
@@ -1120,7 +1120,7 @@
   "games": {
     "hitTheTarget": {
       "name": "פגיעה במטרה",
-      "description": "כוונו וירו על ידי ציון הקואורדינטות הנכונות."
+      "description": "כוונו וירו על ידי ציון השיעורים הנכונים."
     },
     "launchTheSpaceship": {
       "name": "שיגור החללית",
@@ -1128,7 +1128,7 @@
     },
     "findThePoint": {
       "name": "מצאו את הנקודה",
-      "description": "אתרו את הנקודה המדויקת לפי הקואורדינטות שלה."
+      "description": "אתרו את הנקודה המדויקת לפי שיעורי הנקודה שלה."
     },
     "findTheMistake": {
       "name": "מצאו את הטעות",
@@ -1227,8 +1227,8 @@
       "obtuse": "זווית קהה"
     },
     "sideTypes": {
-      "equilateral": "שווה צלעות",
-      "isosceles": "שווה שוקיים",
+      "equilateral": "שווה-צלעות",
+      "isosceles": "שווה-שוקיים",
       "scalene": "שונה צלעות"
     },
     "triangleAngleTypes": {
@@ -1990,9 +1990,9 @@
     },
     "measure": {
       "gameName": "מדידת זווית",
-      "gameDescription": "יישרו מד זווית דיגיטלי מול הזווית וקראו את המדידה שלה.",
-      "intro": "הבסיס של מד הזווית כבר מיושר עם אחת הקרניים — קראו את המספר במקום שבו הקרן השנייה חוצה את הסרגל.",
-      "prompt": "קראו את הזווית בעזרת מד הזווית, ואז הקלידו את מדידתה במעלות.",
+      "gameDescription": "יישרו מד-זווית דיגיטלי מול הזווית וקראו את המדידה שלה.",
+      "intro": "הבסיס של מד-הזווית כבר מיושר עם אחת הקרניים — קראו את המספר במקום שבו הקרן השנייה חוצה את הסרגל.",
+      "prompt": "קראו את הזווית בעזרת מד-הזווית, ואז הקלידו את מדידתה במעלות.",
       "inputLabel": "מדידת הזווית:",
       "checkButton": "בדיקה",
       "feedback": {
@@ -2001,7 +2001,7 @@
       "difficulty": {
         "basic": "היעד תמיד נופל בדיוק על קו סימון ראשי (כפולה של 5°).",
         "intermediate": "כל מדידה שלמה במעלות, לא רק קווי הסימון הראשיים.",
-        "advanced": "כל מדידה שלמה במעלות, עם כל השרטוט מסובב — מד הזווית עדיין מתיישר נכון."
+        "advanced": "כל מדידה שלמה במעלות, עם כל השרטוט מסובב — מד-הזווית עדיין מתיישר נכון."
       }
     }
   }
