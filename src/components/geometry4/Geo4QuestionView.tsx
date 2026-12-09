@@ -151,13 +151,39 @@ function DrawBlock({ question: q, locked, marks, submit, onEdit }: BlockProps) {
     if (active === id) return setActive(null);
     const key = segmentKey(active, id);
     setActive(null);
-    setDrawn((current) => (current.some((s) => s.key === key) || (max !== undefined && current.length >= max) ? current : [...current, { key, a: active, b: id }]));
+    // Tapping the same two vertices again takes the segment away (toggle); AC and CA are one segment.
+    setDrawn((current) => {
+      if (current.some((s) => s.key === key)) return current.filter((s) => s.key !== key);
+      return max !== undefined && current.length >= max ? current : [...current, { key, a: active, b: id }];
+    });
+  };
+  const removeSegment = (key: string) => {
+    onEdit();
+    setDrawn((current) => current.filter((s) => s.key !== key));
   };
   const drawnShown: DrawnSegment[] = drawn;
   return (
     <>
       <p className="geo4-hint">{active ? t('geometry4.common.drawPickSecond', { vertex: ltr(nameOf(active)) }) : t('geometry4.common.drawPickFirst')}</p>
       <GeoCanvas scene={q.scene} label={t(q.promptKey)} interaction={{ mode: 'draw', activeVertex: active, onVertex, disabled: locked }} drawn={drawnShown} marks={marks} nameOf={nameOf} />
+      <p className="geo4-note" data-testid="geo4-draw-hint">{t('g4g01.draw.removeHint')}</p>
+      <div className="geo4-drawn" role="group" aria-label={t('g4g01.draw.listLabel')} data-testid="geo4-drawn-list">
+        {drawn.length === 0 && <span className="geo4-drawn-empty">{t('g4g01.draw.listEmpty')}</span>}
+        {drawn.map((s) => (
+          <button
+            key={s.key}
+            type="button"
+            className="geo4-chip"
+            disabled={locked}
+            data-testid={`geo4-drawn-${s.key}`}
+            aria-label={t('g4g01.draw.remove', { segs: nameOf(s.key) })}
+            onClick={() => removeSegment(s.key)}
+          >
+            <span dir="ltr">{nameOf(s.key)}</span>
+            <span aria-hidden="true"> ✕</span>
+          </button>
+        ))}
+      </div>
       <div className="geo4-actions">
         <button type="button" className="geo4-secondary" data-testid="geo4-undo" disabled={locked || (drawn.length === 0 && active === null)} onClick={() => { onEdit(); if (active) setActive(null); else setDrawn((c) => c.slice(0, -1)); }}>
           {t('geometry4.common.undo')}

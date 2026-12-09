@@ -67,6 +67,38 @@
   justify-content: center;
   flex-wrap: wrap;
 }
+.geo4-drawn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 8px);
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+}
+.geo4-drawn-empty {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.geo4-chip {
+  min-height: 44px;
+  min-width: 64px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: transparent;
+  color: var(--text-h);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.geo4-chip:focus-visible {
+  outline: 3px solid var(--pastel-sky);
+  outline-offset: 2px;
+}
+.geo4-chip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
 .geo4-primary,
 .geo4-secondary {
   min-height: 48px;

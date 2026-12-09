@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import he from '../../i18n/locales/he/fragments/geometry4.diagonals.json';
 import en from '../../i18n/locales/en/fragments/geometry4.diagonals.json';
+import heG4g from '../../i18n/locales/he/fragments/geometry4.g4g01.json';
+import enG4g from '../../i18n/locales/en/fragments/geometry4.g4g01.json';
 import { decodeIds, encodeIds, type Geo4Difficulty, type Geo4Question } from '../question';
 import { segmentKey } from '../math';
 import { generateDiagonalsQuestions } from '../units/diagonals/questions';
@@ -15,8 +17,8 @@ const flatten = (tree: Tree, prefix = ''): Record<string, string> =>
     return typeof value === 'string' ? { ...acc, [path]: value } : { ...acc, ...flatten(value, path) };
   }, {});
 
-const HE = flatten(he as Tree);
-const EN = flatten(en as Tree);
+const HE = { ...flatten(he as Tree), ...flatten(heG4g as Tree) };
+const EN = { ...flatten(en as Tree), ...flatten(enG4g as Tree) };
 const placeholders = (text: string): string[] => [...new Set([...text.matchAll(/\{\{\s*(\w+)\s*\}\}/g)].map((m) => m[1]))].sort();
 
 describe('diagonals i18n files', () => {
