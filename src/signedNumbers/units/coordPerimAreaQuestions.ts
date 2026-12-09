@@ -8,6 +8,7 @@
  */
 import { add, eq, rat, sub } from '../rational';
 import { display } from '../exprTree';
+import { DIM_TIMES } from '../../i18n/mathOps';
 import type { Random } from '../generatorKit';
 import type { SignedDifficulty, SignedQuestion } from '../question';
 import { isPolygonProblem, pt, ptText, rectilinearProperties, type Pt } from '../plane/planeModel';
@@ -291,7 +292,7 @@ function compareShapes(ctx: Ctx): SignedQuestion {
     promptValues: { R: corners(r1), S: corners(r2) },
     response: picked.response,
     explanationKey: X(metric === 'area' ? 'compareArea' : 'comparePerimeter'),
-    explanationValues: { m1, m2, a1: `${first[0]} × ${first[1]}`, a2: `${second[0]} × ${second[1]}`, other1: metric === 'area' ? 2 * (first[0] + first[1]) : first[0] * first[1], other2: metric === 'area' ? 2 * (second[0] + second[1]) : second[0] * second[1] },
+    explanationValues: { m1, m2, a1: `${first[0]} ${DIM_TIMES} ${first[1]}`, a2: `${second[0]} ${DIM_TIMES} ${second[1]}`, other1: metric === 'area' ? 2 * (first[0] + first[1]) : first[0] * first[1], other2: metric === 'area' ? 2 * (second[0] + second[1]) : second[0] * second[1] },
     traps: picked.traps,
     answerText: verdict,
   });
@@ -456,7 +457,7 @@ function equalAreaDiffPerim(ctx: Ctx): SignedQuestion {
       promptValues: { R: `${ptText(baseRect.v[0])}, ${ptText(baseRect.v[2])}` },
       response: picked.response,
       explanationKey: X(want === 'area' ? 'sameAreaDiffPerimeter' : 'samePerimeterDiffArea'),
-      explanationValues: { sameValue: same(base), otherValue: other(base), right: `${right[0]} × ${right[1]}`, rightSame: same(right), rightOther: other(right) },
+      explanationValues: { sameValue: same(base), otherValue: other(base), right: `${right[0]} ${DIM_TIMES} ${right[1]}`, rightSame: same(right), rightOther: other(right) },
       traps: picked.traps,
       answerText: labels[0],
     });

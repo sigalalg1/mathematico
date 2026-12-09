@@ -181,7 +181,7 @@ New copy lives in `algebraUnit.compound.json` and `algebraUnit.constraint.json` 
 | advanced | words | constraintTotal | algExpr | p·a + q(N − a) in three stories |
 | intermediate, advanced | words | consecutive | algExpr | x, x + 1, x + 2; advanced adds even and odd numbers, anchors 2x and 2x + 1, and the sum of the three |
 
-Terminology mismatches found, NOT rewritten (old copy): existing copy says "ביטויים שקולים" (book: "שווים" / "שווי ערך"), prints `×` and `÷` (book: dot and `:`), and the A1 role question uses "מקדם" and "קבוע" (book: numbers, variables, operations).
+Terminology: aligned to the book in the terminology-alignment pass (see docs/grade7-terminology-alignment.md): "ביטויים שקולים" became "ביטויים שווים" / "שווי ערך", and the Hebrew UI prints `·` and `:` for multiplication and division (English keeps `×` and `÷`). Still open: the A1 role question uses "מקדם" and "קבוע" (book: numbers, variables, operations).
 
 ## Known limitations
 - Compound substitution does not cover the book's ex. 71 (comparing two ways to evaluate 7(6x − 3y)) or ex. 72-75 word problems with a quotient of two variables of unlike meaning (a : b teams); the quotient given appears only as a pure `a : b` value.

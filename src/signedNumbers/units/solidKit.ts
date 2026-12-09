@@ -5,6 +5,7 @@
  * that comes from a known confusion, such as surface area for volume).
  */
 import { rat, type Rational } from '../rational';
+import { DIM_TIMES } from '../../i18n/mathOps';
 import type { Random } from '../generatorKit';
 import { shuffle } from '../generatorKit';
 import type { SignedQuestion } from '../question';
@@ -96,11 +97,11 @@ export function boxFigure(random: Random, dims: Vec, options: BoxOptions = {}): 
 export const netOf = (rects: NetRect[], extra: Partial<NetDrawing> = {}): NetDrawing => ({ rects, ...extra });
 export const netsFigure = (nets: NetDrawing[], summary: string, stacked = false): SolidFigure => ({ kind: 'nets', nets, ...(stacked ? { stacked } : {}), summary: SUMMARY(summary) });
 
-/** `a × b × c` as math text. */
-export const dimsText = (dims: Vec): string => dims.map((d) => num(d)).join(' × ');
+/** The dimensions of a box, `a × b × c`, written with the book's cross (`4×4×4`) in both languages. */
+export const dimsText = (dims: Vec): string => dims.map((d) => num(d)).join(` ${DIM_TIMES} `);
 
-/** Shown product: `2 × 3 × 5 = 30`. */
-export const productText = (dims: Vec, value: Num): string => `${dimsText(dims)} = ${num(value)}`;
+/** Shown product: `2 × 3 × 5 = 30` (a dot in Hebrew, as in the book's `V = a · b · c`). */
+export const productText = (dims: Vec, value: Num): string => `${dims.map((d) => num(d)).join(' × ')} = ${num(value)}`;
 
 export { yesNo } from './areaKit';
 export const optionsOf = (ids: string[], right: string, why: (id: string) => string | undefined, labelKey?: (id: string) => string): Option[] =>

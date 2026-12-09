@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { MathText } from '../components/MathText';
+import { angleSign } from '../i18n/mathOps';
 import { VertexSceneView } from '../components/geometry/VertexSceneView';
 import { grade7GeometryStyle } from '../geometry/style';
 import { TrainingActivityScreen } from '../training/components/TrainingActivityScreen';
@@ -29,7 +30,8 @@ export function AnglesComparePage() {
 }
 
 function AnglesCompareQuestion({ question, phase, lastAnswer, submit }: TrainingQuestionRenderProps<AngleCompareChallenge>) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const sign = angleSign(i18n.language);
   const challenge = question.payload!;
   const answered = phase === 'feedback' || phase === 'retry';
   const prompt = t('anglesGrade7.compare.prompt.compare');
@@ -41,13 +43,13 @@ function AnglesCompareQuestion({ question, phase, lastAnswer, submit }: Training
       <p className="angles7-prompt">{prompt}</p>
       <div className="angles7-compare-row">
         <div className="angles7-compare-side">
-          <MathText className="angles7-compare-label">{`∠${leftName}`}</MathText>
-          <VertexSceneView scene={challenge.left.scene} style={grade7GeometryStyle} label={`∠${leftName}`} angles={[{ id: 'left', ref: challenge.left.ref, filled: true }]} />
+          <MathText className="angles7-compare-label">{`${sign}${leftName}`}</MathText>
+          <VertexSceneView scene={challenge.left.scene} style={grade7GeometryStyle} label={`${sign}${leftName}`} angles={[{ id: 'left', ref: challenge.left.ref, filled: true }]} />
         </div>
         <div className="angles7-compare-sign">{answered ? <MathText>{question.answer}</MathText> : '?'}</div>
         <div className="angles7-compare-side">
-          <MathText className="angles7-compare-label">{`∠${rightName}`}</MathText>
-          <VertexSceneView scene={challenge.right.scene} style={grade7GeometryStyle} label={`∠${rightName}`} angles={[{ id: 'right', ref: challenge.right.ref, colorIndex: 1, filled: true }]} />
+          <MathText className="angles7-compare-label">{`${sign}${rightName}`}</MathText>
+          <VertexSceneView scene={challenge.right.scene} style={grade7GeometryStyle} label={`${sign}${rightName}`} angles={[{ id: 'right', ref: challenge.right.ref, colorIndex: 1, filled: true }]} />
         </div>
       </div>
 

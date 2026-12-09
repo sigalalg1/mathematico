@@ -71,7 +71,7 @@ test('powers lesson: the area grid, the exponent and the minus respond to taps',
   await expect(page.getByTestId('prl-area-equation').locator('sup.math-exp')).toHaveText('2');
   await page.getByTestId('lesson-next').click();
   await page.getByTestId('prl-exp-2').click();
-  await expect(page.getByTestId('prl-repeated-equation')).toContainText('3 × 3 = 9');
+  await expect(page.getByTestId('prl-repeated-equation')).toContainText('3 · 3 = 9');
   await page.getByTestId('lesson-next').click();
   await page.getByTestId('prl-bracket-outside').click();
   await expect(page.getByTestId('prl-bracket-lines')).toContainText('−9');

@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MathExpr } from './MathExpr';
+import { isHebrew, localizeMathOps } from '../../i18n/mathOps';
 import {
   MINUS,
+  getAt,
   childPosition,
   display,
   numberText,
@@ -31,7 +33,19 @@ export interface ExprViewProps {
   testId?: string;
 }
 
-const samePath = (a: Path | null | undefined, b: Path): boolean => !!a && a.length === b.length && a.every((value, index) => value === b[index]);
+/** Is the node at `path` the very first thing of the expression (or of a bracket at its start)? */
+function startsExpression(root: Node, path: Path): boolean {
+  let current: Node = root;
+  for (const index of path) {
+    if (index !== 0 || (current.kind !== 'bin' && current.kind !== 'group')) return false;
+    const next = getAt(current, [0]);
+    if (!next) return false;
+    current = next;
+  }
+  return true;
+}
+
+const samePath =(a: Path | null | undefined, b: Path): boolean => !!a && a.length === b.length && a.every((value, index) => value === b[index]);
 const isPrefix = (prefix: Path | null | undefined, path: Path): boolean => !!prefix && prefix.length <= path.length && prefix.every((value, index) => value === path[index]);
 
 /**
@@ -44,7 +58,8 @@ const isPrefix = (prefix: Path | null | undefined, path: Path): boolean => !!pre
  */
 export function ExprView(props: ExprViewProps) {
   const { node, size = 'md', testId } = props;
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const hebrew = isHebrew(i18n.language);
   const order = operationPaths(node).map(pathKey);
 
   function renderNode(current: Node, path: Path, position: Position): ReactNode {
@@ -63,8 +78,9 @@ export function ExprView(props: ExprViewProps) {
     );
   }
 
-  function operator(path: Path, glyph: string, kind: 'binary' | 'bar' | 'opposite' | 'power' | 'root'): ReactNode {
+  function operator(path: Path, rawGlyph: string, kind: 'binary' | 'bar' | 'opposite' | 'power' | 'root'): ReactNode {
     const key = pathKey(path);
+    const glyph = kind === 'binary' ? localizeMathOps(rawGlyph, i18n.language) : rawGlyph;
     if (!props.onPick) {
       return (
         <span className={`ev-op ev-op-${kind}`} aria-hidden="true">
@@ -94,12 +110,15 @@ export function ExprView(props: ExprViewProps) {
 
   function renderBody(current: Node, path: Path, position: Position): ReactNode {
     switch (current.kind) {
-      case 'num':
+      case 'num': {
+        // The textbook leaves the brackets off the first factor: `-4 · 3`, not `(-4) · 3`.
+        const bare = hebrew && position === 'leftMulDiv' && startsExpression(node, path);
         return (
           <span className="ev-num" onClick={() => props.onNonOperation?.(path)}>
-            <MathExpr size={size}>{display(numberText(current, position))}</MathExpr>
+            <MathExpr size={size}>{display(numberText(current, bare ? 'root' : position))}</MathExpr>
           </span>
         );
+      }
       case 'var':
         return <span className="ev-num">{current.name}</span>;
       case 'neg':

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MathText } from '../components/MathText';
+import { angleSign } from '../i18n/mathOps';
 import { VertexSceneView } from '../components/geometry/VertexSceneView';
 import { TriangleSceneView } from '../components/geometry/TriangleSceneView';
 import { grade7GeometryStyle } from '../geometry/style';
@@ -30,7 +31,8 @@ export function AnglesNotationPage() {
 }
 
 function AnglesNotationQuestion({ question, phase, lastAnswer, submit }: TrainingQuestionRenderProps<AngleNotationChallenge>) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const sign = angleSign(i18n.language);
   const challenge = question.payload!;
   const answered = phase === 'feedback' || phase === 'retry';
   const prompt = t(challenge.promptKey, challenge.promptValues ?? {});
@@ -100,7 +102,7 @@ function AnglesNotationQuestion({ question, phase, lastAnswer, submit }: Trainin
                   aria-pressed={isSelected}
                   onClick={() => toggleOption(option.id)}
                 >
-                  <MathText>{`∠${option.name}`}</MathText>
+                  <MathText>{`${sign}${option.name}`}</MathText>
                   {statusKey && <span className="angles7-option-status">{t(statusKey)}</span>}
                 </button>
               );
@@ -124,7 +126,7 @@ function AnglesNotationQuestion({ question, phase, lastAnswer, submit }: Trainin
             const state = answered && option === question.answer ? ' is-correct' : answered && option === lastAnswer?.value ? ' is-wrong' : '';
             return (
               <button key={option} type="button" className={`angles7-option${state}`} disabled={phase === 'feedback'} onClick={() => submit(option)}>
-                <MathText>{`∠${option}`}</MathText>
+                <MathText>{`${sign}${option}`}</MathText>
               </button>
             );
           })}
@@ -139,7 +141,7 @@ function AnglesNotationQuestion({ question, phase, lastAnswer, submit }: Trainin
             <>
               {t(lastAnswer.isCorrect ? 'training.feedback.correct' : challenge.feedbackKey)}
               {' — '}
-              <MathText>{`∠${lastAnswer.correctAnswer}`}</MathText>
+              <MathText>{`${sign}${lastAnswer.correctAnswer}`}</MathText>
             </>
           )}
         </p>

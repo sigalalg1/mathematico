@@ -9,7 +9,8 @@ const LRI = '⁦';
 const PDI = '⁩';
 const ATOM = String.raw`(?:⁦[^⁩]*⁩|[A-Za-z0-9.°′]+)`;
 const TOKEN = String.raw`\(*${ATOM}\)*`;
-const SEPARATOR = String.raw`\s*(?:[=+−×÷]|,)\s*`;
+// `·` and `:` are what `×` and `÷` become in Hebrew (see i18n/mathOps); a colon only counts when a number follows it.
+const SEPARATOR = String.raw`(?:\s*(?:[=+−×÷·]|,)\s*|\s*:\s*(?=[\d(−⁦]))`;
 const RUN = new RegExp(`${TOKEN}(?:${SEPARATOR}${TOKEN})+`, 'gu');
 
 export const needsRuns = (key: string): boolean => key.startsWith('triUnit.') || key.startsWith('transUnit.') || key.startsWith('areaUnit.') || key.startsWith('cuboidUnit.') || key.startsWith('coordRelation.');

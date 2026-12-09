@@ -1,4 +1,6 @@
 import { Fragment, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import { localizeMathOps } from '../../i18n/mathOps';
 import { MathText } from '../MathText';
 import { FractionNotation } from '../FractionNotation';
 import './MathExpr.css';
@@ -99,7 +101,8 @@ function renderMath(text: string, size: MathExprProps['size'], keyBase = 'm'): R
  * minus and its stacked half in the right order.
  */
 export function MathExpr({ children, className, size = 'md' }: MathExprProps) {
+  const { i18n } = useTranslation();
   return (
-    <MathText className={`math-expr${className ? ` ${className}` : ''}`}>{renderMath(children, size)}</MathText>
+    <MathText className={`math-expr${className ? ` ${className}` : ''}`}>{renderMath(localizeMathOps(children, i18n.language), size)}</MathText>
   );
 }
