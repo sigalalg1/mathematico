@@ -11,6 +11,7 @@ import { display } from '../exprTree';
 import type { SignedDifficulty, SignedQuestion } from '../question';
 import { locate, pt, ptText, rectilinearProperties, isPolygonProblem, type PlaneFigure, type Pt } from '../plane/planeModel';
 import { choiceOf, defineAlgUnit, type Option } from './algKit';
+import { RELATION_BUILDERS, RELATION_SKILLS } from './coordRelationQuestions';
 import { K, dedupeTraps, dot, fitAxis, fmt, makeFor, named, numeric, pick, planeFor, ri, shuffle, type Ctx } from './planeKit';
 
 const PREFIX = 'coordUnit.read';
@@ -20,9 +21,9 @@ const X = (name: string): string => K(`read.x.${name}`);
 const TR = (name: string): string => K(`read.trap.${name}`);
 
 export const READING_FAMILIES: Record<SignedDifficulty, string[]> = {
-  basic: ['validAxes', 'missingTick', 'pointsOnAxes', 'commonCoord', 'xVsY', 'validAxes'],
-  intermediate: ['readSparse', 'readFraction', 'missingCoordinate', 'compareCoords', 'scaleRead', 'tableToPoints'],
-  advanced: ['insideOutside', 'polygonVertices', 'completeRectSparse', 'completeTriangle', 'contextGraph', 'matchDescription'],
+  basic: ['validAxes', 'missingTick', 'pointsOnAxes', 'commonCoord', 'xVsY', 'relCompare', 'validAxes'],
+  intermediate: ['readSparse', 'readFraction', 'missingCoordinate', 'compareCoords', 'scaleRead', 'tableToPoints', 'relPlaceDerived', 'relPickPoint', 'relWhichHold'],
+  advanced: ['insideOutside', 'polygonVertices', 'completeRectSparse', 'completeTriangle', 'contextGraph', 'matchDescription', 'relFourPoints', 'relWhichPoints'],
 };
 export const FLUENCY_FAMILIES: string[] = [];
 
@@ -44,6 +45,7 @@ export const READING_SKILLS: Record<string, string> = {
   completeTriangle: 'Complete a right triangle from explicit constraints (C24)',
   contextGraph: 'Read, compare and infer from a graph of a situation, points not joined (C16, C17, C20)',
   matchDescription: 'Match a verbal description to a point (C19)',
+  ...RELATION_SKILLS,
 };
 
 const nonZero = (random: () => number, limit: number): number => {
@@ -570,6 +572,7 @@ const BUILDERS: Record<string, (ctx: Ctx) => SignedQuestion> = {
   completeTriangle,
   contextGraph,
   matchDescription,
+  ...RELATION_BUILDERS,
 };
 
 export const readingUnit = defineAlgUnit({
