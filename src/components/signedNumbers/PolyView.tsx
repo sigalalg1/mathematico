@@ -55,14 +55,20 @@ export function PolyView({ figure, revealed = false, shaded = true, testId = 'po
   const marks = shownMarks(figure, revealed);
   const { spots } = layoutLabels(figure, revealed);
   const outline = (figure.outline ?? []).map((id) => pointOf(figure, id));
-  const summaryKey = `triUnit.common.summary.${figure.summary ?? 'generic'}`;
+  const summaryKey = figure.summary?.includes('.') ? figure.summary : `triUnit.common.summary.${figure.summary ?? 'generic'}`;
+  const holes = (figure.holes ?? []).map((ids) => ids.map((id) => pointOf(figure, id)));
+  const pathOf = (loop: { x: number; y: number }[]) => `M ${loop.map((p) => `${fix(p.x)} ${fix(p.y)}`).join(' L ')} Z`;
   const spotsOf = (kind: string) => spots.filter((spot) => spot.kind === kind);
 
   return (
     <figure className={`pv${className ? ` ${className}` : ''}`} data-testid={testId} dir="ltr">
       <svg className="pv-svg" viewBox={`0 0 ${VIEW} ${VIEW}`} role="img" aria-label={t(summaryKey, { defaultValue: t('triUnit.common.summary.generic') })}>
-        {shaded && outline.length > 2 && !figure.crossing && <polygon className="pv-fill" points={outline.map((p) => `${fix(p.x)},${fix(p.y)}`).join(' ')} />}
+        {shaded && outline.length > 2 && !figure.crossing && holes.length === 0 && <polygon className="pv-fill" points={outline.map((p) => `${fix(p.x)},${fix(p.y)}`).join(' ')} />}
+        {shaded && outline.length > 2 && holes.length > 0 && <path className="pv-fill" fillRule="evenodd" d={[outline, ...holes].map(pathOf).join(' ')} data-testid="pv-holed" />}
         {outline.length > 2 && <polygon className="pv-outline" points={outline.map((p) => `${fix(p.x)},${fix(p.y)}`).join(' ')} fill="none" />}
+        {holes.map((loop, index) => (
+          <polygon key={`hole${index}`} className="pv-outline pv-hole" points={loop.map((p) => `${fix(p.x)},${fix(p.y)}`).join(' ')} fill="none" />
+        ))}
         {(figure.segments ?? []).map((segment) => {
           const a = pointOf(figure, segment.a);
           const b = pointOf(figure, segment.b);

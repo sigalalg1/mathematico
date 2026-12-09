@@ -12,7 +12,7 @@ const TOKEN = String.raw`\(*${ATOM}\)*`;
 const SEPARATOR = String.raw`\s*(?:[=+−×÷]|,)\s*`;
 const RUN = new RegExp(`${TOKEN}(?:${SEPARATOR}${TOKEN})+`, 'gu');
 
-export const needsRuns = (key: string): boolean => key.startsWith('triUnit.') || key.startsWith('transUnit.');
+export const needsRuns = (key: string): boolean => key.startsWith('triUnit.') || key.startsWith('transUnit.') || key.startsWith('areaUnit.');
 
 export function isolateRuns(key: string, text: string): string {
   return needsRuns(key) ? text.replace(RUN, (run) => `${LRI}${run}${PDI}`) : text;

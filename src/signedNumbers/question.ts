@@ -143,7 +143,12 @@ export type SignedUnit =
   | 'transTranslate'
   | 'transReflect'
   | 'transRotate'
-  | 'transReview';
+  | 'transReview'
+  | 'paRect'
+  | 'paRightTri'
+  | 'paTri'
+  | 'paDiag'
+  | 'paReview';
 export type SignedDifficulty = 'basic' | 'intermediate' | 'advanced';
 
 // --- constraints ------------------------------------------------------------

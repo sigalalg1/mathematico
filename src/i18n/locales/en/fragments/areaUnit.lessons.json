@@ -1,0 +1,151 @@
+{
+  "areaUnit": {
+    "lesson": {
+      "rect": {
+        "gameName": "Learn: perimeter and area of rectangles",
+        "gameDescription": "Count tiles and edges, and cut a shape into rectangles.",
+        "idea": "Perimeter is the distance around a shape. Area is how many unit squares fit inside it.",
+        "steps": {
+          "tiles": {
+            "title": "Tiles and the edge",
+            "intro": "Pick a shape and a measure. The area counts the tiles inside. The perimeter counts the edges around the outside.",
+            "pickShape": "Shape",
+            "pickMeasure": "Measure",
+            "rect": "Rectangle",
+            "l": "L shape",
+            "area": "Area",
+            "perimeter": "Perimeter",
+            "note": {
+              "area": "There are {{value}} tiles inside, so the area is {{value}} square units.",
+              "perimeter": "There are {{value}} unit edges around the outside, so the perimeter is {{value}} units."
+            }
+          },
+          "same": {
+            "title": "Same perimeter, different area",
+            "intro": "All of these rectangles have the same perimeter. Pick one and compare their areas.",
+            "pick": "Rectangle",
+            "note": "The perimeter is {{perimeter}} and the area is {{area}}. The perimeter does not tell you the area."
+          },
+          "split": {
+            "title": "Cut a shape into rectangles",
+            "intro": "To find the area of an L shape, cut it into two rectangles and add their areas. You can cut it either way.",
+            "pick": "Cut",
+            "h": "Cut across",
+            "v": "Cut up and down",
+            "note": "Both cuts give the same area, 36. The hidden sides are found because the sides going one way add up to the sides coming back."
+          }
+        }
+      },
+      "rt": {
+        "gameName": "Learn: the area of a right triangle",
+        "gameDescription": "See a right triangle as half of a rectangle.",
+        "idea": "A right triangle is half of a rectangle, so its area is half the product of its two legs.",
+        "steps": {
+          "half": {
+            "title": "Half of a rectangle",
+            "intro": "A diagonal cuts a rectangle into two equal right triangles. Pick a rectangle.",
+            "pick": "Rectangle",
+            "note": "The rectangle is {{whole}}, so each triangle is half of it, {{half}}."
+          },
+          "legs": {
+            "title": "Which sides do you use?",
+            "intro": "In this right triangle the legs are 3 and 4, and the hypotenuse is 5. Try each way.",
+            "pick": "Use",
+            "legs": "The two legs",
+            "hyp": "A leg and the hypotenuse",
+            "note": {
+              "legs": "The legs meet at the right angle: one is the base and the other is the height. The area is 6.",
+              "hyp": "This is not the area. The hypotenuse is slanted, not at a right angle to the leg, so it cannot be a height."
+            }
+          },
+          "cut": {
+            "title": "A rectangle with a corner cut off",
+            "intro": "A rectangle 8 by 6 has a right-triangle corner cut off. The cut has legs 3 and 2.",
+            "pick": "Step",
+            "whole": "The whole rectangle",
+            "cut": "The cut-off triangle",
+            "left": "What is left",
+            "note": {
+              "whole": "First the whole rectangle: 8 × 6 = 48.",
+              "cut": "The cut-off corner is a right triangle with legs 3 and 2: half of 3 × 2.",
+              "left": "Take the corner away from the whole: 48 − 3 = 45."
+            }
+          }
+        }
+      },
+      "tri": {
+        "gameName": "Learn: the height and area of a triangle",
+        "gameDescription": "Find the height, and see why moving a corner along a parallel line keeps the area.",
+        "idea": "The height of a triangle is perpendicular to its base. The area is half of base times height.",
+        "steps": {
+          "height": {
+            "title": "Which segment is the height?",
+            "intro": "Move the point D along the base and look at the angle. A height meets the base at a right angle.",
+            "pick": "Where D is",
+            "note": {
+              "yes": "The angle is a right angle, so this segment is the height.",
+              "no": "The angle is not a right angle, so this segment is not the height, even if it looks close."
+            }
+          },
+          "formula": {
+            "title": "Half of base times height",
+            "intro": "The base is 6 and the height is 4 in all three triangles. Look at where the height falls.",
+            "pick": "Triangle",
+            "acute": "Height inside",
+            "right": "Height on a side",
+            "obtuse": "Height outside",
+            "note": {
+              "acute": "The height falls inside the triangle. Area = 6 × 4 ÷ 2 = 12.",
+              "right": "One leg is the height, because the legs meet at a right angle. Area = 6 × 4 ÷ 2 = 12.",
+              "obtuse": "The height falls outside the triangle, on the extended base. It is still 4, and the area is still 6 × 4 ÷ 2 = 12."
+            }
+          },
+          "slide": {
+            "title": "Move the top corner",
+            "intro": "The top corner moves along a line parallel to the base. The base and the height stay the same.",
+            "pick": "Position of the top corner",
+            "note": "The area stays 12. The perimeter changes: it is now about {{perimeter}}."
+          }
+        }
+      },
+      "pd": {
+        "gameName": "Learn: perpendicular diagonals",
+        "gameDescription": "Why the area is half the product of the diagonals, and when it does not work.",
+        "idea": "When the diagonals of a quadrilateral cross at a right angle, the area is half the product of the diagonals.",
+        "steps": {
+          "cross": {
+            "title": "Half the product of the diagonals",
+            "intro": "In each of these shapes the diagonals cross at a right angle. Pick one.",
+            "pick": "Shape",
+            "kite": "Kite",
+            "rhombus": "Rhombus",
+            "irregular": "Other quadrilateral",
+            "note": "The diagonals are {{d1}} and {{d2}}, so the area is {{d1}} × {{d2}} ÷ 2 = {{area}}."
+          },
+          "why": {
+            "title": "Why it works",
+            "intro": "One diagonal cuts the quadrilateral into two triangles. That diagonal is the base of both.",
+            "pick": "Triangle",
+            "upper": "The upper triangle",
+            "lower": "The lower triangle",
+            "both": "Both together",
+            "note": {
+              "upper": "The base is {{d1}} and the height is the upper part of the other diagonal.",
+              "lower": "The base is {{d1}} and the height is the lower part of the other diagonal.",
+              "both": "The two heights add up to the whole other diagonal, {{d2}}. So the area is {{d1}} × {{d2}} ÷ 2 = {{area}}."
+            }
+          },
+          "needs": {
+            "title": "It needs the right angle",
+            "intro": "The two diagonals have the same lengths each time. Change the angle at which they cross.",
+            "pick": "Angle between the diagonals",
+            "note": {
+              "right": "The diagonals are perpendicular, and the drawn area really is {{formula}}.",
+              "slanted": "At {{phi}}° the formula still says {{formula}}, but the drawn area is about {{drawn}}. The formula only works for perpendicular diagonals."
+            }
+          }
+        }
+      }
+    }
+  }
+}
