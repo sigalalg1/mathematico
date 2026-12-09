@@ -1,5 +1,6 @@
 import type { TrainingActivityDefinition, TrainingCapabilities, TrainingQuestion } from '../../types/training';
-import type { AngleMeasureChallenge, AnglesDifficultyId } from '../../types/anglesGrade7';
+import type { AngleMeasureChallenge, AngleScaleChallenge, AnglesDifficultyId } from '../../types/anglesGrade7';
+import { ANGLES_SCALE_DIFFICULTY_ID, buildAnglesScaleQuestions } from './anglesScaleData';
 import { normalizeAngleMeasure, pointFromAngle } from '../../geometry/angleMath';
 import { createSeededRandom, randomInt } from '../../utils/seededRandom';
 import { randomBaseRotation, STAGE_CENTER } from './anglesGrade7Shared';
@@ -176,6 +177,21 @@ export function buildAnglesMeasureQuestions({ difficultyId, count, seed }: Angle
   });
 }
 
+/**
+ * The measure activity's questions: the three numeric-reading tiers, plus the
+ * chapter-23 "two scales" level (`scales`), whose multiple-choice families
+ * live in `anglesScaleData`.
+ */
+export type AnglesMeasureQuestionPayload = AngleMeasureChallenge | AngleScaleChallenge;
+
+export function buildAnglesMeasureOrScaleQuestions(input: AnglesMeasureTrainingInput): TrainingQuestion<AnglesMeasureQuestionPayload>[] {
+  if (input.difficultyId === ANGLES_SCALE_DIFFICULTY_ID) {
+    const random = createSeededRandom(input.seed ?? Math.floor(Math.random() * 0x7fffffff));
+    return buildAnglesScaleQuestions({ count: input.count, random });
+  }
+  return buildAnglesMeasureQuestions(input);
+}
+
 export const ANGLES_MEASURE_CAPABILITIES: TrainingCapabilities = {
   questionCounts: [5, 10, 15],
   defaultQuestionCount: 10,
@@ -183,6 +199,7 @@ export const ANGLES_MEASURE_CAPABILITIES: TrainingCapabilities = {
     { id: 'basic', labelKey: 'training.difficulty.basic', descriptionKey: 'anglesGrade7.measure.difficulty.basic' },
     { id: 'intermediate', labelKey: 'training.difficulty.intermediate', descriptionKey: 'anglesGrade7.measure.difficulty.intermediate' },
     { id: 'advanced', labelKey: 'training.difficulty.hard', descriptionKey: 'anglesGrade7.measure.difficulty.advanced' },
+    { id: ANGLES_SCALE_DIFFICULTY_ID, labelKey: 'anglesScales.levelLabel', descriptionKey: 'anglesScales.levelDescription' },
   ],
   defaultDifficultyId: 'basic',
   supportsChallenge: false,
@@ -191,9 +208,9 @@ export const ANGLES_MEASURE_CAPABILITIES: TrainingCapabilities = {
   rulesVersion: ANGLES_MEASURE_RULES_VERSION,
 };
 
-export const anglesMeasureActivity: TrainingActivityDefinition<AngleMeasureChallenge> = {
+export const anglesMeasureActivity: TrainingActivityDefinition<AnglesMeasureQuestionPayload> = {
   id: 'anglesMeasure',
   i18nPrefix: 'anglesGrade7.measure',
   capabilities: ANGLES_MEASURE_CAPABILITIES,
-  generateQuestions: buildAnglesMeasureQuestions,
+  generateQuestions: buildAnglesMeasureOrScaleQuestions,
 };

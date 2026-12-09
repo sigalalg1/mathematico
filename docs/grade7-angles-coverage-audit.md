@@ -321,3 +321,14 @@ Covered inline in §3 (rows for p. 235 tip boxes (a)/(b) and p. 236 Ex. 6) and i
 **Known limitations:** single-direction numbering only (a real protractor has inner and outer number rings for reading either direction; this one doesn't), no live degree readout while adjusting (intentional, to avoid leaking the answer), numeric-input answer rather than tap-on-the-scale (a deliberate simplicity choice, not a technical limitation).
 
 **Not yet done:** this branch has not been pushed, merged into `main`/`dev`, or deployed as of this addendum.
+
+### 12.3 — Textbook chapter 23 gap closed in part: the two-scale protractor (book-fix-protractor)
+
+The later chapter 23 audit (Hebrew Grade 7 textbook, "מדידת זוויות") found that the book's central trap, the inner and outer scale (לוח שנתות פנימי / חיצוני) and which ray the zero line (קו האפס) lies on, was absent. The "known limitation" above (single-direction numbering) is now addressed as a fourth level of the SAME activity (no new route or game id), "Two scales" (`difficulty id: scales`):
+
+- `Protractor` has a `dualScale` mode: inner scale (dark numbers inside the arc, 0 at one end) and outer scale (grey numbers outside, 0 at the opposite end), always summing to 180; the baseline (zero line) is drawn solid red. `VertexSceneView` passes `dualScale` and a `zeroEnd` (which end of the baseline the reference ray lies on: the mirrored placement).
+- `src/data/games/anglesScaleData.ts`: four multiple-choice families, all graded exactly by the true angle and re-verified from the drawn coordinates by `assertAngleScaleChallengeIsSound`: `read` (the 180 - x reading is always an option), `scaleChoice` (which scale has its 0 on ray 1), `verify` ("Dana read X: is she right?", X is the true angle or 180 - angle), `diagnose` (a wrong measurement of 180 - angle: the cause is the scale; the other offered causes are false in every figure by construction).
+- Copy uses the book's terms (מד-זווית, לוח שנתות פנימי/חיצוני, קו האפס), in `fragments/anglesScales.json` (key prefix `anglesScales`), numbers isolated LTR.
+- Tests: `anglesScaleData.test.ts` (2,500 seeds x 8 questions), `ProtractorDualScale.test.tsx` (rendered SVG: zero labels on the right ray, inner + outer = 180 at the ray), page test, `e2e/protractorScales.spec.ts`.
+
+Still NOT covered from chapter 23 (honest): the student never places, rotates or drags the protractor (book ex. 1 tilted and mirrored protractors are only partly represented by the tilt of +/-45 degrees and the two zero-end placements; a flipped protractor, wedge facing down, is not generated), no "measure with your own protractor" or draw-an-angle tasks, no estimation items (ex. 5-7), no clocks / windmill / Ferris wheel items (ex. 9-11, 14-15), no ex. 8-style "four student measurements, which one is wrong" with four separate figures (the `verify` family covers one reading at a time), and no lesson for chapters 20-23.

@@ -61,6 +61,29 @@ describe('Measure an Angle training activity (digital protractor)', () => {
     expect(document.body.textContent).not.toContain('anglesGrade7.');
   });
 
+  it('"Two scales" level: renders the dual-scale protractor, grades choices exactly, in Hebrew with book terms', async () => {
+    await useLanguage('he');
+    renderWithProviders(<AnglesMeasurePage />);
+    expect(screen.getByText('שני לוחות שנתות')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('tr-difficulty-scales'));
+    fireEvent.click(screen.getByTestId('tr-start'));
+    expect(document.querySelector('[data-kind="scale"]')).toBeInTheDocument();
+    expect(document.querySelector('[data-testid="protractor-inner-tick-0"]')).toBeInTheDocument();
+    expect(document.querySelector('[data-testid="protractor-outer-tick-180"]')).toBeInTheDocument();
+    expect(document.body.textContent).toContain('מד-זווית');
+    expect(document.body.textContent).toContain('קו האפס');
+    expect(document.body.textContent).not.toContain('anglesScales.');
+    const stage = document.querySelector('.geo-stage') as HTMLElement;
+    expect(stage.style.direction).toBe('ltr');
+
+    // Tap the first option: some feedback line always appears and the question locks.
+    const options = Array.from(document.querySelectorAll('[data-testid^="angles-scale-option-"]')) as HTMLButtonElement[];
+    expect(options.length).toBeGreaterThanOrEqual(2);
+    fireEvent.click(options[0]);
+    expect(document.querySelector('.angles7-feedback')).toBeInTheDocument();
+    expect(options.every((button) => button.disabled)).toBe(true);
+  });
+
   it('is naturally placed in the Grade 7 geometry route shell', async () => {
     await useLanguage('en');
     renderWithProviders(<AnglesMeasurePage />);

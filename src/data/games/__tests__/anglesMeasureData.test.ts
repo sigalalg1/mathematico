@@ -100,8 +100,8 @@ describe('anglesMeasureData generator', () => {
     }
   });
 
-  it('is registered with three difficulty levels and no personal-challenge eligibility beyond the shared pattern', () => {
-    expect(anglesMeasureActivity.capabilities.difficulties.map((d) => d.id)).toEqual(['basic', 'intermediate', 'advanced']);
+  it('is registered with three numeric levels plus the two-scales level, and no personal-challenge eligibility beyond the shared pattern', () => {
+    expect(anglesMeasureActivity.capabilities.difficulties.map((d) => d.id)).toEqual(['basic', 'intermediate', 'advanced', 'scales']);
     expect(anglesMeasureActivity.id).toBe('anglesMeasure');
   });
 });

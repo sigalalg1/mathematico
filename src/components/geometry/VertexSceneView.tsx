@@ -52,6 +52,13 @@ export interface ProtractorOverlaySpec {
   baselineRayId: string;
   radius?: number;
   sweep?: 1 | -1;
+  /** Draw the book's two-scale (inner/outer) protractor; see `Protractor`. */
+  dualScale?: boolean;
+  /**
+   * Which direction (relative to the baseline ray) the protractor's inner-0
+   * end points: 'ray' (default, the ray itself) or 'opposite'.
+   */
+  zeroEnd?: 'ray' | 'opposite';
 }
 
 interface VertexSceneViewProps {
@@ -109,9 +116,10 @@ export function VertexSceneView({
       {protractorBaselineRay && (
         <Protractor
           vertex={scene.vertex.point}
-          baselineDeg={directionDegrees(scene.vertex.point, protractorBaselineRay.through)}
+          baselineDeg={directionDegrees(scene.vertex.point, protractorBaselineRay.through) + (protractor?.zeroEnd === 'opposite' ? 180 : 0)}
           radius={protractor?.radius ?? style.rayLength * 0.78}
           sweep={protractor?.sweep}
+          dualScale={protractor?.dualScale}
           style={style}
         />
       )}
