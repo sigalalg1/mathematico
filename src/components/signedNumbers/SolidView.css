@@ -1,0 +1,241 @@
+.sv {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  direction: ltr;
+}
+
+.sv-svg {
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  user-select: none;
+  -webkit-user-select: none;
+  /* Never captures a swipe: the page keeps scrolling when a finger starts on a figure. */
+  touch-action: pan-y pinch-zoom;
+}
+
+.sv-face {
+  fill: var(--primary);
+  fill-opacity: 0.1;
+  stroke: none;
+}
+
+.sv-face.is-back {
+  fill-opacity: 0.03;
+}
+
+.sv-face.is-shade {
+  fill: var(--secondary);
+  fill-opacity: 0.42;
+}
+
+.sv-face.is-open {
+  fill: none;
+}
+
+.sv-rim {
+  stroke: var(--secondary);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.sv-edge {
+  stroke: var(--text-h);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.sv-edge.is-hidden {
+  stroke: var(--muted);
+  stroke-width: 1.8;
+  stroke-dasharray: 6 5;
+}
+
+.sv-edge.is-hi {
+  stroke: var(--secondary);
+  stroke-width: 4;
+  stroke-dasharray: none;
+}
+
+.sv-dot {
+  fill: var(--text-h);
+}
+
+.sv-dot.is-hidden {
+  fill: var(--muted);
+}
+
+.sv-dot.is-hi {
+  fill: var(--secondary);
+}
+
+.sv-vertex {
+  fill: var(--text-h);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.sv-vertex.is-hidden {
+  fill: var(--muted);
+}
+
+.sv-label {
+  font-size: 13px;
+  font-weight: 800;
+  paint-order: stroke;
+  stroke: var(--surface-sunken);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.sv-label.sv-main {
+  fill: var(--primary);
+}
+
+.sv-label.sv-accent {
+  fill: var(--secondary);
+}
+
+.sv-label.sv-warn {
+  fill: var(--warning);
+}
+
+.sv-hit {
+  fill: transparent;
+  stroke: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+.sv-hit-line {
+  stroke-width: 18;
+  stroke-linecap: round;
+}
+
+.sv-hit:focus-visible {
+  stroke: var(--secondary);
+  stroke-width: 3;
+}
+
+.sv-cube {
+  stroke: var(--text-h);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.sv-cube-top {
+  fill: var(--primary);
+  fill-opacity: 0.45;
+}
+
+.sv-cube-side {
+  fill: var(--primary);
+  fill-opacity: 0.25;
+}
+
+.sv-cube-front {
+  fill: var(--primary);
+  fill-opacity: 0.14;
+}
+
+.sv-cube.is-accent.sv-cube-top {
+  fill: var(--secondary);
+  fill-opacity: 0.7;
+}
+
+.sv-cube.is-accent.sv-cube-side {
+  fill: var(--secondary);
+  fill-opacity: 0.5;
+}
+
+.sv-cube.is-accent.sv-cube-front {
+  fill: var(--secondary);
+  fill-opacity: 0.32;
+}
+
+.sv-plan-cell {
+  fill: var(--surface);
+  stroke: var(--border);
+  stroke-width: 1.2;
+}
+
+.sv-plan-text {
+  fill: var(--text-h);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.sv-net-face {
+  fill: var(--primary);
+  fill-opacity: 0.12;
+  stroke: var(--text-h);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.sv-net-face.is-shade {
+  fill: var(--secondary);
+  fill-opacity: 0.45;
+}
+
+.sv-grid {
+  stroke: var(--muted);
+  stroke-width: 0.8;
+  stroke-opacity: 0.55;
+}
+
+.sv-slot {
+  fill: none;
+  stroke: var(--secondary);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+.sv-slot-text,
+.sv-face-text {
+  fill: var(--text-h);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.sv-slot-text {
+  fill: var(--secondary);
+}
+
+.sv-caption {
+  fill: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.sv-fold {
+  stroke: var(--text-h);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  fill-opacity: 0.55;
+}
+
+.sv-fold-x {
+  fill: var(--primary);
+}
+
+.sv-fold-y {
+  fill: var(--secondary);
+}
+
+.sv-fold-z {
+  fill: var(--warning);
+}
+
+.sv-note {
+  margin-top: var(--space-2);
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-style: italic;
+}

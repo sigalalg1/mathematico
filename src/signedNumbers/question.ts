@@ -65,6 +65,7 @@ import {
 
 import type { AngleFigure } from './angles/angleModel';
 import type { PolyFigure } from './polygons/polyModel';
+import type { SolidFigure } from './solids/solidModel';
 
 export type { AlgExprResponse };
 
@@ -148,7 +149,12 @@ export type SignedUnit =
   | 'paRightTri'
   | 'paTri'
   | 'paDiag'
-  | 'paReview';
+  | 'paReview'
+  | 'cbSolid'
+  | 'cbNet'
+  | 'cbSurface'
+  | 'cbVolume'
+  | 'cbReview';
 export type SignedDifficulty = 'basic' | 'intermediate' | 'advanced';
 
 // --- constraints ------------------------------------------------------------
@@ -426,6 +432,8 @@ export interface SignedQuestion {
   angle?: AngleFigure;
   /** A triangle or quadrilateral drawn from real coordinates (G7A-09 units). */
   poly?: PolyFigure;
+  /** A cuboid, a stack of unit cubes or nets, drawn from the 3D model (G7A-12 units). */
+  solid?: SolidFigure;
   response: ResponseSpec;
   /** Short, child-facing explanation shown after an answer. */
   explanationKey: string;

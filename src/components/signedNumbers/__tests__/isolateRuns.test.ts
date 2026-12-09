@@ -16,6 +16,11 @@ describe('isolateRuns', () => {
     expect(isolateRuns('triUnit.iso.x.identifyYes', `שוות (${iso('5')}, ${iso('5')}, ${iso('8')})`)).toContain(`${LRI}(${iso('5')}, ${iso('5')}, ${iso('8')})${PDI}`);
   });
 
+  it('keeps a value and its unit together in cuboid copy, so a right-to-left line does not show "cm 5"', () => {
+    expect(isolateRuns('cuboidUnit.volume.q.volume', `תיבה ${iso('3')} על ${iso('5')} ${iso('cm')}`)).toBe(`תיבה ${iso('3')} על ${iso('5 cm')}`);
+    expect(isolateRuns('cuboidUnit.surface.q.surface', `הנפח ${iso('12')} ${iso('cm³')}`)).toBe(`הנפח ${iso('12 cm³')}`);
+  });
+
   it('leaves a lone value and copy of other units alone', () => {
     expect(isolateRuns('triUnit.sum.q.x', `זווית ${iso('42°')} בלבד`)).toBe(`זווית ${iso('42°')} בלבד`);
     const other = `${iso('a')} + ${iso('b')}`;

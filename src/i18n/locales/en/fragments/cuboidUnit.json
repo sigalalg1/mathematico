@@ -1,0 +1,456 @@
+{
+  "cuboidUnit": {
+    "common": {
+      "first": "The first box",
+      "second": "The second box",
+      "equal": "The surface areas are equal",
+      "planNote": "The plan shows how many cubes are stacked in each place. The front row is at the bottom.",
+      "notToScale": "Not to scale: read the labels, not the picture."
+    },
+    "summary": {
+      "cuboid": "A cuboid drawn in three dimensions, with hidden edges dashed",
+      "openBox": "A cuboid with no lid: the top face is only an outline",
+      "net": "Squares joined edge to edge, a pattern that may fold into a cube",
+      "netGrid": "A net drawn on a grid of unit squares",
+      "nets": "Several patterns, each with a letter",
+      "netSlots": "Five squares of a net, with dashed places for the sixth square",
+      "cornerCut": "A solid made of unit cubes with a part cut from one corner",
+      "stacked": "Two cuboids made of unit cubes, one on top of the other",
+      "stack": "A stack of unit cubes, with a plan of heights under it",
+      "composite": "A solid made of two cuboids of unit cubes, the second one shaded",
+      "cubesBox": "A cuboid built from unit cubes",
+      "folding": "A net being folded into a cube"
+    },
+    "part": {
+      "faces": "faces",
+      "edges": "edges",
+      "vertices": "vertices"
+    },
+    "obj": {
+      "shoebox": "A shoebox",
+      "cabinet": "A kitchen cabinet",
+      "brick": "A brick",
+      "dice": "A die",
+      "ball": "A ball",
+      "can": "A tin can",
+      "tent": "A tent shaped like a roof",
+      "cone": "An ice cream cone"
+    },
+    "solid": {
+      "gameName": "The cuboid and the cube",
+      "gameDescription": "Faces, edges and vertices, what is hidden, opposite faces, equal edges, and the cube.",
+      "prompt": "Read the question carefully and answer.",
+      "intro": "A cuboid has 6 faces, 12 edges and 8 vertices. Learn to read a drawing of a cuboid, including the edges you cannot see.",
+      "difficulty": {
+        "basic": "Count faces, edges and vertices, recognise a cuboid, opposite faces and equal edges.",
+        "intermediate": "Total edge length, a missing edge, hidden parts and equal edges.",
+        "advanced": "Pictures that are not to scale, cubes from edge length, and which statements are true."
+      },
+      "q": {
+        "count": {
+          "all": "How many {{part}} does a cuboid have?",
+          "visible": "How many {{part}} of the cuboid can you see in the drawing? Dashed lines show what is hidden behind.",
+          "hidden": "How many {{part}} of the cuboid are hidden from this side? Hidden edges are dashed."
+        },
+        "recognise": "Which of these has the shape of a cuboid?",
+        "parallel": "Edge {{partner}} is parallel to edge {{edge}}. Find the length of edge {{edge}}, in {{u}}.",
+        "opposite": "The shaded face is {{face}}. Which face is opposite to it?",
+        "isCube": "Three edges of this cuboid are labelled, in {{u}}. Is the cuboid a cube?",
+        "edgeTotal": "Find the total length of all the edges of this cuboid, in {{u}}. Three edges are labelled.",
+        "missingEdge": "The total length of all 12 edges of this cuboid is {{total}} {{u}}. Find the length of edge {{edge}}, in {{u}}.",
+        "equalEdges": "Edge {{edge}} is marked. The length, width and height of this cuboid are all different. Choose every other edge that has the same length as {{edge}}.",
+        "hidden": {
+          "vertex": "Only the parts that can be seen are drawn. Which of these vertices cannot be seen from this side?",
+          "edge": "Only the parts that can be seen are drawn. Which of these edges cannot be seen from this side?",
+          "face": "Only the parts that can be seen are drawn. Which of these faces cannot be seen from this side?"
+        },
+        "notToScale": "This drawing is not to scale. Which of the labelled edges is the longest?",
+        "cubeEdge": "The total length of all the edges of a cube is {{total}} {{u}}. Find the length of one edge, in {{u}}.",
+        "cubeFace": "The total length of all the edges of a cube is {{total}} {{u}}. Find the area of one face of the cube, in {{u2}}.",
+        "claims": "Which statement is true?"
+      },
+      "x": {
+        "count": {
+          "all": "A cuboid has 6 faces, 12 edges and 8 vertices.",
+          "visible": "From this side the drawing shows {{seenFaces}} faces, {{seenEdges}} edges and {{seenVertices}} vertices. The answer is {{value}}.",
+          "hidden": "Hidden means total minus visible. From this side {{seenFaces}} faces, {{seenEdges}} edges and {{seenVertices}} vertices can be seen, so the answer is {{value}}."
+        },
+        "recognise": "A cuboid has 6 rectangular faces and all its corners are right angles. A shoebox, a brick or a cabinet has that shape.",
+        "recogniseCube": "A die is a cube, and a cube is a special cuboid: all its faces are squares.",
+        "parallel": "Parallel edges of a cuboid are equal in length. Edge {{edge}} is parallel to edge {{partner}}, so it is {{value}} {{u}}.",
+        "opposite": "The face opposite {{face}} has no vertex or edge in common with it: it is {{opposite}}. The other four faces each touch {{face}} along an edge.",
+        "isCubeYes": "The three edges are all {{a}}, so all the edges are equal: it is a cube.",
+        "isCubeNo": "The edges are {{a}}, {{b}} and {{c}}. They are not all equal, so it is a cuboid but not a cube.",
+        "edgeTotal": "A cuboid has four edges of each of its three lengths, so the total is 4 × ({{a}} + {{b}} + {{c}}) = {{value}} {{u}}.",
+        "missingEdge": "The 12 edges are four of each length, so the three lengths add up to {{total}} ÷ 4 = {{quarter}}. Take away the two known edges ({{rest}}): the edge is {{value}} {{u}}.",
+        "equalEdges": "Parallel edges of a cuboid are equal in length. The edges parallel to {{edge}} are {{parallel}}. Edges that go in another direction have another length here.",
+        "hidden": {
+          "vertex": "Vertex {{name}} is behind the cuboid: all the faces that meet there face away from you.",
+          "edge": "Edge {{name}} is behind the cuboid. An edge can be seen only if one of the two faces that meet along it faces you.",
+          "face": "Face {{name}} faces away from you, so it cannot be seen from this side."
+        },
+        "notToScale": "The picture is not to scale, so do not measure it. The labels show that edge {{edge}} is the longest: {{value}}.",
+        "cubeEdge": "A cube has 12 equal edges, so one edge is {{total}} ÷ 12 = {{a}} {{u}}.",
+        "cubeFace": "One edge is {{total}} ÷ 12 = {{a}} {{u}}. A face is a square, so its area is {{a}} × {{a}} = {{value}} {{u2}}.",
+        "claim": {
+          "cubeIsCuboid": "Every cube is a cuboid, because it has 6 rectangular faces. A cuboid is a cube only when all its edges are equal.",
+          "cubeSquares": "All 12 edges of a cube are equal, so all 6 faces are squares.",
+          "sixFaces": "A cuboid has 6 faces, and opposite faces are equal rectangles.",
+          "dimsCube": "A cuboid is a cube when all its edges are equal: here they are {{a}}, {{b}} and {{c}}."
+        }
+      },
+      "claim": {
+        "cubeIsCuboid": "Every cube is a cuboid.",
+        "cubeSquares": "All six faces of a cube are squares.",
+        "sixFaces": "A cuboid has 6 faces, and opposite faces are equal.",
+        "dimsCube": "A cuboid with edges {{a}}, {{b}} and {{c}} is a cube.",
+        "cuboidIsCube": "Every cuboid is a cube.",
+        "eightFaces": "A cuboid has 8 faces.",
+        "twelveVertices": "A cuboid has 12 vertices.",
+        "rectSquares": "All six faces of every cuboid are squares.",
+        "hiddenNotPart": "Hidden edges are not edges of the cuboid."
+      }
+    },
+    "net": {
+      "gameName": "Nets of cuboids and cubes",
+      "gameDescription": "Which patterns fold into a cube or a cuboid, opposite faces, and the eleven cube nets.",
+      "prompt": "Read the question carefully and answer.",
+      "intro": "A net is a cuboid cut open and laid flat. Decide which patterns fold into a solid, and which faces end up opposite each other.",
+      "difficulty": {
+        "basic": "Does a pattern fold into a cube, which face is opposite, and what solid does a net make.",
+        "intermediate": "Nets of cuboids with sizes, the missing sixth square, glued edges and picking the cube net.",
+        "advanced": "Choose the right net for a box, dice numbers, why a pattern fails, and the area of a net."
+      },
+      "kind": {
+        "cube": "A cube",
+        "cuboid": "A cuboid that is not a cube",
+        "neither": "Neither: it does not fold into a solid"
+      },
+      "reason": {
+        "block": "Four squares would meet at one corner, but only three faces meet at a corner of a cube",
+        "overlap": "Two of the squares would fold onto the same face, so one face stays uncovered",
+        "tooFew": "It has too few squares to cover a cube",
+        "sizes": "The squares are not all the same size"
+      },
+      "q": {
+        "cubeYesNo": "Can this pattern of six squares be folded into a cube?",
+        "opposite": "This is a net of a cube. Which face will be opposite the shaded face {{face}}?",
+        "toBox": "Each small square of the grid is a unit square. What does this net fold into?",
+        "cuboidValid": "Does this net fold into a cuboid that is {{a}} {{u}} by {{b}} {{u}} by {{c}} {{u}}? The squares of the grid are 1 {{u}} wide.",
+        "missingFace": "Five squares of a cube net are shown. The dashed places are possible spots for the sixth square. Choose every place that completes a net of a cube.",
+        "glue": "This net folds into a cuboid. The side marked ? is glued to another side of the net when you fold it. Find its length, in {{u}}.",
+        "whichCube": "Only one of these patterns folds into a cube. Which one?",
+        "pick": "Which of these nets folds into a cuboid that is {{a}} {{u}} by {{b}} {{u}} by {{c}} {{u}}? The squares of the grid are 1 {{u}} wide.",
+        "dice": "This is a net of a die. The numbers on opposite faces add up to 7. Which number goes on the face marked ?",
+        "why": "This pattern of six squares does not fold into a cube. Why?",
+        "netArea": "A net folds into a cuboid that is {{a}} {{u}} by {{b}} {{u}} by {{c}} {{u}}. What is the area of the whole net, in {{u2}}?"
+      },
+      "x": {
+        "cubeYes": "Yes. Fold the squares round: each one lands on a different face, so the six faces are covered once each.",
+        "cubeNoBlock": "No. A 2 by 2 block of squares would put four squares around one corner, but only three faces meet at a corner of a cube.",
+        "cubeNoOverlap": "No. When it is folded, two of the squares land on the same face and one face of the cube is left open.",
+        "opposite": "Fold the net round in your mind: the face opposite {{face}} is {{opposite}}. They have no edge in common, and the other four faces each touch {{face}}.",
+        "toBox": {
+          "cube": "All six squares are the same size and they fold round without overlapping: a cube.",
+          "cuboid": "The faces are rectangles of different sizes that fit together edge to edge and fold round without overlapping: a cuboid.",
+          "neither": "Some faces would land on the same place or leave a face open: it does not fold into a solid."
+        },
+        "cuboidYes": "Yes. The faces are the right size for a {{a}} by {{b}} by {{c}} box and they fit together edge to edge.",
+        "cuboidWrongSize": "No. This net is for a box with different edges: a face has the wrong size, or two edges that must be glued together are not equally long.",
+        "cuboidShifted": "No. A face has slid along its neighbour: edges that are glued together must have the same length and meet exactly.",
+        "cuboidNoFold": "No. Two faces would land on the same place when folded, so a face of the box would be left open.",
+        "missingFace": "A place works when the six squares fold into a cube. Fold the net in your mind: each square must land on a different face of the cube.",
+        "glue": "Sides that are glued together are the same edge of the solid, so they have the same length: {{value}} {{u}}.",
+        "whichCube": "Only one pattern has its six squares landing on six different faces. The others have a block of four squares or two squares on the same face.",
+        "pick": "The correct net has faces of exactly the right sizes, joined edge to edge, with no face landing on another. The others have a wrong-sized face, a slid face, or faces that overlap.",
+        "dice": "The opposite face of the marked one shows {{opposite}}, so the marked face is 7 − {{opposite}} = {{value}}.",
+        "why": {
+          "block": "Four squares around one corner cannot fold, because only three faces meet at a corner of a cube.",
+          "overlap": "Two squares land on the same face, so one face of the cube would be uncovered."
+        },
+        "netArea": "The net is made of the six faces of the box, so its area is the surface area: 2 × ({{a}} × {{b}} + {{a}} × {{c}} + {{b}} × {{c}}) = {{total}} {{u2}}."
+      }
+    },
+    "surface": {
+      "gameName": "Surface area of cuboids and cubes",
+      "gameDescription": "The area of the faces, 2(ab + ac + bc), cubes, boxes with no lid, paint and expressions.",
+      "prompt": "Read the question carefully and answer.",
+      "intro": "The surface area is the total area of all the faces. It is measured in square units, not in the units of length or volume.",
+      "difficulty": {
+        "basic": "The area of one face, and the surface area of a cuboid and a cube.",
+        "intermediate": "Boxes with no lid, paint, a missing edge and a cube from its surface area.",
+        "advanced": "Expressions with x, same volume with different surface areas, scaling and solids that are glued or cut."
+      },
+      "q": {
+        "faceArea": "Find the area of the shaded face, in {{u2}}. Three edges are labelled, in {{u}}.",
+        "surface": "Find the surface area of this cuboid, in {{u2}}.",
+        "cubeSurface": "A cube has edges of {{a}} {{u}}. Find its surface area, in {{u2}}.",
+        "cubeFace": "A cube has edges of {{a}} {{u}}. Find the area of one face, in {{u2}}.",
+        "openTop": "This box has no lid: the top is open. Find the area of the cardboard needed to make it, in {{u2}}.",
+        "paint": "All the faces of this {{a}} by {{b}} by {{c}} {{u}} box are painted. Every 1 {{u2}} needs {{rate}} ml of paint. How much paint is used, in ml?",
+        "missingDim": "The surface area of this cuboid is {{S}} {{u2}}. Find the length of edge {{edge}}, in {{u}}.",
+        "cubeFromSurface": "The surface area of a cube is {{S}} {{u2}}. Find the length of one edge, in {{u}}.",
+        "algBox": "The edges of this cuboid are x and the two labelled lengths. Write its surface area as an expression in x.",
+        "algCube": "A cube has edges of length x. Write its surface area as an expression in x.",
+        "compare": "Two cuboids have the same volume, {{volume}} {{u3}}. The first is {{a1}} by {{b1}} by {{c1}}, the second is {{a2}} by {{b2}} by {{c2}}. Which has the larger surface area?",
+        "scale": "The surface area of this cuboid is {{S}} {{u2}}. Every edge is made {{k}} times as long. What is the new surface area, in {{u2}}?",
+        "corner": "A cuboid {{a}} by {{b}} by {{c}} {{u}} is made of unit cubes. A cube {{p}} by {{p}} by {{p}} is cut off one corner. Find the surface area of what is left, in {{u2}}.",
+        "joined": "Two cuboids are glued together face to face. The lower is {{a}} by {{b}} by {{c1}} {{u}} and the upper (shaded) is {{a}} by {{b}} by {{c2}} {{u}}. Find the surface area of the whole solid, in {{u2}}."
+      },
+      "x": {
+        "faceArea": "The shaded face has edges {{p}} and {{q}}, so its area is {{p}} × {{q}} = {{value}} {{u2}}.",
+        "surface": "A cuboid has three pairs of equal faces: 2 × ({{a}} × {{b}} + {{a}} × {{c}} + {{b}} × {{c}}) = {{value}} {{u2}}.",
+        "cubeSurface": "A cube has 6 equal square faces: 6 × {{a}} × {{a}} = {{value}} {{u2}}.",
+        "cubeFace": "A face is a square: {{a}} × {{a}} = {{value}} {{u2}}.",
+        "openTop": "Start with the surface area of the closed box, {{full}} {{u2}}, then take away the lid, {{lid}} {{u2}}: {{value}} {{u2}}.",
+        "paint": "The surface area is {{S}} {{u2}}. At {{rate}} ml for each {{u2}} that is {{S}} × {{rate}} = {{value}} ml.",
+        "missingDim": "Half the surface area is ab + ac + bc = {{half}}. Take away ab = {{ab}} to get {{rest}} = c × ({{sum}}), so c = {{c}} {{u}}.",
+        "cubeFromSurface": "The 6 faces are equal: one face is {{S}} ÷ 6 = {{face}} {{u2}}. A square of area {{face}} has side {{a}} {{u}}.",
+        "algBox": "Three pairs of equal faces: 2 × (x × {{p}} + x × {{q}} + {{p}} × {{q}}) = {{target}}.",
+        "algCube": "6 equal squares of side x: {{target}}.",
+        "compare": "The surface areas are {{s1}} {{u2}} and {{s2}} {{u2}}. The same volume does not give the same surface area: the closer a box is to a cube, the smaller its surface.",
+        "scale": "Each face has both its sides multiplied by {{k}}, so its area is multiplied by {{k}} × {{k}} = {{k2}}: {{S}} × {{k2}} = {{value}} {{u2}}.",
+        "corner": "Cutting a corner cube takes away 3 faces of the surface and puts 3 new faces in the same places, so the surface area stays {{S}} {{u2}}.",
+        "joined": "The surface areas are {{s1}} and {{s2}}. Gluing hides the touching faces, {{base}} {{u2}} on each solid: {{s1}} + {{s2}} − 2 × {{base}} = {{value}} {{u2}}."
+      }
+    },
+    "volume": {
+      "gameName": "Volume of cuboids and cubes",
+      "gameDescription": "Unit cubes, V = abc, litres, packing, composite solids, scaling and painted cubes.",
+      "prompt": "Read the question carefully and answer.",
+      "intro": "The volume is how many unit cubes fill the solid. It is measured in cubic units.",
+      "difficulty": {
+        "basic": "Volume of a cuboid and a cube, cubes in layers and a missing edge.",
+        "intermediate": "Hidden cubes in a stack, litres, packing boxes, two joined cuboids and cubic units.",
+        "advanced": "Scaling, building boxes, same volume, painted cubes and solids with a part cut out."
+      },
+      "q": {
+        "volume": "Find the volume of this cuboid, in {{u3}}.",
+        "layers": "This cuboid is made of unit cubes in {{layers}} equal layers. The bottom layer (shaded) has {{layer}} cubes. How many cubes are there in all?",
+        "cubeVolume": "A cube has edges of {{a}} {{u}}. Find its volume, in {{u3}}.",
+        "cubeEdge": "The volume of a cube is {{V}} {{u3}}. Find the length of one edge, in {{u}}.",
+        "missing": "The volume of this cuboid is {{V}} {{u3}}. Find the length of edge {{edge}}, in {{u}}.",
+        "hidden": "This stack is made of unit cubes. The plan shows how many cubes are in each place. How many cubes cannot be seen at all from this side?",
+        "total": "This stack is made of unit cubes. The plan shows how many cubes are in each place. How many cubes are there in all?",
+        "toLitres": "A tank is a cuboid that is {{a}} cm by {{b}} cm by {{c}} cm inside. How many litres of water does it hold? (1 litre = 1000 cm³)",
+        "toMl": "A tank is a cuboid that is {{a}} cm by {{b}} cm by {{c}} cm inside. How many millilitres of water does it hold? (1 cm³ = 1 ml)",
+        "packing": "A box is {{A}} by {{B}} by {{C}} {{u}}. It is filled completely, with no gaps, with small boxes that are {{p}} by {{q}} by {{r}} {{u}}. How many small boxes fit?",
+        "compositeSide": "A solid is made of two cuboids joined side by side. The first is {{a1}} by {{b1}} by {{c1}} {{u}}, and the second (shaded) is {{a2}} by {{b2}} by {{c2}} {{u}}. Find the volume of the whole solid, in {{u3}}.",
+        "compositeTower": "A solid is made of two cuboids, the second (shaded) on top of the first. The first is {{a1}} by {{b1}} by {{c1}} {{u}}, and the second is {{a2}} by {{b2}} by {{c2}} {{u}}. Find the volume of the whole solid, in {{u3}}.",
+        "metresToLitres": "A pool is {{a}} m by {{b}} m by {{c}} m inside. How many litres of water does it hold? (1 m³ = 1000 litres)",
+        "metresToCm3": "A box is {{a}} m by {{b}} m by {{c}} m. Find its volume, in cm³. (1 m = 100 cm)",
+        "scale": {
+          "all": "Every edge of a cuboid is made {{k}} times as long. By what factor does the volume grow?",
+          "one": "Only the length of a cuboid is made {{k}} times as long. The width and height stay the same. By what factor does the volume grow?",
+          "newVolume": "The volume of a cuboid is {{V}} {{u3}}. Every edge is made {{k}} times as long. What is the new volume, in {{u3}}?"
+        },
+        "build": "Find a cuboid with whole-number edges a, b and c, each more than 1 {{u}}, and volume {{V}} {{u3}}. Any answer that works is right.",
+        "buildDistinct": "Find a cuboid with three different whole-number edges a, b and c, each more than 1 {{u}}, and volume {{V}} {{u3}}. Any answer that works is right.",
+        "equalVolume": "These cuboids all have the same volume, {{V}} {{u3}}. Which one has the smallest surface area?",
+        "painted": {
+          "0": "A cube of {{a}} by {{a}} by {{a}} unit cubes has its outside painted, and is then cut into the unit cubes. How many unit cubes have no paint at all?",
+          "1": "A cube of {{a}} by {{a}} by {{a}} unit cubes has its outside painted, and is then cut into the unit cubes. How many unit cubes have exactly one painted face?",
+          "2": "A cube of {{a}} by {{a}} by {{a}} unit cubes has its outside painted, and is then cut into the unit cubes. How many unit cubes have exactly two painted faces?",
+          "3": "A cube of {{a}} by {{a}} by {{a}} unit cubes has its outside painted, and is then cut into the unit cubes. How many unit cubes have exactly three painted faces?"
+        },
+        "cutout": "A cuboid {{a}} by {{b}} by {{c}} {{u}} has a cuboid {{p}} by {{q}} by {{r}} {{u}} cut away from one corner. Find the volume that is left, in {{u3}}."
+      },
+      "x": {
+        "volume": "V = {{a}} × {{b}} × {{c}} = {{value}} {{u3}}: the base layer holds {{a}} × {{b}} cubes, and there are {{c}} layers.",
+        "layers": "{{layer}} cubes in a layer and {{layers}} layers: {{layer}} × {{layers}} = {{value}} cubes.",
+        "cubeVolume": "A cube has three equal edges: {{a}} × {{a}} × {{a}} = {{V}} {{u3}}.",
+        "cubeEdge": "A number multiplied by itself three times gives {{V}}: it is {{a}}, because {{a}} × {{a}} × {{a}} = {{V}}.",
+        "missing": "The base has an area of {{base}}, so the height is {{V}} ÷ {{base}} = {{value}} {{u}}.",
+        "hidden": "In all there are {{total}} cubes. {{seen}} can be seen from this side, so {{hidden}} cannot be seen at all.",
+        "total": "Add the heights in the plan: {{total}} cubes in all. {{seen}} of them can be seen from this side.",
+        "toLitres": "The volume is {{V}} cm³. 1000 cm³ is 1 litre, so it holds {{value}} litres.",
+        "toMl": "The volume is {{V}} cm³ and 1 cm³ holds 1 ml, so it holds {{V}} ml. That is {{litres}} litres.",
+        "packing": "The big box has a volume of {{bigV}} and each small box has a volume of {{smallV}}. They fill it exactly, so {{bigV}} ÷ {{smallV}} = {{value}} small boxes fit.",
+        "compositeSide": "The solids do not overlap, so add their volumes: {{v1}} + {{v2}} = {{value}} {{u3}}.",
+        "compositeTower": "The upper cuboid sits on the lower one and the two do not overlap, so add their volumes: {{v1}} + {{v2}} = {{value}} {{u3}}.",
+        "metresToLitres": "The volume is {{m3}} m³, and 1 m³ is 1000 litres: {{value}} litres.",
+        "metresToCm3": "The volume is {{m3}} m³. 1 m³ is 100 × 100 × 100 = 1 000 000 cm³, so the volume is {{value}} cm³.",
+        "scale": {
+          "all": "Length, width and height are each multiplied by {{k}}, so the volume is multiplied by {{k}} × {{k}} × {{k}} = {{k3}}.",
+          "one": "Only one of the three edges grows {{k}} times, so the volume is multiplied by {{k}}.",
+          "newVolume": "Each of the three edges is multiplied by {{k}}, so the volume is multiplied by {{k3}}: {{V}} × {{k3}} = {{value}} {{u3}}."
+        },
+        "build": "The three edges must multiply to {{V}}. For example {{a}} × {{b}} × {{c}} = {{V}}.",
+        "equalVolume": "The surface areas are different even though the volumes are the same. The smallest is {{least}} {{u2}}, for the box {{best}}: the closest to a cube.",
+        "painted": {
+          "0": "The cubes with no paint are the ones inside, which form a cube of {{inner}} by {{inner}} by {{inner}}: {{value}}.",
+          "1": "Each face of the big cube has a square of {{inner}} by {{inner}} cubes in the middle with just one painted face, and there are 6 faces: {{value}}.",
+          "2": "Each of the 12 edges of the big cube has {{inner}} cubes between the corners with exactly two painted faces: {{value}}.",
+          "3": "Only the 8 corner cubes have three painted faces: {{value}}."
+        },
+        "cutout": "The notch is cut away, so subtract it: {{V}} − {{cut}} = {{value}} {{u3}}."
+      }
+    },
+    "review": {
+      "gameName": "Cuboids and cubes: mixed review",
+      "gameDescription": "Faces and edges, nets, surface area and volume, mixed together.",
+      "prompt": "Read the question carefully and answer.",
+      "intro": "Mixed questions on cuboids and cubes: the parts of a solid, nets, surface area and volume.",
+      "difficulty": {
+        "basic": "A mix of the basic ideas of all four topics.",
+        "intermediate": "Total edge length, nets with sizes, boxes with no lid, litres and packing.",
+        "advanced": "Nets and surface area, glued solids, painted cubes and scaling."
+      },
+      "q": {
+        "measureOf": "{{situation}} Which measure of the box do you need?",
+        "unitOf": "{{situation}} Which unit goes with the measure you need?"
+      },
+      "scenario": {
+        "paint": "You want to paint the whole outside of a box.",
+        "wrap": "You want to cover a box with wrapping paper.",
+        "water": "You want to know how much water fills a tank.",
+        "sand": "You want to know how much sand fits in a box.",
+        "ribbon": "You want to run a ribbon along every edge of a box.",
+        "wire": "You want to make a skeleton of a box from wire along all its edges."
+      },
+      "measure": {
+        "surface": "The surface area",
+        "volume": "The volume",
+        "edges": "The total length of the edges"
+      },
+      "x": {
+        "surface": "Paint and wrapping paper cover the outside: that is the surface area, measured in square units such as cm².",
+        "volume": "Filling the inside takes volume, measured in cubic units such as cm³.",
+        "edges": "A ribbon or a wire along the edges is a length: the total edge length, measured in units such as cm."
+      }
+    },
+    "trap": {
+      "countedVisible": "You counted the ones you can see. The question asks for the ones that are hidden.",
+      "countedHidden": "You counted the hidden ones. The question asks for those you can see.",
+      "countedAll": "That is the number for the whole cuboid. Count only the ones you can see.",
+      "otherPart": "You counted a different part. Check whether the question asks about faces, edges or vertices.",
+      "obj": {
+        "ball": "A ball is round. A cuboid has flat rectangular faces.",
+        "can": "A can has round ends. A cuboid has only flat rectangular faces.",
+        "tent": "A tent shaped like a roof has triangles at the ends. A cuboid has only rectangles.",
+        "cone": "A cone comes to a point. A cuboid has no round parts."
+      },
+      "otherEdge": "That is the length of an edge in another direction. Parallel edges are the equal ones.",
+      "adjacentNotOpposite": "These two faces share an edge, so they are next to each other. The opposite face has no edge in common.",
+      "twoEqualNotCube": "Two edges are equal, but the third is not, so it is not a cube. A cube needs all three equal.",
+      "notAllEqual": "The edges are not all equal, so this is not a cube.",
+      "cubeAllEqual": "All the edges are equal, so it is a cube. A cube is a special cuboid.",
+      "sumThreeOnly": "You added the three different lengths only. There are four edges of each length.",
+      "twoEdgesEach": "That counts two edges of each length. There are four of each.",
+      "eightEdges": "That counts eight of each length. There are four edges of each length, 12 in all.",
+      "volumeForEdges": "That is the volume. The total length of the edges is a sum of lengths.",
+      "surfaceForEdges": "That is the surface area. The total length of the edges is a sum of lengths.",
+      "forgotQuarter": "You took away the two known edges from the total. The total is four times the sum of the three edges, so divide by 4 first.",
+      "forgotSubtract": "That is the sum of all three edges. Take away the two known edges.",
+      "dividedByThree": "Dividing by 3 is not right here. Check how many edges there are of each length.",
+      "dividedByTwo": "Dividing by 2 is not right here. There are four edges of each length, so divide by 4.",
+      "visibleChosen": "You can see that one in the drawing. Choose the one that is hidden behind the cuboid.",
+      "trustedPicture": "The picture is not to scale. Use the labels to compare the lengths.",
+      "edgeNotArea": "That is the length of an edge. A face is a square, so its area is the edge times the edge.",
+      "perFourEdges": "A cube has 12 edges, not 4. Divide the total by 12.",
+      "perSixEdges": "A cube has 12 edges, not 6. Divide the total by 12.",
+      "perEightEdges": "A cube has 12 edges, not 8. Divide the total by 12.",
+      "surfaceForFace": "That is the surface area of all six faces. Find just one face.",
+      "claim": {
+        "cuboidIsCube": "A cuboid is a cube only if all its edges are equal. A shoebox is a cuboid but not a cube.",
+        "eightFaces": "A cuboid has 6 faces. The number 8 is its number of vertices.",
+        "twelveVertices": "A cuboid has 8 vertices. The number 12 is its number of edges.",
+        "rectSquares": "The faces of a cuboid are rectangles. They are all squares only for a cube.",
+        "hiddenNotPart": "Hidden edges are still edges of the cuboid: they are drawn dashed because they are behind it.",
+        "dimsCube": "The edges {{a}}, {{b}} and {{c}} are not all equal, so this cuboid is not a cube."
+      },
+      "netBlock": "Four squares in a 2 by 2 block would meet at one corner, but a corner of a cube has only three faces.",
+      "netOverlap": "When the pattern is folded, two squares land on the same face, so a face of the solid is left open.",
+      "netFoldsFine": "It does fold. Check each square: every one lands on a different face and none overlap.",
+      "netDoesNotFold": "It does not fold into a solid: two faces land on the same place or a face is left open.",
+      "netNotAllSquares": "The faces are not all squares. This net makes a cuboid that is not a cube.",
+      "netAllSquares": "All six faces are squares of the same size, so this net makes a cube.",
+      "netWrongSize": "This net is made for a box of different size. A face has the wrong size for this box.",
+      "netShifted": "A face has slid sideways. Faces that are joined must share a whole edge of the same length.",
+      "wrongPartner": "That is a different side. Fold the net to find which side meets the marked one.",
+      "diceOppositeNumber": "That is the number on the opposite face. The two numbers must add up to 7.",
+      "reason": {
+        "tooFew": "A cube has 6 faces and this pattern has 6 squares, so the number of squares is right. The problem is how they fold.",
+        "sizes": "All the squares are the same size here. The problem is how they fold."
+      },
+      "volumeForSurface": "That is the volume, in cubic units. The surface area is the area of the faces, in square units.",
+      "edgesForSurface": "That is the total length of the edges. The surface area is the area of the faces.",
+      "halfSurface": "That adds each different face only once. A cuboid has two of each, so double it.",
+      "addedForArea": "You added the two edges. The area of a face is the product of the two edges.",
+      "perimeterForArea": "That is the distance around the face. The area is the product of the two edges.",
+      "wrongPair": "That multiplies the wrong pair of edges. Look at the two edges that go along the shaded face.",
+      "missedPair": "You left out one pair of faces. A cuboid has three pairs: top and bottom, front and back, left and right.",
+      "oneFaceOnly": "That is the area of one face. A cube has six equal faces.",
+      "sixTimesEdge": "You multiplied the edge by 6. Each face has an area of edge times edge.",
+      "fourFacesOnly": "That counts only four faces. A cube has six.",
+      "doubledEdge": "That doubles the edge. The area of a square is the edge times the edge.",
+      "closedForOpen": "That is the closed box. Take away the lid.",
+      "tookTwoFaces": "You took away two faces. Only the top is missing; the bottom is still there.",
+      "addedLid": "You added the lid. The box has no lid, so take it away.",
+      "onlyLid": "That is just the area of the lid. Take it away from the whole surface.",
+      "forgotRate": "That is the surface area. Multiply by the amount of paint for each square unit.",
+      "forgotDivideSum": "You have the sum of the two products. Divide by (a + b) to get the edge.",
+      "forgotHalf": "That is twice the edge. The surface area counts every face twice, so halve it first.",
+      "divideByBase": "Dividing the surface area by the area of one face does not give the edge.",
+      "subtractedOnce": "Take away the product of the two known edges from half the surface area, and then divide by their sum.",
+      "faceNotEdge": "That is the area of one face. The edge is the square root of the area.",
+      "dividedByTwelve": "A cube has 6 faces, not 12. Divide by 6 first.",
+      "dividedByFour": "A cube has 6 faces, not 4. Divide by 6 first.",
+      "volumeExpr": "That is the volume expression. The surface area adds up the faces.",
+      "missedBase": "You left out the two faces that do not have x as an edge.",
+      "sameVolumeNotSameSurface": "The surface areas are not the same: two boxes with the same volume can have different surface areas.",
+      "compareLonger": "A longer box does not always have a larger surface. Work out both surface areas.",
+      "linearFactor": "Only the edges are multiplied by that factor. Areas and volumes grow faster.",
+      "cubeFactor": "A surface area has two lengths in it, so it grows by the factor twice, not three times.",
+      "addedFactor": "Surface area is multiplied, not added to. Each face has both its edges multiplied by the factor.",
+      "minusThreeFaces": "You took away the three faces that were cut. But the cut also leaves three new faces, in the same places.",
+      "plusThreeFaces": "The cut does not add area. The faces that are lost are replaced by new ones of the same size.",
+      "minusSixFaces": "Cutting a corner takes away three faces and puts three new ones in the same places.",
+      "addedBoth": "That adds both surface areas. The faces that are glued together are not on the outside any more.",
+      "minusOnce": "Take away the glued faces from both solids, so subtract the touching area twice.",
+      "surfaceForVolume": "That is the surface area, in square units. The volume is measured in cubic units.",
+      "addedForVolume": "You added the edges. The volume is their product.",
+      "edgesForVolume": "That is the total length of the edges. The volume is the product of the three edges.",
+      "baseOnly": "That is the area of the base. Multiply by the height too.",
+      "oneLayerOnly": "That is one layer. Multiply by the number of layers.",
+      "countedVisibleCubes": "That counts only the cubes that can be seen. There are cubes behind them.",
+      "addedLayers": "You added. Multiply the number of cubes in a layer by the number of layers.",
+      "tripled": "You multiplied one edge by 3. The volume is the edge multiplied by itself twice more.",
+      "squaredOnly": "That is the area of one face. A cube has three edges to multiply.",
+      "squareNotEdge": "That is the area of one face. You need the number that multiplied by itself three times gives the volume.",
+      "dividedBySix": "Dividing by 6 is for surface area. For volume find the number that multiplied three times gives it.",
+      "subtractedDims": "Subtracting is not right here. The volume is the product of the three edges, so divide.",
+      "dividedOnce": "You divided by only one edge. Divide by both of the known edges.",
+      "totalForHidden": "That is all the cubes. The question asks only for the ones that cannot be seen.",
+      "visibleForHidden": "That is the number you can see. The hidden ones are the rest.",
+      "visibleForTotal": "That is only the cubes you can see. Add up all the heights in the plan.",
+      "tallestEverywhere": "The stack is not as tall everywhere as its tallest place. Add up the heights in the plan.",
+      "forgotLitres": "That is in cm³. Divide by 1000 to change to litres.",
+      "dividedByHundred": "1 litre is 1000 cm³, not 100.",
+      "dividedByTenThousand": "1 litre is 1000 cm³, not 10 000.",
+      "litresForMl": "That is in litres. 1 litre is 1000 ml, so multiply.",
+      "timesTen": "1 cm³ is 1 ml: the number does not change.",
+      "addedRatios": "You added the numbers of boxes along each edge. Multiply them.",
+      "subtractedVolumes": "Subtracting the volumes does not tell you how many fit. Divide.",
+      "surfaceRatio": "Compare the volumes, not the surface areas, to see how many boxes fit.",
+      "boundingBox": "That is the volume of the box around the solid. Some of it is empty: add the volumes of the two cuboids.",
+      "oneBoxOnly": "That is the volume of one cuboid. Add the other one.",
+      "convertLinear": "1 m is 100 cm, but a volume has three lengths in it: 100 × 100 × 100.",
+      "convertSquare": "You used 100 × 100, which is for areas. A volume has three lengths: 100 × 100 × 100.",
+      "convertToCm3": "That changes to cm³. The question asks for litres: 1 m³ is 1000 litres.",
+      "convertLitres": "That is the number of litres. The question asks for cm³: 1 m³ is 1 000 000 cm³.",
+      "squareFactor": "You multiplied by the factor twice, which is for areas. A volume has three lengths, so multiply three times.",
+      "oneEdgeSquare": "Only one edge grows, so the volume is multiplied only once by the factor.",
+      "cubeFactorOne": "Only one edge changes, so the volume is multiplied by the factor once, not three times.",
+      "tripledFactor": "Three times the factor is not the same as the factor multiplied by itself three times.",
+      "longestSurface": "The same volume can still have a different surface area. Work out the surface area of each box.",
+      "otherPaintCount": "That is the number of cubes with a different number of painted faces. Count the cubes with exactly the number asked.",
+      "allCubes": "That is all the unit cubes. Count only those with the stated number of painted faces.",
+      "forgotCut": "That is the volume before the cut. Take the part that was cut away from it.",
+      "addedCut": "You added the part that was cut away. It is gone, so take it away.",
+      "onlyCut": "That is the volume of the part that was cut away. You need what is left.",
+      "measureMix": "Think about what the situation covers or fills: the outside (surface area), the inside (volume) or only the edges (length).",
+      "unitMix": "Surface area is in square units (cm²), volume is in cubic units (cm³) and edge length is in units of length (cm)."
+    }
+  }
+}

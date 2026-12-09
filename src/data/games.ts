@@ -265,6 +265,15 @@ export const geometryGrade7Games: Game[] = [
       ['areaDiagLesson', 'perpendicular-diagonals-lesson', 'areaUnit.lesson.pd', '💡'],
       ['paDiag', 'perpendicular-diagonals', 'areaUnit.pd', '◇'],
       ['paReview', 'perimeter-area-review', 'areaUnit.review', 'S'],
+      ['cuboidSolidLesson', 'cuboid-and-cube-lesson', 'cuboidUnit.lesson.solid', '💡'],
+      ['cbSolid', 'cuboid-and-cube', 'cuboidUnit.solid', '🧊'],
+      ['cuboidNetLesson', 'cuboid-nets-lesson', 'cuboidUnit.lesson.net', '💡'],
+      ['cbNet', 'cuboid-nets', 'cuboidUnit.net', '✂'],
+      ['cuboidSurfaceLesson', 'cuboid-surface-area-lesson', 'cuboidUnit.lesson.surface', '💡'],
+      ['cbSurface', 'cuboid-surface-area', 'cuboidUnit.surface', 'S'],
+      ['cuboidVolumeLesson', 'cuboid-volume-lesson', 'cuboidUnit.lesson.volume', '💡'],
+      ['cbVolume', 'cuboid-volume', 'cuboidUnit.volume', 'V'],
+      ['cbReview', 'cuboids-cubes-review', 'cuboidUnit.review', '🧊S'],
     ] as const
   ).map(
     ([id, slug, prefix, icon]): Game => ({
