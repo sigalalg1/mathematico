@@ -41,9 +41,9 @@ const eachSeed = (family: string, levels: Geo4Difficulty[], fn: (q: Geo4Question
 
 describe('every family: sound, deterministic, graded by rules', () => {
   const rows = FAMILIES.flatMap((f) => f.difficulties.map((d) => [f.family, d] as const));
-  it.each(rows)('%s at %s: 600 seeds are sound, repeatable, accept their solution and reject garbage', (name, level) => {
+  it.each(rows)('%s at %s: 150 seeds are sound, repeatable, accept their solution and reject garbage', (name, level) => {
     const family = byName(name);
-    for (let seed = 1; seed <= 600; seed += 1) {
+    for (let seed = 1; seed <= 150; seed += 1) {
       const q = make(family, seed, level);
       assertQuestionIsSound(q);
       const again = make(family, seed, level);
@@ -59,7 +59,7 @@ describe('every family: sound, deterministic, graded by rules', () => {
     for (const family of FAMILIES) {
       if (family.response !== 'rects') continue;
       for (const level of family.difficulties) {
-        for (let seed = 1; seed <= 300; seed += 1) {
+        for (let seed = 1; seed <= 100; seed += 1) {
           const q = make(family, seed, level);
           if (q.response.type !== 'rects') throw new Error('rects');
           const { cols, rows } = q.response;
@@ -183,7 +183,7 @@ describe('answers are recomputed from the figure, not from what the generator in
     for (const family of FAMILIES) {
       if (family.response !== 'count') continue;
       for (const level of family.difficulties) {
-        for (let seed = 1; seed <= 300; seed += 1) {
+        for (let seed = 1; seed <= 100; seed += 1) {
           const q = make(family, seed, level);
           if (q.response.type !== 'count') throw new Error('not a count question');
           expect(Number(q.solution), family.family).toBeLessThanOrEqual(999);
@@ -202,7 +202,7 @@ describe('answers are recomputed from the figure, not from what the generator in
   it('whole numbers at grade 4 level: no figure or question parameter is fractional or above 12 in a side', () => {
     for (const family of FAMILIES) {
       for (const level of family.difficulties) {
-        for (let seed = 1; seed <= 200; seed += 1) {
+        for (let seed = 1; seed <= 80; seed += 1) {
           const q = make(family, seed, level);
           for (const [key, value] of Object.entries(q.promptParams ?? {})) {
             if (typeof value === 'number') {

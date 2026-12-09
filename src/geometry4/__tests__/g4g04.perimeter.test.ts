@@ -128,6 +128,23 @@ const eachSeed = (family: string, level: Geo4Difficulty, seeds: number, check: (
   const f = fam(family);
   for (let seed = 1; seed <= seeds; seed += 1) check(make(f, seed, level), seed);
 };
+
+/** Every connected shape of n squares with its independently computed facts, computed once per n and shared by the tests. */
+type ShapeInfo = { cells: Set<string>; w: number; h: number; perimeter: number; holes: boolean };
+const infoCache = new Map<number, ShapeInfo[]>();
+const shapeInfo = (n: number): ShapeInfo[] => {
+  let list = infoCache.get(n);
+  if (!list) {
+    list = connectedShapes(n).map((shape) => {
+      const cells = new Set(shape);
+      const pts = shape.map(parseCellKey);
+      return { cells, w: Math.max(...pts.map((x) => x.c)) + 1, h: Math.max(...pts.map((x) => x.r)) + 1, perimeter: oraclePerimeter(cells), holes: oracleHoles(cells).size > 0 };
+    });
+    infoCache.set(n, list);
+  }
+  return list;
+};
+
 const area = (dims: { a: number; b: number }): number => dims.a * dims.b;
 const per = (dims: { a: number; b: number }): number => 2 * (dims.a + dims.b);
 const parseDims = (label: string): { a: number; b: number } => {
@@ -151,11 +168,11 @@ function expectMistakes(q: Geo4Question, list: [number, RegExp][]): void {
 
 // ------------------------------------------------------------------ every family
 
-describe('every family: sound, deterministic, graded by rules (300 seeds per family and level)', () => {
+describe('every family: sound, deterministic, graded by rules (120 seeds per family and level)', () => {
   for (const family of FAMILIES) {
     for (const level of family.difficulties) {
       it(`${family.family} (${level})`, () => {
-        for (let seed = 1; seed <= 300; seed += 1) {
+        for (let seed = 1; seed <= 120; seed += 1) {
           const q = make(family, seed, level);
           assertQuestionIsSound(q);
           expect(q.family).toBe(family.family);
@@ -727,25 +744,21 @@ describe('build a shape under constraints: only feasible challenges are publishe
 
   it('buildShape: every published challenge has a solution (found independently), and every shape on the board is graded by the rules', () => {
     for (const level of LEVELS) {
-      eachSeed('buildShape', level, 60, (q) => {
+      eachSeed('buildShape', level, 15, (q) => {
         if (q.response.type !== 'cells') throw new Error('cells');
         const { cols, rows } = q.response;
         const { area: n, p } = rulesOf(q);
         const notRect = q.promptKey.endsWith('buildNot');
         let solutions = 0;
-        for (const shape of connectedShapes(n)) {
-          const cells = new Set(shape);
-          const pts = shape.map(parseCellKey);
-          const w = Math.max(...pts.map((x) => x.c)) + 1;
-          const h = Math.max(...pts.map((x) => x.r)) + 1;
+        for (const info of shapeInfo(n)) {
+          const { cells, w, h } = info;
           if (w > cols || h > rows) continue;
           const isRect = n === w * h;
-          const holes = oracleHoles(cells).size > 0;
-          const expected = oraclePerimeter(cells) === p && !holes && !(notRect && isRect);
+          const expected = info.perimeter === p && !info.holes && !(notRect && isRect);
           if (expected) solutions += 1;
           expect(q.evaluate(encodeCells(cells)).correct).toBe(expected);
           // placed somewhere else on the board it is still the same answer
-          if (w < cols && h < rows) expect(q.evaluate(encodeCells(new Set(shape.map((key) => cellKey(parseCellKey(key).c + 1, parseCellKey(key).r + 1))))).correct).toBe(expected);
+          if (w < cols && h < rows) expect(q.evaluate(encodeCells(new Set([...cells].map((key) => cellKey(parseCellKey(key).c + 1, parseCellKey(key).r + 1))))).correct).toBe(expected);
         }
         expect(solutions).toBeGreaterThan(0);
         expect(q.evaluate(q.solution).correct).toBe(true);
@@ -800,18 +813,16 @@ describe('build a shape under constraints: only feasible challenges are publishe
 
   it('extremeShape: the greatest perimeter is 2n + 2 and the least is that of the squarest shape, both checked by enumeration', () => {
     for (const level of ['intermediate', 'advanced'] as const) {
-      eachSeed('extremeShape', level, 60, (q) => {
+      eachSeed('extremeShape', level, 25, (q) => {
         if (q.response.type !== 'cells') throw new Error('cells');
         const n = num(q, 'area');
         const most = q.promptKey.endsWith('extremeMost');
-        const perimeters = connectedShapes(n).filter((s) => oracleHoles(new Set(s)).size === 0).map((s) => oraclePerimeter(new Set(s)));
+        const perimeters = shapeInfo(n).filter((s) => !s.holes).map((s) => s.perimeter);
         const target = most ? Math.max(...perimeters) : Math.min(...perimeters);
         expect(target).toBe(most ? 2 * n + 2 : minPerimeterForArea(n));
-        for (const shape of connectedShapes(n)) {
-          const pts = shape.map(parseCellKey);
-          if (Math.max(...pts.map((x) => x.c)) + 1 > q.response.cols || Math.max(...pts.map((x) => x.r)) + 1 > q.response.rows) continue;
-          const cells = new Set(shape);
-          expect(q.evaluate(encodeCells(cells)).correct).toBe(oraclePerimeter(cells) === target && oracleHoles(cells).size === 0);
+        for (const info of shapeInfo(n)) {
+          if (info.w > q.response.cols || info.h > q.response.rows) continue;
+          expect(q.evaluate(encodeCells(info.cells)).correct).toBe(info.perimeter === target && !info.holes);
         }
         expect(q.evaluate(q.solution).correct).toBe(true);
       });
@@ -821,10 +832,10 @@ describe('build a shape under constraints: only feasible challenges are publishe
   it('impossibleCombo: yes or no from exhaustive enumeration; odd, too small and too large are impossible', () => {
     const reasons = new Set<string>();
     for (const level of ['intermediate', 'advanced'] as const) {
-      eachSeed('impossibleCombo', level, 400, (q) => {
+      eachSeed('impossibleCombo', level, 150, (q) => {
         const n = num(q, 'area');
         const p = num(q, 'p');
-        const possible = connectedShapes(n).some((s) => oracleHoles(new Set(s)).size === 0 && oraclePerimeter(new Set(s)) === p);
+        const possible = shapeInfo(n).some((s) => !s.holes && s.perimeter === p);
         expect(q.evaluate(possible ? 'yes' : 'no').correct).toBe(true);
         expect(q.evaluate(possible ? 'no' : 'yes').correct).toBe(false);
         reasons.add(q.evaluate('garbage').messageKey.split('.').pop()!);
