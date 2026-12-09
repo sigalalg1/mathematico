@@ -65,6 +65,7 @@ import { geo4LinesActivity } from '../geometry4/units/lines/questions';
 import { geo4PolygonsActivity } from '../geometry4/units/polygons/questions';
 import { geo4TrianglesActivity } from '../geometry4/units/triangles/questions';
 import { geo4DiagonalsActivity } from '../geometry4/units/diagonals/questions';
+import { geo4QuadrilateralsActivity } from '../geometry4/units/quadrilaterals/questions';
 import { anglesMeasureActivity } from '../data/games/anglesMeasureData';
 
 /**
@@ -138,6 +139,7 @@ const TRAINING_ACTIVITIES: TrainingActivityDefinition<unknown>[] = [
   geo4PolygonsActivity,
   geo4TrianglesActivity,
   geo4DiagonalsActivity,
+  geo4QuadrilateralsActivity,
   anglesMeasureActivity,
 ];
 
