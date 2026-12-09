@@ -11,14 +11,15 @@ import type { AlgExprResponse } from '../algebra/algExpr';
 import { simplifiedText } from '../algebra/algExpr';
 import { type Ctx } from './mulDivKit';
 import { K, T, choiceOf, defineAlgUnit, makeFor, pickMany, sameEverywhere, shown, type Option } from './algKit';
+import { CONSTRAINT_BUILDERS, CONSTRAINT_SKILLS } from './algConstraintQuestions';
 
 const PREFIX = 'algebraUnit.words';
 const make = makeFor('algWords');
 
 export const WORDS_FAMILIES: Record<SignedDifficulty, string[]> = {
   basic: ['wordToExpr', 'exprToWord', 'storyChoice', 'phraseType'],
-  intermediate: ['wordToExpr', 'phraseType', 'storyChoice', 'storyType', 'machineExpr'],
-  advanced: ['phraseType', 'storyType', 'storyChoice', 'machineExpr', 'possibleValue', 'exprToWord'],
+  intermediate: ['wordToExpr', 'phraseType', 'storyChoice', 'storyType', 'machineExpr', 'constraintOther', 'constraintChoice', 'consecutive'],
+  advanced: ['phraseType', 'storyType', 'storyChoice', 'machineExpr', 'possibleValue', 'exprToWord', 'constraintOther', 'constraintTotal', 'consecutive'],
 };
 export const FLUENCY_FAMILIES: string[] = [];
 
@@ -30,6 +31,7 @@ export const WORDS_SKILLS: Record<string, string> = {
   storyType: 'Type the expression for a story; every equivalent form is accepted',
   machineExpr: 'Type the expression for a multi-step machine (the order of the steps matters)',
   possibleValue: 'Which values a story expression can take when the variable is a whole count within a limit',
+  ...CONSTRAINT_SKILLS,
 };
 
 // --- phrases ---------------------------------------------------------------------------------------------------------------------------
@@ -311,7 +313,7 @@ export const wordsUnit = defineAlgUnit({
   unit: 'algWords',
   families: WORDS_FAMILIES,
   fluency: FLUENCY_FAMILIES,
-  builders: { wordToExpr, exprToWord, phraseType, storyChoice, storyType, machineExpr, possibleValue },
+  builders: { wordToExpr, exprToWord, phraseType, storyChoice, storyType, machineExpr, possibleValue, ...CONSTRAINT_BUILDERS },
 });
 
 export const buildWordsQuestion = wordsUnit.build;

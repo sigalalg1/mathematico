@@ -12,14 +12,15 @@ import { algSegments, algText, type Seg } from '../algebra/algPrint';
 import type { PuzzleCell, PuzzleItem, SignedDifficulty, SignedQuestion, Trap } from '../question';
 import { dedupeTraps, numeric, traceLines, type Ctx } from './mulDivKit';
 import { K, T, choiceOf, defineAlgUnit, makeFor, rationalEnv, shown, substitute, valueAt, type Option } from './algKit';
+import { COMPOUND_BUILDERS, COMPOUND_SKILLS } from './algCompoundQuestions';
 
 const PREFIX = 'algebraUnit.substitution';
 const make = makeFor('algSubstitution');
 
 export const SUBSTITUTION_FAMILIES: Record<SignedDifficulty, string[]> = {
   basic: ['subOne', 'subNegative', 'highlightOcc', 'valueTable'],
-  intermediate: ['subTwoVars', 'subPower', 'subFraction', 'compareOutputs', 'validInput', 'boundedTrial', 'contextSub', 'valueTable'],
-  advanced: ['subStepSolve', 'undefinedSub', 'errorFind', 'outputsEqual', 'constraintInput', 'subPower', 'compareOutputs'],
+  intermediate: ['subTwoVars', 'subPower', 'subFraction', 'compareOutputs', 'validInput', 'boundedTrial', 'contextSub', 'valueTable', 'compoundSub', 'knownValue'],
+  advanced: ['subStepSolve', 'undefinedSub', 'errorFind', 'outputsEqual', 'constraintInput', 'subPower', 'compareOutputs', 'compoundSub', 'knownValue', 'compoundStory'],
 };
 /** Direct-answer families for the optional fluency challenge. */
 export const FLUENCY_FAMILIES: string[] = ['subOne', 'subNegative', 'subTwoVars', 'subPower'];
@@ -41,6 +42,7 @@ export const SUBSTITUTION_SKILLS: Record<string, string> = {
   errorFind: 'What went wrong in a student’s substitution line',
   outputsEqual: 'For which inputs in a range do two expressions give the same output',
   constraintInput: 'The largest whole input that keeps a story price within a budget',
+  ...COMPOUND_SKILLS,
 };
 
 // --- expression templates ---------------------------------------------------------------------------------------------------------
@@ -474,7 +476,7 @@ export const substitutionUnit = defineAlgUnit({
   unit: 'algSubstitution',
   families: SUBSTITUTION_FAMILIES,
   fluency: FLUENCY_FAMILIES,
-  builders: { subOne, subNegative, subTwoVars, subPower, subFraction, valueTable, highlightOcc, errorFind, compareOutputs, validInput, boundedTrial, contextSub, constraintInput, outputsEqual, subStepSolve, undefinedSub },
+  builders: { subOne, subNegative, subTwoVars, subPower, subFraction, valueTable, highlightOcc, errorFind, compareOutputs, validInput, boundedTrial, contextSub, constraintInput, outputsEqual, subStepSolve, undefinedSub, ...COMPOUND_BUILDERS },
 });
 
 export const buildSubstitutionQuestion = substitutionUnit.build;

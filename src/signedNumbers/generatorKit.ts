@@ -323,6 +323,8 @@ export function assertQuestionIsSound(question: SignedQuestion): void {
       if (response.mode === 'set' && uniquePoints(response.solutions ?? []).length !== (response.solutions ?? []).length) fail('duplicate solution points');
       if (response.mode === 'list' && !response.shape) fail('a list answer needs a shape rule');
       if (response.mode === 'one' && !response.rule) fail('a point answer needs a rule');
+      if (response.mode === 'many' && (!response.rule || (response.count ?? 0) < 2)) fail('a many-points answer needs a rule and a count of at least 2');
+      if (response.mode === 'many' && uniquePoints(response.example).length !== response.count) fail('the example of a many-points answer must hold `count` different points');
       break;
     }
     case 'multi': {

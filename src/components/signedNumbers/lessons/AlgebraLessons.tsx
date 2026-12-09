@@ -270,6 +270,34 @@ function ContextStep() {
   );
 }
 
+/** 50 seedlings in two greenhouses (ch. 17 p. 198): `a` in A, so `50 − a` in B. */
+function ConstraintStep() {
+  const { t } = useTranslation();
+  const say = useSay();
+  const base = 'algebraUnit.constraint.lesson';
+  const [a, setA] = useState(20);
+  const rest = 50 - a;
+  const total = 2 * a + 3 * rest;
+  return (
+    <Block>
+      <Para>{t(`${base}.intro`)}</Para>
+      <Choice options={[10, 20, 30, 40]} value={a} onChange={setA} label={t(`${base}.pick`)} testId="alg-con-a" render={(option) => <MathExpr>{`a = ${option}`}</MathExpr>} />
+      <ValueTable
+        testId="alg-con-table"
+        head={['', `a = ${a}`]}
+        rows={[
+          [t(`${base}.bedA`), `a = ${a}`],
+          [t(`${base}.bedB`), `50 − a = 50 − ${a} = ${rest}`],
+          [t(`${base}.total`), `2a + 3(50 − a) = 2 · ${a} + 3 · ${rest} = ${total}`],
+        ]}
+      />
+      <Para note testId="alg-con-note">
+        {say(`${base}.note`, { a, rest, calc: `2 · ${a} + 3 · ${rest} = ${total}` })}
+      </Para>
+    </Block>
+  );
+}
+
 export function WordsLesson({ toPractice }: { toPractice: ReactNode }) {
   const { t } = useTranslation();
   const base = K('lesson.words.steps');
@@ -278,6 +306,7 @@ export function WordsLesson({ toPractice }: { toPractice: ReactNode }) {
     { id: 'order', title: t(`${base}.order.title`), body: <OrderStep /> },
     { id: 'brackets', title: t(`${base}.brackets.title`), body: <BracketsStep /> },
     { id: 'context', title: t(`${base}.context.title`), body: <ContextStep /> },
+    { id: 'constraint', title: t('algebraUnit.constraint.lesson.title'), body: <ConstraintStep /> },
   ];
   return <LessonSteps steps={steps} onDone={toPractice} />;
 }
@@ -489,6 +518,51 @@ function TableStep() {
   );
 }
 
+/** Pairs of numbers with a + b = 3 (the textbook's own given, ch. 18 p. 216). */
+const COMPOUND_PAIRS: [number, number][] = [
+  [1, 2],
+  [0, 3],
+  [5, -2],
+  [-4, 7],
+];
+
+const bracketed = (value: number): string => (value < 0 ? `(${num(value)})` : num(value));
+
+function CompoundStep() {
+  const { t } = useTranslation();
+  const say = useSay();
+  const base = 'algebraUnit.compound.lesson';
+  const [index, setIndex] = useState(0);
+  const [a, b] = COMPOUND_PAIRS[index];
+  const mixed = 2 * a + b;
+  return (
+    <Block>
+      <Para>{t(`${base}.intro`)}</Para>
+      <Equation testId="alg-cmp-given">{'a + b = 3'}</Equation>
+      <Choice
+        options={[0, 1, 2, 3]}
+        value={index}
+        onChange={setIndex}
+        label={t(`${base}.pick`)}
+        testId="alg-cmp-pair"
+        render={(option) => <MathExpr>{`a = ${num(COMPOUND_PAIRS[option][0])}, b = ${num(COMPOUND_PAIRS[option][1])}`}</MathExpr>}
+      />
+      <ValueTable
+        testId="alg-cmp-table"
+        head={['', `a = ${num(a)}, b = ${num(b)}`]}
+        rows={[
+          ['a + b', `${bracketed(a)} + ${bracketed(b)} = 3`],
+          ['2(a + b)', '2 · 3 = 6'],
+          ['2a + b', `2 · ${bracketed(a)} + ${bracketed(b)} = ${num(mixed)}`],
+        ]}
+      />
+      <Para note testId="alg-cmp-note">
+        {say(`${base}.note`, { block: 'a + b', three: 3, twice: '2(a + b)', six: 6, mixed: '2a + b', value: num(mixed) })}
+      </Para>
+    </Block>
+  );
+}
+
 export function SubstitutionLesson({ toPractice }: { toPractice: ReactNode }) {
   const { t } = useTranslation();
   const base = K('lesson.substitution.steps');
@@ -497,6 +571,7 @@ export function SubstitutionLesson({ toPractice }: { toPractice: ReactNode }) {
     { id: 'brackets', title: t(`${base}.brackets.title`), body: <BracketsSubStep /> },
     { id: 'undefined', title: t(`${base}.undefined.title`), body: <UndefinedStep /> },
     { id: 'table', title: t(`${base}.table.title`), body: <TableStep /> },
+    { id: 'compound', title: t('algebraUnit.compound.lesson.title'), body: <CompoundStep /> },
   ];
   return <LessonSteps steps={steps} onDone={toPractice} />;
 }

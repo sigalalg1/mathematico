@@ -37,17 +37,19 @@ export function PointsResponse({ question, spec, answered, right, locked, submit
   const y = parseRational(yText);
   const typed: Pt | null = x && y ? { x, y } : null;
   const many = spec.mode !== 'one';
-  const need = spec.mode === 'list' ? (spec.count ?? 4) : 1;
+  // `list` and `many` ask for an exact number of points; `set` takes as many as the student finds.
+  const counted = spec.mode === 'list' || spec.mode === 'many';
+  const need = counted ? (spec.count ?? 4) : 1;
   const same = (a: Pt, b: Pt) => a.x.n === b.x.n && a.x.d === b.x.d && a.y.n === b.y.n && a.y.d === b.y.d;
 
   const addTyped = () => {
     if (!typed || locked) return;
-    if (!points.some((p) => same(p, typed))) setPoints((current) => (spec.mode === 'list' && current.length >= need ? current : [...current, typed]));
+    if (!points.some((p) => same(p, typed))) setPoints((current) => (counted && current.length >= need ? current : [...current, typed]));
     setXText('');
     setYText('');
   };
-  const all: Pt[] = many ? (typed && !points.some((p) => same(p, typed)) && (spec.mode !== 'list' || points.length < need) ? [...points, typed] : points) : typed ? [typed] : [];
-  const ready = spec.mode === 'list' ? all.length === need : all.length > 0;
+  const all: Pt[] = many ? (typed && !points.some((p) => same(p, typed)) && (!counted || points.length < need) ? [...points, typed] : points) : typed ? [typed] : [];
+  const ready = counted ? all.length === need : all.length > 0;
   const send = () => ready && !locked && submit(encodePoints(all));
 
   const pickFromPlane = (point: Pt) => {
@@ -78,7 +80,7 @@ export function PointsResponse({ question, spec, answered, right, locked, submit
         </div>
         {many && (
           <>
-            <button type="button" className="sn-add" data-testid="sn-pt-add" onClick={addTyped} disabled={!typed || locked || (spec.mode === 'list' && points.length >= need)}>
+            <button type="button" className="sn-add" data-testid="sn-pt-add" onClick={addTyped} disabled={!typed || locked || (counted && points.length >= need)}>
               {t('coordUnit.common.addPoint')}
             </button>
             <ul className="sn-chips" aria-label={t('coordUnit.common.yourPoints')} data-testid="sn-pt-list">
@@ -97,7 +99,7 @@ export function PointsResponse({ question, spec, answered, right, locked, submit
                 </li>
               ))}
             </ul>
-            {spec.mode === 'list' && (
+            {counted && (
               <p className="sn-hint" data-testid="sn-pt-count">
                 {t('coordUnit.common.pointsCount', { have: Math.min(all.length, need), need })}
               </p>
