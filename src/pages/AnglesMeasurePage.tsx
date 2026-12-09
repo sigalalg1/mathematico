@@ -4,7 +4,8 @@ import { VertexSceneView } from '../components/geometry/VertexSceneView';
 import { grade7GeometryStyle } from '../geometry/style';
 import { TrainingActivityScreen } from '../training/components/TrainingActivityScreen';
 import type { TrainingQuestionRenderProps } from '../training/components/TrainingPlayScreen';
-import { anglesMeasureActivity } from '../data/games/anglesMeasureData';
+import { anglesMeasureActivity, type AnglesMeasureQuestionPayload } from '../data/games/anglesMeasureData';
+import { AnglesScaleQuestion } from './AnglesScaleQuestion';
 import type { AngleMeasureChallenge } from '../types/anglesGrade7';
 import type { VertexScene } from '../geometry/types';
 import './AnglesGrade7Shared.css';
@@ -29,9 +30,21 @@ export function AnglesMeasurePage() {
   );
 }
 
-function AnglesMeasureQuestion({ question, phase, lastAnswer, submit }: TrainingQuestionRenderProps<AngleMeasureChallenge>) {
+function AnglesMeasureQuestion(props: TrainingQuestionRenderProps<AnglesMeasureQuestionPayload>) {
+  const payload = props.question.payload!;
+  if (payload.kind === 'scale') {
+    return <AnglesScaleQuestion challenge={payload} question={props.question} phase={props.phase} lastAnswer={props.lastAnswer} submit={props.submit} />;
+  }
+  return <AnglesNumericMeasureQuestion {...props} challenge={payload} />;
+}
+
+function AnglesNumericMeasureQuestion({
+  challenge,
+  phase,
+  lastAnswer,
+  submit,
+}: TrainingQuestionRenderProps<AnglesMeasureQuestionPayload> & { challenge: AngleMeasureChallenge }) {
   const { t } = useTranslation();
-  const challenge = question.payload!;
   const answered = phase === 'feedback' || phase === 'retry';
   const style = grade7GeometryStyle;
   const prompt = t(challenge.promptKey);
