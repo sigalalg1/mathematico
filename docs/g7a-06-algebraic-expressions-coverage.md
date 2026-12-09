@@ -44,6 +44,9 @@ Existing Grade 7 algebra activities (including `algebraSubstitution` and the pat
 | A5 | new | Geometric decomposition, match equivalent, erroneous step, construct equivalent, two students | intermediate, advanced | rectDecomp, matchEquivalent, erroneousStep, constructEquivalent, twoStudents, showFalse | see table | BRUTE, GRADE | U, P | FULLY COVERED |
 | A5 | new | Commutative, associative, distributive reasoning at textbook level | all | `EqualityLesson` (structure and distributive steps) | x+x = 2x, x^2 is not 2x | n/a | L | FULLY COVERED |
 | A5 | deferred | Higher-degree identities such as (x+3)^2 as a reasoning family | n/a | engine normalises up to degree 8 and the typed answers accept them, but no generator family targets squares of binomials | n/a | n/a | N | PARTIALLY COVERED (deferred) |
+| A4 | new (textbook gap, ch. 18 pp. 216-217) | Substitute a COMPOUND expression: given a + b = 3 find 2(a + b), (a + b) : 12, b + a − 10, −a − b; also a − b, ab, a : b as the given | intermediate (positive given, whole answers), advanced (negative given, fractions, powers, reordered and opposite forms) | compoundSub, knownValue, compoundStory (algCompoundQuestions.ts) | a + b = 3: 2(a + b) is 6 | BRUTE: every printed target is re-evaluated at 5 pairs fitting the given | U, P, L, X | FULLY COVERED |
+| A2 | new (textbook gap, ch. 17 ex. 37-39, p. 198) | Build an expression from a CONSTRAINT: two numbers with sum 20 are a and 20 − a; 50 seedlings in two beds, 2a + 3(50 − a); consecutive numbers x, x + 1, x + 2 (also even and odd) | intermediate, advanced | constraintOther, constraintChoice, constraintTotal, consecutive (algConstraintQuestions.ts) | sum 20, first a: 20 − a | BRUTE (story counts) + equivalence grading | U, P, L, X | FULLY COVERED |
+| A1 | deferred | Textbook ch. 16 ex. 1: classify the parts of an expression as numbers / variables / operations | n/a | not added in this change (priority 3, no natural place that avoids rewriting the A1 role question) | n/a | n/a | n/a | NOT COVERED (deferred) |
 | ENG | new | Safe typed parser, explicit variable allowlist, unambiguous implicit multiplication, exact rationals, undefined state, helpful rejection messages | engine | `algParse.ts` problems: empty, syntax, brackets, number, unknownVariable, unsupported, ambiguous, exponent, notExpression, tooLong | `x2` and `(x+1)2` rejected as ambiguous | exact | N | FULLY COVERED |
 | ENG | new | Canonical polynomial normalisation, no random sampling | engine | `poly.ts` (MAX_DEGREE 8) | `(x+1)(x-1)` equals `x^2-1` | exact | N | FULLY COVERED |
 | ENG | new | Tests: negative substitution, repeated variables, precedence, denominators, equivalent and non-equivalent forms agreeing at one input, pattern indexing, all valid constrained answers | engine + generators | see test files | n/a | BRUTE | N, U | FULLY COVERED |
@@ -165,7 +168,24 @@ Existing Grade 7 algebra activities (including `algebraSubstitution` and the pat
 | advanced | counterexample |  | open | Find a value of x for which {{a}} and {{b}} are not equal. | ["0"] |
 | advanced | erroneousStep |  | choice | Three of these lines are true for every x. Which line is not? | 5x − (x − 5) = 6x − 5 |
 
+### Textbook-gap families (compound substitution, constraints)
+New copy lives in `algebraUnit.compound.json` and `algebraUnit.constraint.json` (keys `algebraUnit.compound.*`, `algebraUnit.constraint.*`) and uses the book's notation: division with `:` and a raised dot for multiplication where a sign is needed. Typed answers accept `·`, `×`, `*`, `:`, `÷`, `/`. The substitution lesson and the words lesson each got a fifth step (a + b = 3 with four pairs; 50 seedlings).
+
+| Tier | Unit | Family | Response | Notes |
+|---|---|---|---|---|
+| intermediate, advanced | substitution | compoundSub | numeric | given for a sum, difference, product or quotient; intermediate keeps a positive given and whole answers |
+| intermediate, advanced | substitution | knownValue | choice | which expression's value the given fixes; each wrong option names two pairs that fit the given but give different values |
+| advanced | substitution | compoundStory | numeric | tickets, pens, boxes: p pairs when the price of a pair is given |
+| intermediate, advanced | words | constraintOther | algExpr | other part of a known total, also the difference, product and "k times as great" |
+| intermediate | words | constraintChoice | choice | the two-group total, wrong options lose the rest or the brackets |
+| advanced | words | constraintTotal | algExpr | p·a + q(N − a) in three stories |
+| intermediate, advanced | words | consecutive | algExpr | x, x + 1, x + 2; advanced adds even and odd numbers, anchors 2x and 2x + 1, and the sum of the three |
+
+Terminology mismatches found, NOT rewritten (old copy): existing copy says "ביטויים שקולים" (book: "שווים" / "שווי ערך"), prints `×` and `÷` (book: dot and `:`), and the A1 role question uses "מקדם" and "קבוע" (book: numbers, variables, operations).
+
 ## Known limitations
+- Compound substitution does not cover the book's ex. 71 (comparing two ways to evaluate 7(6x − 3y)) or ex. 72-75 word problems with a quotient of two variables of unlike meaning (a : b teams); the quotient given appears only as a pure `a : b` value.
+- The e2e sessions drive numeric, choice, typed and set answers; the table (cells) and step-solver responses are not driven by the new spec.
 - Count-type questions (for example distantStage, reverseStage) reuse the shared number-entry keypad, which also shows "/" and "±" keys.
 - Counterexample and constructEquivalent grading is exact (polynomial normalisation) within degree 8; an expression outside the supported grammar is rejected with a specific message rather than guessed at.
 - Wrong-answer feedback screens and the typed-input preview and error states were exercised in the page tests and e2e but only sampled visually.
