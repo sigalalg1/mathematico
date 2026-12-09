@@ -40,6 +40,7 @@ import {
   type Random,
 } from '../generatorKit';
 import type { TrainingMode } from '../../types/training';
+import { STORY_FAMILIES, storyBuilders, storyFamilyInfo } from './debtStoryQuestions';
 
 const PREFIX = 'signedFoundation.subtraction';
 const key = (name: string): string => `${PREFIX}.${name}`;
@@ -62,8 +63,10 @@ export const SUBTRACTION_FAMILIES: Record<SignedDifficulty, string[]> = {
     'counterZeroPairs',
     'minusMeanings',
     'contextChange',
+    ...STORY_FAMILIES.subtraction.basic,
   ],
   intermediate: [
+    ...STORY_FAMILIES.subtraction.intermediate,
     'diffRational',
     'addToSub',
     'rewriteAsAddition',
@@ -93,6 +96,7 @@ export const SUBTRACTION_FAMILIES: Record<SignedDifficulty, string[]> = {
     'contextInitial',
     'directedVsDistance',
     'orderMatters',
+    ...STORY_FAMILIES.subtraction.advanced,
   ],
 };
 
@@ -133,6 +137,7 @@ export const FAMILIES: FamilyInfo[] = [
   { family: 'contextChange', skill: 'Change between an initial and a final state', response: 'numeric' },
   { family: 'contextExpression', skill: 'Choose the expression for a change', response: 'choice' },
   { family: 'contextInitial', skill: 'Find the initial state from the final state and the change', response: 'numeric' },
+  ...storyFamilyInfo('subtraction'),
 ];
 
 // --- shared helpers ----------------------------------------------------------------
@@ -1261,6 +1266,7 @@ const BUILDERS: Record<string, (ctx: Ctx) => SignedQuestion> = {
   contextChange,
   contextExpression,
   contextInitial,
+  ...storyBuilders('subtraction'),
 };
 
 /** One question of one family (the mixed review unit calls this too). */
