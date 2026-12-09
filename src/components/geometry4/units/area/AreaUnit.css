@@ -1,0 +1,136 @@
+/* Presentation of the Area unit (grade 4): colours and sizes only; the maths lives in src/geometry/grid. */
+.geo4-unit {
+  font-weight: 700;
+  color: var(--text-h);
+  align-self: center;
+}
+.area-status.is-problem {
+  color: var(--danger, #c0392b);
+  font-weight: 700;
+}
+.area-slots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+.area-slot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 6px 8px;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  font-size: var(--text-sm);
+  color: var(--text);
+}
+.area-slot.is-active {
+  border-color: var(--text-h);
+}
+.area-slot-pick {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-h);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.area-slot-pick:focus-visible,
+.area-slot-remove:focus-visible {
+  outline: 3px solid var(--pastel-sky);
+  outline-offset: 2px;
+}
+.area-slot-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: var(--pastel-ink, #222);
+  background: var(--grid-room-0, var(--pastel-sky));
+  font-weight: 800;
+}
+.area-slot-0 .area-slot-badge { background: var(--pastel-sky); }
+.area-slot-1 .area-slot-badge { background: var(--pastel-mint); }
+.area-slot-2 .area-slot-badge { background: var(--pastel-peach); }
+.area-slot-3 .area-slot-badge { background: var(--pastel-lavender); }
+.area-slot-4 .area-slot-badge { background: var(--pastel-yellow, #fff2a8); }
+.area-slot-5 .area-slot-badge { background: var(--pastel-pink, #ffc9de); }
+.area-slot-rules {
+  flex-basis: 100%;
+  color: var(--muted);
+}
+.area-slot-size {
+  font-weight: 700;
+  color: var(--text-h);
+  unicode-bidi: isolate;
+}
+.area-slot-remove {
+  min-width: 44px;
+  min-height: 44px;
+  margin-inline-start: auto;
+  border: none;
+  background: transparent;
+  color: var(--text-h);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* lesson demos */
+.area-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+}
+.area-demo-facts {
+  text-align: center;
+  font-weight: 700;
+  color: var(--text-h);
+  unicode-bidi: plaintext;
+}
+.area-demo-facts bdi,
+.area-demo-facts .ltr {
+  unicode-bidi: isolate;
+  direction: ltr;
+}
+.area-demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+.area-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.area-step-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: transparent;
+  color: var(--text-h);
+  font: inherit;
+  font-weight: 800;
+  font-size: var(--text-lg);
+  cursor: pointer;
+}
+.area-step-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.area-chip-on {
+  border-color: var(--text-h);
+}

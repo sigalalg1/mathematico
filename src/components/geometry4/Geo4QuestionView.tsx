@@ -7,6 +7,8 @@ import { segmentKey } from '../../geometry4/math';
 import { ltr } from '../../geometry4/format';
 import { GeoCanvas, type DrawnSegment } from './GeoCanvas';
 import { ComposeBlock } from './ComposeBlock';
+import { RectsBlock } from './units/area/RectsBlock';
+import { CellGridFigure } from '../geometry/grid/CellGridFigure';
 import { MatchBlock } from './MatchBlock';
 import { MatrixBlock } from './MatrixBlock';
 import type { BlockProps } from './blockTypes';
@@ -71,6 +73,8 @@ function renderBlock(block: BlockProps) {
       return <MatrixBlock {...block} />;
     case 'compose':
       return <ComposeBlock {...block} />;
+    case 'rects':
+      return <RectsBlock {...block} />;
     default:
       return null;
   }
@@ -88,6 +92,7 @@ function ChoiceBlock({ question: q, locked, marks, submit, onEdit }: BlockProps)
   return (
     <>
       {q.scene && <GeoCanvas scene={q.scene} label={t(q.promptKey)} marks={marks} />}
+      {q.figure && <CellGridFigure figure={q.figure} label={t('geometry4.area.figureLabel')} />}
       <div className="geo4-options" data-columns={columns}>
         {options.map((option) => (
           <button
@@ -242,6 +247,7 @@ function CountBlock({ question: q, locked, submit, onEdit, marks }: BlockProps) 
   return (
     <>
       {q.scene && <GeoCanvas scene={q.scene} label={t(q.promptKey)} marks={marks} />}
+      {q.figure && <CellGridFigure figure={q.figure} label={t('geometry4.area.figureLabel')} />}
       <form
         className="geo4-count"
         onSubmit={(event) => {
@@ -264,6 +270,11 @@ function CountBlock({ question: q, locked, submit, onEdit, marks }: BlockProps) 
             setText(event.target.value.replace(/[^\d]/g, '').slice(0, 3));
           }}
         />
+        {q.response.unit && (
+          <span className="geo4-unit" dir="ltr" data-testid="geo4-count-unit">
+            {q.response.unit.startsWith('i18n:') ? t(q.response.unit.slice(5)) : q.response.unit}
+          </span>
+        )}
         <button type="submit" className="geo4-primary" data-testid="geo4-check" disabled={locked || !/^\d+$/.test(text)}>
           {t('geometry4.common.check')}
         </button>

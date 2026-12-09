@@ -104,6 +104,8 @@ import { DiagonalsPage as Geo4DiagonalsPage } from './pages/geometry4/DiagonalsP
 import { DiagonalsLessonPage as Geo4DiagonalsLessonPage } from './pages/geometry4/DiagonalsLessonPage';
 import { QuadrilateralsPage as Geo4QuadrilateralsPage } from './pages/geometry4/QuadrilateralsPage';
 import { QuadrilateralsLessonPage as Geo4QuadrilateralsLessonPage } from './pages/geometry4/QuadrilateralsLessonPage';
+import { AreaPage as Geo4AreaPage } from './pages/geometry4/AreaPage';
+import { AreaLessonPage as Geo4AreaLessonPage } from './pages/geometry4/AreaLessonPage';
 import { DecimalDecompositionPage } from './pages/DecimalDecompositionPage';
 import { DecimalOrderingPage } from './pages/DecimalOrderingPage';
 import { DecimalRoundingPage } from './pages/DecimalRoundingPage';
@@ -164,6 +166,8 @@ function App() {
         <Route path="/grade/4/geometry/diagonals/learn" element={<Geo4DiagonalsLessonPage />} />
         <Route path="/grade/4/geometry/quadrilaterals" element={<Geo4QuadrilateralsPage />} />
         <Route path="/grade/4/geometry/quadrilaterals/learn" element={<Geo4QuadrilateralsLessonPage />} />
+        <Route path="/grade/4/geometry/area" element={<Geo4AreaPage />} />
+        <Route path="/grade/4/geometry/area/learn" element={<Geo4AreaLessonPage />} />
         <Route path="/grade/4/fractions-part-1" element={<FractionsPart1Page />} />
         <Route path="/grade/4/fractions-part-1/:activityId" element={<FractionsPart1ActivityPage />} />
         <Route path="/grade/4/multiplication" element={<MultiplicationPage />} />

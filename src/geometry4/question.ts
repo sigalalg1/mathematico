@@ -1,6 +1,7 @@
 import type { TrainingActivityDefinition, TrainingCapabilities, TrainingQuestion } from '../types/training';
 import { createSeededRandom } from '../utils/seededRandom';
 import type { GeoScene, SelectTarget } from './scene';
+import type { GridFigure } from '../geometry/grid/figure';
 
 export type Geo4Difficulty = 'basic' | 'intermediate' | 'advanced';
 export const GEO4_DIFFICULTIES: Geo4Difficulty[] = ['basic', 'intermediate', 'advanced'];
@@ -58,7 +59,12 @@ export type Geo4Response =
       /** Close the shape automatically when drawing (polygon) or leave it a path. Default true. */
       closed?: boolean;
     }
-  | { type: 'count'; max?: number }
+  | { type: 'count'; max?: number; /** A unit label shown after the number, e.g. "cm²" (literal text, shown left to right). */ unit?: string }
+  /**
+   * Draw rectangles on a cell grid (G4G-03): rooms of a plan or the parts of a partition. Encoded as
+   * "slot:c,r,w,h;slot:c,r,w,h" sorted by slot id (see src/geometry/grid/architect.ts).
+   */
+  | RectsResponse
   /** Place right isosceles triangles (half grid cells) on a board: "x,y,o;x,y,o;…" (see trianglePieces.ts). */
   | { type: 'compose'; cols: number; rows: number; pieces: number }
   | {
@@ -73,6 +79,30 @@ export type Geo4Response =
       cols: string[];
     };
 
+/** One thing to draw on a `rects` board: a room (named) or a part (numbered), with the rules the rectangle must follow. */
+export interface RectSlot {
+  id: string;
+  /** i18n key of the room's name; without it the slot is shown as a number (a part of a partition). */
+  nameKey?: string;
+  /** Short rules shown beside the slot: i18n key + parameters (numbers are shown as they are). */
+  rules?: { key: string; params?: Record<string, string | number> }[];
+}
+
+export interface RectsResponse {
+  type: 'rects';
+  cols: number;
+  rows: number;
+  /** Fixed cells nothing can be built on. */
+  locked?: string[];
+  /** When set, only these cells are usable (a shape to cut into rectangles); the rest of the grid is blank. */
+  target?: string[];
+  slots: RectSlot[];
+  /** A slot's rectangle size ("3 × 4 = 12") is shown as it is drawn. Default true. */
+  showArea?: boolean;
+  /** Unit label for the live area read-out, e.g. "m²" (literal text). */
+  unit?: string;
+}
+
 export interface Geo4Question {
   id: string;
   /** Stable machine name of the question family, for coverage tests and reports. */
@@ -83,6 +113,8 @@ export interface Geo4Question {
   promptParams?: Record<string, string | number>;
   /** The main figure. Selection, drawing and grid tasks interact with it directly. */
   scene?: GeoScene;
+  /** A picture made of unit squares (area tasks, G4G-03); shown above choice and count answers. */
+  figure?: GridFigure;
   response: Geo4Response;
   /** Pure function of the student's value. Must never throw for any string. */
   evaluate: (value: string) => Evaluation;

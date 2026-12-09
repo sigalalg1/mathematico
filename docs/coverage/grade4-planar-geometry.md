@@ -8,7 +8,7 @@ One row per skill, with page range, route, evidence and status. No Grade 4 textb
 |---|---|---|
 | G4G-01 | Polygons and diagonals (pp. 26-36) | DONE (this file, rows below; details in `docs/coverage/G4G-01.md`) |
 | G4G-02 | Quadrilaterals, rectangles, squares, triangles (pp. 37-70) | DONE (rows below; details in `docs/coverage/G4G-02.md`) |
-| G4G-03 | not yet specified in this file | NOT STARTED |
+| G4G-03 | Area of rectangles and composite shapes, shared grid engine (pp. 72-91) | DONE (rows below; details in `docs/coverage/G4G-03.md`) |
 | G4G-04 | not yet specified in this file | NOT STARTED |
 | G4G-05 | not yet specified in this file | NOT STARTED |
 
@@ -46,6 +46,23 @@ Trapezoid convention: exactly one pair of parallel sides (a parallelogram, recta
 | Triangles: classification and construction | `/grade/4/geometry/triangles` | existing Unit 4 (linked from `/quadrilaterals/learn` step 7) | FULL (existing), source UNVERIFIED |
 | Source page coverage pp. 37-70; native Hebrew review | | no textbook scans | UNVERIFIED |
 
-## G4G-03 to G4G-05
+## G4G-03 rows (pp. 72-91)
 
-NOT STARTED. Rows will be added here by each task.
+Shared grid engine (pure): `src/geometry/grid/` (cells, regions, partition verifier, selection/draw reducers, architect constraints + solver); renderers `src/components/geometry/grid/`. Reuses the Grade 7 `compositeShape` polygon model (`src/signedNumbers/area/areaModel.ts`). Grade 4 area before this task: concept recognition only.
+
+| Skill | Route | Evidence | Status |
+|---|---|---|---|
+| Area as covering with unit squares; count cells; rows x columns; rectangle and square area | `/grade/4/geometry/area` (+ `/learn` steps 1-2) | `countSquares`, `rowsColumns`, `squareArea`; `g4g03.area.test.ts` | FULL (new), source UNVERIFIED |
+| Compare areas; equal areas of different shapes; rearranging keeps area | `/area` (+ `/learn` step 3) | `compareAreas`, `rearrange` | FULL (new) |
+| cm2 / m2 and sensible estimates | `/area` (+ `/learn` step 4) | `unitChoice`, `estimateArea`, unit label after every count box | FULL (new) |
+| Missing side from area; square side via multiplication facts | `/area` | `missingSide`, `squareSide` | FULL (new) |
+| Tiling: tile count vs area; whole tiles fit; enough tiles | `/area` (+ `/learn` step 5) | `tilesCount`, `tilesArea`, `tilesFit`, `tilesEnough`; exhaustive cover-search oracle | FULL (new) |
+| Composite L/U/T/step shapes: add, subtract, many valid partitions, equal-area partitions | `/area` (+ `/learn` step 6) | `compositeAdd`, `compositeSubtract`, `partitionShape`, `equalPartition`; every enumerated partition checked | FULL (new) |
+| Doubling one or both dimensions; surrounding strips; area vs perimeter calculation; claims | `/area` | `doubleOne`, `doubleBoth`, `stripAround`, `areaCalc`, `areaClaim` | FULL (new) |
+| Draw rectangles by area / side / square on a bounded grid | `/area` | `drawRect`, `drawTwo` (`RectBoard`, tap two corners or keyboard) | FULL (new) |
+| Architect challenge on a bounded grid (rooms, area/shape constraints, no overlap, full coverage); the 18 x 10 plan | `/area` (+ `/learn` step 7) | `roomPlan` (3 tiers), `grandPlan`; generated from a feasible partition, proved by the exhaustive solver, graded by constraints | FULL (new) |
+| Source page coverage pp. 72-91; native Hebrew review | | no textbook scans | UNVERIFIED |
+
+## G4G-04 to G4G-05
+
+NOT STARTED. Rows will be added here by each task. G4G-04 can build on the grid engine (`boundaryLength`, `boundarySegments`, `outlineOf`, `verifyPartition`, the `state.ts` reducers and the `CellGridFigure` / `RectBoard` renderers).
