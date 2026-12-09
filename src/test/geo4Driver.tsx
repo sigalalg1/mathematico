@@ -12,6 +12,7 @@ import { fireEvent, screen } from '@testing-library/react';
 import { decodeGridPoints, decodeIds, type Geo4Question } from '../geometry4/question';
 import { splitSegmentKey } from '../geometry4/math';
 import { parsePieces } from '../geometry4/trianglePieces';
+import { decodePlan } from '../geometry/grid';
 import { cellState } from '../components/geometry4/units/quadrilaterals/pieceCells';
 
 type Handler = (question: Geo4Question, value: string) => void;
@@ -57,6 +58,19 @@ export function answerWith(question: Geo4Question, value: string): void {
       for (const cell of cells) {
         const [x, y] = cell.split(',').map(Number);
         for (let i = 0; i < cellState(pieces, x, y); i += 1) fireEvent.click(screen.getByTestId(`cell-${x}-${y}`));
+      }
+      submit();
+      return;
+    }
+    case 'rects': {
+      // Pick each slot, tap its two corner cells, then check.
+      const plan = decodePlan(value, response.slots.map((s) => s.id));
+      for (const slot of response.slots) {
+        const rect = plan[slot.id];
+        if (!rect) continue;
+        fireEvent.click(screen.getByTestId(`slot-pick-${slot.id}`));
+        fireEvent.click(screen.getByTestId(`gcell-${rect.c}-${rect.r}`));
+        fireEvent.click(screen.getByTestId(`gcell-${rect.c + rect.w - 1}-${rect.r + rect.h - 1}`));
       }
       submit();
       return;

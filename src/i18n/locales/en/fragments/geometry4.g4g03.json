@@ -1,0 +1,304 @@
+{
+  "geometry4": {
+    "area": {
+      "title": "Area",
+      "gameName": "Area",
+      "intro": "Cover shapes with unit squares, measure rectangles and composite shapes, tile floors and plan rooms like an architect.",
+      "prompt": "Solve the area question.",
+      "lessonName": "Learn and understand",
+      "lessonDescription": "Covering with unit squares, rows times columns, equal areas, units, tiles, L-shapes and a first room plan.",
+      "practiceName": "Practice",
+      "practiceDescription": "Count squares, measure and compare areas, tile floors, cut composite shapes and solve architect challenges.",
+      "figureLabel": "Picture made of unit squares",
+      "difficulty": {
+        "basic": "Count unit squares, rows times columns, compare areas, units, estimates and your first room plans.",
+        "intermediate": "Missing sides, tiles, L-shapes, cutting into rectangles, doubling, paths and room plans with rules.",
+        "advanced": "Composite shapes, equal parts, tiles that fit, claims about area and bigger architect plans up to 18 by 10."
+      },
+      "unit": {
+        "cm": "cm",
+        "m": "m",
+        "cm2": "cm²",
+        "m2": "m²"
+      },
+      "things": {
+        "stamp": "a postage stamp",
+        "bookCover": "a book cover",
+        "phoneScreen": "a phone screen",
+        "door": "a door",
+        "classroomFloor": "a classroom floor",
+        "playground": "a playground",
+        "garden": "a garden"
+      },
+      "rooms": {
+        "hall": "Hall",
+        "cinema": "Cinema",
+        "library": "Library",
+        "cafe": "Cafe",
+        "gym": "Gym",
+        "shop": "Shop",
+        "lab": "Lab",
+        "office": "Office",
+        "kitchen": "Kitchen",
+        "studioA": "Studio A",
+        "studioB": "Studio B",
+        "services": "Services"
+      },
+      "side": {
+        "width": "width",
+        "height": "height"
+      },
+      "opt": {
+        "yes": "Yes",
+        "no": "No",
+        "aBigger": "A has the larger area",
+        "bBigger": "B has the larger area",
+        "sameArea": "The areas are equal",
+        "factorSame": "The area stays the same",
+        "factor2": "The area is 2 times as large",
+        "factor4": "The area is 4 times as large",
+        "factor6": "The area is 6 times as large",
+        "factor9": "The area is 9 times as large"
+      },
+      "rule": {
+        "area": "Area {{n}} {{unit}}",
+        "square": "A square",
+        "side": "One side is {{n}}",
+        "equal": "Same area as {{other}}"
+      },
+      "board": {
+        "hint": "Pick a room or part first. Keyboard: Tab to the board, arrow keys to move, Enter to tap.",
+        "first": "Tap the first corner.",
+        "second": "Now tap the opposite corner.",
+        "label": "Grid for drawing rectangles",
+        "roomsLabel": "Rooms",
+        "partsLabel": "Parts",
+        "part": "Part {{n}}",
+        "remove": "Remove rectangle {{n}}",
+        "problem": {
+          "locked": "That rectangle would cover squares that cannot be used.",
+          "outside": "That square is outside the grid."
+        }
+      },
+      "q": {
+        "countSquares": "How many unit squares cover the shape?",
+        "rowsColumns": "A rectangle is {{w}} {{len}} wide and {{h}} {{len}} tall. What is its area?",
+        "squareArea": "A square has sides of {{s}} {{len}}. What is its area?",
+        "compareAreas": "Which shape has the larger area?",
+        "rearrange": "Shape A was cut and its pieces were moved to make shape B (a piece may have been added or taken away). Compare the areas.",
+        "unitChoice": "Which unit is best for measuring the area of {{thing}}?",
+        "estimateArea": "Which is a sensible estimate for the area of {{thing}}?",
+        "missingSide": "A rectangle has area {{area}} {{unit}}. One side is {{w}} {{len}}. How long is the other side?",
+        "squareSide": "A square has area {{area}} {{unit}}. How long is each side?",
+        "tilesCount": "A floor is {{w}} m by {{h}} m. It is covered exactly with whole tiles, each {{a}} m by {{b}} m. How many tiles are needed?",
+        "tilesArea": "A floor is covered exactly with {{n}} whole tiles, each {{a}} m by {{b}} m. What is the area of the floor?",
+        "tilesFit": "A floor is {{w}} m by {{h}} m. A tile is {{a}} m by {{b}} m. Can whole tiles, all laid the same way, cover the floor exactly?",
+        "tilesEnough": "A floor is {{w}} m by {{h}} m. Tiles are {{a}} m by {{b}} m and fit exactly. You have {{have}} tiles. Are they enough to cover the whole floor?",
+        "doubleOne": "Rectangle A is {{w}} by {{h}}. In rectangle B the {{side}} is doubled and the other side stays the same. What is the area of B?",
+        "scale": {
+          "both2": "Rectangle A is {{w}} by {{h}}. Rectangle B is {{nw}} by {{nh}}: both sides are doubled. How does the area change?",
+          "doubleHalf": "Rectangle A is {{w}} by {{h}}. Rectangle B is {{nw}} by {{nh}}: one side is doubled and the other is cut in half. How does the area change?",
+          "double3": "Rectangle A is {{w}} by {{h}}. Rectangle B is {{nw}} by {{nh}}: one side is doubled and the other is tripled. How does the area change?",
+          "both3": "Rectangle A is {{w}} by {{h}}. Rectangle B is {{nw}} by {{nh}}: both sides are tripled. How does the area change?"
+        },
+        "areaCalc": "Which calculation gives the area of a rectangle {{w}} by {{h}}?",
+        "claimSame": "Is this true? A {{a}} by {{b}} rectangle and a {{c}} by {{d}} rectangle have the same area.",
+        "claimDoubleOne": "Is this true? If one side of a {{w}} by {{h}} rectangle is doubled, the area is doubled.",
+        "claimDoubleBoth": "Is this true? If both sides of a {{w}} by {{h}} rectangle are doubled, the area is doubled.",
+        "compositeAdd": "What is the area of this shape? All its corners are right angles.",
+        "subtractNotch": "A rectangle has a corner cut away (the hatched part). What is the area of the shape that is left?",
+        "subtractHole": "A rectangle has a window cut out of it (the hatched part). What is the area of what is left?",
+        "partition": "Cut the shape into {{n}} rectangles that cover it exactly. The shape has {{area}} squares.",
+        "equalPartition": "Cut the shape into {{n}} rectangles with the same area.",
+        "drawArea": "Draw a rectangle with area {{area}} {{unit}}.",
+        "drawAreaSide": "Draw a rectangle with area {{area}} {{unit}} and one side {{side}} long.",
+        "drawSquare": "Draw a square with area {{area}} {{unit}}.",
+        "drawTwo": "Draw two different rectangles that both have area {{area}} {{unit}}.",
+        "strip": "A garden {{w}} m by {{h}} m has a path {{p}} m wide all around it. What is the area of the path?",
+        "stripTotal": "A garden {{w}} m by {{h}} m has a path {{p}} m wide all around it. What is the area of the garden and the path together?",
+        "plan": "You are the architect. Plan a floor of {{cols}} by {{rows}} squares ({{total}} squares to use). Place every room by its rules.",
+        "grandPlan": "Architect challenge: plan a floor of {{cols}} by {{rows}} squares and use all {{total}} squares. The two studios take what the other rooms leave, and they are equal squares."
+      },
+      "note": {
+        "rowsColumnsBasic": "Count the rows, count the squares in one row, then multiply.",
+        "rowsColumns": "Area = number of rows times number of columns.",
+        "compareAreas": "The numbers are side lengths.",
+        "rearrange": "Count the squares of each shape.",
+        "estimate": "Think about how big the object really is.",
+        "missingSide": "Think: which number times the known side gives the area?",
+        "squareSide": "Which number multiplied by itself gives the area?",
+        "tilesCount": "Tiles are not cut and all lie the same way. The number of tiles is not the area.",
+        "tilesFit": "The tile is drawn beside the floor. Tiles are not cut and are all laid the same way (you may choose which way).",
+        "tilesEnough": "Compare the number of tiles you need with the number you have.",
+        "compositeAdd": "Split the shape into rectangles and add their areas.",
+        "compositeAddHard": "Split the shape into rectangles, or complete it to a rectangle and subtract.",
+        "subtract": "Whole rectangle minus the hatched part.",
+        "partition": "Tap one corner, then the opposite corner of each rectangle. There is more than one correct way.",
+        "equalPartition": "Tap one corner, then the opposite corner of each part.",
+        "drawArea": "Many rectangles work. Tap one corner, then the opposite corner.",
+        "drawAreaSide": "Tap one corner, then the opposite corner.",
+        "drawSquare": "A square has four equal sides. Tap one corner, then the opposite corner.",
+        "drawTwo": "The two rectangles must not have the same shape.",
+        "strip": "Garden and path together, minus the garden.",
+        "stripTotal": "Find the big rectangle that holds the garden and the path.",
+        "plan": "Choose a room, then tap one corner and the opposite corner of its rectangle. Rooms must not overlap and every square must belong to a room.",
+        "planLocked": "Choose a room, then tap one corner and the opposite corner of its rectangle. Rooms must not overlap, every free square must belong to a room, and the grey squares are fixed."
+      },
+      "fb": {
+        "countRect": "{{h}} rows of {{w}} squares: {{w}} × {{h}} = {{area}} squares.",
+        "countShape": "Count the squares row by row: there are {{area}} unit squares.",
+        "rowsColumns": "{{h}} rows of {{w}} squares: {{w}} × {{h}} = {{area}} {{unit}}.",
+        "mixPerimeter": "{{p}} adds up lengths, which is the distance around. Area counts squares: {{w}} × {{h}} = {{area}} {{unit}}.",
+        "squareArea": "{{s}} × {{s}} = {{area}} {{unit}}.",
+        "compare": "Shape A covers {{a}} squares and shape B covers {{b}} squares. More squares means a larger area.",
+        "compareSame": "Both shapes cover {{a}} squares: the areas are equal even though the shapes look different.",
+        "rearrangeSame": "Moving pieces does not change the area: both shapes cover {{a}} squares.",
+        "rearrangeChanged": "A covers {{a}} squares and B covers {{b}}: a piece was added or taken away, so the areas are different.",
+        "unitLength": "cm and m measure length. Area is measured in square units: cm² or m².",
+        "unitSmall": "{{thing}} is small: measure its area in square centimeters (cm²), the area of a 1 cm by 1 cm square.",
+        "unitLarge": "{{thing}} is large: measure its area in square meters (m²), the area of a 1 m by 1 m square.",
+        "estimate": "{{thing}} is about {{value}} {{unit}}.",
+        "missingSide": "{{w}} × {{h}} = {{area}}, so the other side is {{area}} ÷ {{w}} = {{h}} {{len}}.",
+        "missingSideSub": "Do not subtract. Area is rows times columns, so divide: {{area}} ÷ {{w}} = {{h}} {{len}}.",
+        "squareSide": "{{n}} × {{n}} = {{area}}, so each side is {{n}} {{len}}.",
+        "squareSideHalf": "The sides of a square are equal, so look for a number times itself: {{n}} × {{n}} = {{area}}, so the side is {{n}} {{len}}.",
+        "tilesCount": "One tile covers {{tile}} {{unit}}. The floor is {{area}} {{unit}}, so {{area}} ÷ {{tile}} = {{n}} tiles.",
+        "tilesNotArea": "{{area}} is the area of the floor, not the number of tiles. One tile covers {{tile}} {{unit}}, so {{area}} ÷ {{tile}} = {{n}} tiles.",
+        "tilesArea": "Each tile covers {{tile}} {{unit}}: {{n}} × {{tile}} = {{area}} {{unit}}.",
+        "tilesCountNotArea": "{{n}} is the number of tiles. Each tile covers {{tile}} {{unit}}, so the area is {{n}} × {{tile}} = {{area}} {{unit}}.",
+        "tilesFitYes": "Yes: {{across}} tiles across and {{down}} tiles down, {{n}} tiles in all, with no cutting.",
+        "tilesFitTrap": "No. The areas divide ({{n}} tiles) but the tile sides do not fit the floor sides, so tiles would have to be cut or turned.",
+        "tilesFitNo": "No. The floor has {{area}} squares and a tile covers {{tile}}: the area does not divide evenly, so whole tiles cannot cover it.",
+        "tilesEnoughYes": "The floor needs {{area}} ÷ {{tile}} = {{need}} tiles and you have {{have}}: enough.",
+        "tilesEnoughNo": "The floor needs {{area}} ÷ {{tile}} = {{need}} tiles but you have only {{have}}: not enough.",
+        "doubleOne": "Doubling one side doubles the area: {{before}} × 2 = {{after}} {{unit}}.",
+        "doubleOneSame": "The area does change. A has {{before}} {{unit}}; doubling one side makes {{after}} {{unit}}.",
+        "doubleOneBoth": "Only one side is doubled, so the area only doubles: {{before}} × 2 = {{after}} {{unit}}.",
+        "scale": "A covers {{before}} squares and B covers {{after}} squares. Compare {{w}} × {{h}} with {{nw}} × {{nh}}.",
+        "mixPerimeterChoice": "Adding lengths gives the distance around, not the area. Area is {{w}} × {{h}} = {{area}}.",
+        "areaCalc": "Area = rows × columns = {{w}} × {{h}} = {{area}}.",
+        "claimSameYes": "{{a}} × {{b}} = {{x}} and {{c}} × {{d}} = {{y}}: the areas are equal.",
+        "claimSameNo": "{{a}} × {{b}} = {{x}} but {{c}} × {{d}} = {{y}}: the areas are different.",
+        "claimDoubleYes": "The area goes from {{before}} to {{after}}: it doubles.",
+        "claimDoubleNo": "The area goes from {{before}} to {{after}}, which is not double.",
+        "compositeAdd": "{{a}} + {{b}} = {{area}} {{unit}}.",
+        "compositeAddMany": "Add the parts: {{sum}} = {{area}} {{unit}}.",
+        "subtract": "Whole rectangle {{whole}} minus the cut part {{cut}} leaves {{area}} {{unit}}.",
+        "part": {
+          "none": "Draw {{n}} rectangles first.",
+          "outside": "{{n}} squares of your rectangles are outside the shape.",
+          "overlap": "Rectangles cover the same {{n}} squares. The parts must not overlap.",
+          "gap": "{{n}} squares of the shape are not covered yet. The shape has {{area}} squares.",
+          "count": "Use exactly {{n}} rectangles (you drew {{used}}).",
+          "unequal": "The parts must have equal area, but your areas are {{areas}}.",
+          "ok": "The {{n}} rectangles cover the shape exactly: {{sum}} = {{area}} squares.",
+          "okEqual": "The {{n}} parts cover the shape exactly and each has area {{each}}."
+        },
+        "draw": {
+          "none": "Draw a rectangle first.",
+          "ok": "Yes: {{w}} × {{h}} = {{got}} {{unit}}.",
+          "wrongArea": "Your rectangle is {{w}} × {{h}} = {{got}} {{unit}}, but the area should be {{area}} {{unit}}.",
+          "wrongShape": "The area is right, but the rectangle does not follow the other rule."
+        },
+        "drawTwo": {
+          "one": "Draw both rectangles.",
+          "same": "Those two rectangles have the same shape. Find a different pair of sides with area {{area}}.",
+          "ok": "{{a}} and {{b}} both have area {{area}}: same area, different shapes."
+        },
+        "strip": "Garden and path together are {{tw}} × {{th}} = {{total}}. Take away the garden, {{garden}}: the path is {{strip}} {{unit}}.",
+        "stripWhole": "{{total}} is the garden and the path together. Take away the garden ({{garden}}) to get the path: {{strip}} {{unit}}.",
+        "stripTotal": "The big rectangle is {{tw}} × {{th}} = {{total}} {{unit}}: the garden {{garden}} plus the path {{strip}}.",
+        "plan": {
+          "ok": "Well planned: {{n}} rooms, no overlaps, and all {{area}} squares used.",
+          "none": "Place the {{n}} rooms.",
+          "outside": "{{room}} is outside the floor.",
+          "onLocked": "{{room}} covers a fixed grey square.",
+          "area": "{{room}} is {{w}} × {{h}} = {{got}} {{unit}}, but it should be {{want}} {{unit}}.",
+          "notSquare": "{{room}} must be a square, but it is {{w}} × {{h}}.",
+          "side": "{{room}} must have a side of {{want}}, but it is {{w}} × {{h}}.",
+          "notEqual": "{{room}} must have the same area as {{other}}.",
+          "overlap": "{{room}} overlaps another room.",
+          "missing": "Place the {{n}} rooms that are still missing.",
+          "uncovered": "{{n}} squares are not used yet: every square must belong to a room."
+        }
+      },
+      "demo": {
+        "less": "Fewer {{what}}",
+        "more": "More {{what}}",
+        "cover": {
+          "label": "Squares to cover",
+          "cell": "Square {{col}}, row {{row}}: {{state}}",
+          "covered": "covered",
+          "empty": "empty",
+          "count": "Squares covered: {{n}} of {{total}}.",
+          "done": "That is {{rows}} rows of {{cols}}: the whole rectangle is covered."
+        },
+        "dims": {
+          "figure": "Rectangle {{w}} by {{h}}",
+          "columns": "Columns",
+          "rows": "Rows",
+          "fact": "{{rows}} rows × {{cols}} columns = {{area}} squares"
+        },
+        "same": {
+          "pick": "Choose an area",
+          "figure": "Rectangle {{w}} by {{h}}",
+          "fact": "{{rows}} × {{cols}} = {{area}}. There are {{n}} rectangles with area {{area}}.",
+          "next": "Next rectangle"
+        },
+        "units": {
+          "pick": "Choose a unit",
+          "figure": "One unit square",
+          "cm": "A square 1 cm by 1 cm has an area of 1 square centimeter (cm²). Use it for small things.",
+          "m": "A square 1 m by 1 m has an area of 1 square meter (m²). Use it for floors and gardens."
+        },
+        "tiles": {
+          "figure": "Floor covered with tiles",
+          "width": "Tile width",
+          "height": "Tile height",
+          "fits": "The tiles fit: {{n}} tiles, each {{tile}} m², cover the floor of {{area}} m².",
+          "noFit": "These tiles do not fit evenly: {{bare}} squares (hatched) stay uncovered unless tiles are cut."
+        },
+        "composite": {
+          "pick": "Choose a way",
+          "across": "Cut across",
+          "down": "Cut down",
+          "subtract": "Complete and subtract",
+          "figure": "An L-shaped region",
+          "factAdd": "{{sum}} = {{area}} squares.",
+          "exact": "The rectangles cover the shape exactly.",
+          "factSubtract": "Whole rectangle {{whole}} minus the hatched part {{cut}} = {{area}} squares."
+        }
+      },
+      "lesson": {
+        "cover": {
+          "title": "Area is covering",
+          "body": "Area tells how much flat surface a shape covers. We measure it with equal unit squares, with no gaps and no overlaps. Tap squares to cover the rectangle, then count them."
+        },
+        "rows": {
+          "title": "Rows times columns",
+          "body": "A rectangle is made of equal rows. Rows times columns gives the number of squares, which is the area. Change the rows and the columns."
+        },
+        "same": {
+          "title": "Same area, different shapes",
+          "body": "Rectangles can look different and still have the same area. Find every rectangle with the same area. Moving pieces around also keeps the area."
+        },
+        "units": {
+          "title": "Units of area",
+          "body": "Area is measured in square units. Small things use square centimeters (cm²); large things like floors use square meters (m²). Do not mix them up with units of length."
+        },
+        "tiles": {
+          "title": "Tiles",
+          "body": "Tiles cover a floor with no gaps. The number of tiles is not the area: area is the number of unit squares. Whole tiles fit only when their sides fit the sides of the floor. Try tile sizes on a 6 by 4 floor."
+        },
+        "composite": {
+          "title": "L-shapes and other composite shapes",
+          "body": "Cut a composite shape into rectangles and add their areas, or complete it to a rectangle and subtract the missing part. There is more than one way."
+        },
+        "architect": {
+          "title": "The architect challenge",
+          "body": "Plan a floor: place every room as a rectangle. Rooms must not overlap and, when asked, must fill the whole floor. Many plans can be correct. Try it here, then practice."
+        }
+      }
+    }
+  }
+}
