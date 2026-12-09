@@ -1,5 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 
+// openFamily re-rolls random practice sessions (up to 60 times) until the wanted family shows up,
+// which can exceed the default 30 s budget when the machine is busy.
+test.setTimeout(120_000);
+
 const BASE = '/grade/7/signed-numbers';
 
 /** Where each family lives (unit page, tier) so a session can be reloaded until it opens on it. */
