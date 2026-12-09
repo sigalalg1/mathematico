@@ -14,6 +14,7 @@ import { compositeShape, edgesOf, inferHidden, type CompositeKind } from '../are
 import type { Raw } from '../polygons/polyBuild';
 import { defineAlgUnit, shown } from './algKit';
 import { planeFor } from './planeKit';
+import { COST_SKILLS, rectCostBuilders } from './areaCostQuestions';
 import {
   K,
   U,
@@ -50,9 +51,9 @@ const Q = (name: string): string => K(`rect.q.${name}`);
 const X = (name: string): string => K(`rect.x.${name}`);
 
 export const RECT_FAMILIES: Record<SignedDifficulty, string[]> = {
-  basic: ['rectBoth', 'missingSide', 'squareBoth', 'unitsChoice', 'tileCount', 'lArea'],
-  intermediate: ['compMissing', 'compPerimeter', 'unitConvert', 'changeDims', 'frame', 'reverseRect', 'sameDiff'],
-  advanced: ['cutout', 'algebraicDims', 'constructRect', 'existence', 'diagnose', 'compPerimeter'],
+  basic: ['rectBoth', 'missingSide', 'squareBoth', 'unitsChoice', 'tileCount', 'lArea', 'priceTiles'],
+  intermediate: ['compMissing', 'compPerimeter', 'unitConvert', 'changeDims', 'frame', 'reverseRect', 'sameDiff', 'priceArea', 'priceFence'],
+  advanced: ['cutout', 'algebraicDims', 'constructRect', 'existence', 'diagnose', 'compPerimeter', 'priceBorder', 'pricePath', 'priceCompare'],
 };
 export const FLUENCY_FAMILIES: string[] = [];
 
@@ -75,6 +76,7 @@ export const RECT_SKILLS: Record<string, string> = {
   constructRect: 'Construct sides from the area and the perimeter (every valid answer accepted)',
   existence: 'Does such a rectangle exist? Impossible against not enough information',
   diagnose: 'Find the mistake in a perimeter of an orthogonal shape',
+  ...COST_SKILLS,
 };
 
 const unitsOf = (random: () => number): { u: string; u2: string } => {
@@ -801,6 +803,7 @@ const BUILDERS: Record<string, (ctx: Ctx) => SignedQuestion> = {
   constructRect,
   existence,
   diagnose,
+  ...rectCostBuilders(make),
 };
 
 export const rectUnit = defineAlgUnit({

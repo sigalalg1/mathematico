@@ -1,0 +1,71 @@
+{
+  "areaUnit": {
+    "cost": {
+      "q": {
+        "tilesCount": "A room floor is a rectangle {{w}} m long and {{h}} m wide. It is tiled with square tiles whose side is {{s}} cm, with no cutting and no gaps. How many tiles are needed?",
+        "tilesCost": "A room floor is a rectangle {{w}} m long and {{h}} m wide. It is tiled with square tiles whose side is {{s}} cm, with no cutting and no gaps. Each tile costs {{p}} NIS. What is the cost of the tiling, in NIS?",
+        "paintWall": "A rectangular wall {{w}} m long and {{h}} m high is painted all over. Painting costs {{p}} NIS per m². What is the cost of the painting, in NIS?",
+        "paintWithHole": "A rectangular wall {{w}} m long and {{h}} m high is painted, except for {{hole}}. Painting costs {{p}} NIS per m². What is the cost of the painting, in NIS?",
+        "window": "a rectangular window {{a}} m by {{b}} m",
+        "door": "a rectangular door {{a}} m by {{b}} m",
+        "fenceAll": "A rectangular garden {{a}} m long and {{b}} m wide has a fence all around it. The fence costs {{p}} NIS per metre. What is the cost of the fence, in NIS?",
+        "fenceGate": "A rectangular garden {{a}} m long and {{b}} m wide has a fence all around it, except for a gate {{g}} m wide with no fence. The fence costs {{p}} NIS per metre. What is the cost of the fence, in NIS?",
+        "borderArea": "A rectangular room is {{a}} m long and {{b}} m wide. A strip 0.5 m wide along all four walls is not tiled, and the part in the middle is tiled. What is the area of the strip that is not tiled, in m²?",
+        "borderCost": "A rectangular room is {{a}} m long and {{b}} m wide. A strip 0.5 m wide along all four walls is not tiled, and the rectangular part in the middle is tiled with square tiles whose side is {{s}} m, with no cutting and no gaps. Each tile costs {{p}} NIS. What is the cost of the tiling, in NIS?",
+        "pathCount": "A rectangular lawn {{a}} m long and {{b}} m wide has a path {{p}} m wide all around it. The path is tiled with rectangular tiles {{t1}} cm by {{t2}} cm, with no cutting and no gaps. How many tiles are needed?",
+        "pathCost": "A rectangular lawn {{a}} m long and {{b}} m wide has a path {{p}} m wide all around it. The path is tiled with rectangular tiles {{t1}} cm by {{t2}} cm, with no cutting and no gaps. Each tile costs {{price}} NIS. What is the cost of the tiling, in NIS?",
+        "compareOffers": "A rectangular room {{w}} m long and {{h}} m wide is to be tiled with square tiles. In shop A the side of a tile is {{s1}} cm and a tile costs {{p1}} NIS. In shop B the side of a tile is {{s2}} cm and a tile costs {{p2}} NIS. In both shops the tiles fit exactly, with no cutting and no gaps. By how many NIS is the cheaper offer cheaper than the dearer one?",
+        "triangleBed": "A corner of a garden is the right triangle {{name}}, with the right angle at {{right}} and legs {{a}} m and {{b}} m. It is covered with artificial grass that costs {{p}} NIS per m². What is the cost of the grass, in NIS?",
+        "sailCost": "A shade sail in the shape of quadrilateral {{name}} is stretched between four poles. Two tension cables join opposite corners, along the diagonals {{d1}} and {{d2}}, and they are perpendicular. {{d1}} is {{len1}} m long and {{d2}} is {{len2}} m long. The sail costs {{pFabric}} NIS per m², and the cable costs {{pCable}} NIS per metre. What is the cost of the sail and the two cables together, in NIS?"
+      },
+      "x": {
+        "tilesCount": "{{nx}} tiles fit along the length and {{ny}} along the width, because each tile is {{s}} cm (1 m is 100 cm). The number of tiles: {{nx}} × {{ny}} = {{count}}.",
+        "tilesCost": "The number of tiles: {{nx}} × {{ny}} = {{count}}. The cost: {{count}} × {{p}} = {{cost}} NIS.",
+        "paintWall": "The area of the wall: S = {{w}} × {{h}} = {{area}} m². The cost: {{area}} × {{p}} = {{cost}} NIS.",
+        "paintWithHole": "The area of the wall: {{w}} × {{h}} = {{wall}} m². The area of the opening: {{a}} × {{b}} = {{hole}} m². The painted part is {{wall}} − {{hole}} = {{painted}} m², so the cost is {{painted}} × {{p}} = {{cost}} NIS.",
+        "fenceAll": "The perimeter of the garden: P = 2 × ({{a}} + {{b}}) = {{perimeter}} m. The cost: {{perimeter}} × {{p}} = {{cost}} NIS.",
+        "fenceGate": "The perimeter of the garden: P = 2 × ({{a}} + {{b}}) = {{perimeter}} m. There is no fence at the gate: {{perimeter}} − {{g}} = {{fenced}} m. The cost: {{fenced}} × {{p}} = {{cost}} NIS.",
+        "borderArea": "The area of the room: {{a}} × {{b}} = {{outer}} m². The tiled part is a rectangle {{ia}} m by {{ib}} m (0.5 m comes off each side), and its area is {{ia}} × {{ib}} = {{inner}} m². The area of the strip: {{outer}} − {{inner}} = {{value}} m².",
+        "borderCost": "The tiled part is a rectangle {{ia}} m by {{ib}} m (0.5 m comes off each side). {{na}} tiles fit along it and {{nb}} across it, so there are {{na}} × {{nb}} = {{count}} tiles. The cost: {{count}} × {{p}} = {{cost}} NIS.",
+        "pathCount": "The outer rectangle (lawn and path) has area {{outer}} m² and the lawn has area {{lawn}} m², so the path has area {{path}} m². One tile is {{t1}} cm by {{t2}} cm, which is {{tile}} m². The number of tiles: {{path}} ÷ {{tile}} = {{count}}.",
+        "pathCost": "The outer rectangle (lawn and path) has area {{outer}} m² and the lawn has area {{lawn}} m², so the path has area {{path}} m². One tile is {{tile}} m², so {{path}} ÷ {{tile}} = {{count}} tiles. The cost: {{count}} × {{price}} = {{cost}} NIS.",
+        "compareOffers": "Shop A: {{c1}} tiles, and the cost is {{c1}} × {{p1}} = {{cost1}} NIS. Shop B: {{c2}} tiles, and the cost is {{c2}} × {{p2}} = {{cost2}} NIS. The difference between the two costs is {{diff}} NIS.",
+        "triangleBed": "The area of the grass: S = {{a}} × {{b}} ÷ 2 = {{area}} m². The cost: {{area}} × {{p}} = {{cost}} NIS.",
+        "sailCost": "The area of the sail: S = {{d1}} × {{d2}} ÷ 2 = {{area}} m², and it costs {{area}} × {{pFabric}} = {{sail}} NIS. The two cables together are {{len}} m long and cost {{len}} × {{pCable}} = {{cables}} NIS. Together: {{sail}} + {{cables}} = {{value}} NIS."
+      },
+      "trap": {
+        "tilesAlongTwoWalls": "You counted only the tiles along two adjacent walls. To cover the whole floor you need the number of tiles in a row times the number of rows.",
+        "tilesAroundRoom": "You counted the tiles along all the walls, which is the perimeter. To cover the floor you need the number of tiles in a row times the number of rows.",
+        "areaOverSide": "You divided the area of the floor by the side of one tile. Divide by the area of a whole tile, or count how many tiles fit along the length and along the width.",
+        "forgotPrice": "That is a quantity, not a cost. To find the cost, multiply by the price.",
+        "priceAsPerMetre": "You multiplied the area by the price, but the price is per tile, not per m². First find how many tiles there are, then multiply by the price.",
+        "perimeterForArea": "You found a perimeter. Painting is paid by area, and the area is length times height.",
+        "addedSides": "You added the length and the height. The area is their product.",
+        "forgotHole": "You did not take away the area of the opening. What is not painted is not part of the cost.",
+        "onlyHole": "You found the cost of the opening only. What is painted is the wall without the opening.",
+        "addedHole": "You added the area of the opening. The opening is not painted, so subtract it from the area of the wall.",
+        "areaForPerimeter": "You found an area. A fence goes around the garden, so find a perimeter.",
+        "halfPerimeter": "You used only half of the perimeter. The fence goes around all four sides: P = 2 × (length + width).",
+        "forgotGate": "You did not subtract the width of the gate. There is no fence at the gate, so it is not paid for.",
+        "addedGate": "You added the width of the gate to the perimeter. There is no fence at the gate, so subtract it from the perimeter.",
+        "innerOnly": "That is the area of the tiled part. The area of the strip is the area of the room minus the area of the tiled part.",
+        "forgotCorners": "You multiplied the perimeter of the room by the width of the strip, which counts the corner squares twice, so it is too big. Better: the area of the room minus the area of the tiled part.",
+        "perimeterForBorder": "You found a perimeter. You need the area of the strip: the area of the room minus the area of the tiled part.",
+        "wholeRoom": "You counted tiles for the whole room. The strip along the walls is not tiled.",
+        "areaNotTiles": "That is the area of the path in m², not the number of tiles. To find the number of tiles, divide by the area of one tile.",
+        "forgotCornersTiles": "You left out the four corners of the path. The path is everything between the outer rectangle and the lawn, corners included.",
+        "wholeOuterTiles": "You counted tiles for the lawn too. The path is only the difference between the outer rectangle and the lawn.",
+        "dividedByLength": "You divided by one side of the tile. Divide by the area of the whole tile, length times width.",
+        "priceGapOnly": "You compared only the prices of the tiles. The number of tiles is different in each shop, so compare the total costs.",
+        "countGapOnly": "You found the difference in the number of tiles. Compare the total costs: number of tiles times price.",
+        "halfGap": "You halved the difference. The difference is the cost of the dearer offer minus the cost of the cheaper one.",
+        "oneOfferOnly": "That is the cost of one of the offers. The question asks for the difference between the two costs.",
+        "forgotHalf": "You forgot to halve the product of the diagonals. The area of the quadrilateral is half of it.",
+        "addedLegs": "You added the legs. The area of a right triangle is half the product of the legs.",
+        "sailOnly": "You found only the cost of the sail. Add the cost of the cables.",
+        "cablesOnly": "You found only the cost of the cables. Add the cost of the sail.",
+        "swappedPrices": "You swapped the prices. The sail is priced per m² and the cable per metre."
+      }
+    }
+  }
+}

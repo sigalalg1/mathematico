@@ -13,6 +13,7 @@ import { pt, ptText } from '../plane/planeModel';
 import type { Raw } from '../polygons/polyBuild';
 import { defineAlgUnit, shown } from './algKit';
 import { dot, planeFor } from './planeKit';
+import { TRIANGLE_COST_SKILL, triangleCostBuilder } from './areaCostQuestions';
 import {
   K,
   answer,
@@ -47,7 +48,7 @@ const X = (name: string): string => K(`rt.x.${name}`);
 
 export const RT_FAMILIES: Record<SignedDifficulty, string[]> = {
   basic: ['areaLegs', 'identifyLegs', 'halfRect', 'coordTri', 'decimalLegs', 'whyHalf'],
-  intermediate: ['missingLeg', 'compareAreas', 'hypTrap', 'scaleLeg', 'cutCorner', 'compositeRect'],
+  intermediate: ['missingLeg', 'compareAreas', 'hypTrap', 'scaleLeg', 'cutCorner', 'compositeRect', 'priceTriangle'],
   advanced: ['constructLegs', 'insufficient', 'algebraArea', 'coordConstruct', 'diagnose', 'cutCorner'],
 };
 export const FLUENCY_FAMILIES: string[] = [];
@@ -70,6 +71,7 @@ export const RT_SKILLS: Record<string, string> = {
   algebraArea: 'Area of a right triangle with legs written with x',
   coordConstruct: 'The third vertex of a right triangle with a given area, on a grid',
   diagnose: 'Find the mistake in a right-triangle area',
+  priceTriangle: TRIANGLE_COST_SKILL,
 };
 
 /** Pythagorean triples used only as given numbers (a hypotenuse that is told, never computed). */
@@ -616,6 +618,7 @@ const BUILDERS: Record<string, (ctx: Ctx) => SignedQuestion> = {
   algebraArea,
   coordConstruct,
   diagnose,
+  priceTriangle: triangleCostBuilder(make),
 };
 
 export const rtUnit = defineAlgUnit({

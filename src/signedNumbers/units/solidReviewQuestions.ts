@@ -14,9 +14,9 @@ import { K, T, choiceOf, makeFor, pick, type Ctx, type Option } from './solidKit
 const make = makeFor('cbReview');
 
 export const REVIEW_FAMILIES: Record<SignedDifficulty, string[]> = {
-  basic: ['solid.countParts', 'net.cubeNetYesNo', 'surface.surfaceBasic', 'volume.volumeBasic', 'measureWhich', 'solid.isCube'],
-  intermediate: ['solid.edgeTotal', 'net.cuboidNetValid', 'surface.openTop', 'volume.capacity', 'measureWhich', 'volume.packing'],
-  advanced: ['net.netToSurface', 'surface.joined', 'volume.cubesPainted', 'volume.scaleVolume', 'surface.scaleSurface', 'measureWhich'],
+  basic: ['solid.countParts', 'net.cubeNetYesNo', 'surface.surfaceBasic', 'volume.volumeBasic', 'measureWhich', 'solid.isCube', 'volume.levelFromVolume'],
+  intermediate: ['solid.edgeTotal', 'net.cuboidNetValid', 'surface.openTop', 'volume.capacity', 'measureWhich', 'volume.packing', 'volume.levelLitres'],
+  advanced: ['net.netToSurface', 'surface.joined', 'volume.cubesPainted', 'volume.scaleVolume', 'surface.scaleSurface', 'measureWhich', 'volume.displacement'],
 };
 export const FLUENCY_FAMILIES: string[] = [];
 
