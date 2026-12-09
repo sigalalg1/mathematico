@@ -1,0 +1,36 @@
+{
+  "anglesScales": {
+    "levelLabel": "Two scales",
+    "levelDescription": "A protractor with an inner and an outer scale: which one to read, and what happens if you read the wrong one.",
+    "legend": "Inner scale: the dark numbers inside the arc. Outer scale: the grey numbers outside the arc. The zero line is the red line, and the protractor's centre sits on the vertex of the angle.",
+    "scale": {
+      "inner": "inner scale",
+      "outer": "outer scale"
+    },
+    "scaleThe": {
+      "inner": "the inner scale",
+      "outer": "the outer scale"
+    },
+    "verdict": {
+      "yes": "Yes, she is right",
+      "no": "No, she is wrong"
+    },
+    "cause": {
+      "scale": "She read the scale whose 0 is not on ray ①",
+      "center": "The protractor's centre was not on the vertex of the angle",
+      "zero": "The zero line was not on either ray of the angle"
+    },
+    "prompt": {
+      "read": "Ray ① lies on the protractor's zero line. What is the measure of the angle between ray ① and ray ②?",
+      "scaleChoice": "Which scale do you read to get the angle between ray ① and ray ②?",
+      "verify": "Dana read {{x}}° on the protractor and said it is the angle between ray ① and ray ②. Is she right?",
+      "diagnose": "Dana measured the angle between ray ① and ray ② and got {{x}}°. In the picture the protractor's centre is on the vertex and its zero line is on ray ①. What was her mistake?"
+    },
+    "feedback": {
+      "read": "The 0 of {{scale}} is on ray ①, so you read that scale: {{degrees}}°. The number {{other}}° is the reading on the other scale.",
+      "scaleChoice": "You read the scale whose 0 is on ray ①: {{scale}}.",
+      "verify": "The angle is {{degrees}}° (read on {{scale}}). The number {{other}}° is the reading on the other scale.",
+      "diagnose": "The centre and zero line are placed correctly. The mistake is the scale: 180° − {{degrees}}° = {{other}}° is the reading on the other scale."
+    }
+  }
+}

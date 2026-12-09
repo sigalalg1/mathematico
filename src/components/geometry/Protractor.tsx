@@ -39,12 +39,21 @@ export interface ProtractorProps {
    * the one direction this unit's own Measure-the-Angle activity uses.
    */
   sweep?: 1 | -1;
+  /**
+   * Draws the textbook's two-scale protractor (chapter 23): the "inner" scale
+   * (printed inside the arc) counts 0 -> 180 from the `baselineDeg` end, the
+   * "outer" scale (printed outside the arc) counts 0 -> 180 from the opposite
+   * end, so at every tick inner + outer = 180. The red baseline is the zero
+   * line. Tick labels get `protractor-inner-tick-N` / `protractor-outer-tick-N`
+   * test ids instead of `protractor-tick-N`.
+   */
+  dualScale?: boolean;
 }
 
 const MAJOR_TICK_STEP_DEG = 10;
 const MINOR_TICK_STEP_DEG = 2;
 
-export function Protractor({ vertex, baselineDeg, radius, style, sweep = 1 }: ProtractorProps) {
+export function Protractor({ vertex, baselineDeg, radius, style, sweep = 1, dualScale = false }: ProtractorProps) {
   const majorTicks: number[] = [];
   const minorTicks: number[] = [];
   for (let n = 0; n <= 180; n += MINOR_TICK_STEP_DEG) {
@@ -74,9 +83,9 @@ export function Protractor({ vertex, baselineDeg, radius, style, sweep = 1 }: Pr
         y1={baselineA.y}
         x2={baselineB.x}
         y2={baselineB.y}
-        stroke="var(--border)"
+        stroke={dualScale ? 'var(--error, #c0392b)' : 'var(--border)'}
         strokeWidth={style.strokeWidth}
-        strokeDasharray="2 4"
+        strokeDasharray={dualScale ? undefined : '2 4'}
         data-testid="geo-protractor-baseline"
       />
       {/* The outer rim. */}
@@ -95,6 +104,37 @@ export function Protractor({ vertex, baselineDeg, radius, style, sweep = 1 }: Pr
         const inner = pointFromAngle(vertex, angleFor(n), radius - 8);
         const outer = pointFromAngle(vertex, angleFor(n), radius);
         const labelPos = pointFromAngle(vertex, angleFor(n), radius + 13);
+        if (dualScale) {
+          const innerLabelPos = pointFromAngle(vertex, angleFor(n), radius - 21);
+          return (
+            <g key={`protractor-major-${n}`}>
+              <line x1={inner.x} y1={inner.y} x2={outer.x} y2={outer.y} stroke="var(--text)" strokeWidth={style.strokeWidth} />
+              <text
+                x={innerLabelPos.x}
+                y={innerLabelPos.y}
+                fontSize={tickFontSize}
+                fill="var(--text-h)"
+                fontWeight={700}
+                textAnchor="middle"
+                dominantBaseline="middle"
+                data-testid={`protractor-inner-tick-${n}`}
+              >
+                {n}
+              </text>
+              <text
+                x={labelPos.x}
+                y={labelPos.y}
+                fontSize={tickFontSize}
+                fill="var(--muted)"
+                textAnchor="middle"
+                dominantBaseline="middle"
+                data-testid={`protractor-outer-tick-${180 - n}`}
+              >
+                {180 - n}
+              </text>
+            </g>
+          );
+        }
         return (
           <g key={`protractor-major-${n}`}>
             <line x1={inner.x} y1={inner.y} x2={outer.x} y2={outer.y} stroke="var(--text)" strokeWidth={style.strokeWidth} />
