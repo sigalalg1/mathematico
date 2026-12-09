@@ -285,7 +285,7 @@ export function answerWrongly(question: SignedQuestion): boolean {
     case 'points':
       clearPointChips();
       // Far outside every figure: never part of an answer, so always wrong.
-      for (let index = 0; index < (spec.mode === 'list' ? (spec.count ?? 4) : 1); index += 1) {
+      for (let index = 0; index < (spec.mode === 'list' || spec.mode === 'many' ? (spec.count ?? 4) : 1); index += 1) {
         type('sn-pt-x', String(9000 + index));
         type('sn-pt-y', '9001');
         if (spec.mode !== 'one') fireEvent.click(screen.getByTestId('sn-pt-add'));
