@@ -1,0 +1,523 @@
+{
+  "geometry4": {
+    "perimeter": {
+      "title": "Perimeter",
+      "gameName": "Perimeter",
+      "intro": "Trace the path around a shape, measure perimeters, tell them from areas, and build shapes that follow the rules.",
+      "prompt": "Solve the perimeter question.",
+      "lessonName": "Learn and understand",
+      "lessonDescription": "The path around a shape, perimeter against area, rectangles, equal areas and equal perimeters, joining and cutting, stories and a first building challenge.",
+      "practiceName": "Practice",
+      "practiceDescription": "Trace and count edges, calculate perimeters, compare with area, build shapes, and solve fence and path problems.",
+      "difficulty": {
+        "basic": "Trace the boundary, count edges, rectangles and squares, perimeter or area in stories, and your first rectangles.",
+        "intermediate": "Missing sides, L-shapes, fixed area or fixed perimeter, joins and cut-outs, fences and paths.",
+        "advanced": "Holes and boundaries, impossible combinations, greatest and least, building shapes with two rules, and claims to check."
+      },
+      "cells": {
+        "hint": "Tap squares to build the shape. The area and perimeter are shown below. Keyboard: Tab to a square, Enter to tap.",
+        "label": "Grid for building a shape",
+        "cell": "Square {{col}}, row {{row}}: {{state}}",
+        "on": "in the shape",
+        "off": "empty",
+        "stats": "Squares: {{area}}. Perimeter: {{perimeter}}."
+      },
+      "trace": {
+        "label": "Shape whose edges can be traced",
+        "hint": {
+          "all": "Tap every edge on the boundary of the shape (all the way round). Keyboard: Tab to an edge, Enter to tap.",
+          "outer": "Tap only the edges of the outer boundary. Keyboard: Tab to an edge, Enter to tap.",
+          "holes": "Tap only the edges around the hole. Keyboard: Tab to an edge, Enter to tap."
+        },
+        "edgeH": "Horizontal edge at column {{x}}, line {{y}}: {{state}}",
+        "edgeV": "Vertical edge at column {{x}}, row {{y}}: {{state}}",
+        "on": "traced",
+        "off": "not traced",
+        "count": "Edges traced: {{n}}"
+      },
+      "board": {
+        "perimeter": "Perimeter: 2 × ({{w}} + {{h}}) = {{p}}"
+      },
+      "rule": {
+        "area": "Area {{n}} {{unit}}",
+        "perimeter": "Perimeter {{n}} {{unit}}",
+        "side": "One side {{n}}"
+      },
+      "opt": {
+        "perimeter": "Perimeter (the length around)",
+        "area": "Area (the surface covered)",
+        "a": "A",
+        "b": "B",
+        "same": "They are equal",
+        "tooShort": "Too short",
+        "exact": "Exactly enough",
+        "extra": "More than enough",
+        "yesDetermined": "Yes, it is fixed",
+        "noDetermined": "No, it can change",
+        "yesPossible": "Yes, it is possible",
+        "noPossible": "No, it is impossible",
+        "bothSame": "Area and perimeter are both the same",
+        "areaOnly": "The area is the same, the perimeter is different",
+        "perimeterOnly": "The perimeter is the same, the area is different",
+        "neither": "Both are different",
+        "true": "True",
+        "false": "False"
+      },
+      "note": {
+        "trace": "Edges between two squares of the shape are inside the shape, not on its boundary.",
+        "traceHole": "A shape with a hole has two boundaries. Read which one is asked.",
+        "countAround": "Count unit edges on the boundary, not squares. Edges shared by two squares are not on the boundary.",
+        "compareLonger": "Both shapes have the same number of squares.",
+        "compareLarger": "Both shapes have the same perimeter.",
+        "rectBasic": "Each side of a square in the picture is 1 unit long.",
+        "lShape": "Add the lengths of all the sides.",
+        "lShapeHidden": "Two sides are not written. Think: how long are they, from the sides you can see?",
+        "drawTwo": "Two rectangles are different when one is not the other turned around. They may overlap on the board.",
+        "drawExtreme": "Only the best answers count. Look at the numbers shown beside your rectangle.",
+        "turned": "A rectangle turned around is the same rectangle: 2 × 6 and 6 × 2 count once.",
+        "wholeNumbers": "All sides are whole numbers.",
+        "drawBoth": "Both rules must hold at the same time.",
+        "build": "Many different shapes may work. All the squares must touch along sides (one piece), and the shape must have no hole.",
+        "extreme": "The squares must form one piece, with no hole.",
+        "possible": "The squares must touch along sides to form one piece, with no hole.",
+        "join": "The rectangles touch along part of a side. That part is inside the new shape.",
+        "relevant": "Not every number in the story is needed."
+      },
+      "scn": {
+        "fenceGarden": "Dana wants to put a fence around a garden. What does she need to find?",
+        "ribbonFrame": "Amit glues a ribbon along the edge of a picture frame. What does he need to find?",
+        "joggingField": "Noa jogs once all the way round a football field. What distance does she jog?",
+        "borderPoster": "Romi draws a border along the edge of a poster. What does she need to find?",
+        "paintWall": "Yahli wants to paint a wall. What does he need to find?",
+        "carpetRoom": "Noga wants to cover the floor of a room with carpet. What does she need to find?",
+        "coverNotebook": "Amit covers the front of a notebook with paper. What does he need to find?",
+        "grassLawn": "A gardener wants to sow grass seed over a lawn. What does he need to find?",
+        "tileKitchen": "Dana tiles the kitchen floor. What does she need to find?"
+      },
+      "poly": {
+        "triangle": "triangle",
+        "quadrilateral": "quadrilateral",
+        "pentagon": "pentagon",
+        "hexagon": "hexagon",
+        "heptagon": "heptagon"
+      },
+      "err": {
+        "twoSides": "Only two sides were added.",
+        "area": "The area was found instead of the perimeter.",
+        "threeSides": "Only three sides were added.",
+        "none": "There is no mistake."
+      },
+      "facts": {
+        "length+width": "The length and the width",
+        "length+cost": "The length and the cost of the fence",
+        "width+kids": "The width and the number of children",
+        "cost+kids": "The cost and the number of children",
+        "side": "One side of the square",
+        "cost": "The cost of the fence",
+        "kids": "The number of children"
+      },
+      "q": {
+        "trace": "Trace the perimeter: tap every unit edge on the boundary of the shape.",
+        "traceAll": "Trace all the boundaries of the shape, around the outside and around the hole.",
+        "traceOuter": "Trace only the outer boundary of the shape, not the hole.",
+        "traceHole": "Trace only the boundary of the hole.",
+        "countAround": "Each side of a square is 1 {{len}}. How long is the perimeter of the shape?",
+        "kindWord": "{{story}}",
+        "unitsFor": "{{story}} In which unit is the answer measured?",
+        "compareLonger": "Which shape has the longer perimeter?",
+        "compareLarger": "Which shape has the larger area?",
+        "ribbon": "A ribbon {{length}} units long goes once around the shape, along its boundary. Is it long enough?",
+        "rectPerimeter": "A rectangle is {{w}} {{len}} long and {{h}} {{len}} wide. What is its perimeter?",
+        "squarePerimeter": "The sides of a square are {{s}} {{len}}. What is its perimeter?",
+        "sides": "A {{shape}} has {{n}} sides: {{list}} {{len}}. What is its perimeter?",
+        "regular": "A regular {{shape}} has {{n}} equal sides of {{s}} {{len}}. What is its perimeter?",
+        "lShape": "All the side lengths are written in {{len}}. What is the perimeter of the shape?",
+        "lShapeHidden": "Some side lengths are written in {{len}}. What is the perimeter of the shape?",
+        "missingRect": "A rectangle has perimeter {{p}} {{len}} and one side of {{w}} {{len}}. How long is the other side?",
+        "missingSquare": "A square has perimeter {{p}} {{len}}. How long is each side?",
+        "missingPoly": "A {{shape}} has perimeter {{p}} {{len}}. Its sides, except one, are {{list}} {{len}}. How long is the last side?",
+        "strategyGives": "Which calculation gives the perimeter of the {{w}} by {{h}} rectangle?",
+        "strategyNot": "Which calculation does NOT give the perimeter of the {{w}} by {{h}} rectangle?",
+        "errorFind": "This is {{name}}'s calculation of the perimeter of a {{w}} by {{h}} rectangle: {{calc}}. What was the mistake?",
+        "drawFixed": {
+          "area": {
+            "two": "Draw two different rectangles with area {{n}} {{unit}}.",
+            "extreme": "Draw a rectangle with area {{n}} {{unit}} that has the smallest possible perimeter."
+          },
+          "perimeter": {
+            "two": "Draw two different rectangles with perimeter {{n}} {{unit}}.",
+            "extreme": "Draw a rectangle with perimeter {{n}} {{unit}} that has the largest possible area."
+          }
+        },
+        "fixedCompare": {
+          "area": {
+            "most": "These rectangles all have area {{n}}. Which has the longest perimeter?",
+            "least": "These rectangles all have area {{n}}. Which has the shortest perimeter?"
+          },
+          "perimeter": {
+            "most": "These rectangles all have perimeter {{n}}. Which has the largest area?",
+            "least": "These rectangles all have perimeter {{n}}. Which has the smallest area?"
+          }
+        },
+        "howMany": {
+          "area": "How many different rectangles with whole-number sides have area {{n}}?",
+          "perimeter": "How many different rectangles with whole-number sides have perimeter {{n}}?"
+        },
+        "extremum": {
+          "maxArea": "A farmer has {{n}} {{len}} of fence for a rectangular pen. The sides are whole numbers. What is the largest area the pen can have?",
+          "minFence": "A rectangular pen must have an area of {{n}} {{area}}. The sides are whole numbers. What is the least fence that goes round it?",
+          "boundedMax": "A rectangular room has area {{n}} {{area}}. Its sides are whole numbers and no side is longer than {{bound}} {{len}}. What is the longest possible perimeter?",
+          "boundedMin": "A rectangular room has area {{n}} {{area}}. Its sides are whole numbers and no side is longer than {{bound}} {{len}}. What is the shortest possible perimeter?"
+        },
+        "det": {
+          "rectP": "A rectangle has perimeter {{n}} {{len}}. All sides are whole numbers. Is its area fixed?",
+          "rectA": "A rectangle has area {{n}} {{area}}. All sides are whole numbers. Is its perimeter fixed?",
+          "squareP": "A square has perimeter {{n}} {{len}}. Is its area fixed?",
+          "squareA": "A square has area {{n}} {{area}}. Is its perimeter fixed?",
+          "rectPside": "A rectangle has perimeter {{n}} {{len}} and one side of {{side}} {{len}}. All sides are whole numbers. Is its area fixed?",
+          "rectAside": "A rectangle has area {{n}} {{area}} and one side of {{side}} {{len}}. All sides are whole numbers. Is its perimeter fixed?"
+        },
+        "squareFromP": "A square has perimeter {{n}} {{len}}. What is its area?",
+        "squareFromA": "A square has area {{n}} {{unit}}. What is its perimeter?",
+        "drawBoth": "Draw a rectangle with area {{area}} {{unit}} and perimeter {{p}} {{len}}.",
+        "drawBothSide": "Draw a rectangle with perimeter {{p}} {{len}} and one side of {{side}} {{len}}.",
+        "build": "Build a shape of {{area}} squares with perimeter {{p}}.",
+        "buildNot": "Build a shape of {{area}} squares with perimeter {{p}} that is not a rectangle.",
+        "extremeMost": "Use exactly {{area}} squares. Build a shape with the greatest possible perimeter.",
+        "extremeLeast": "Use exactly {{area}} squares. Build a shape with the least possible perimeter.",
+        "possible": "Is there a shape made of exactly {{area}} squares with perimeter {{p}}?",
+        "join": "Rectangle A is {{wa}} by {{ha}} and rectangle B is {{wb}} by {{hb}} ({{len}}). They are joined as shown. What is the perimeter of the new shape?",
+        "cut": "A {{w}} by {{h}} {{len}} rectangle is cut into two rectangles along one straight line. What is the sum of the perimeters of the two pieces?",
+        "rearrange": "One square of shape A is moved to a new place to make shape B. What stays the same?",
+        "cutout": {
+          "corner": "A piece is cut out of a corner of a {{w}} by {{h}} {{len}} rectangle (the hatched squares). What is the perimeter of what is left?",
+          "notch": "A piece is cut out of the middle of one side of a {{w}} by {{h}} {{len}} rectangle (the hatched squares). What is the perimeter of what is left?",
+          "hole": {
+            "outer": "A hole is cut out of a {{w}} by {{h}} {{len}} rectangle (the hatched squares). How long is the outer boundary of what is left?",
+            "hole": "A hole is cut out of a {{w}} by {{h}} {{len}} rectangle (the hatched squares). How long is the boundary of the hole?",
+            "all": "A hole is cut out of a {{w}} by {{h}} {{len}} rectangle (the hatched squares). How long are all the edges around what is left, outside and around the hole together?"
+          }
+        },
+        "fencing": {
+          "all": "A garden is {{w}} m long and {{h}} m wide. A fence goes all the way round it. How many meters of fence are needed?",
+          "wall": "A rectangular pen is {{w}} m long and {{h}} m wide. One of the long sides is a wall and needs no fence. How many meters of fence are needed?",
+          "gate": "A garden is {{w}} m long and {{h}} m wide. A fence goes all the way round it, except for a gate {{gate}} m wide. How many meters of fence are needed?",
+          "cost": "A garden is {{w}} m long and {{h}} m wide. A fence goes all the way round it, except for a gate {{gate}} m wide. The fence costs {{price}} shekels per meter. How much does the fence cost?"
+        },
+        "paving": {
+          "tiles": "A pool is {{w}} m by {{h}} m. A path 1 m wide goes all around it, paved with tiles of 1 square meter. How many tiles are needed for the path?",
+          "fence": "A pool is {{w}} m by {{h}} m. A path 1 m wide goes all around it. A fence is built along the outer edge of the path. How many meters of fence are needed?",
+          "edging": "A pool is {{w}} m by {{h}} m. A path 1 m wide goes all around it. Edging is put along the edge of the pool, next to the path. How many meters of edging are needed?"
+        },
+        "relevant": {
+          "perimeter": "A garden is {{w}} m long and {{h}} m wide. {{extra}} children play in it, and fence costs {{price}} shekels per meter. How many meters of fence go all the way round the garden?",
+          "area": "A room is {{w}} m long and {{h}} m wide. It has {{extra}} windows, and carpet costs {{price}} shekels per square meter. How many square meters of carpet cover the floor?"
+        },
+        "which": {
+          "rect": {
+            "perimeter": "A rectangular garden needs a fence all the way round. Which information do you need to find the length of the fence?",
+            "area": "A rectangular room needs carpet over the whole floor. Which information do you need to find the area to cover?"
+          },
+          "square": {
+            "perimeter": "A square garden needs a fence all the way round. Which information is all you need to find the length of the fence?",
+            "area": "A square room needs carpet over the whole floor. Which information is all you need to find the area to cover?"
+          }
+        },
+        "claim": {
+          "areaBigger": "Rectangle A has the larger area, so it also has the larger perimeter. Is this true for these two rectangles?",
+          "sameArea": "The two rectangles have the same area, so they must have the same perimeter. Is this true for these two rectangles?",
+          "samePerimeter": "The two rectangles have the same perimeter, so they must have the same area. Is this true for these two rectangles?"
+        }
+      },
+      "fb": {
+        "trace": {
+          "ok": "Yes. The boundary has {{p}} unit edges, so the perimeter is {{p}}.",
+          "inside": "Some of the edges you tapped are between two squares of the shape. They are inside the shape, not on its boundary.",
+          "holeEdge": "You tapped edges around the hole, but only the outer boundary was asked.",
+          "outerEdge": "You tapped edges of the outer boundary, but only the boundary of the hole was asked.",
+          "missing": "Nearly. {{missing}} edges of the boundary are still missing. The whole boundary has {{p}} edges.",
+          "wrong": "These edges are not all on the boundary. The boundary has {{p}} edges."
+        },
+        "countAround": "The boundary has {{p}} unit edges, so the perimeter is {{p}} {{len}}. The shape has {{area}} squares, but squares are the area, not the perimeter.",
+        "mixArea": "{{area}} is the area: how many squares are inside. The perimeter is the length around the edge, which is different: {{p}}.",
+        "mixBox": "{{box}} is the perimeter of the rectangle that surrounds the shape. A notch or step makes the real boundary different: count its edges, {{p}}.",
+        "kind": {
+          "perimeter": "{{story}} It is about the length around, so it is a perimeter.",
+          "area": "{{story}} It is about covering a surface, so it is an area."
+        },
+        "units": {
+          "ok": "Right: it is measured in {{unit}}.",
+          "scale": "The kind is right but the size is not. Think how big the thing is. The unit is {{unit}}.",
+          "kind": {
+            "perimeter": "A perimeter is a length, so the unit is a length unit (cm or m), not a square unit. The unit is {{unit}}.",
+            "area": "An area covers a surface, so the unit is a square unit (cm² or m²). The unit is {{unit}}."
+          }
+        },
+        "compare": {
+          "perimeter": {
+            "diff": "Count the edges around each shape: A has {{pa}}, B has {{pb}}. Both have the same area, {{aa}} squares, but their perimeters are different.",
+            "same": "Count the edges around each shape: A has {{pa}} and B has {{pb}}. They are equal, and both have {{aa}} squares."
+          },
+          "area": {
+            "diff": "Both perimeters are {{pa}}, but A covers {{aa}} squares and B covers {{ab}}. Equal perimeters do not give equal areas.",
+            "same": "Both perimeters are {{pa}}, and both shapes cover {{aa}} squares: the areas are equal."
+          }
+        },
+        "ribbon": {
+          "short": "The perimeter is {{p}}. The ribbon is {{length}}, which is {{diff}} too short.",
+          "exact": "The perimeter is {{p}}. The ribbon is exactly {{length}}: it fits exactly.",
+          "extra": "The perimeter is {{p}}. The ribbon is {{length}}, which is {{diff}} more than needed."
+        },
+        "rectPerimeter": "A rectangle has two lengths and two widths: {{w}} + {{h}} + {{w}} + {{h}} = 2 × ({{w}} + {{h}}) = {{p}} {{len}}.",
+        "twoSides": "That adds only two sides of the shape. The perimeter goes all the way round: {{p}}.",
+        "threeSides": "That adds only three sides. The perimeter goes all the way round: {{p}}.",
+        "squarePerimeter": "A square has four equal sides: 4 × {{s}} = {{p}} {{len}}.",
+        "sides": "Add all {{n}} sides: {{list}} gives {{p}} {{len}}.",
+        "missedSide": "One side was left out. Add all {{n}} sides: the perimeter is {{p}}.",
+        "regular": "All {{n}} sides are equal: {{n}} × {{s}} = {{p}} {{len}}.",
+        "lShape": "Add the lengths of all the sides: {{p}} {{len}}. The perimeter is not the area ({{area}}).",
+        "lShapeHidden": "The missing sides together make up the same lengths as the sides across from them. The perimeter equals the perimeter of the {{w}} by {{h}} rectangle around the shape: 2 × ({{w}} + {{h}}) = {{p}} {{len}}.",
+        "missedSides": "{{shown}} adds only the written sides. The two missing sides must be added too: {{p}}.",
+        "missingRect": "Half of the perimeter is length + width: {{half}}. So the missing side is {{half}} − {{w}} = {{h}} {{len}}.",
+        "halfOnly": "{{half}} is half the perimeter, which is length + width together. Take away the known side: {{h}}.",
+        "noHalve": "{{twice}} is the two missing sides together. There are two of them, so divide by 2: {{h}}.",
+        "minusOne": "Taking away one side leaves {{w}} + 2 × {{h}}, not one side. Half of the perimeter is {{half}}, and {{half}} − {{w}} = {{h}}.",
+        "missingSquare": "A square has four equal sides: {{p}} ÷ 4 = {{s}} {{len}}.",
+        "divTwo": "Four equal sides share the perimeter, so divide by 4, not 2: {{p}} ÷ 4 = {{s}}.",
+        "missingPoly": "The known sides add up to {{known}}. The missing side is {{p}} − {{known}} = {{missing}} {{len}}.",
+        "mixTotal": "{{p}} is the whole perimeter. The question asks for the one missing side: {{p}} − {{known}} = {{missing}}.",
+        "strategyGives": "{{expr}} = {{value}}. The perimeter is {{p}}, so {{right}} is the calculation that gives it.",
+        "strategyNot": "{{expr}} = {{value}}, which is not the perimeter {{p}}. Check that the calculation adds every side.",
+        "error": {
+          "twoSides": "Only a length and a width were added. A rectangle has four sides, so the perimeter is 2 × ({{w}} + {{h}}) = {{p}}.",
+          "area": "The sides were multiplied: {{w}} × {{h}} = {{area}} is the area. The perimeter is the length around: {{p}}.",
+          "threeSides": "Only three sides were added. The fourth side is also {{h}}, so the perimeter is {{p}}.",
+          "none": "The calculation 2 × ({{w}} + {{h}}) = {{value}} is right: there is no mistake."
+        },
+        "draw": {
+          "missing": "Draw {{n}} rectangles first.",
+          "wrong": "That rectangle is {{w}} by {{h}}, which does not follow the rule.",
+          "area": "That rectangle is {{w}} by {{h}}: its area is {{area}}, which is not the area asked.",
+          "perimeter": "That rectangle is {{w}} by {{h}}: its perimeter is {{p}}, which is not the perimeter asked.",
+          "both": "That rectangle is {{w}} by {{h}}: its area is {{area}} and its perimeter is {{p}}, and neither is right.",
+          "side": "That rectangle is {{w}} by {{h}}: none of its sides is the side asked.",
+          "notLeast": "That rectangle is {{w}} by {{h}} with perimeter {{p}}. A rectangle with the same area can have a shorter perimeter. Try shapes closer to a square.",
+          "notGreatest": "That rectangle is {{w}} by {{h}} with area {{area}}. A rectangle with the same perimeter can cover more. Try shapes closer to a square.",
+          "same": "Those are the same rectangle ({{w}} by {{h}}), only turned. Draw a rectangle with different sides."
+        },
+        "drawFixed": {
+          "area": {
+            "two": "Well done. Both have area {{n}}, and their perimeters are different: {{list}}.",
+            "extreme": "Well done. The most compact rectangle has the smallest perimeter: {{list}}."
+          },
+          "perimeter": {
+            "two": "Well done. Both have perimeter {{n}}, and their areas are different: {{list}}.",
+            "extreme": "Well done. The rectangle closest to a square covers the most: {{list}}."
+          }
+        },
+        "fixedCompare": {
+          "area": "With area {{n}}, the perimeters are: {{list}}. The shortest and longest differ because a long thin rectangle has a long boundary. The answer is {{best}} (perimeter {{value}}).",
+          "perimeter": "With perimeter {{n}}, the areas are: {{list}}. The answer is {{best}} (area {{value}})."
+        },
+        "howMany": {
+          "area": "The rectangles with area {{n}} are {{list}}: {{count}} different rectangles.",
+          "perimeter": "The rectangles with perimeter {{n}} are {{list}}: {{count}} different rectangles.",
+          "turned": "A rectangle turned around is the same rectangle, so do not count it twice. The rectangles are {{list}}: {{count}}."
+        },
+        "extremum": {
+          "maxArea": "With {{n}} of fence the possible pens are {{list}}. The largest area is {{answer}}, from {{best}}.",
+          "minFence": "For this area the pens and their fences are {{list}}. The least fence is {{answer}}, from {{best}}.",
+          "boundedMax": "Rectangles of area {{n}} with no side over {{bound}}: {{list}}. The longest perimeter is {{answer}}, from {{best}}.",
+          "boundedMin": "Rectangles of area {{n}} with no side over {{bound}}: {{list}}. The shortest perimeter is {{answer}}, from {{best}}."
+        },
+        "det": {
+          "yes": {
+            "area": "Yes. Only one rectangle fits, so the area is always {{value}}.",
+            "perimeter": "Yes. Only one rectangle fits, so the perimeter is always {{value}}."
+          },
+          "no": {
+            "area": "No. For example, {{a1}} × {{b1}} has area {{v1}}, but {{a2}} × {{b2}} has area {{v2}}, with the same perimeter.",
+            "perimeter": "No. For example, {{a1}} × {{b1}} has perimeter {{v1}}, but {{a2}} × {{b2}} has perimeter {{v2}}, with the same area."
+          }
+        },
+        "squareFromP": "Four equal sides: {{p}} ÷ 4 = {{s}}. The area is {{s}} × {{s}} = {{area}} {{unit}}.",
+        "squareFromA": "{{s}} × {{s}} = {{area}}, so the side is {{s}} and the perimeter is 4 × {{s}} = {{p}} {{len}}.",
+        "stoppedAtSide": "{{s}} is only the side of the square. Use it for what is asked: the area is {{area}}, the perimeter is {{p}}.",
+        "divTwoSquare": "Four equal sides share the perimeter, so divide by 4, not 2. The side is {{s}}, and the area is {{area}} {{unit}}.",
+        "drawBoth": {
+          "ok": "Yes. {{w}} × {{h}} has area {{area}} and perimeter {{p}}."
+        },
+        "build": {
+          "empty": "Tap some squares to build a shape.",
+          "ok": "The shape has {{gotArea}} squares and perimeter {{gotP}}. It follows the rules.",
+          "disconnected": "The squares must touch along sides to form one piece. Your shape has {{pieces}} pieces.",
+          "holes": "The shape must have no hole: there is an empty square inside it.",
+          "area": "Your shape has {{gotArea}} squares, but {{area}} are needed.",
+          "perimeter": "Your shape has perimeter {{gotP}}, but {{p}} is needed. Count the edges on the boundary.",
+          "perimeterMost": "Your perimeter is {{gotP}}. The greatest possible with {{area}} squares is {{max}}, from a chain of squares: each new square adds as many edges as possible.",
+          "perimeterLeast": "Your perimeter is {{gotP}}. The least possible with {{area}} squares is {{min}}, from the most compact shape.",
+          "rectangle": "That shape is a rectangle. Build a shape with a step or a notch."
+        },
+        "possible": {
+          "ok": "Yes. {{area}} squares can be arranged with perimeter {{p}}: perimeters from {{min}} to {{max}}, in steps of 2, are possible.",
+          "odd": "No. The perimeter of a shape made of squares is always an even number, and {{p}} is odd.",
+          "small": "No. The most compact shape with {{area}} squares already has perimeter {{min}}, so {{p}} is too small.",
+          "big": "No. The longest boundary, a chain of {{area}} squares, is {{max}}, so {{p}} is too large."
+        },
+        "join": "Joined, the shape has perimeter {{p}}. The perimeters were {{pa}} and {{pb}}, but the shared side of length {{shared}} is inside the new shape and is counted in neither.",
+        "joinSum": "{{pa}} + {{pb}} counts the shared side twice. Inside the joined shape it is not on the boundary. The perimeter is {{p}}.",
+        "cut": "The areas add up to the whole, but the cut becomes a boundary of both pieces: {{p}} + 2 × {{cut}} = {{sum}} {{len}}.",
+        "cutSame": "The pieces together have more boundary than the whole, because the cut of length {{cut}} is a boundary of both: {{p}} + 2 × {{cut}} = {{sum}}.",
+        "rearrange": {
+          "both": "Moving one square keeps the area ({{area}}). Here the perimeter is also the same: {{pa}} and {{pb}}.",
+          "areaOnly": "Moving one square keeps the area ({{area}}), but here the perimeter changes: {{pa}} before and {{pb}} after."
+        },
+        "cutout": {
+          "corner": "Cutting from a corner keeps the perimeter: the new edges are as long as the edges taken away. It is {{p}} {{len}}.",
+          "notch": "A notch in the middle of a side adds edges: the perimeter is {{p}} {{len}}, which is {{before}} plus the new edges.",
+          "hole": {
+            "outer": "The outer boundary is the same as the rectangle's: {{outer}} {{len}}. The hole has its own boundary, {{hole}}, which is not counted here.",
+            "hole": "Only the edges around the hole count: {{hole}} {{len}}.",
+            "all": "The outer boundary is {{outer}} and the hole adds {{hole}}: {{p}} {{len}}."
+          }
+        },
+        "forgotNotch": "{{before}} is the perimeter of the rectangle before the cut. The notch adds new edges: {{p}}.",
+        "forgotHole": "{{outer}} is only the outer boundary. All the edges also include the hole's boundary {{hole}}: {{p}}.",
+        "countedHole": "{{p}} counts the hole's edges too. Only the outer boundary was asked: {{outer}}.",
+        "fencing": {
+          "all": "A fence all the way round is the perimeter: 2 × ({{w}} + {{h}}) = {{p}} m.",
+          "wall": "The whole perimeter is {{p}} m. The wall side of {{wallSide}} m needs no fence: {{p}} − {{wallSide}} = {{fence}} m.",
+          "gate": "The whole perimeter is {{p}} m. Take away the gate: {{p}} − {{gate}} = {{fence}} m.",
+          "cost": "The fence is {{p}} − {{gate}} = {{fence}} m long. At {{price}} shekels per meter it costs {{fence}} × {{price}} shekels."
+        },
+        "wallForgot": "{{p}} m is the fence all the way round. The wall side ({{wallSide}} m) needs no fence, so take it away: {{fence}} m.",
+        "gateForgot": "The gate is not fenced: take {{gate}} away from the perimeter.",
+        "costNotLength": "{{fence}} is the length of the fence in meters. The cost multiplies it by {{price}}.",
+        "paving": {
+          "tiles": "The path covers {{outerW}} × {{outerH}} − {{w}} × {{h}} = {{tiles}} squares of the grid, so it needs {{tiles}} tiles.",
+          "fence": "The outer edge of the path is a {{outerW}} by {{outerH}} rectangle: 2 × ({{outerW}} + {{outerH}}) = {{outerP}} m.",
+          "edging": "The edge of the pool is the perimeter of the pool: 2 × ({{w}} + {{h}}) = {{p}} m."
+        },
+        "pavingPerimeter": "{{outerP}} is a length: the perimeter of the whole path and pool. Tiles cover a surface: count the squares of the path, {{tiles}}.",
+        "pavingTiles": "{{tiles}} counts the tiles of the path, which is an area. A fence or edging is a length: a perimeter.",
+        "poolOnly": "{{area}} is the area of the pool itself. The path is the strip around it: {{tiles}} squares.",
+        "pathInner": "{{p}} is the perimeter of the pool. The fence is along the outer edge of the path, which is longer: {{outerP}}.",
+        "pathOuter": "{{outerP}} is the outer edge of the path. The edging is along the pool's own edge: {{p}}.",
+        "relevant": {
+          "perimeter": "Only the length and width are needed: 2 × ({{w}} + {{h}}) = {{p}} m. The number of children and the price are not needed for the length of the fence.",
+          "area": "Only the length and width are needed: {{w}} × {{h}} = {{area}} square meters. The windows and the price are not needed for the area."
+        },
+        "relevantCost": "{{cost}} multiplies by the price. The question asks how much fence or carpet is needed, not what it costs.",
+        "relevantExtra": "The extra number is not part of the answer. Use only the length and the width.",
+        "mixPerimeter": "{{p}} is the perimeter, the length around. The question asks for the area: {{w}} × {{h}} = {{area}}.",
+        "which": {
+          "rect": "A rectangle has two different sides, so you need its length and its width. Prices and numbers of people do not change the perimeter or the area.",
+          "square": "A square has four equal sides, so one side is enough. Prices and numbers of people do not change the perimeter or the area."
+        },
+        "claim": {
+          "areaBigger": {
+            "true": "A: area {{aa}}, perimeter {{pa}}. B: area {{ab}}, perimeter {{pb}}. Here the larger area does have the larger perimeter, but this is not always so.",
+            "false": "A: area {{aa}}, perimeter {{pa}}. B: area {{ab}}, perimeter {{pb}}. A larger area does not give a larger perimeter."
+          },
+          "sameArea": {
+            "true": "Both have area {{aa}} and perimeter {{pa}}: here they happen to be the same rectangle.",
+            "false": "Both have area {{aa}}, but the perimeters are {{pa}} and {{pb}}. The same area can have different perimeters."
+          },
+          "samePerimeter": {
+            "true": "Both have perimeter {{pa}} and area {{aa}}: here they happen to be the same rectangle.",
+            "false": "Both have perimeter {{pa}}, but the areas are {{aa}} and {{ab}}. The same perimeter can have different areas."
+          }
+        }
+      },
+      "demo": {
+        "trace": {
+          "label": "A shape whose edges you can tap",
+          "count": "Boundary edges traced: {{n}} of {{total}}.",
+          "done": "The whole boundary is traced: {{n}} unit edges. That is the perimeter.",
+          "inside": "Some edges you tapped are inside the shape (between two squares): they are not part of the path."
+        },
+        "explore": {
+          "label": "Build a shape",
+          "fact": "Area: {{area}} squares. Perimeter: {{perimeter}} unit edges.",
+          "pieces": "Careful: the shape has {{n}} separate pieces."
+        },
+        "rect": {
+          "figure": "Rectangle {{w}} by {{h}}",
+          "length": "Length",
+          "width": "Width",
+          "fact": "The perimeter is {{p}}. The area is {{area}}: a different measure."
+        },
+        "same": {
+          "mode": "What stays the same?",
+          "area": "Same area",
+          "perimeter": "Same perimeter",
+          "pick": "Choose a number",
+          "size": "Rectangle",
+          "perimeterCol": "Perimeter",
+          "areaCol": "Area",
+          "fact": {
+            "area": "{{count}} different rectangles have area {{n}}, and their perimeters are different. Tap a rectangle.",
+            "perimeter": "{{count}} different rectangles have perimeter {{n}}, and their areas are different. Tap a rectangle."
+          }
+        },
+        "join": {
+          "pick": "Choose",
+          "apart": "Apart",
+          "joined": "Joined",
+          "outer": "Outer boundary",
+          "hole": "Hole",
+          "all": "All edges",
+          "figure": "Rectangles and a shape with a hole",
+          "factApart": "Apart: perimeter {{pa}} and perimeter {{pb}}. Together: {{sum}}.",
+          "factJoined": "Joined, the perimeter is {{p}}, which is less than {{sum}}: the shared side of length {{shared}} is hidden inside."
+        },
+        "hole": {
+          "outer": "The outer boundary is {{n}}.",
+          "hole": "The boundary of the hole is {{n}}.",
+          "all": "Outer {{outer}} + hole {{hole}} = {{n}} edges in all."
+        },
+        "story": {
+          "pick": "Choose a story",
+          "fence": "Fence",
+          "paint": "Paint",
+          "frame": "Ribbon",
+          "carpet": "Carpet",
+          "fact": {
+            "perimeter": "A fence or a ribbon goes along the edge: it is the perimeter, a length ({{p}} m or cm).",
+            "area": "Paint or carpet covers a surface: it is the area, in square units ({{area}} m² or cm²)."
+          }
+        }
+      },
+      "lesson": {
+        "trace": {
+          "title": "The path around a shape",
+          "body": "The perimeter is the length of the path along the edge of a shape. Tap every unit edge on the boundary. An edge between two squares of the shape is inside, so it is not on the path."
+        },
+        "explore": {
+          "title": "Perimeter is not area",
+          "body": "Build a shape. The area counts the squares inside. The perimeter counts the edges on the boundary. Try to make the area bigger while the perimeter stays the same."
+        },
+        "rect": {
+          "title": "The perimeter of a rectangle",
+          "body": "A rectangle has two lengths and two widths. Add them all, or add a length and a width and double the result. All these calculations give the same number."
+        },
+        "same": {
+          "title": "Same area, different perimeters",
+          "body": "Rectangles with the same area can have very different perimeters, and rectangles with the same perimeter can have very different areas. The rectangle closest to a square has the least perimeter for its area, and the most area for its perimeter."
+        },
+        "join": {
+          "title": "Joining and holes",
+          "body": "When two shapes are joined, the shared side is hidden: the perimeter is less than the two perimeters added. A shape with a hole has an outer boundary and a boundary around the hole. Read which one is asked."
+        },
+        "story": {
+          "title": "Fences, paths and units",
+          "body": "A fence, a ribbon or a border is a perimeter: a length in cm or m. Paint, carpet and tiles cover a surface: an area in cm² or m². Choose the numbers you really need."
+        },
+        "build": {
+          "title": "Build a shape",
+          "body": "Build a shape with the area and the perimeter that are asked. Many shapes may work. The check accepts any shape that follows the rules."
+        }
+      }
+    }
+  }
+}

@@ -75,6 +75,18 @@ export function answerWith(question: Geo4Question, value: string): void {
       submit();
       return;
     }
+    case 'cells': {
+      for (const key of value === '' ? [] : value.split(';')) {
+        const [c, r] = key.split(',');
+        fireEvent.click(screen.getByTestId(`sg-${c}-${r}`));
+      }
+      submit();
+      return;
+    }
+    case 'trace':
+      for (const key of value === '' ? [] : value.split(';')) fireEvent.click(screen.getByTestId(`edge-${key}`));
+      submit();
+      return;
     case 'match':
     case 'matrix': {
       const handler = extra.get(response.type);

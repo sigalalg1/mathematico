@@ -867,7 +867,7 @@ export function findGame(gameId: string): Game | undefined {
 
 const GEOMETRY4_PATH = '/grade/4/geometry';
 
-/** Grade 4 geometry: seven units, each a short "learn and understand" lesson plus a practice activity. */
+/** Grade 4 geometry: eight units, each a short "learn and understand" lesson plus a practice activity. */
 export const GEOMETRY4_UNITS = [
   { id: 'concepts', slug: 'concepts', icon: '△' },
   { id: 'lines', slug: 'parallel-perpendicular', icon: '∥' },
@@ -876,6 +876,7 @@ export const GEOMETRY4_UNITS = [
   { id: 'diagonals', slug: 'diagonals', icon: '◇' },
   { id: 'quadrilaterals', slug: 'quadrilaterals', icon: '▭' },
   { id: 'area', slug: 'area', icon: '▦' },
+  { id: 'perimeter', slug: 'perimeter', icon: '⬚' },
 ] as const;
 
 export type Geometry4UnitId = (typeof GEOMETRY4_UNITS)[number]['id'];

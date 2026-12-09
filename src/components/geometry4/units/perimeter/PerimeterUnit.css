@@ -1,0 +1,42 @@
+/* Presentation of the Perimeter unit (grade 4): colours and sizes only; the maths lives in src/geometry/grid. */
+.perim-stats {
+  font-weight: 700;
+  color: var(--text-h);
+  text-align: center;
+}
+.perim-demo {
+  display: grid;
+  gap: 10px;
+}
+.perim-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  direction: ltr;
+}
+.perim-table th,
+.perim-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+.perim-table tr.is-picked td {
+  font-weight: 800;
+  color: var(--text-h);
+}
+.perim-table button {
+  min-height: 44px;
+  min-width: 44px;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+.perim-expression {
+  font-size: var(--text-sm);
+  direction: ltr;
+  text-align: center;
+  font-weight: 700;
+  color: var(--text-h);
+}

@@ -9,7 +9,7 @@ One row per skill, with page range, route, evidence and status. No Grade 4 textb
 | G4G-01 | Polygons and diagonals (pp. 26-36) | DONE (this file, rows below; details in `docs/coverage/G4G-01.md`) |
 | G4G-02 | Quadrilaterals, rectangles, squares, triangles (pp. 37-70) | DONE (rows below; details in `docs/coverage/G4G-02.md`) |
 | G4G-03 | Area of rectangles and composite shapes, shared grid engine (pp. 72-91) | DONE (rows below; details in `docs/coverage/G4G-03.md`) |
-| G4G-04 | not yet specified in this file | NOT STARTED |
+| G4G-04 | Perimeter versus area (pp. 92-108) | DONE (rows below; details in `docs/coverage/G4G-04.md`) |
 | G4G-05 | not yet specified in this file | NOT STARTED |
 
 ## G4G-01 rows (pp. 26-36)
@@ -63,6 +63,21 @@ Shared grid engine (pure): `src/geometry/grid/` (cells, regions, partition verif
 | Architect challenge on a bounded grid (rooms, area/shape constraints, no overlap, full coverage); the 18 x 10 plan | `/area` (+ `/learn` step 7) | `roomPlan` (3 tiers), `grandPlan`; generated from a feasible partition, proved by the exhaustive solver, graded by constraints | FULL (new) |
 | Source page coverage pp. 72-91; native Hebrew review | | no textbook scans | UNVERIFIED |
 
-## G4G-04 to G4G-05
+## G4G-04 rows (pp. 92-108, UNVERIFIED anchor)
 
-NOT STARTED. Rows will be added here by each task. G4G-04 can build on the grid engine (`boundaryLength`, `boundarySegments`, `outlineOf`, `verifyPartition`, the `state.ts` reducers and the `CellGridFigure` / `RectBoard` renderers).
+Perimeter as the length around the boundary, kept distinct from area. Engine extension (additive): `src/geometry/grid/perimeter.ts` (outer vs hole boundary, edge keys, shape enumeration, extrema, rectangle factor pairs). Details in `docs/coverage/G4G-04.md`.
+
+| Skill | Route | Evidence | Status |
+|---|---|---|---|
+| Perimeter as boundary length; trace exposed edges (outer vs hole); count around | `/grade/4/geometry/perimeter` (+ `/learn` steps 1-2) | `traceEdges`, `traceHole`, `countAround`, `perimeterOrAreaWord`, `unitsFor`; `g4g04.perimeter.test.ts` | FULL (new), source UNVERIFIED |
+| Estimate and compare perimeters | `/perimeter` | `compareShapes`, `ribbonFit` | FULL (new) |
+| Polygon, rectangle, square perimeter; L-shapes; missing side; equivalent strategies; common errors | `/perimeter` (+ `/learn` step 3) | `sidesSum`, `rectPerimeter`, `squarePerimeter`, `lShapePerimeter`, `missingSide`, `strategyChoice`, `errorFind` | FULL (new) |
+| Fixed area vs fixed perimeter (12: 26/16/14; 20: five rectangles; square of 28 has area 49) | `/perimeter` (+ `/learn` step 4) | `drawFixed`, `fixedCompare`, `howManyRects`, `extremum`, `determined`, `squareFrom`, `drawBoth`, `impossibleCombo` | FULL (new) |
+| Build shapes under one or two constraints; extreme perimeter | `/perimeter` | `buildShape`, `extremeShape`; feasibility proved by brute-force enumeration | FULL (new) |
+| Split, join, rearrange, cut-outs | `/perimeter` (+ `/learn` step 5) | `joinShapes`, `cutPieces`, `rearrange`, `cutout` | FULL (new) |
+| Fencing, paving, paths, relevant data, units cm/m vs cm2/m2 | `/perimeter` (+ `/learn` steps 6-7) | `fencing`, `paving`, `relevantData`, `whichData`, `claimCheck` | FULL (new) |
+| Source page coverage pp. 92-108; native Hebrew review | | no textbook scans | UNVERIFIED |
+
+## G4G-05
+
+NOT STARTED.

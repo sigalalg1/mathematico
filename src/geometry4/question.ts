@@ -65,6 +65,10 @@ export type Geo4Response =
    * "slot:c,r,w,h;slot:c,r,w,h" sorted by slot id (see src/geometry/grid/architect.ts).
    */
   | RectsResponse
+  /** Build a shape by tapping squares of a grid (G4G-04): "c,r;c,r" in reading order (see src/geometry/grid/perimeter.ts). */
+  | CellsResponse
+  /** Trace the boundary of a shape by tapping its unit edges (G4G-04): edge keys "h:x,y" / "v:x,y" sorted, joined with ";". */
+  | TraceResponse
   /** Place right isosceles triangles (half grid cells) on a board: "x,y,o;x,y,o;…" (see trianglePieces.ts). */
   | { type: 'compose'; cols: number; rows: number; pieces: number }
   | {
@@ -101,6 +105,26 @@ export interface RectsResponse {
   showArea?: boolean;
   /** Unit label for the live area read-out, e.g. "m²" (literal text). */
   unit?: string;
+  /** G4G-04: also show the perimeter 2 × (w + h) of each rectangle as it is drawn. */
+  showPerimeter?: boolean;
+}
+
+export interface CellsResponse {
+  type: 'cells';
+  cols: number;
+  rows: number;
+  /** Squares nothing can be built on. */
+  locked?: string[];
+  /** Show the area and the perimeter of what is built, live. Default true. */
+  showStats?: boolean;
+}
+
+export interface TraceResponse {
+  type: 'trace';
+  /** The shape whose unit edges can be tapped. */
+  cells: string[];
+  /** Short wording of what is asked (outer boundary, hole boundary, or everything): used in the screen reader label. */
+  scope: 'all' | 'outer' | 'holes';
 }
 
 export interface Geo4Question {
