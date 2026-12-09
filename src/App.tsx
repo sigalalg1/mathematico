@@ -49,6 +49,14 @@ import {
   AngleSumPage,
   AngleVerticalPage,
 } from './pages/AngleUnitPages';
+import {
+  AreaLessonPage,
+  AreaReviewPage,
+  PerpendicularDiagonalsPage,
+  RectanglesAreaPage,
+  RightTriangleAreaPage,
+  TriangleHeightAreaPage,
+} from './pages/AreaUnitPages';
 import { CongruentPage, ReflectionPage, RotationPage, TransformLessonPage, TransformReviewPage, TranslationPage } from './pages/TransformUnitPages';
 import { QuadAngleSumPage, TriAngleSumPage, TriEquilateralPage, TriIsoscelesPage, TriReviewPage, TriangleLessonPage } from './pages/TriangleUnitPages';
 import { SignedRootsPage } from './pages/SignedRootsPage';
@@ -253,6 +261,15 @@ function App() {
         <Route path="/grade/7/geometry/rotation-lesson" element={<TransformLessonPage mode="rot" />} />
         <Route path="/grade/7/geometry/rotation" element={<RotationPage />} />
         <Route path="/grade/7/geometry/congruence-transformations-review" element={<TransformReviewPage />} />
+        <Route path="/grade/7/geometry/rectangles-area-lesson" element={<AreaLessonPage mode="rect" />} />
+        <Route path="/grade/7/geometry/rectangles-area" element={<RectanglesAreaPage />} />
+        <Route path="/grade/7/geometry/right-triangle-area-lesson" element={<AreaLessonPage mode="rt" />} />
+        <Route path="/grade/7/geometry/right-triangle-area" element={<RightTriangleAreaPage />} />
+        <Route path="/grade/7/geometry/triangle-height-area-lesson" element={<AreaLessonPage mode="tri" />} />
+        <Route path="/grade/7/geometry/triangle-height-area" element={<TriangleHeightAreaPage />} />
+        <Route path="/grade/7/geometry/perpendicular-diagonals-lesson" element={<AreaLessonPage mode="pd" />} />
+        <Route path="/grade/7/geometry/perpendicular-diagonals" element={<PerpendicularDiagonalsPage />} />
+        <Route path="/grade/7/geometry/perimeter-area-review" element={<AreaReviewPage />} />
         <Route path="/grade/4/decimal-place-value" element={<DecimalExamPrepPage />} />
         <Route path="/grade/4/decimal-place-value/place-value-and-conversions" element={<DecimalPlaceValuePage />} />
         <Route path="/grade/4/decimal-place-value/build-and-break-numbers" element={<DecimalDecompositionPage />} />

@@ -62,8 +62,32 @@ export interface AngleMark {
   interior?: boolean;
 }
 
+/** An area made of whole polygons (by their point ids) with other polygons cut out of it. */
+export interface RegionSpec {
+  add: string[][];
+  sub?: string[][];
+}
+
+/**
+ * A number the question states or asks about the drawing (G7A-11): an area, a
+ * length or a perimeter, in the figure's own unit. `figureProblems` measures
+ * the drawing back and the number must agree. `ask` is the one the student
+ * works out (the tests compare it with the right answer); `given` is stated.
+ */
+export type Measure =
+  | { kind: 'area'; region: RegionSpec; value: number; role: 'ask' | 'given' }
+  | { kind: 'length'; a: string; b: string; value: number; role: 'ask' | 'given' }
+  /** The total length round one or more closed loops (a ring has two). */
+  | { kind: 'perimeter'; loops: string[][]; value: number; role: 'ask' | 'given' };
+
 export interface PolyFigure {
   points: PolyPoint[];
+  /** Polygons cut out of the outline (a hole): drawn unshaded, with their own edges. */
+  holes?: string[][];
+  /** Numbers about the drawing that the tests and `figureProblems` check by measuring it. */
+  measures?: Measure[];
+  /** Picture units per one unit of length, when the figure was built from exact coordinates. */
+  pxPerUnit?: number;
   /** The polygon's vertices in order (closed). Leave out for figures that are not one polygon. */
   outline?: string[];
   segments?: PolySegment[];
@@ -163,8 +187,42 @@ export function drawnSegments(figure: PolyFigure): [string, string][] {
   const out: [string, string][] = [];
   const ids = figure.outline ?? [];
   ids.forEach((id, i) => out.push([id, ids[(i + 1) % ids.length]]));
+  for (const hole of figure.holes ?? []) hole.forEach((id, i) => out.push([id, hole[(i + 1) % hole.length]]));
   for (const segment of figure.segments ?? []) out.push([segment.a, segment.b]);
   return out;
+}
+
+// --- measuring a drawing (G7A-11) ---------------------------------------------------------------------------------
+
+/** The area of a polygon given by its point ids, in picture units squared. */
+export const polygonPx2 = (figure: PolyFigure, ids: string[]): number => Math.abs(signedArea2(ids.map((id) => pointOf(figure, id)))) / 2;
+
+/** Picture units per unit of length: from the exact construction, or from the first side whose length is stated. */
+export function unitScale(figure: PolyFigure): number | null {
+  if (figure.pxPerUnit) return figure.pxPerUnit;
+  const stated = (figure.sides ?? []).find((side) => side.value !== undefined && side.value > 0);
+  return stated ? lengthOf(figure, stated.a, stated.b) / stated.value! : null;
+}
+
+/** What the drawing measures for one `Measure`, in the figure's own units. */
+export function measuredValue(figure: PolyFigure, measure: Measure, scale: number): number {
+  if (measure.kind === 'length') return lengthOf(figure, measure.a, measure.b) / scale;
+  if (measure.kind === 'perimeter') return measure.loops.reduce((total, ids) => total + ids.reduce((sum, id, i) => sum + lengthOf(figure, id, ids[(i + 1) % ids.length]), 0), 0) / scale;
+  const total = measure.region.add.reduce((sum, ids) => sum + polygonPx2(figure, ids), 0) - (measure.region.sub ?? []).reduce((sum, ids) => sum + polygonPx2(figure, ids), 0);
+  return total / (scale * scale);
+}
+
+/** Every number the figure states or asks that its drawing does not have. */
+export function measureProblems(figure: PolyFigure): string[] {
+  if (!figure.measures || figure.measures.length === 0 || figure.notToScale) return [];
+  const scale = unitScale(figure);
+  if (!scale) return ['a measured number needs a stated length or an exact scale'];
+  const problems: string[] = [];
+  for (const measure of figure.measures) {
+    const got = measuredValue(figure, measure, scale);
+    if (Math.abs(got - measure.value) > 1e-6 * Math.max(1, Math.abs(measure.value))) problems.push(`the drawing measures ${got} but the figure says ${measure.value} (${measure.kind})`);
+  }
+  return problems;
 }
 
 function distanceToSegment(p: { x: number; y: number }, a: { x: number; y: number }, b: { x: number; y: number }): number {
@@ -401,6 +459,7 @@ export function figureProblems(figure: PolyFigure): string[] {
   for (const revealed of variants) {
     problems.push(...layoutLabels(figure, revealed).problems);
   }
+  problems.push(...measureProblems(figure));
   if (!figure.notToScale) {
     for (const revealed of variants) {
       const marks = shownMarks(figure, revealed);

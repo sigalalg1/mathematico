@@ -44,6 +44,11 @@ import { translateActivity } from '../signedNumbers/units/transTranslateQuestion
 import { reflectActivity } from '../signedNumbers/units/transReflectQuestions';
 import { rotateActivity } from '../signedNumbers/units/transRotateQuestions';
 import { transReviewActivity } from '../signedNumbers/units/transReviewQuestions';
+import { rectActivity } from '../signedNumbers/units/areaRectQuestions';
+import { rtActivity } from '../signedNumbers/units/areaRightTriQuestions';
+import { triAreaActivity } from '../signedNumbers/units/areaTriQuestions';
+import { diagActivity } from '../signedNumbers/units/areaDiagQuestions';
+import { paReviewActivity } from '../signedNumbers/units/areaReviewQuestions';
 import { signRulesActivity } from '../data/games/signRulesData';
 import { anglesIdentifyActivity } from '../data/games/anglesIdentifyData';
 import { anglesTypesActivity } from '../data/games/anglesTypesData';
@@ -107,6 +112,11 @@ const TRAINING_ACTIVITIES: TrainingActivityDefinition<unknown>[] = [
   reflectActivity,
   rotateActivity,
   transReviewActivity,
+  rectActivity,
+  rtActivity,
+  triAreaActivity,
+  diagActivity,
+  paReviewActivity,
   signRulesActivity,
   anglesIdentifyActivity,
   anglesTypesActivity,
