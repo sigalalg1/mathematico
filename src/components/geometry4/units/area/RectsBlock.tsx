@@ -112,6 +112,11 @@ export function RectsBlock({ question: q, locked, marks, submit, onEdit }: Block
                     .join(' · ')}
                 </span>
               )}
+              {rect && response.showPerimeter && (
+                <span className="area-slot-size" dir="ltr" data-testid={`perimeter-${slot.id}`}>
+                  {t('geometry4.perimeter.board.perimeter', { w: rect.w, h: rect.h, p: 2 * (rect.w + rect.h) })}
+                </span>
+              )}
               {rect && showArea && (
                 <span className="area-slot-size" dir="ltr" data-testid={`size-${slot.id}`}>
                   {rect.w} × {rect.h} = {rectArea(rect)}

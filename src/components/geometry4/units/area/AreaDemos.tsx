@@ -62,7 +62,7 @@ export function CoverDemo() {
 
 // ------------------------------------------------------------------ 2: rows x columns
 
-function Stepper({ label, value, min, max, onChange, testId }: { label: string; value: number; min: number; max: number; onChange: (v: number) => void; testId: string }) {
+export function Stepper({ label, value, min, max, onChange, testId }: { label: string; value: number; min: number; max: number; onChange: (v: number) => void; testId: string }) {
   const { t } = useTranslation();
   return (
     <span className="area-stepper" role="group" aria-label={label}>

@@ -5,3 +5,4 @@ export * from './partition';
 export * from './state';
 export * from './figure';
 export * from './architect';
+export * from './perimeter';

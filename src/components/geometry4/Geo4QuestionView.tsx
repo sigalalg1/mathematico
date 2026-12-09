@@ -8,6 +8,7 @@ import { ltr } from '../../geometry4/format';
 import { GeoCanvas, type DrawnSegment } from './GeoCanvas';
 import { ComposeBlock } from './ComposeBlock';
 import { RectsBlock } from './units/area/RectsBlock';
+import { CellsBlock, TraceBlock } from './units/perimeter/PerimeterBlocks';
 import { CellGridFigure } from '../geometry/grid/CellGridFigure';
 import { MatchBlock } from './MatchBlock';
 import { MatrixBlock } from './MatrixBlock';
@@ -75,6 +76,10 @@ function renderBlock(block: BlockProps) {
       return <ComposeBlock {...block} />;
     case 'rects':
       return <RectsBlock {...block} />;
+    case 'cells':
+      return <CellsBlock {...block} />;
+    case 'trace':
+      return <TraceBlock {...block} />;
     default:
       return null;
   }
