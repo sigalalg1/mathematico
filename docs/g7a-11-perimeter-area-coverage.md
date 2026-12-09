@@ -39,6 +39,7 @@ Game ids: `areaRectLesson`, `paRect`, `areaRightTriLesson`, `paRightTri`, `areaT
 | S2 right-triangle area as half a rectangle, legs as base and height | FULLY |
 | S3 height (inside, outside, on a side), area of a general triangle, coordinate triangles, composite | FULLY |
 | S4 area from perpendicular diagonals (kite, rhombus, square, general), missing diagonal, claims check | FULLY |
+| Price and cost problems (ch. 33: tiling with a price per tile, painting a wall less a window or door, fencing less a gate, a border left untiled, a tiled path, comparing two tile offers, grass on a right-triangle bed, the shade sail with fabric and cables). Added as families `priceTiles`, `priceArea`, `priceFence`, `priceBorder`, `pricePath`, `priceCompare` (paRect), `priceTriangle` (paRightTri), `sailCost` (paDiag) and in the review; copy in `geomCost.json`, tests in `geomContextUnits.test.ts`, `e2e/geometryContexts.spec.ts` | FULLY for these contexts. Book ex. 13 (cheaper paving), 48-49 (right-triangle tiling with cost) were not legible in the scan and are not mirrored one to one |
 | Concave quadrilaterals | NOT COVERED |
 | Pythagorean theorem, general polygon formulas, trapezoid and parallelogram formulas | NOT COVERED (out of scope per spec) |
 | Lessons with free dragging of figures | PARTIAL (buttons and steps only) |

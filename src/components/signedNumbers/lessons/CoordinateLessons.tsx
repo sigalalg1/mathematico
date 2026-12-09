@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { LessonSteps, type LessonStep } from './LessonSteps';
 import { Block, Choice, Equation } from './MulDivLessons';
 import { PlaneView } from '../PlaneView';
+import { DIM_TIMES } from '../../../i18n/mathOps';
 import { display, superscripts } from '../../../signedNumbers/exprTree';
 import { rat } from '../../../signedNumbers/rational';
 import { boundsOf, pt, ptText, quadrantOf, quadrantsOverlapped, type PlaneFigure, type Pt } from '../../../signedNumbers/plane/planeModel';
@@ -255,7 +256,7 @@ function LShapeStep() {
   return (
     <Block>
       <Para>{t(`${base}.intro`)}</Para>
-      <Choice options={NOTCHES.map(([nw, nh]) => `${nw}x${nh}`)} value={notch} onChange={setNotch} label={t(`${base}.pick`)} testId="pa-notch" render={(option) => option.replace('x', ' × ')} />
+      <Choice options={NOTCHES.map(([nw, nh]) => `${nw}x${nh}`)} value={notch} onChange={setNotch} label={t(`${base}.pick`)} testId="pa-notch" render={(option) => option.replace('x', ` ${DIM_TIMES} `)} />
       <PlaneView figure={figure} testId="pa-plane-l" />
       <Equation testId="pa-l-perimeter">{`2 × (${W} + ${H}) = ${perimeter}`}</Equation>
       <Equation testId="pa-l-area">{`${W} × ${H} − ${w} × ${h} = ${area}`}</Equation>

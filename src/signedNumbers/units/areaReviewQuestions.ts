@@ -18,9 +18,9 @@ import { K, SUMMARY, T, answer, area, chance, figureOf, given, makeFor, num, ri,
 const make = makeFor('paReview');
 
 export const REVIEW_FAMILIES: Record<SignedDifficulty, string[]> = {
-  basic: ['rect.rectBoth', 'rt.areaLegs', 'tri.areaBH', 'pd.areaFromDiag', 'rect.missingSide', 'tri.heightPick'],
-  intermediate: ['rect.compPerimeter', 'rt.missingLeg', 'tri.obtuseExternal', 'pd.kiteArea', 'rect.frame', 'house'],
-  advanced: ['rect.cutout', 'rt.cutCorner', 'tri.dragInvariant', 'pd.composite', 'house', 'pd.counterQuad'],
+  basic: ['rect.rectBoth', 'rt.areaLegs', 'tri.areaBH', 'pd.areaFromDiag', 'rect.missingSide', 'tri.heightPick', 'rect.priceTiles'],
+  intermediate: ['rect.compPerimeter', 'rt.missingLeg', 'tri.obtuseExternal', 'pd.kiteArea', 'rect.frame', 'house', 'pd.sailCost'],
+  advanced: ['rect.cutout', 'rt.cutCorner', 'tri.dragInvariant', 'pd.composite', 'house', 'pd.counterQuad', 'rect.priceBorder'],
 };
 export const FLUENCY_FAMILIES: string[] = [];
 

@@ -1,0 +1,93 @@
+{
+  "cuboidUnit": {
+    "water": {
+      "summary": {
+        "tank": "A tank in the shape of a cuboid with the lengths of its edges. If it holds water, the water is drawn up to its height"
+      },
+      "fraction": {
+        "quarter": "a quarter",
+        "third": "a third",
+        "half": "half",
+        "twoThirds": "two thirds",
+        "threeQuarters": "three quarters"
+      },
+      "q": {
+        "level": "An open-topped tank is a cuboid whose base is a rectangle {{a}} cm by {{b}} cm and whose height is {{c}} cm. {{V}} cm³ of water is poured into it. What is the height of the water in the tank, in cm?",
+        "volume": "An open-topped tank is a cuboid whose base is a rectangle {{a}} cm by {{b}} cm and whose height is {{c}} cm. The water in the tank reaches a height of {{h}} cm, as in the picture. What is the volume of the water, in cm³?",
+        "litresToLevelCm": "An open-topped tank is a cuboid whose base is a rectangle {{a}} cm by {{b}} cm and whose height is {{c}} cm. {{L}} litres of water are poured into it. What is the height of the water in the tank, in cm? (1 litre = 1000 cm³)",
+        "levelToLitres": "An open-topped tank is a cuboid whose base is a rectangle {{a}} decimetres by {{b}} decimetres and whose height is {{c}} decimetres. The water in the tank reaches a height of {{h}} decimetres, as in the picture. How many litres of water are in the tank? (1 dm³ = 1 litre)",
+        "litresToLevelDm": "An open-topped tank is a cuboid whose base is a rectangle {{a}} decimetres by {{b}} decimetres and whose height is {{c}} decimetres. {{L}} litres of water are poured into it. What is the height of the water in the tank, in decimetres? (1 litre = 1 dm³)",
+        "cmToDm3": "The dimensions of a cuboid are {{a}} cm, {{b}} cm and {{c}} cm. What is its volume in dm³? (1 dm³ = 1000 cm³)",
+        "cmToLitres": "The dimensions of a tank in the shape of a cuboid are {{a}} cm, {{b}} cm and {{c}} cm. How many litres does it hold when it is full? (1 litre = 1 dm³ = 1000 cm³)",
+        "dmToLitres": "The dimensions of a tank in the shape of a cuboid are {{a}} decimetres, {{b}} decimetres and {{c}} decimetres. How many litres does it hold when it is full? (1 dm³ = 1 litre)",
+        "dm3ToCm3": "The dimensions of a cuboid are {{a}} decimetres, {{b}} decimetres and {{c}} decimetres. What is its volume in cm³? (1 dm³ = 1000 cm³)",
+        "cubeFractions": "An open-topped tank is a cube with every edge {{e}} cm. The water in the tank reaches {{from}} of the height of the tank. A stone is dropped into the water and sinks completely. The water level rises to {{to}} of the height of the tank, without overflowing. What is the volume of the stone, in cm³? (The picture shows the tank after the stone was put in, and the dashed line is the water level before.)",
+        "stoneVolume": "An open-topped tank is a cuboid whose base is a rectangle {{a}} cm by {{b}} cm and whose height is {{c}} cm. The water in the tank is {{h1}} cm high. A stone is dropped into the water and sinks completely. The water level rises to {{h2}} cm, without overflowing. What is the volume of the stone, in cm³? (The picture shows the tank after the stone was put in, and the dashed line is the water level before.)",
+        "stoneRise": "An open-topped tank is a cuboid whose base is a rectangle {{a}} cm by {{b}} cm and whose height is {{c}} cm. The water in the tank is {{h1}} cm high. A stone of volume {{V}} cm³ is dropped into the water and sinks completely, and the water does not overflow. What is the new height of the water, in cm? (The picture shows the tank after the stone was put in, and the dashed line is the water level before.)",
+        "pourLevel": "The first tank is a cuboid with dimensions {{a1}} cm, {{b1}} cm and {{c1}} cm, full of water to its brim. All the water is poured into the second tank, which is empty and open at the top, with a base {{a2}} cm by {{b2}} cm and a height of {{c2}} cm. What is the height of the water in the second tank, in cm?",
+        "pourRemaining": "The first tank is a cuboid with dimensions {{a1}} cm, {{b1}} cm and {{c1}} cm, full of water to its brim. Water is poured from it into the second tank, which is empty and open at the top, with a base {{a2}} cm by {{b2}} cm and a height of {{c2}} cm, until the second tank is full to its brim. How many cm³ of water are left in the first tank?",
+        "rateMinutes": "An open-topped tank is a cuboid whose base is a rectangle {{a}} decimetres by {{b}} decimetres and whose height is {{c}} decimetres. The tank is empty, and a tap fills it at {{r}} litres per minute. After how many minutes will the water reach a height of {{h}} decimetres? (1 litre = 1 dm³)",
+        "rateLevel": "An open-topped tank is a cuboid whose base is a rectangle {{a}} decimetres by {{b}} decimetres and whose height is {{c}} decimetres. The tank is empty, and a tap fills it at {{r}} litres per minute. What is the height of the water in the tank after {{t}} minutes, in decimetres? (1 litre = 1 dm³)"
+      },
+      "x": {
+        "level": "The area of the base: {{a}} × {{b}} = {{base}} cm². The volume of the water is the area of the base times the height of the water, so the height of the water is {{V}} ÷ {{base}} = {{h}} cm.",
+        "volume": "The volume of the water is the area of the base times the height of the water: {{a}} × {{b}} × {{h}} = {{V}} cm³. (This is not the volume of the whole tank, because the tank is not full.)",
+        "litresToLevelCm": "{{L}} litres are {{L}} × 1000 = {{V}} cm³. The area of the base: {{a}} × {{b}} = {{base}} cm². The height of the water: {{V}} ÷ {{base}} = {{h}} cm.",
+        "levelToLitres": "The volume of the water: {{a}} × {{b}} × {{h}} = {{V}} dm³. One dm³ is one litre, so there are {{V}} litres in the tank.",
+        "litresToLevelDm": "{{L}} litres are {{L}} dm³. The area of the base: {{a}} × {{b}} = {{base}} (square decimetres). The height of the water: {{L}} ÷ {{base}} = {{h}} decimetres.",
+        "cmToDm3": "The volume of the cuboid: {{a}} × {{b}} × {{c}} = {{V}} cm³. Every 1000 cm³ is one dm³, so {{V}} ÷ 1000 = {{value}} dm³.",
+        "cmToLitres": "The volume of the tank: {{a}} × {{b}} × {{c}} = {{V}} cm³. {{V}} ÷ 1000 = {{value}} dm³, and every dm³ is a litre: {{value}} litres.",
+        "dmToLitres": "The volume of the tank: {{a}} × {{b}} × {{c}} = {{V}} dm³. One dm³ is one litre, so the tank holds {{V}} litres.",
+        "dm3ToCm3": "The volume of the cuboid: {{a}} × {{b}} × {{c}} = {{V}} dm³. Every dm³ is 1000 cm³: {{V}} × 1000 = {{value}} cm³.",
+        "cubeFractions": "The volume of the whole tank: {{e}} × {{e}} × {{e}} = {{V}} cm³. The water before: {{before}} cm³, and the water and the stone together after: {{after}} cm³. The stone takes up the difference: {{after}} − {{before}} = {{stone}} cm³.",
+        "stoneVolume": "The water level rose by {{h2}} − {{h1}} = {{rise}} cm. The volume of the stone equals the volume of a cuboid whose base is the base of the tank and whose height is the rise: {{a}} × {{b}} × {{rise}} = {{stone}} cm³.",
+        "stoneRise": "The area of the base: {{a}} × {{b}} = {{base}} cm². The rise of the water: {{V}} ÷ {{base}} = {{rise}} cm. The new height of the water: {{h1}} + {{rise}} = {{h2}} cm.",
+        "pourLevel": "The volume of the water is the volume of the first tank: {{V}} cm³. The area of the base of the second tank: {{base}} cm². The height of the water in it: {{V}} ÷ {{base}} = {{h}} cm.",
+        "pourRemaining": "The volume of the first tank: {{V1}} cm³. The volume of the second tank: {{V2}} cm³, and that is what was poured out. What is left: {{V1}} − {{V2}} = {{left}} cm³.",
+        "rateMinutes": "The volume of water when the height is {{h}} decimetres: {{a}} × {{b}} × {{h}} = {{V}} dm³, which is {{V}} litres. {{r}} litres come in each minute, so {{V}} ÷ {{r}} = {{minutes}} minutes.",
+        "rateLevel": "In {{t}} minutes {{r}} × {{t}} = {{V}} litres come in, which is {{V}} dm³. The area of the base: {{a}} × {{b}} = {{base}} (square decimetres). The height of the water: {{V}} ÷ {{base}} = {{h}} decimetres."
+      },
+      "trap": {
+        "dividedByOneSide": "You divided by only one side of the base. Divide by the whole area of the base: length times width.",
+        "dividedByHalfPerimeter": "You divided by the sum of the length and the width of the base. Divide by the area of the base: length times width.",
+        "dividedByPerimeter": "You divided by the perimeter of the base. Divide by the area of the base.",
+        "subtractedBase": "You subtracted the area of the base. To find a height, divide the volume by the area of the base.",
+        "fractionOfTank": "You divided by the volume of the whole tank. That tells which part of the tank is full, not the height of the water.",
+        "wholeTank": "That is the volume of the whole tank. The water (or the stone) takes up only part of it.",
+        "wholeTankLitres": "You found how many litres fit in the whole tank. The water reaches only a certain height.",
+        "wholeTankMinutes": "You found the time to fill the whole tank. You need only up to the height in the question.",
+        "baseOnly": "That is only the area of the base. The volume is the area of the base times the height.",
+        "addedBase": "You added the length and width of the base and multiplied by the height. The volume is a product of three dimensions: length × width × height of the water.",
+        "heightOnly": "That is the height of the water. The question is about the volume: length × width × height of the water.",
+        "forgotLitreConversion": "You did not convert litres to cm³. One litre is 1000 cm³, and you must convert before dividing by the area of the base in cm².",
+        "litreAsHundred": "One litre is 1000 cm³, not 100 cm³.",
+        "volumeNotHeight": "That is a volume, not a height. To find a height, divide the volume by the area of the base.",
+        "dividedLitresAgain": "You divided the number of litres by 1000. To go from litres to cm³, multiply by 1000.",
+        "multipliedByThousand": "You multiplied by 1000. When the dimensions are in decimetres, the volume in dm³ is already the number of litres, so there is no need to multiply.",
+        "dividedByTen": "You divided by 10. One dm³ is one litre, with no further conversion.",
+        "notConverted": "You did not convert units. cm³ and dm³ are different units: one dm³ is 1000 cm³.",
+        "dividedByHundred": "You divided by 100. A decimetre is 10 cm, but a volume has three dimensions: 10 × 10 × 10 = 1000.",
+        "dividedByMillion": "You divided by 1,000,000. That converts cm³ to m³, not to dm³.",
+        "multipliedByHundred": "You multiplied by 100. A decimetre is 10 cm, but a volume has three dimensions: 10 × 10 × 10 = 1000.",
+        "multipliedByTen": "You multiplied by 10. A volume has three dimensions, so one dm³ is 1000 cm³, not 10.",
+        "multipliedByMillion": "You multiplied by a million. That converts m³ to cm³, not dm³ to cm³.",
+        "waterAfter": "That is the volume of the water and the stone together after the rise. The stone takes up only the difference between the volume after and the volume before.",
+        "waterBefore": "That is the volume of the water before the stone was put in. The volume of the stone is the difference between the volume after and the volume before.",
+        "riseNotVolume": "That is only the rise of the water level. The volume is the area of the base times the rise.",
+        "addedLevels": "You added the two heights. The volume of the stone is the area of the base times the difference between the heights.",
+        "riseOnly": "That is only the rise of the water level. The new height is that rise added to the height before.",
+        "sameHeight": "You assumed the height of the water stays as in the first tank. The base of the second tank is different, so the height is different.",
+        "baseRatio": "You divided the area of the base of the second tank by that of the first. The volume of the water stays the same, so divide the volume by the area of the base of the second tank.",
+        "poured": "That is the volume of the water that was poured, not what is left.",
+        "allWater": "That is all the water that was in the first tank. Some of it was poured out.",
+        "addedVolumes": "You added the two volumes. What is left is the difference between them.",
+        "heightDifference": "You subtracted heights. The amount of water depends on the volume, not on the height.",
+        "volumeNotMinutes": "That is the volume of the water in litres, not the number of minutes. Divide the volume by the amount that comes in each minute.",
+        "heightOverRate": "You divided the height by the rate of the tap. Divide the volume of the water by the rate.",
+        "multipliedByRate": "You multiplied by the rate. To find a time, divide the volume by the rate.",
+        "oneMinuteOnly": "You found only one minute of rising. Multiply by the number of minutes: the volume of the water is rate times minutes.",
+        "multipliedByBase": "You multiplied by the area of the base. To find a height, divide by the area of the base."
+      }
+    }
+  }
+}

@@ -2,6 +2,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LessonSteps, type LessonStep } from './LessonSteps';
 import { MathExpr } from '../MathExpr';
+import { localizeMathOps } from '../../../i18n/mathOps';
 import { StepSolver } from '../StepSolver';
 import { bin, display, fr, num, parseExpr, type Node } from '../../../signedNumbers/exprTree';
 import { formatRational, rat, type Rational } from '../../../signedNumbers/rational';
@@ -37,6 +38,11 @@ export function Choice<T extends string | number>({
   testId: string;
   render: (option: T) => ReactNode;
 }) {
+  const { i18n } = useTranslation();
+  const shown = (option: T): ReactNode => {
+    const content = render(option);
+    return typeof content === 'string' ? localizeMathOps(content, i18n.language) : content;
+  };
   return (
     <div className="mdl-choice" role="group" aria-label={label}>
       {options.map((option) => (
@@ -48,7 +54,7 @@ export function Choice<T extends string | number>({
           data-testid={`${testId}-${option}`}
           onClick={() => onChange(option)}
         >
-          {render(option)}
+          {shown(option)}
         </button>
       ))}
     </div>

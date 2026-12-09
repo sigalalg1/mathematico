@@ -27,6 +27,7 @@ import {
   type Random,
 } from '../generatorKit';
 import type { TrainingMode } from '../../types/training';
+import { STORY_FAMILIES, storyBuilders, storyFamilyInfo } from './debtStoryQuestions';
 import {
   COUNT_OPTIONS,
   MAGNITUDE_OPTIONS,
@@ -64,8 +65,9 @@ const key = (name: string): string => `${PREFIX}.${name}`;
 const make = factory('multiplication');
 
 export const MULTIPLICATION_FAMILIES: Record<SignedDifficulty, string[]> = {
-  basic: ['signOnly', 'productDirect', 'patternAcrossZero', 'zeroAndOne', 'minusRole', 'contextRate', 'magnitudeFactor'],
+  basic: ['signOnly', 'productDirect', 'patternAcrossZero', 'zeroAndOne', 'minusRole', 'contextRate', 'magnitudeFactor', ...STORY_FAMILIES.multiplication.basic],
   intermediate: [
+    ...STORY_FAMILIES.multiplication.intermediate,
     'productRational',
     'missingFactor',
     'missingSign',
@@ -93,6 +95,7 @@ export const MULTIPLICATION_FAMILIES: Record<SignedDifficulty, string[]> = {
     'errorDiagnosis',
     'productRational',
     'openProduct',
+    ...STORY_FAMILIES.multiplication.advanced,
   ],
 };
 
@@ -132,6 +135,7 @@ export const FAMILIES: FamilyInfo[] = [
   { family: 'statementProduct', skill: 'Always / sometimes / never true statements about products', response: 'choice' },
   { family: 'counterexample', skill: 'Find a counterexample (open)', response: 'open' },
   { family: 'errorDiagnosis', skill: 'Which sign rule was broken?', response: 'choice' },
+  ...storyFamilyInfo('multiplication'),
 ];
 
 // --- helpers ------------------------------------------------------------------------------------------------------
@@ -974,6 +978,7 @@ const BUILDERS: Record<string, (ctx: Ctx) => SignedQuestion> = {
   statementProduct,
   counterexample,
   errorDiagnosis,
+  ...storyBuilders('multiplication'),
 };
 
 export function buildMultiplicationQuestion(input: { family: string; difficulty: SignedDifficulty; random: Random; id: string }): SignedQuestion {

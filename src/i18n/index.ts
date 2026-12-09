@@ -2,6 +2,7 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import en from './locales/en/translation.json';
 import he from './locales/he/translation.json';
+import { mathOpsPostProcessor } from './mathOps';
 
 type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
 
@@ -71,7 +72,8 @@ export function setLanguage(language: Language): void {
   void i18n.changeLanguage(language);
 }
 
-void i18n.use(initReactI18next).init({
+void i18n.use(initReactI18next).use(mathOpsPostProcessor).init({
+  postProcess: ['mathOps'],
   resources: {
     en: { translation: withFragments('en', en) },
     he: { translation: withFragments('he', he) },

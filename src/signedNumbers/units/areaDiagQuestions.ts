@@ -51,7 +51,7 @@ const X = (name: string): string => K(`pd.x.${name}`);
 
 export const PD_FAMILIES: Record<SignedDifficulty, string[]> = {
   basic: ['areaFromDiag', 'splitTriangles', 'applies', 'rhombusArea', 'missingDiag', 'coordDiag'],
-  intermediate: ['kiteArea', 'checkClaim', 'bisect', 'compareQuad', 'squareDiag', 'decimalDiag'],
+  intermediate: ['kiteArea', 'checkClaim', 'bisect', 'compareQuad', 'squareDiag', 'decimalDiag', 'sailCost'],
   advanced: ['coordMissing', 'composite', 'algebraDiag', 'counterQuad', 'diagnose', 'insufficient'],
 };
 export const FLUENCY_FAMILIES: string[] = [];
@@ -69,6 +69,7 @@ export const PD_SKILLS: Record<string, string> = {
   compareQuad: 'Compare the areas of two quadrilaterals from their diagonals',
   squareDiag: 'Area of a square from its diagonal, and the diagonal from the area',
   decimalDiag: 'Area with decimal diagonals',
+  sailCost: 'A shade sail: fabric by area (half the product of the diagonals) plus cables along both diagonals, with the two prices',
   coordMissing: 'The missing vertex that gives a stated area, on a grid',
   composite: 'The rhombus joined by the midpoints of a rectangle, and the four corners',
   algebraDiag: 'Area of a quadrilateral with diagonals written with x',
@@ -782,7 +783,42 @@ function insufficient(ctx: Ctx): SignedQuestion {
   });
 }
 
+/** A shade sail (textbook ch. 33, the sail on four poles): fabric priced per m² and cables along both diagonals priced per metre. */
+function sailCost(ctx: Ctx): SignedQuestion {
+  const { random } = ctx;
+  return sound(() => {
+    const n = diagNames(random);
+    const s = specOf(random, kindOf(random), 14);
+    const d1 = s.l + s.r;
+    const d2 = s.u + s.d;
+    const fabric = rat(d1 * d2, 2);
+    const pFabric = pick(random, [20, 30, 40, 50]);
+    const pCable = pick(random, [10, 15, 20, 25, 30, 40, 50]);
+    const sail = (d1 * d2 * pFabric) / 2;
+    const cables = (d1 + d2) * pCable;
+    const value = sail + cables;
+    const figure = diagFigure(random, n, s, { measures: [area('given', fabric, [[n.A, n.B, n.C, n.D]])] });
+    return make(ctx, 'sailCost', {
+      promptKey: K('cost.q.sailCost'),
+      promptValues: { name: `${n.A}${n.B}${n.C}${n.D}`, d1: `${n.A}${n.C}`, d2: `${n.B}${n.D}`, len1: d1, len2: d2, pFabric, pCable },
+      poly: figure,
+      response: answer(value),
+      explanationKey: K('cost.x.sailCost'),
+      explanationValues: { d1, d2, area: num(fabric), pFabric, sail, cables, pCable, len: d1 + d2, value },
+      steps: [display(`${d1} × ${d2} ÷ 2 = ${num(fabric)}`), display(`${num(fabric)} × ${pFabric} = ${sail}`), display(`(${d1} + ${d2}) × ${pCable} = ${cables}`), display(`${sail} + ${cables} = ${value}`)],
+      traps: traps(value, [
+        [sail, K('cost.trap.sailOnly')],
+        [cables, K('cost.trap.cablesOnly')],
+        [d1 * d2 * pFabric + cables, K('cost.trap.forgotHalf')],
+        [(d1 * d2 * pCable) / 2 + (d1 + d2) * pFabric, K('cost.trap.swappedPrices')],
+      ]),
+      answerText: String(value),
+    });
+  });
+}
+
 const BUILDERS: Record<string, (ctx: Ctx) => SignedQuestion> = {
+  sailCost,
   areaFromDiag,
   splitTriangles,
   applies,

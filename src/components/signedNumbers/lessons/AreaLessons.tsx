@@ -12,6 +12,7 @@ import { Block, Choice, Equation } from './MulDivLessons';
 import { PlaneView } from '../PlaneView';
 import { PolyView } from '../PolyView';
 import { isolateMath } from './isolateMath';
+import { DIM_TIMES } from '../../../i18n/mathOps';
 import { superscripts } from '../../../signedNumbers/exprTree';
 import { isPolygonProblem, pt, rectilinearProperties } from '../../../signedNumbers/plane/planeModel';
 import { planeFor } from '../../../signedNumbers/units/planeKit';
@@ -104,7 +105,7 @@ function RectSame() {
   return (
     <Block>
       <Para>{t(`${base}.intro`)}</Para>
-      <Choice options={['a', 'b', 'c'] as const} value={pick} onChange={setPick} label={t(`${base}.pick`)} testId="area-same" render={(option) => `${RECT_CHOICES[option][0]} × ${RECT_CHOICES[option][1]}`} />
+      <Choice options={['a', 'b', 'c'] as const} value={pick} onChange={setPick} label={t(`${base}.pick`)} testId="area-same" render={(option) => `${RECT_CHOICES[option][0]} ${DIM_TIMES} ${RECT_CHOICES[option][1]}`} />
       <PolyView figure={rectangleFigure(w, h)} testId="area-same-fig" />
       <Equation testId="area-same-eq">{`2 × (${w} + ${h}) = ${2 * (w + h)},  ${w} × ${h} = ${w * h}`}</Equation>
       <Para note testId="area-same-note">
@@ -154,7 +155,7 @@ function RtHalf() {
   return (
     <Block>
       <Para>{t(`${base}.intro`)}</Para>
-      <Choice options={['s34', 's52', 's63'] as const} value={pick} onChange={setPick} label={t(`${base}.pick`)} testId="rt-half" render={(option) => `${HALF_CHOICES[option][0]} × ${HALF_CHOICES[option][1]}`} />
+      <Choice options={['s34', 's52', 's63'] as const} value={pick} onChange={setPick} label={t(`${base}.pick`)} testId="rt-half" render={(option) => `${HALF_CHOICES[option][0]} ${DIM_TIMES} ${HALF_CHOICES[option][1]}`} />
       <PolyView figure={halfFigure(w, h)} testId="rt-half-fig" />
       <Equation testId="rt-half-eq">{`${w} × ${h} = ${w * h},  ${w * h} ÷ 2 = ${one((w * h) / 2)}`}</Equation>
       <Para note testId="rt-half-note">

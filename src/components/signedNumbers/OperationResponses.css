@@ -215,12 +215,13 @@
   font-weight: 900;
 }
 
+/* The book's coins: a blue coin is +1, a red coin is -1. */
 .op-counter-pos {
-  background: #c2410c;
+  background: #1d4ed8;
 }
 
 .op-counter-neg {
-  background: #1d4ed8;
+  background: #b91c1c;
 }
 
 .op-counter.is-paired {

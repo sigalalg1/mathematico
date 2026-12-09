@@ -11,6 +11,7 @@ import { LessonSteps, type LessonStep } from './LessonSteps';
 import { Block, Choice, Equation } from './MulDivLessons';
 import { FoldView, SolidView, type PickKind } from '../SolidView';
 import { isolateMath } from './isolateMath';
+import { DIM_TIMES } from '../../../i18n/mathOps';
 import { superscripts } from '../../../signedNumbers/exprTree';
 import {
   CUBE_NETS,
@@ -141,7 +142,7 @@ function SolidCube() {
   return (
     <Block>
       <Para>{t(`${base}.intro`)}</Para>
-      <Choice options={['cube', 'box', 'long'] as const} value={pick} onChange={setPick} label={t(`${base}.pick`)} testId="solid-case" render={(option) => CUBE_CASES[option].join(' × ')} />
+      <Choice options={['cube', 'box', 'long'] as const} value={pick} onChange={setPick} label={t(`${base}.pick`)} testId="solid-case" render={(option) => CUBE_CASES[option].join(` ${DIM_TIMES} `)} />
       <SolidView figure={box(dims, { edgeLabels: threeLabels(dims) })} testId="solid-cube-fig" />
       <Para note testId="solid-cube-note">
         {say(`${base}.note.${isCube ? 'cube' : 'cuboid'}`, { a: dims[0], b: dims[1], c: dims[2] })}
@@ -296,7 +297,7 @@ function SurfaceFormula() {
   return (
     <Block>
       <Para>{t(`${base}.intro`)}</Para>
-      <Choice options={['b235', 'cube4', 'b146'] as const} value={pick} onChange={setPick} label={t(`${base}.pick`)} testId="surface-case" render={(option) => SURFACE_CASES[option].join(' × ')} />
+      <Choice options={['b235', 'cube4', 'b146'] as const} value={pick} onChange={setPick} label={t(`${base}.pick`)} testId="surface-case" render={(option) => SURFACE_CASES[option].join(` ${DIM_TIMES} `)} />
       <SolidView figure={box([a, b, c], { edgeLabels: threeLabels([a, b, c]) })} testId="surface-formula-fig" />
       <Equation testId="surface-formula-eq">{`2 × (${a} × ${b} + ${a} × ${c} + ${b} × ${c}) = ${total}`}</Equation>
       {cube && <Equation testId="surface-cube-eq">{`6 × ${a} × ${a} = ${6 * a * a}`}</Equation>}
@@ -372,7 +373,7 @@ function VolumeFormula() {
   return (
     <Block>
       <Para>{t(`${base}.intro`)}</Para>
-      <Choice options={['b235', 'cube3', 'b422'] as const} value={pick} onChange={setPick} label={t(`${base}.pick`)} testId="volume-case" render={(option) => VOLUME_CASES[option].join(' × ')} />
+      <Choice options={['b235', 'cube3', 'b422'] as const} value={pick} onChange={setPick} label={t(`${base}.pick`)} testId="volume-case" render={(option) => VOLUME_CASES[option].join(` ${DIM_TIMES} `)} />
       <SolidView figure={{ kind: 'voxels', cells: voxelsOfBox(dims), view: DEFAULT_VIEW, summary: 'cuboidUnit.summary.cubesBox' }} testId="volume-formula-fig" />
       <Equation testId="volume-formula-eq">{`${a} × ${b} × ${c} = ${a * b * c}`}</Equation>
       <Para note testId="volume-formula-note">
@@ -393,7 +394,7 @@ function VolumeScale() {
   return (
     <Block>
       <Para>{t(`${base}.intro`)}</Para>
-      <Choice options={[1, 2, 3] as const} value={k} onChange={setK} label={t(`${base}.pick`)} testId="volume-scale" render={(option) => `× ${option}`} />
+      <Choice options={[1, 2, 3] as const} value={k} onChange={setK} label={t(`${base}.pick`)} testId="volume-scale" render={(option) => `${DIM_TIMES} ${option}`} />
       <SolidView figure={box(dims, { edgeLabels: threeLabels(dims) })} testId="volume-scale-fig" />
       <Equation testId="volume-scale-eq">{`${volume} = 24 × ${k * k * k}`}</Equation>
       <Equation testId="volume-scale-eq2">{`${surface} = 52 × ${k * k}`}</Equation>

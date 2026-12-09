@@ -5,6 +5,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MathExpr } from './MathExpr';
+import { localizeMathOps } from '../../i18n/mathOps';
 import { parseAlgebra } from '../../signedNumbers/algebra/algParse';
 import { algText } from '../../signedNumbers/algebra/algPrint';
 import type { AlgFigure, ResponseSpec } from '../../signedNumbers/question';
@@ -29,7 +30,7 @@ export function AlgExprResponse({
   locked: boolean;
   submit: (answer: string) => void;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [text, setText] = useState('');
   const [attempted, setAttempted] = useState(false);
   const input = useRef<HTMLInputElement>(null);
@@ -83,8 +84,8 @@ export function AlgExprResponse({
         />
         <div className="sn-expr-keys" dir="ltr" role="group" aria-label={t('algebraUnit.common.keys')}>
           {keys.map((key) => (
-            <button key={key} type="button" className="sn-entry-key" disabled={locked} onClick={() => insert(key)} data-testid={`sn-alg-key-${key}`}>
-              {key}
+            <button key={key} type="button" className="sn-entry-key" disabled={locked} onClick={() => insert(localizeMathOps(key, i18n.language))} data-testid={`sn-alg-key-${key}`}>
+              {localizeMathOps(key, i18n.language)}
             </button>
           ))}
           <button
@@ -141,7 +142,7 @@ function DotStage({ cells, label }: { cells: [number, number, 'fixed' | 'grow'][
 }
 
 export function AlgFigureView({ figure }: { figure: AlgFigure }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   if (figure.kind === 'dots') {
     return (
       <div className="alg-figure" data-testid="alg-figure">
@@ -175,7 +176,7 @@ export function AlgFigureView({ figure }: { figure: AlgFigure }) {
                 {part.label}
               </text>
               <text x={x + w / 2} y={60} textAnchor="middle" className="alg-rect-area">
-                {index === 0 ? `${figure.height}${part.label}` : `${figure.height} × ${part.label}`}
+                {index === 0 ? `${figure.height}${part.label}` : localizeMathOps(`${figure.height} × ${part.label}`, i18n.language)}
               </text>
             </g>
           );

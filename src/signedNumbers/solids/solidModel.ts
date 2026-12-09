@@ -651,6 +651,11 @@ export type SolidFigure =
       /** Draw only what can be seen: no dashed edges, no hidden vertices. */
       hideHidden?: boolean;
       notToScale?: boolean;
+      /**
+       * Water in the tank, drawn up to `fraction` of the height (0 to 1, of the vertical edge).
+       * `was` marks an earlier level with a dashed line and `object` draws a submerged solid on the bottom.
+       */
+      water?: { fraction: number; was?: number; object?: boolean };
       summary: string;
     }
   | {
@@ -679,6 +684,10 @@ export function solidFigureProblems(fig: SolidFigure): string[] {
       else if (fig.dims[edge.axis] !== label.value) out.push(`label ${label.text} on ${label.edge} states ${label.value}, the edge is ${fig.dims[edge.axis]}`);
       else if (label.tone !== 'warn' && !label.symbolic && label.text !== String(label.value)) out.push(`label ${label.text} is not ${label.value}`);
     }
+    if (fig.water) {
+      const { fraction, was } = fig.water;
+      if (!(fraction > 0 && fraction <= 1)) out.push(`water level ${fraction} is not between 0 and 1`);
+      if (was !== undefined && !(was > 0 && was <= fraction)) out.push(`the earlier water level ${was} is not below the level ${fraction}`);    }
     for (const name of fig.shadeFaces ?? []) if (!FACE_NAMES.includes(name)) out.push(`no face ${name}`);
     for (const name of fig.hiEdges ?? []) if (!EDGES.some((e) => e.name === name)) out.push(`no edge ${name}`);
   } else if (fig.kind === 'voxels') {

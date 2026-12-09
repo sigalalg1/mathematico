@@ -1,0 +1,67 @@
+{
+  "coordRelation": {
+    "rel": {
+      "eq": "the x-coordinate is equal to the y-coordinate",
+      "sum": "the sum of the coordinates is {{n}}",
+      "yMore": "the y-coordinate is {{n}} more than the x-coordinate",
+      "yLess": "the y-coordinate is {{n}} less than the x-coordinate",
+      "xMore": "the x-coordinate is {{n}} more than the y-coordinate",
+      "xLess": "the x-coordinate is {{n}} less than the y-coordinate",
+      "yTimes": "the y-coordinate is {{n}} times the x-coordinate",
+      "xTimes": "the x-coordinate is {{n}} times the y-coordinate"
+    },
+    "opt": {
+      "equal": "the x-coordinate is equal to the y-coordinate",
+      "different": "the x-coordinate is different from the y-coordinate",
+      "larger": "larger",
+      "smaller": "smaller"
+    },
+    "q": {
+      "compare": {
+        "eqDiff": "The points {{list}} are marked on the coordinate plane. What is true about the coordinates of point {{P}}?",
+        "times": "Several points are marked on the coordinate plane. Complete: the x-coordinate of point {{P}} is ___ times its y-coordinate.",
+        "offset": {
+          "x": "The points {{P}} and {{R}} are marked on the coordinate plane. Complete: the x-coordinate of point {{P}} is ___ by {{d}} than the x-coordinate of point {{R}}.",
+          "y": "The points {{P}} and {{R}} are marked on the coordinate plane. Complete: the y-coordinate of point {{P}} is ___ by {{d}} than the y-coordinate of point {{R}}."
+        },
+        "quotient": "Point {{P}} is marked on the coordinate plane. What is the quotient of its x-coordinate divided by its y-coordinate? You may write a fraction, for example 3/2."
+      },
+      "derived": {
+        "times": "The points {{A}} and {{B}} are given. Mark the point C whose x-coordinate is the same as the x-coordinate of B, and whose y-coordinate is {{k}} times the y-coordinate of A.",
+        "plus": "The points {{A}} and {{B}} are given. Mark the point C whose y-coordinate is the same as the y-coordinate of A, and whose x-coordinate is {{d}} more than the x-coordinate of B.",
+        "minus": "The points {{A}} and {{B}} are given. Mark the point C whose x-coordinate is the same as the x-coordinate of A, and whose y-coordinate is {{d}} less than the y-coordinate of B."
+      },
+      "pick": "Mark one point where {{rel}}. You can tap the plane, or write the point as an ordered pair.",
+      "many": "Write {{count}} different points. In each of them {{rel}}.",
+      "whichHold": "The point {{P}} is given. Choose all the statements that are true about its coordinates.",
+      "whichPoints": "Choose all the points where {{rel}}."
+    },
+    "x": {
+      "compare": {
+        "equal": "In point {{P}} the x-coordinate is {{x}} and the y-coordinate is {{y}}. They are equal.",
+        "different": "In point {{P}} the x-coordinate is {{x}} and the y-coordinate is {{y}}. They are different.",
+        "times": "In point {{P}} the x-coordinate is {{x}} and the y-coordinate is {{y}}. Divide the x-coordinate by the y-coordinate: {{x}} ÷ {{y}} = {{k}}.",
+        "offsetLarger": "In point {{P}} the {{axis}}-coordinate is {{a}}, and in point {{R}} it is {{b}}. {{a}} is larger than {{b}} by {{d}}, so the answer is larger.",
+        "offsetSmaller": "In point {{P}} the {{axis}}-coordinate is {{a}}, and in point {{R}} it is {{b}}. {{a}} is smaller than {{b}} by {{d}}, so the answer is smaller.",
+        "quotient": "In point {{P}} the x-coordinate is {{x}} and the y-coordinate is {{y}}. The x-coordinate divided by the y-coordinate is {{x}} ÷ {{y}} = {{q}}."
+      },
+      "derived": {
+        "times": "C has the same x-coordinate as B, and its y-coordinate is {{k}} times the y-coordinate of A. So C is {{C}}.",
+        "plus": "The y-coordinate of C is the same as the y-coordinate of A, and its x-coordinate is {{d}} more than the x-coordinate of B. So C is {{C}}.",
+        "minus": "The x-coordinate of C is the same as the x-coordinate of A, and its y-coordinate is {{d}} less than the y-coordinate of B. So C is {{C}}."
+      },
+      "pick": "For example {{P}}: {{check}}. Any point that meets the condition is right, and there are many.",
+      "many": "For example {{list}}. In each of them the condition holds, for example {{check}}.",
+      "whichHold": "For the point {{P}} these hold: {{checks}}. Check each statement on its own.",
+      "whichPoints": "For example {{P}} fits: {{check}}. Check each point on its own, and mind the order of x and y."
+    },
+    "trap": {
+      "saidEqual": "The x-coordinate and the y-coordinate of this point are not equal. Read the x-coordinate from the horizontal axis and the y-coordinate from the vertical axis.",
+      "saidDifferent": "The x-coordinate and the y-coordinate of this point are in fact equal. Read each one from its own axis and compare.",
+      "reciprocal": "You turned the ratio upside down. If x is 2 times y, then y is half of x. Divide the x-coordinate by the y-coordinate.",
+      "otherFactor": "Check it: divide the x-coordinate of the point by its y-coordinate.",
+      "reversedOffset": "Check which of the two coordinates is larger, and choose by that.",
+      "invertedQuotient": "You divided the y-coordinate by the x-coordinate. The quotient asked for is the x-coordinate divided by the y-coordinate."
+    }
+  }
+}

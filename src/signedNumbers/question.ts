@@ -72,14 +72,14 @@ export type { AlgExprResponse };
 /** Points the student gives: one point meeting a rule, every point meeting it, or the ordered vertices of a shape. */
 export interface PointsResponse {
   type: 'points';
-  mode: 'one' | 'set' | 'list';
-  /** `one`: any point meeting this rule is right. */
+  mode: 'one' | 'set' | 'list' | 'many';
+  /** `one`: any point meeting this rule is right. `many`: every one of `count` different points must meet it. */
   rule?: PointRule;
   /** `set`: this is the complete set (the order never matters). */
   solutions?: Pt[];
   /** `list`: the points, in order, form a shape meeting this rule. */
   shape?: ShapeRule;
-  /** `list`: how many vertices to give. */
+  /** `list`: how many vertices to give. `many`: how many different points to give. */
   count?: number;
   /** One right answer, for the explanation and for tests. */
   example: Pt[];
@@ -253,6 +253,8 @@ export interface ChoiceOption {
   id: string;
   /** Verbatim text, rendered as math (`<`, `|-3|`, `-7`). */
   label?: string;
+  /** Draws the option as an expression tree (real fraction bars); `label` stays its plain-text identity. */
+  tree?: Node;
   /** Translated label, for words ("True", "No solution"). */
   labelKey?: string;
   /** Values interpolated into the translated label (a phrase such as "{{a}} more than {{v}}"). */
@@ -407,6 +409,19 @@ export interface Trap {
   values?: Record<string, string | number>;
 }
 
+/** One cell of a story table: plain maths text (`+200`, `400`), or a translated word (`deposit`, `Day 2`). */
+export interface StoryCell {
+  text?: string;
+  key?: string;
+  values?: Record<string, string | number>;
+}
+
+/** A small table a word problem carries (bank days, shop profits). Heads are translation keys. */
+export interface StoryLedger {
+  heads: string[];
+  rows: StoryCell[][];
+}
+
 export interface SignedQuestion {
   id: string;
   unit: SignedUnit;
@@ -422,6 +437,8 @@ export interface SignedQuestion {
   /** A counter model: positive and negative counters (a zero pair is one of each). */
   counters?: { positive: number; negative: number; caption?: string };
   line?: LineSpec;
+  /** A table the story refers to (bank movements by day, profit and loss of two shops). */
+  ledger?: StoryLedger;
   /** The expression as a tree, drawn with real fraction bars and brackets (and tappable for `pickOp`/`solve`). */
   tree?: Node;
   /** A dot pattern or a rectangle (algebra units). */
@@ -789,6 +806,10 @@ export function diagnosePoints(spec: PointsResponse, answer: string): PointsProb
     return inWanted.length === wanted.length ? 'extra' : 'wrongSet';
   }
   if (points.length !== (spec.count ?? 4)) return 'count';
+  if (spec.mode === 'many') {
+    if (uniquePoints(points).length !== points.length) return 'duplicate';
+    return spec.rule && points.every((p) => satisfiesPoint(p, spec.rule!)) ? null : 'rule';
+  }
   return diagnoseShape(spec.shape!, points);
 }
 
@@ -1018,6 +1039,7 @@ function pointsMisconception(question: SignedQuestion, spec: PointsResponse, ans
   const points = decodePoints(answer);
   if (problem === 'unreadable' || !points) return { key: 'coordUnit.fb.unreadable' };
   if (spec.mode === 'one' && problem === 'rule' && spec.rule && satisfiesPoint(swapPt(points[0]), spec.rule)) return { key: 'coordUnit.fb.swapped' };
+  if (spec.mode === 'many' && problem === 'rule' && spec.rule && points.every((p) => satisfiesPoint(swapPt(p), spec.rule!))) return { key: 'coordUnit.fb.swapped' };
   if (spec.mode === 'set' && points.length > 0 && !(problem === 'missing' || problem === 'extra') && points.every((p) => satisfiesPoint(swapPt(p), { kind: 'is', points: spec.solutions ?? [] }))) {
     return { key: 'coordUnit.fb.swapped' };
   }

@@ -1,0 +1,218 @@
+{
+  "signedFoundation": {
+    "debtStories": {
+      "balance": {
+        "result": {
+          "owesBuys": "Shaked owes the bank {{start}} ₪. Her fridge broke, and she buys a new one for {{change}} ₪ from her bank account. What will the balance of her account be? (A debt is a negative number. Write the answer as a directed number.)",
+          "owesDeposit": "Dana owes the bank {{start}} ₪. She deposits {{change}} ₪ into the account. What is the balance of her account after the deposit? (A debt is a negative number. Write the answer as a directed number.)",
+          "hasSpends": "Ron's bank account has {{start}} ₪. Ron pays a bill of {{change}} ₪ from the account. What is the balance of his account after the payment? (If more is taken out than is in the account, the balance is negative: a debt. Write the answer as a directed number.)",
+          "hasDeposit": "Noa's bank account has {{start}} ₪. Noa deposits another {{change}} ₪. What is the balance of her account after the deposit? (Write the answer as a directed number.)"
+        },
+        "expr": {
+          "owesBuys": "Shaked owes the bank {{start}} ₪, and she buys a new fridge for {{change}} ₪ from her account. Which addition exercise describes the balance of her account? (A debt is a negative number, and a payment lowers the balance.)",
+          "owesDeposit": "Dana owes the bank {{start}} ₪, and she deposits {{change}} ₪ into the account. Which addition exercise describes the balance of her account? (A debt is a negative number, and a deposit is a positive number.)",
+          "hasSpends": "Ron's bank account has {{start}} ₪, and he pays {{change}} ₪ from it. Which addition exercise describes the balance of his account? (A balance is a positive number, and a payment is a negative number.)",
+          "hasDeposit": "Noa's bank account has {{start}} ₪, and she deposits another {{change}} ₪. Which addition exercise describes the balance of her account?"
+        }
+      },
+      "ledger": {
+        "head": {
+          "day": "Day",
+          "action": "Action",
+          "amount": "Amount (₪)"
+        },
+        "day": "Day {{n}}",
+        "optionDay": {
+          "1": "Day 1",
+          "2": "Day 2",
+          "3": "Day 3",
+          "4": "Day 4",
+          "5": "Day 5",
+          "6": "Day 6"
+        },
+        "deposit": "Deposit",
+        "withdraw": "Withdrawal"
+      },
+      "runningBalance": {
+        "last": "Omri opened a bank account. The table shows the movements in the account over {{days}} days: a deposit adds money to the balance and a withdrawal takes money out. If more is taken out than is in the account, the balance is negative (a debt). What is Omri's balance at the end of the last day? Write a directed number.",
+        "atDay": "Omri opened a bank account. The table shows the movements in the account over {{days}} days: a deposit adds money to the balance and a withdrawal takes money out. If more is taken out than is in the account, the balance is negative (a debt). What is Omri's balance at the end of day {{k}}? Write a directed number."
+      },
+      "balanceDay": {
+        "firstDebt": "The table shows the movements in Omri's bank account over {{days}} days: a deposit adds money and a withdrawal takes money out. At the end of which day is the balance negative (a debt) for the first time?",
+        "lowest": "The table shows the movements in Omri's bank account over {{days}} days: a deposit adds money and a withdrawal takes money out. At the end of which day is the balance the lowest?"
+      },
+      "profit": {
+        "head": {
+          "day": "Day",
+          "oranges": "Orange juice stall",
+          "pomegranate": "Pomegranate juice stall"
+        },
+        "option": {
+          "oranges": "The orange juice stall",
+          "pomegranate": "The pomegranate juice stall"
+        },
+        "oranges": "Jonathan has two stalls that sell juice: an orange juice stall and a pomegranate juice stall. The table shows the amount (in ₪) that Jonathan gained (a positive number) or lost (a negative number) at each stall at the end of each of three days. What is the total gain or loss of the orange juice stall over the three days? Write a directed number.",
+        "pomegranate": "Jonathan has two stalls that sell juice: an orange juice stall and a pomegranate juice stall. The table shows the amount (in ₪) that Jonathan gained (a positive number) or lost (a negative number) at each stall at the end of each of three days. What is the total gain or loss of the pomegranate juice stall over the three days? Write a directed number.",
+        "both": "Jonathan has two stalls that sell juice: an orange juice stall and a pomegranate juice stall. The table shows the amount (in ₪) that Jonathan gained (a positive number) or lost (a negative number) at each stall at the end of each of three days. What is the total gain or loss of both stalls together over the three days? Write a directed number.",
+        "better": "Jonathan has two stalls that sell juice: an orange juice stall and a pomegranate juice stall. The table shows the amount (in ₪) that Jonathan gained (a positive number) or lost (a negative number) at each stall at the end of each of three days. Which stall did better over the three days (a bigger gain or a smaller loss)?"
+      },
+      "path": {
+        "hikers": "A group of hikers started a hike at a place {{start}} meters below sea level. At the end of the first day they were at a point {{up}} meters higher than where they started. The next day they went down {{down}} meters. What is the height of the end point relative to sea level? (Below sea level is a negative height. Write a directed number.)",
+        "temperature": "In the morning the temperature was {{start}} degrees Celsius. At noon it rose by {{up}} degrees, and in the evening it fell by {{down}} degrees. What was the temperature in the evening? (Write a directed number.)"
+      },
+      "more": {
+        "temp": "One morning the temperature in Jerusalem was {{a}} degrees Celsius, and in the evening it was {{b}} degrees. By how many degrees is the morning temperature higher than the evening temperature?",
+        "balance": "Ofir's bank balance on day 1 was {{a}} ₪, and on day 2 it was {{b}} ₪. By how much is the balance on day 1 higher than the balance on day 2? (A negative balance is a debt.)",
+        "friends": "Michal's account balance is {{a}} ₪, and Ethan's account balance is {{b}} ₪. By how much is Michal's balance higher than Ethan's? (A negative balance is a debt.)"
+      },
+      "cancel": {
+        "bankError": "Dana's account balance is {{balance}} ₪. The bank found that a charge of {{amount}} ₪ was entered by mistake (it was entered as {{charge}}). The bank cancels the charge, that is, it subtracts {{charge}} from the balance. What is the balance after the cancellation?",
+        "forgive": "Ron keeps a notebook of his account with his friend. Ron's balance is {{balance}} ₪ (a negative number means that Ron owes his friend). The friend forgives a debt of {{amount}} ₪, that is, {{charge}} is subtracted from the balance. What is Ron's balance after the debt is forgiven?"
+      },
+      "abbrev": {
+        "bank": "Sagi had {{start}} ₪ in his bank account. He bought a television for {{first}} ₪, and then he deposited {{second}} ₪ of his salary. Which exercise describes the movements in the account? (Written without brackets: a deposit is a positive number and a payment is a negative number.)",
+        "debt": "Sagi owes the bank {{start}} ₪. He deposited {{first}} ₪ into the account, and then he bought a computer for {{second}} ₪ from the account. Which exercise describes the movements? (Written without brackets: a debt and a payment are negative numbers and a deposit is a positive number.)",
+        "temp": "In the morning the temperature was {{start}} degrees below zero. By noon it rose by {{first}} degrees, and in the evening it fell by {{second}} degrees. Which exercise describes the changes, starting from the first measurement? (Written without brackets: below zero and a fall are negative numbers.)"
+      },
+      "earlier": {
+        "balance": "Ofir's account balance on day 3 was {{a}} ₪. It is {{diff}} ₪ higher than the balance on day 2. What was the balance on day 2?",
+        "temp": "Today the temperature is {{a}} degrees Celsius. It is {{diff}} degrees higher than yesterday's temperature. What was the temperature yesterday?"
+      },
+      "translate": {
+        "glacier": "A large glacier loses {{k}} tons every year. Write the change in the glacier's weight each year as a directed number. (An increase is a positive number and a decrease is a negative number.)",
+        "fee": "The bank charges a customer a fee of {{k}} ₪ each month from the account. Write the change in the customer's balance each month because of the fee, as a directed number.",
+        "temperature": "At night the temperature falls by {{k}} degrees every hour. Write the change in temperature each hour as a directed number.",
+        "plant": "A plant grows {{k}} cm every week. Write the change in the plant's height each week as a directed number.",
+        "savings": "Ilan deposits {{k}} ₪ into his savings every month. Write the change in the amount of his savings each month as a directed number."
+      },
+      "repeat": {
+        "glacier": "A large glacier loses {{k}} tons every year. What is the change in the glacier's weight over {{n}} years? Write a directed number (in tons).",
+        "fee": "The bank charges Nadav a fee of {{k}} ₪ every month. What is the change in Nadav's balance because of the fees over {{n}} months? Write a directed number (in ₪).",
+        "temperature": "At night the temperature falls by {{k}} degrees every hour. What is the change in temperature over {{n}} hours? Write a directed number (in degrees).",
+        "deposit": "Maya deposits {{k}} ₪ into her savings every week. What is the change in her savings over {{n}} weeks? Write a directed number (in ₪)."
+      },
+      "productExpr": {
+        "planet": "The night temperature on planet A is {{k}} degrees below zero. Scientists discovered planet B, farther away and colder, whose night temperature is {{n}} times the temperature on planet A. Which exercise matches the calculation of the night temperature on planet B? (Below zero is a negative number.)",
+        "glacier": "A glacier loses {{k}} tons every year. Which multiplication exercise matches the calculation of the change in the glacier's weight over {{n}} years? (A decrease in weight is a negative number.)",
+        "fee": "The bank charges Nadav a fee of {{k}} ₪ every month. Which multiplication exercise matches the calculation of the change in Nadav's balance over {{n}} months? (A charge is a negative number.)"
+      },
+      "share": {
+        "friends": "{{n}} friends bought equipment together on credit, and the total debt is {{total}} ₪. The debt is divided equally among the friends. What is the balance of each friend? (A debt is a negative number. Write a directed number.)",
+        "team": "A football team lost {{total}} ₪ in a tournament, and the loss is divided equally among its {{n}} players. What is the change in each player's money? (A loss is a negative number. Write a directed number.)"
+      },
+      "average": {
+        "shopLoss": "A shop lost {{total}} ₪ over {{n}} days, losing the same amount every day. What is the average change in the shop's profit each day? (A loss is a negative number.)",
+        "shopGain": "A shop gained {{total}} ₪ over {{n}} days, gaining the same amount every day. What is the average change in the shop's profit each day? (A gain is a positive number.)",
+        "tempDrop": "The temperature fell by {{total}} degrees over {{n}} hours, at the same rate every hour. What is the change in temperature each hour? (A fall is a negative number.)",
+        "tempRise": "The temperature rose by {{total}} degrees over {{n}} hours, at the same rate every hour. What is the change in temperature each hour? (A rise is a positive number.)"
+      },
+      "count": {
+        "debtGrows": "Every month the change in Dana's bank balance is {{step}} ₪, because of fixed charges. In total the change in the balance was {{total}} ₪. How many months passed?",
+        "tempFalls": "Every hour the change in temperature is {{step}} degrees. In total the change in temperature was {{total}} degrees. How many hours passed?",
+        "savingsRise": "Every month the change in the amount of Maya's savings is {{step}} ₪. In total the change in the savings was {{total}} ₪. How many months passed?"
+      },
+      "creditPlan": "Adi has a credit card. She bought {{debt}} ₪ worth of goods with it, so the balance on the card at the start of the first month is {{balance}} ₪. She repays the debt over {{months}} months: at the end of each month she pays the same amount, and the debt gets smaller by the amount of the payment. What is the balance on the card at the start of month {{month}}?",
+      "score": {
+        "quiz": "A quiz has {{total}} questions. A right answer scores {{p1}} points, a wrong answer scores {{p2}} points, and a question that is not answered scores {{p3}} points. Dana answered {{a}} questions correctly, answered {{b}} questions wrongly and left {{c}} questions unanswered. How many points did Dana get?",
+        "olympiad": "A math olympiad has {{total}} questions. A right answer scores {{p1}} points, a wrong answer scores {{p2}} points, and a question that is not answered scores {{p3}} points. Ron answered {{a}} questions correctly, answered {{b}} questions wrongly and left {{c}} questions unanswered. How many points did Ron get?",
+        "darts": "On a target board a hit in the central circle scores {{p1}} points, a hit in the inner ring scores {{p2}} points, and a hit in the outer ring scores {{p3}} points. Uri threw {{total}} darts and all of them hit the board: {{a}} in the central circle, {{b}} in the inner ring and {{c}} in the outer ring. How many points did Uri get?"
+      },
+      "scoreExpr": {
+        "olympiad": "An olympiad has {{total}} questions. A right answer scores {{right}} points, a wrong answer scores {{wrong}} points, and a question that is not answered scores 0 points. Ron answered {{a}} questions correctly and {{b}} questions wrongly. Which exercise calculates Ron's score?",
+        "game": "A guessing game has {{total}} guesses. A right guess scores {{right}} points and a wrong guess scores {{wrong}} points. Michal guessed right {{a}} times and wrong {{b}} times. Which exercise calculates Michal's score?",
+        "quiz": "A quiz has {{total}} questions and the contestant answered all of them. A right answer scores {{right}} points and a wrong answer scores {{wrong}} points. Gil answered {{a}} questions correctly and {{b}} questions wrongly. Which exercise calculates Gil's score?"
+      },
+      "barPayment": {
+        "loan": "Naor borrowed {{price}} ₪ from the bank. He paid back {{cut}} ₪ right away, and he pays back the rest of the debt in equal monthly payments over {{n}} months. Which expression gives the amount Naor pays each month? (The amount is a positive number.)",
+        "discount": "A fridge costs {{price}} ₪, and there is a discount of {{cut}} ₪. The price after the discount is paid in {{n}} equal payments. Which expression gives the amount of each payment?",
+        "loanFee": "Naor borrowed {{price}} ₪ from the bank, paid back {{cut}} ₪ right away, and the bank adds a handling fee of {{fee}} ₪ to the debt. He pays back the remaining debt in equal monthly payments over {{n}} months. Which expression gives the amount Naor pays each month?",
+        "discountFee": "A fridge costs {{price}} ₪, and there is a discount of {{cut}} ₪, but {{fee}} ₪ is added for delivery. The resulting amount is paid in {{n}} equal payments. Which expression gives the amount of each payment?"
+      },
+      "rateStart": {
+        "thermometer": "At a research station in Antarctica the temperature was {{start}} degrees Celsius at 8:00, and it fell by {{step}} degrees every minute. What was the temperature after {{n}} minutes?",
+        "account": "A company's account has {{start}} ₪, and every day the bank charges a fee of {{step}} ₪. What is the balance after {{n}} days? (If more is charged than is in the account, the balance is negative.)"
+      },
+      "explain": {
+        "balance": "A debt is a negative number and a deposit is a positive number. Add the starting balance ({{start}}) and the movement ({{change}}) to get {{answer}}.",
+        "exprSum": "The first number is the starting balance ({{start}}) and the second number is the movement ({{change}}). A debt and a payment are negative numbers; a balance and a deposit are positive numbers.",
+        "runningBalance": "Add all the movements in order: a deposit is a positive number and a withdrawal is a negative number. The result is {{answer}}.",
+        "firstDebt": "At the end of day {{day}} the balance is {{balance}}, the first day it is negative.",
+        "lowest": "At the end of day {{day}} the balance is {{balance}}, the lowest.",
+        "profitBetter": "The total gain or loss of the orange juice stall is {{first}}, and of the pomegranate juice stall it is {{second}}. The greater number is the better result.",
+        "profitTotal": "A gain is a positive number and a loss is a negative number, so add the values with their signs. The result is {{answer}}.",
+        "pathHikers": "Below sea level is a negative height. Going up is adding a positive number and going down is adding a negative number. The height of the end point is {{answer}} meters.",
+        "pathTemperature": "A rise is adding a positive number and a fall is adding a negative number. The evening temperature is {{answer}} degrees.",
+        "howMuchMore": "The question of how much one number is greater than another is solved by subtraction: subtract the smaller from the greater, which equals adding the opposite. The result is {{answer}}.",
+        "cancelDebt": "Cancelling an entry of {{amount}} means subtracting {{amount}}, and subtracting a negative number equals adding its opposite. The new balance is {{answer}}.",
+        "exprAbbrev": "Money coming in is a positive number and money going out is a negative number. A debt and below zero are both negative numbers. The total is {{answer}}.",
+        "findEarlier": "The earlier value is lower than the later value by the size of the difference, so subtract the difference from the later value. The result is {{answer}}.",
+        "translateLoss": "A decrease, a loss and a charge are written as a negative number. The answer is {{answer}}.",
+        "translateGain": "An increase, a gain and a deposit are written as a positive number. The answer is {{answer}}.",
+        "repeatLoss": "Multiplying a positive number (the number of periods) by a negative number gives a negative number, like adding the same decrease again and again. The result is {{answer}}.",
+        "repeatGain": "Multiplying two positive numbers gives a positive number. The result is {{answer}}.",
+        "productExpr": "The number of periods or times is a positive number, and the change each time is a negative number. The exercise is their product, and the result is {{answer}}.",
+        "share": "A negative number is divided by a positive number, and the result is negative: {{answer}}.",
+        "averageNegative": "The quotient of a negative number and a positive number is negative, and this is the change each day or hour: {{answer}}.",
+        "averagePositive": "The quotient of two positive numbers is positive: {{answer}}.",
+        "count": "The total change and the change each time have the same sign, so the quotient is positive. The number of times is {{answer}}.",
+        "creditPlan": "The monthly payment is {{payment}} ₪. At the start of the first month nothing has been paid, and every month that passes adds the payment to the balance. The balance is {{answer}}.",
+        "score": "Multiply the number of answers of each kind by their points, including the negative points, and then add. The score is {{answer}}.",
+        "scoreExpr": "Multiply the number of right answers by their points, and add the product of the number of wrong answers and their negative points. The result is {{answer}}.",
+        "barPayment": "The fraction bar works like brackets: first work out the amount left to pay (the numerator), then divide by the number of payments (the denominator). Each payment is {{answer}} ₪.",
+        "barPaymentFee": "The fraction bar works like brackets: first work out the whole amount left to pay, including the extra charge (the numerator), then divide by the number of payments (the denominator). Each payment is {{answer}} ₪.",
+        "rateStart": "Multiplication comes before addition and subtraction: first multiply the size of each fall by the number of times, then subtract from the starting value. The result is {{answer}}."
+      },
+      "trap": {
+        "signFlipped": "Watch the sign: a debt, a payment and a fall are negative numbers, and the result came out with the opposite sign.",
+        "addedSizes": "You added the sizes without paying attention to the signs. Check the sign of each number and which operation is needed.",
+        "subtractedSizes": "You subtracted the sizes without paying attention to the signs. Check the signs of both numbers before choosing an operation.",
+        "startSign": "The sign of the starting value is wrong: a debt or below zero is a negative number, and a positive balance is a positive number.",
+        "changeSign": "The sign of the movement is wrong: a deposit is a positive number, and a withdrawal or a payment is a negative number.",
+        "bothSigns": "Both signs are wrong: check whether the start is a debt or a balance, and whether the movement is a deposit or a withdrawal.",
+        "allAdded": "You added all the amounts as if they were all positive. A withdrawal and a loss are negative numbers.",
+        "missedLastMove": "You left out the last movement that was asked about.",
+        "debtSign": "Here the balance is a debt, so it is a negative number: you need to write a minus.",
+        "notLowest": "Check the balance at the end of each day: look for the day with the lowest (most negative) number.",
+        "stillPositive": "On this day the balance is not negative yet. Work out the balance at the end of each day in order.",
+        "alreadyNegative": "On this day the account was already negative earlier. Look for the first day when the balance is negative.",
+        "compareTotals": "Compare the totals with their signs: a loss lowers the total, it does not add to it.",
+        "ignoredLosses": "You ignored the losses. A loss is a negative number and it lowers the total.",
+        "startSignLost": "The starting point is below sea level (or below zero), so it is a negative number.",
+        "lastMoveWrongWay": "In the last move they went down, so subtract: it is like adding a negative number.",
+        "allSignsFlipped": "All the signs are flipped. Check what is below zero, and what is a rise and what is a fall.",
+        "howMuchSwapped": "The question is by how much the first is greater than the second, so subtract the second from the first, not the other way round.",
+        "sizesOnly": "Check the signs: you subtract directed numbers, not only their sizes.",
+        "cancelAsPositive": "The charge was entered as a negative number, so cancelling it is subtracting a negative number, which is adding the opposite.",
+        "cancelFlipped": "The sign of the result is wrong. Work out the balance again by adding the opposite.",
+        "firstMoveSign": "The sign of the first movement is wrong: check whether it is a deposit (positive) or a payment (negative).",
+        "secondMoveSign": "The sign of the second movement is wrong: check whether it is a deposit (positive) or a payment (negative).",
+        "earlierAdded": "The earlier value is the lower one, so subtract the difference instead of adding it.",
+        "swappedOrder": "The order is reversed: subtract the difference from the later value, not the later value from the difference.",
+        "translateSign": "Check whether the description is an increase or a gain (a positive number) or a decrease, a loss or a charge (a negative number).",
+        "repeatSign": "Check the sign: a decrease or charge that repeats several times gives a negative number.",
+        "repeatAdded": "Here you multiply the number of times by the change each time, you do not add.",
+        "productSignLost": "The sign disappeared: the change each time is a negative number.",
+        "productBothNegative": "The number of times is a positive number. Only the change each time is negative.",
+        "productAdded": "Here you multiply, you do not add: the same change is repeated several times.",
+        "shareSign": "A debt and a loss are negative numbers, and the quotient of a negative number and a positive number is negative.",
+        "shareMultiplied": "You divide among the people, the days or the hours, you do not multiply.",
+        "averageSign": "Check whether it is a loss or a fall (negative) or a gain or a rise (positive).",
+        "countNegative": "When a negative number is divided by a negative number the quotient is positive, and the number of times is positive.",
+        "countInverted": "Divide the total change by the change each time, not the other way round.",
+        "offByOne": "At the start of the first month nothing has been paid yet. Count how many payments have already been made by the start of the month asked about.",
+        "paymentOnly": "This is the monthly payment, not the balance. The payments made need to be added to the starting debt.",
+        "debtGrows": "A payment makes the debt smaller, that is, it adds to the balance, which gets closer to zero.",
+        "penaltyAdded": "The score for a wrong or unanswered question is a negative number and it lowers the total. Multiply by it with its sign.",
+        "penaltyIgnored": "You ignored the negative points. They lower the total score.",
+        "scoreMinusPenalty": "The score for a wrong answer is already a negative number, so add it, do not subtract it.",
+        "countsSwapped": "The points of each kind of answer are multiplied by the number of answers of that kind, not of another kind.",
+        "barPartial": "The fraction bar covers the whole amount left to pay, not only the last number.",
+        "barAdded": "A discount or a repayment lowers the amount, it is not added to it.",
+        "barDivideFirst": "The fraction bar works like brackets: first work out the whole numerator, then divide.",
+        "barFeeSign": "The extra charge raises the amount to pay, it is not subtracted from it.",
+        "leftToRight": "Multiplication comes before subtraction: work out the multiplication first, and only then subtract from the starting value.",
+        "dropAsRise": "Each fall lowers the value, it does not raise it."
+      }
+    }
+  }
+}

@@ -33,6 +33,8 @@ import {
   type Random,
 } from '../generatorKit';
 
+import { STORY_FAMILIES, storyBuilders } from './debtStoryQuestions';
+
 const PREFIX = 'signedFoundation.addition';
 const key = (name: string): string => `${PREFIX}.${name}`;
 const t = textOf;
@@ -50,8 +52,10 @@ export const ADDITION_FAMILIES: Record<SignedDifficulty, string[]> = {
     'signDecider',
     'signOfSum',
     'directSum',
+    ...STORY_FAMILIES.addition.basic,
   ],
   intermediate: [
+    ...STORY_FAMILIES.addition.intermediate,
     'lineMoveParts',
     'lineMissingMove',
     'directSum',
@@ -81,6 +85,7 @@ export const ADDITION_FAMILIES: Record<SignedDifficulty, string[]> = {
     'errorDiagnosis',
     'contextReverse',
     'contextMatch',
+    ...STORY_FAMILIES.addition.advanced,
   ],
 };
 
@@ -1503,6 +1508,7 @@ const MAKERS: Record<string, Maker> = {
   alwaysSometimes,
   openPlaceSum,
   errorDiagnosis,
+  ...storyBuilders('addition'),
 };
 
 export interface BuildAdditionInput {

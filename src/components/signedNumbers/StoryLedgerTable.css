@@ -1,0 +1,35 @@
+/* The table a word problem refers to (bank movements by day, profit and loss of two shops). */
+
+.sn-story-wrap {
+  width: 100%;
+  max-width: 28em;
+  overflow-x: auto;
+}
+
+.sn-story-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text-h);
+  font-size: var(--text-md);
+  font-weight: 700;
+  text-align: center;
+}
+
+.sn-story-table th,
+.sn-story-table td {
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+}
+
+.sn-story-table thead th {
+  background: var(--surface-raised);
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: 800;
+}
+
+.sn-story-table tbody th {
+  background: var(--surface-sunken);
+  font-weight: 800;
+  white-space: nowrap;
+}
