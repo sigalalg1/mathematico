@@ -15,6 +15,8 @@ const PRACTICE: Record<AlgebraLessonMode, string> = {
   equality: '/grade/7/algebra/equal-expressions',
 };
 const MODES = Object.keys(PRACTICE) as AlgebraLessonMode[];
+/** Lessons with a fifth step (the compound-substitution and constraint steps); the others have four. */
+const STEPS: Partial<Record<AlgebraLessonMode, number>> = { words: 5, substitution: 5 };
 
 describe('algebra lessons', () => {
   afterEach(async () => {
@@ -24,10 +26,11 @@ describe('algebra lessons', () => {
   const walk = (mode: AlgebraLessonMode, language: 'en' | 'he') => {
     renderWithProviders(<AlgebraLessonPage mode={mode} />);
     expect(screen.getByTestId('algebra-lesson')).toHaveAttribute('data-mode', mode);
-    for (let step = 0; step < 4; step += 1) {
+    const steps = STEPS[mode] ?? 4;
+    for (let step = 0; step < steps; step += 1) {
       expect(document.body.textContent, `${mode} ${language} step ${step}`).not.toMatch(RAW);
       expect(screen.getByTestId(`lesson-dot-${step}`)).toBeInTheDocument();
-      if (step < 3) next();
+      if (step < steps - 1) next();
     }
     expect(screen.queryByTestId('lesson-next')).toBeNull();
     expect(screen.getByTestId('lesson-to-practice')).toHaveAttribute('href', PRACTICE[mode]);
@@ -182,6 +185,49 @@ describe('algebra lessons', () => {
       expect(text('alg-table-row--2')).toContain('14');
       fireEvent.click(screen.getByTestId('alg-table-reveal-1'));
       expect(text('alg-table-row-1')).toMatch(/−1|-1/);
+    });
+
+    it('compound step: 2(a + b) is 6 for every pair with a + b = 3, while 2a + b changes', async () => {
+      await useLanguage('en');
+      renderWithProviders(<AlgebraLessonPage mode="substitution" />);
+      next();
+      next();
+      next();
+      next();
+      expect(text('alg-cmp-given')).toContain('a + b = 3');
+      const seen = new Set<string>();
+      for (const [index, mixed] of [[0, 4], [1, 3], [2, 8], [3, -1]]) {
+        fireEvent.click(screen.getByTestId(`alg-cmp-pair-${index}`));
+        const table = text('alg-cmp-table');
+        expect(table).toContain('2 · 3 = 6');
+        const row = within(screen.getByTestId('alg-cmp-table')).getByText(/^2 · .*\+/).textContent ?? '';
+        expect(row.replace(/−/g, '-')).toContain(`= ${mixed}`);
+        seen.add(String(mixed));
+        expect(text('alg-cmp-note')).toContain('always');
+      }
+      expect(seen.size).toBe(4);
+      // A negative number is bracketed in the substitution line.
+      fireEvent.click(screen.getByTestId('alg-cmp-pair-2'));
+      expect(text('alg-cmp-table')).toContain('(−2)');
+    });
+  });
+
+  describe('words: the constraint step', () => {
+    it('50 seedlings in two greenhouses: a in A means 50 − a in B and 2a + 3(50 − a) kg', async () => {
+      await useLanguage('en');
+      renderWithProviders(<AlgebraLessonPage mode="words" />);
+      next();
+      next();
+      next();
+      next();
+      expect(text('alg-con-table')).toContain('50 − 20 = 30');
+      expect(text('alg-con-table')).toContain('= 130');
+      for (const a of [10, 30, 40]) {
+        fireEvent.click(screen.getByTestId(`alg-con-a-${a}`));
+        expect(text('alg-con-table')).toContain(`50 − ${a} = ${50 - a}`);
+        expect(text('alg-con-table')).toContain(`= ${2 * a + 3 * (50 - a)}`);
+        expect(text('alg-con-note')).toContain(String(50 - a));
+      }
     });
   });
 
