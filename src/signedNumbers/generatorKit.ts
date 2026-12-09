@@ -35,7 +35,13 @@ import {
   labeledIndices,
   type LineScale,
 } from './numberLineModel';
+import { figureProblems, encodePoints, uniquePoints } from './plane/planeModel';
+import { figureProblems as angleFigureProblems } from './angles/angleModel';
+import { figureProblems as polyFigureProblems } from './polygons/polyModel';
+import { solidFigureProblems } from './solids/solidModel';
 import { formatAbbreviated } from './expression';
+import { readyPaths } from './exprSolver';
+import { evaluate, isUndefined, variablesOf, contains } from './exprTree';
 import {
   bankSolutions,
   encodeBank,
@@ -170,6 +176,25 @@ export function assertQuestionIsSound(question: SignedQuestion): void {
 
   if (!question.answerText) fail('missing answer text');
   if (!question.promptKey || !question.explanationKey) fail('missing copy keys');
+  if (question.plane) {
+    const problems = figureProblems(question.plane);
+    if (problems.length > 0) fail(problems.join('; '));
+  }
+
+  if (question.angle) {
+    const problems = angleFigureProblems(question.angle);
+    if (problems.length > 0) fail(problems.join('; '));
+  }
+
+  if (question.poly) {
+    const problems = polyFigureProblems(question.poly);
+    if (problems.length > 0) fail(problems.join('; '));
+  }
+
+  if (question.solid) {
+    const problems = solidFigureProblems(question.solid);
+    if (problems.length > 0) fail(problems.join('; '));
+  }
 
   if (line) {
     if (!isValidScale(line.scale)) fail('scale step does not divide the span');
@@ -194,7 +219,7 @@ export function assertQuestionIsSound(question: SignedQuestion): void {
       if (new Set(ids).size !== ids.length) fail('duplicate options');
       if (response.correctIds.length === 0) fail('no correct option');
       for (const id of response.correctIds) if (!ids.includes(id)) fail('correct option missing from options');
-      const labels = response.options.map((option) => option.label ?? option.labelKey);
+      const labels = response.options.map((option) => option.label ?? `${option.labelKey}${JSON.stringify(option.labelValues ?? {})}`);
       if (new Set(labels).size !== labels.length) fail('two options look identical');
       break;
     }
@@ -263,6 +288,49 @@ export function assertQuestionIsSound(question: SignedQuestion): void {
       if (solution.kind !== 'unique') return fail(`puzzle has ${solution.kind === 'none' ? 'no' : 'more than one'} solution`);
       const typed = Object.fromEntries(Object.entries(solution.values).map(([id, value]) => [id, formatRational(value, response.style)]));
       if (!gradeAnswer(question, encodeCells(typed))) fail('the solved puzzle is not graded correct');
+      break;
+    }
+    case 'pickOp': {
+      if (readyPaths(response.tree).length === 0) fail('no operation to pick');
+      if (contains(response.tree, 'var')) fail('a solver tree cannot hold unknowns');
+      break;
+    }
+    case 'solve': {
+      if (variablesOf(response.tree).length > 0) fail('a solver tree cannot hold unknowns');
+      if (readyPaths(response.tree).length === 0) fail('nothing to evaluate');
+      const value = evaluate(response.tree);
+      if (!isUndefined(value) && !gradeAnswer(question, formatRational(value, response.style))) fail('the value is not graded correct');
+      break;
+    }
+    case 'open': {
+      if (response.example.length !== response.vars.length) fail('example does not match the unknowns');
+      if (!gradeAnswer(question, JSON.stringify(response.example.map((value) => formatRational(value, response.style))))) fail('example does not answer its own task');
+      break;
+    }
+    case 'typedExpr': {
+      if (!gradeAnswer(question, response.example)) fail('example expression is not graded correct');
+      break;
+    }
+    case 'algExpr': {
+      if (response.vars.length === 0) fail('no variables allowed');
+      if (!gradeAnswer(question, response.example)) fail('example expression is not graded correct');
+      for (const trap of question.traps ?? []) if (gradeAnswer(question, trap.answer)) fail(`trap ${trap.answer} is accepted`);
+      break;
+    }
+    case 'points': {
+      if (!gradeAnswer(question, encodePoints(response.example))) fail('example points are not graded correct');
+      if (response.mode === 'set' && (response.solutions ?? []).length === 0) fail('an empty solution set');
+      if (response.mode === 'set' && uniquePoints(response.solutions ?? []).length !== (response.solutions ?? []).length) fail('duplicate solution points');
+      if (response.mode === 'list' && !response.shape) fail('a list answer needs a shape rule');
+      if (response.mode === 'one' && !response.rule) fail('a point answer needs a rule');
+      break;
+    }
+    case 'multi': {
+      const ids = response.options.map((option) => option.id);
+      if (new Set(ids).size !== ids.length) fail('duplicate options');
+      if (response.correctIds.length === 0) fail('nothing to choose');
+      for (const id of response.correctIds) if (!ids.includes(id)) fail('correct option missing from options');
+      if (response.correctIds.length === ids.length) fail('every option is correct');
       break;
     }
     case 'bank': {

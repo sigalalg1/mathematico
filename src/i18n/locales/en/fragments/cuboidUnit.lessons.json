@@ -1,0 +1,181 @@
+{
+  "cuboidUnit": {
+    "lesson": {
+      "solid": {
+        "gameName": "Learn: the cuboid and the cube",
+        "gameDescription": "Turn a cuboid and find its faces, edges and vertices, equal edges and the cube.",
+        "idea": "A cuboid has 6 faces, 12 edges and 8 vertices. Edges you cannot see are drawn dashed.",
+        "steps": {
+          "parts": {
+            "title": "Faces, edges, vertices",
+            "intro": "Turn the cuboid and look at it from above or below. Tap a face, an edge or a vertex in the picture, or pick a part to count.",
+            "turn": "Turn it",
+            "fromBelow": "Look from below",
+            "fromAbove": "Look from above",
+            "pickPart": "Count",
+            "part": {
+              "faces": "Faces",
+              "edges": "Edges",
+              "vertices": "Vertices"
+            },
+            "note": "A cuboid has {{total}} {{part}}. From this side you can see {{seen}} of them and {{hidden}} are hidden.",
+            "tapHint": "Tap something in the picture to find out if it can be seen.",
+            "picked": {
+              "seen": "The {{kind}} {{name}} can be seen from this side.",
+              "hidden": "The {{kind}} {{name}} is hidden behind the cuboid from this side."
+            },
+            "kind": {
+              "face": "face",
+              "edge": "edge",
+              "vertex": "vertex"
+            }
+          },
+          "parallel": {
+            "title": "Equal edges and opposite faces",
+            "intro": "Pick the length, the width or the height, or tap an edge. The four edges that go the same way light up.",
+            "pick": "Direction",
+            "axis": {
+              "length": "Length",
+              "width": "Width",
+              "height": "Height"
+            },
+            "note": "The four edges {{names}} are parallel, and all of them are equal to the {{word}}: {{value}}. Opposite faces of a cuboid are equal rectangles."
+          },
+          "cube": {
+            "title": "The cube is a special cuboid",
+            "intro": "Pick a cuboid and check whether its three edges are equal.",
+            "pick": "Cuboid",
+            "note": {
+              "cube": "The edges are {{a}}, {{b}} and {{c}}: all equal, so all the faces are squares. It is a cube, and a cube is a special cuboid.",
+              "cuboid": "The edges are {{a}}, {{b}} and {{c}}: they are not all equal. It is a cuboid but not a cube."
+            }
+          }
+        }
+      },
+      "net": {
+        "gameName": "Learn: nets of cuboids and cubes",
+        "gameDescription": "Fold a net into a cube, find the eleven cube nets and check a net of a cuboid.",
+        "idea": "A net is a solid cut open and laid flat. It folds into the solid only when each square lands on a different face.",
+        "steps": {
+          "fold": {
+            "title": "Fold a net",
+            "intro": "Pick a pattern of six squares and fold it. Faces that will be opposite have the same colour.",
+            "pick": "Pattern",
+            "pattern": {
+              "cross": "A cross",
+              "row": "A row of four",
+              "stairs": "Stairs",
+              "block": "A 2 by 2 block"
+            },
+            "slider": "How far folded",
+            "fold": "Fold it",
+            "unfold": "Unfold it",
+            "note": {
+              "closed": "Folded shut: a cube. Each square landed on a different face.",
+              "flat": "Flat. Move the slider or press Fold it.",
+              "folding": "Folding: {{degrees}} degrees so far.",
+              "block": "This pattern cannot fold into a cube: four squares in a 2 by 2 block would meet at one corner, but a cube has only three faces at a corner.",
+              "overlap": "This pattern cannot fold into a cube: two squares would land on the same face."
+            }
+          },
+          "eleven": {
+            "title": "The eleven cube nets",
+            "intro": "There are 35 ways to join six squares edge to edge. Go through them: exactly 11 fold into a cube.",
+            "pickMode": "Show",
+            "mode": {
+              "nets": "Only the {{count}} cube nets",
+              "all": "All {{count}} patterns"
+            },
+            "prev": "Back",
+            "next": "Next",
+            "note": {
+              "yes": "Pattern {{position}} of {{total}}: it folds into a cube.",
+              "no": "Pattern {{position}} of {{total}}: it does not fold into a cube."
+            }
+          },
+          "cuboid": {
+            "title": "A net of a cuboid",
+            "intro": "This net must fold into a box that is {{a}} by {{b}} by {{c}}. Each small square of the grid is 1 unit. Check the sizes of the faces.",
+            "pick": "Net",
+            "case": {
+              "fits": "Right sizes",
+              "wrong": "One face too small",
+              "shifted": "A face slid sideways"
+            },
+            "note": {
+              "fits": "All six faces have the right sizes and meet edge to edge: this net folds into the box.",
+              "wrong": "The faces are not the right sizes for this box, so it does not fold into it.",
+              "shifted": "A face has slid along its neighbour, so edges that must be glued do not match: it does not fold."
+            }
+          }
+        }
+      },
+      "surface": {
+        "gameName": "Learn: surface area of a cuboid",
+        "gameDescription": "Add up the areas of the faces: three pairs of equal faces.",
+        "idea": "The surface area is the total area of all the faces, in square units. A cuboid has three pairs of equal faces.",
+        "steps": {
+          "faces": {
+            "title": "Pairs of faces",
+            "intro": "A cuboid 2 by 3 by 5. Pick a pair of opposite faces and find the area of one of them.",
+            "pick": "Pair of faces",
+            "pair": {
+              "top": "Top and bottom",
+              "front": "Front and back",
+              "side": "Left and right"
+            },
+            "note": "Each of these two faces is {{p}} by {{q}}, so its area is {{area}}. Together they are {{both}} square units."
+          },
+          "formula": {
+            "title": "The formula",
+            "intro": "Pick a cuboid. Add the three pairs of faces: 2 × (ab + ac + bc).",
+            "pick": "Cuboid",
+            "note": {
+              "cube": "All six faces are equal squares, so the surface area is 6 × a × a = {{total}} square units.",
+              "cuboid": "The surface area is {{total}} square units: square units, not units of length or volume."
+            }
+          },
+          "open": {
+            "title": "A box with no lid",
+            "intro": "A box with no lid has one face fewer. Switch between the closed box and the box with no lid.",
+            "pick": "Box",
+            "closed": "With a lid",
+            "open": "No lid",
+            "note": {
+              "closed": "With a lid the surface area is {{closed}} square units.",
+              "open": "With no lid take away the top face, {{lid}} square units: {{open}} square units."
+            }
+          }
+        }
+      },
+      "volume": {
+        "gameName": "Learn: volume of a cuboid",
+        "gameDescription": "Count unit cubes in layers and find V = abc.",
+        "idea": "The volume is how many unit cubes fill a solid. A cuboid is built of layers, so the volume is the area of the base times the height.",
+        "steps": {
+          "layers": {
+            "title": "Layers of cubes",
+            "intro": "This cuboid is 4 by 3 by 3. Pick how many layers to colour.",
+            "pick": "Layers",
+            "note": "One layer has {{layer}} cubes. {{layers}} layers have {{count}} cubes."
+          },
+          "formula": {
+            "title": "The formula",
+            "intro": "Pick a cuboid. Its volume is length times width times height.",
+            "pick": "Cuboid",
+            "note": {
+              "cube": "A cube has three equal edges: a × a × a = {{count}} cubic units.",
+              "cuboid": "The volume is {{count}} cubic units. If the edges are in cm, that is {{count}} cm³, which is {{count}} ml."
+            }
+          },
+          "scale": {
+            "title": "Making a solid bigger",
+            "intro": "Multiply every edge of a 2 by 3 by 4 cuboid by the same number. What happens to the volume and to the surface area?",
+            "pick": "Every edge times",
+            "note": "Every edge is ×{{k}}. The volume is now {{volume}}: it grew ×{{kv}}. The surface area is {{surface}}: it grew ×{{ks}}."
+          }
+        }
+      }
+    }
+  }
+}

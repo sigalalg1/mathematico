@@ -1,0 +1,541 @@
+{
+  "areaUnit": {
+    "common": {
+      "yes": "Yes",
+      "no": "No",
+      "first": "The first triangle",
+      "second": "The second triangle",
+      "equal": "The areas are equal",
+      "firstQuad": "The first quadrilateral",
+      "secondQuad": "The second quadrilateral",
+      "equalQuad": "The areas are equal"
+    },
+    "summary": {
+      "rectangle": "A rectangle with its side lengths",
+      "square": "A square with equal sides",
+      "composite": "A shape made of rectangles, with all angles right angles and some sides labelled",
+      "rightTriangle": "A right triangle with its right angle marked",
+      "rectangleDiagonal": "A rectangle cut by a diagonal into two right triangles",
+      "cutCorner": "A rectangle with a right-triangle corner cut off",
+      "roof": "A rectangle with a triangle on one side",
+      "frame": "A rectangle with a smaller rectangle cut out of the middle",
+      "hole": "A rectangle with a rectangular hole",
+      "notch": "A rectangle with a rectangular notch cut from one corner",
+      "triangleHeight": "A triangle with three segments drawn from the top corner to the base",
+      "obtuseHeight": "A triangle with three segments drawn from the top corner to the line of the base",
+      "triangleSegment": "A triangle with a segment drawn from one corner to the opposite side",
+      "twoTriangles": "Two triangles on the same base",
+      "twoHeights": "A triangle with two of its heights drawn",
+      "diagonals": "A quadrilateral with its two diagonals crossing",
+      "midpointRhombus": "A rectangle with the midpoints of its sides joined"
+    },
+    "trap": {
+      "addedCut": "You added the cut-out part. It was taken away, so subtract it.",
+      "addedDiagonals": "You added the two diagonals. The area is half their product.",
+      "addedForArea": "You added the sides. Area is the product of the two sides.",
+      "addedLegs": "You added the legs. The area is half the product of the legs.",
+      "addedLegsExpr": "{{expr}} adds the two lengths. The area is half their product.",
+      "addedNotchEdges": "You added the edges of the notch. A notch at the corner does not change the perimeter: the sides just move inwards.",
+      "addedToMeasure": "You added the change to the old measure. Work out the new sides first, then the measure.",
+      "appliesButSaidNo": "The diagonals are perpendicular (the right angle is marked), so the formula applies.",
+      "appliesSaidYes": "The diagonals cross at an angle that is not 90°, so the formula does not apply.",
+      "areaExprForPerim": "{{expr}} is the area. The perimeter adds all four sides.",
+      "areaForPerim": "That is the area. The perimeter is the distance around the shape.",
+      "areaLinear": "The area does not grow by the same factor as the sides: both sides grow, so the factors multiply.",
+      "averagedDiagonals": "You averaged the diagonals. The area is half their product.",
+      "averagedLegs": "You averaged the legs. The area is half their product.",
+      "bisectNeeded": "The formula needs only the right angle between the diagonals. They do not have to cut each other in half.",
+      "boundingBox": "That is the area of the whole box around the shape. Take away the missing part.",
+      "boxPerimeter": "That is the perimeter of the box around the shape. A notch has longer edges than the box.",
+      "compareProducts": "Compare the whole areas (half the product), not a single measure.",
+      "cornersTwice": "The four corner squares are counted twice. Take the outer area minus the inner area.",
+      "counterFits": "The diagonals of this quadrilateral are perpendicular, so the formula applies to it. Look for the one where they are not.",
+      "cutNoHalf": "The cut-off corner is a triangle: half of the rectangle p × q.",
+      "cutOnly": "That is only the cut-off triangle. Take it away from the whole rectangle.",
+      "diagnoseOther": "That is not what was done: {{claim}} comes from a different calculation.",
+      "doubledFactor": "Doubling the factor is not right. Work it out with new sides.",
+      "doubledSide": "You doubled one side. The area is a side times itself.",
+      "dragBoth": "The perimeter changes when the corner moves: the two slanted sides get longer or shorter.",
+      "dragNeither": "The area stays the same: base and height do not change.",
+      "dragPerimeter": "The perimeter changes: the two slanted sides get longer or shorter. The area depends only on the base and the height.",
+      "equalBHPickedLarger": "The base and the height are the same, so the areas are the same.",
+      "equalButDiffers": "The heights are different, so the areas are different.",
+      "existDetermined": "Different rectangles can share this one measure, so the other is not fixed.",
+      "existNoneWrong": "Such a rectangle exists, so this is not right.",
+      "existNoneWrongBoth": "Such a rectangle does exist: check that the half-perimeter can be split into two sides with this product.",
+      "existNotEnoughBoth": "Area and perimeter together fix the sides of the rectangle, so there is enough information.",
+      "existSaidYes": "Check the two measures together: can two sides add to half the perimeter and multiply to the area?",
+      "forgotDouble": "You forgot to double the area first. The area is half of base times height.",
+      "forgotHalf": "You forgot to halve. The area is half the product.",
+      "forgotHalfAgain": "That is twice the width. Halve it before multiplying.",
+      "forgotHalfPerim": "You took the known side off the whole perimeter. Half the perimeter is the sum of two sides, so halve it first.",
+      "forgotHalfExpr": "{{expr}} forgets the half. The area is half the product.",
+      "forgotHoleEdge": "The hole has an edge too. Add the edge of the hole to the outer edge.",
+      "formulaAverage": "Averaging the two lengths does not give an area. The area is half of their product.",
+      "formulaNoHalf": "That is the area of the whole rectangle. The triangle is half of it.",
+      "formulaSum": "Adding two lengths gives a length, not an area. The area is half of their product.",
+      "gaveLength": "That is the length. The question asks for the area.",
+      "gaveProduct": "That is twice the area. Divide by the known side.",
+      "gaveSquare": "That is not a side. Check what the question asks for.",
+      "gaveWidth": "That is the width. The question asks for something else.",
+      "halfAgain": "That is half of the right answer. The joined shape is half of the rectangle.",
+      "halfDiagonalsOnly": "Those are only the halves of the diagonals. Use the whole diagonals.",
+      "halfNotSide": "That is half the perimeter, which is the sum of two sides, not one side.",
+      "halfPerim": "That is the sum of the two sides, not the perimeter.",
+      "halfPerimExpr": "{{expr}} is only half the perimeter. Add all four sides.",
+      "halvedArea": "Halving the area does not undo the formula. Work backwards from the formula step by step.",
+      "heightPickedNoButRight": "This segment is perpendicular to the base, so it is a height.",
+      "heightPickedYesMedian": "A segment to the middle of the base is not a height unless it is perpendicular to it.",
+      "heightPickedYesSlanted": "A height must meet the base at a right angle. This segment is slanted.",
+      "ignoredCut": "You ignored the cut-out part. Take it away from the whole.",
+      "innerOnly": "That is only the inside rectangle. The path is what is between the two.",
+      "insufficient": {
+        "all": {
+          "areaOnly": "With all three sides known, you can find the perimeter too.",
+          "neither": "With all three sides known, both can be found.",
+          "perimeterOnly": "With the two legs the area can be found as well."
+        },
+        "legHyp": {
+          "areaOnly": "You cannot get the other leg from a leg and the hypotenuse with what you know so far.",
+          "both": "You cannot get the other leg from a leg and the hypotenuse with what you know so far.",
+          "perimeterOnly": "The perimeter needs the other leg too, and you cannot find it yet."
+        },
+        "legs": {
+          "both": "The perimeter needs the hypotenuse, which is not given.",
+          "neither": "The two legs are given, so the area can be found.",
+          "perimeterOnly": "The perimeter needs the hypotenuse, which is not given."
+        }
+      },
+      "insufficientSaidNo": "The diagonals are marked as perpendicular, so the formula can be used.",
+      "insufficientSaidYes": "Nothing says the diagonals are perpendicular. A picture alone does not prove it.",
+      "lengthFactor": "Going from metres to centimetres multiplies by 100, but for an area the factor is multiplied by itself.",
+      "mixedUnits": "One side is in metres and the other in centimetres. Write both in the same unit first.",
+      "notConverted": "The unit has not been converted. Check the unit of the answer.",
+      "oneCorner": "That is only one corner triangle. There are four.",
+      "oneRectangle": "That is only one of the two rectangles. Add the other.",
+      "onlyLabelled": "You added only the labelled sides. Find the hidden sides too.",
+      "outerOnly": "That is the whole outside rectangle. The frame is the outside minus the inside.",
+      "perimExprForArea": "{{expr}} is the perimeter. The area multiplies the two sides.",
+      "perimForArea": "That is the perimeter. The area is the product of the sides.",
+      "perimSquared": "The perimeter grows by the same factor as the sides, not by its square.",
+      "pickedMedian": "That segment goes to the middle of the base. A height has a right angle with the base.",
+      "pickedSlanted": "That segment is slanted. A height meets the base at a right angle.",
+      "rectOnly": "That is only the rectangle. Add the triangle.",
+      "repeatedGiven": "That is the number you were given. Check what the question asks for.",
+      "sameDiff": {
+        "area": {
+          "differs": "This rectangle has a different area.",
+          "otherSame": "This one has the same perimeter. The question wants the same area with a different perimeter."
+        },
+        "perimeter": {
+          "differs": "This rectangle has a different perimeter.",
+          "otherSame": "This one has the same area. The question wants the same perimeter with a different area."
+        }
+      },
+      "sameHeight": "The heights to different bases are different. The area is the same.",
+      "scaledSquare": "Only one leg grew, so the area grows by that factor, not by its square.",
+      "subtractedCutEdges": "The cut-out part adds to the edge, it does not take away from it.",
+      "subtractedOnceWidth": "The path or frame is on both sides, so take its width off twice.",
+      "subtractedSide": "You subtracted the known length. The area is a product, so work backwards by dividing.",
+      "sumForArea": "{{expr}} adds the sides. The area multiplies them.",
+      "thousandFactor": "To go from cm² to m² or back, the factor is 100 × 100, not 1000.",
+      "triAsRect": "You treated the triangle as a whole rectangle. A triangle is half of it.",
+      "triOnly": "That is only the triangle. Add the rectangle.",
+      "twiceSide": "That is twice the side you are looking for.",
+      "unchangedMeasure": "The measure changes when the side changes.",
+      "unit": {
+        "area": {
+          "cube": "A cube-shaped unit measures volume, not area.",
+          "length": "That is a unit of length. Area is measured in square units."
+        },
+        "perimeter": {
+          "cube": "A cube-shaped unit measures volume.",
+          "square": "Perimeter is a length, measured in length units."
+        }
+      },
+      "usedExtension": "Do not use the whole extended line. The base is the side of the triangle.",
+      "usedHypotenuse": "The hypotenuse is not a leg. Use the two sides around the right angle.",
+      "usedSlanted": "A slanted side is not the height. Use the perpendicular height.",
+      "wholeQuad": "That is the area of the whole quadrilateral. Only one of its two triangles is asked for.",
+      "wholeRectangle": "That is the whole rectangle. The triangle is half of it.",
+      "wholeSide": "That is the whole length. The hidden side is part of it.",
+      "wrongBase": "That side is not the base this height belongs to. The height is measured from the opposite corner to its base."
+    },
+    "rect": {
+      "gameName": "Rectangles and composite shapes",
+      "gameDescription": "Perimeter and area of rectangles, squares, and shapes made of rectangles, with units.",
+      "prompt": "Read the question carefully and answer.",
+      "intro": "Perimeter is the distance around a shape and area is the space inside it. Find them for rectangles and shapes made of rectangles.",
+      "difficulty": {
+        "basic": "Perimeter and area of rectangles and squares, a missing side, and units.",
+        "intermediate": "Shapes with hidden sides, unit changes, and changing a side.",
+        "advanced": "Cut-outs, expressions with x, building rectangles, and when a rectangle exists."
+      },
+      "ctx": {
+        "a": {
+          "grass": "Laying grass on a field",
+          "paint": "Painting a wall",
+          "tiles": "Tiling a floor"
+        },
+        "p": {
+          "fence": "Putting a fence around a field",
+          "ribbon": "Putting ribbon around a gift",
+          "skirting": "Fitting a skirting board along a wall"
+        }
+      },
+      "opt": {
+        "determined": "Yes: only one answer is possible",
+        "notEnough": "No: more than one answer is possible, so the facts are not enough",
+        "none": "No such rectangle exists",
+        "existsOne": "Yes: such a rectangle exists and its sides are fixed",
+        "notEnough2": "Not enough information to tell",
+        "diag": {
+          "right": "Nothing is wrong: it is the perimeter",
+          "usedArea": "They found the area instead of the perimeter",
+          "skippedNotch": "They used the perimeter of the box around the shape and skipped the notches",
+          "leftOutSides": "They added only the sides that are labelled"
+        }
+      },
+      "q": {
+        "algArea": "The sides of rectangle {{name}} are written with x, in {{u}}. The figure is not drawn to scale. Write an expression for its area.",
+        "algPerimeter": "The sides of rectangle {{name}} are written with x, in {{u}}. The figure is not drawn to scale. Write an expression for its perimeter.",
+        "areaCm2": "One side of rectangle {{name}} is in metres and the other in centimetres, as shown. Find its area in cm².",
+        "areaM2": "One side of rectangle {{name}} is in metres and the other in centimetres, as shown. Find its area in m².",
+        "buildBoth": "Find a rectangle with whole-number sides a and b (in {{u}}) whose area is {{S}} {{u2}} and whose perimeter is {{P}} {{u}}.",
+        "buildDiff": "Find whole-number sides a and b (in {{u}}) where b is {{d}} {{u}} longer than a and the area is {{S}} {{u2}}.",
+        "buildPerim": "Find two different whole-number sides a and b (in {{u}}) of a rectangle whose perimeter is {{P}} {{u}}.",
+        "compPerimeter": "All the angles of the shape are right angles. Lengths are in {{u}}. Find the perimeter. Work out the hidden sides first.",
+        "cutoutAreaCorner": "A rectangle {{W}} by {{H}} {{u}} has a rectangle {{w}} by {{h}} {{u}} cut out of one corner. Find the area that is left, in {{u2}}.",
+        "cutoutAreaHole": "A sheet {{W}} by {{H}} {{u}} has a rectangular hole {{w}} by {{h}} {{u}} cut out inside it. Find the area that is left, in {{u2}}.",
+        "cutoutPerimeterCorner": "A rectangle {{W}} by {{H}} {{u}} has a rectangle {{w}} by {{h}} {{u}} cut out of one corner. Find the perimeter of the shape that is left, in {{u}}.",
+        "cutoutPerimeterHole": "A sheet {{W}} by {{H}} {{u}} has a rectangular hole {{w}} by {{h}} {{u}} cut out inside it. Find the length of all its edges, the outer edge and the edge of the hole, in {{u}}.",
+        "diagnose": "A student says the perimeter of the shape is {{claim}} {{u}}. What did the student do?",
+        "existArea": "A rectangle has an area of {{value}} {{u2}}, and its sides are whole numbers of {{u}}. Is its perimeter fixed by this?",
+        "existBoth": "Is there a rectangle with an area of {{S}} {{u2}} and a perimeter of {{P}} {{u}}?",
+        "existPerimeter": "A rectangle has a perimeter of {{value}} {{u}}, and its sides are whole numbers of {{u}}. Is its area fixed by this?",
+        "frameInside": "A frame {{p}} {{u}} wide runs around the inside edge of a rectangle {{W}} by {{H}} {{u}}, leaving a rectangle {{a}} by {{b}} {{u}} in the middle. Find the area of the frame, in {{u2}}.",
+        "growArea": "Side {{side}} of rectangle {{name}} is made {{k}} {{u}} longer. The other side stays the same. Find the new area, in {{u2}}.",
+        "growPerimeter": "Side {{side}} of rectangle {{name}} is made {{k}} {{u}} longer. The other side stays the same. Find the new perimeter, in {{u}}.",
+        "lArea": "Find the area of the shape. All the angles are right angles and the lengths are in {{u}}. Give your answer in {{u2}}.",
+        "missingSide": "All the angles of the shape are right angles. Lengths are in {{u}}. Find the length of the side marked with a question mark.",
+        "pathAround": "A rectangular lawn {{a}} by {{b}} {{u}} has a path {{p}} {{u}} wide all the way around it, so the whole is {{W}} by {{H}} {{u}}. Find the area of the path, in {{u2}}.",
+        "perimCm": "One side of rectangle {{name}} is in metres and the other in centimetres, as shown. Find its perimeter in cm.",
+        "rectArea": "Find the area of rectangle {{name}}, in {{u2}}.",
+        "rectPerimeter": "Find the perimeter of rectangle {{name}}, in {{u}}.",
+        "reverseDiff": "A rectangle has a perimeter of {{P}} {{u}}, and its length is {{d}} {{u}} more than its width. Find its area, in {{u2}}.",
+        "reverseRatio": "The length of a rectangle is {{f}} times its width, and its area is {{S}} {{u2}}. Find its perimeter, in {{u}}.",
+        "sameAreaDiff": "A rectangle has sides {{a}} and {{b}} {{u}}. Which rectangle has the same area but a different perimeter?",
+        "samePerimDiff": "A rectangle has sides {{a}} and {{b}} {{u}}. Which rectangle has the same perimeter but a different area?",
+        "scaleArea": "Each side of rectangle {{name}} is multiplied by {{f}}, so the new sides are {{w}} and {{h}}. How many times as large is the new area?",
+        "scalePerimeter": "Each side of rectangle {{name}} is multiplied by {{f}}, so the new sides are {{w}} and {{h}}. How many times as large is the new perimeter?",
+        "sideFromArea": "Rectangle {{name}} has an area of {{total}} {{u2}} and one side of {{w}} {{u}}. Find the other side, in {{u}}.",
+        "sideFromPerimeter": "Rectangle {{name}} has a perimeter of {{total}} {{u}} and one side of {{w}} {{u}}. Find the other side, in {{u}}.",
+        "squareArea": "Find the area of square {{name}}, in {{u2}}.",
+        "squareDown": "{{given}} cm² is how many m²?",
+        "squarePerimeter": "Find the perimeter of square {{name}}, in {{u}}.",
+        "squareSideFromArea": "Square {{name}} has an area of {{stated}} {{u2}}. Find the length of its side, in {{u}}.",
+        "squareSideFromPerimeter": "Square {{name}} has a perimeter of {{stated}} {{u}}. Find the length of its side, in {{u}}.",
+        "squareUp": "{{given}} m² is how many cm²?",
+        "tilesArea": "The grid shows the shape on square tiles, each {{u}} by {{u}}. Find its area, in {{u2}}.",
+        "tilesPerimeter": "The grid shows the shape on square tiles, each {{u}} by {{u}}. Find its perimeter, in {{u}}.",
+        "units": "{{item}}: a {{a}} by {{b}} rectangle. Which unit do you use for the answer?"
+      },
+      "x": {
+        "algArea": "Area is length times width: ({{l}}) × {{w}} = {{value}}.",
+        "algPerimeter": "Perimeter is twice the length plus twice the width: 2 × ({{l}}) + 2 × {{w}} = {{value}}.",
+        "areaCm2": "Write both sides in cm: {{mCm}} cm and {{cm}} cm. Area = {{mCm}} × {{cm}} = {{value}} cm². Check: {{areaM2}} m² is {{value}} cm².",
+        "areaM2": "Write both sides in metres: {{m}} m and {{cm}} cm = {{cm}} ÷ 100 m. Area = {{value}} m².",
+        "buildBoth": "The sides {{a}} and {{b}} give {{a}} × {{b}} = {{S}} and 2 × ({{a}} + {{b}}) = {{P}}. Both conditions hold.",
+        "buildDiff": "{{a}} and {{b}} differ by {{d}} and {{a}} × {{b}} = {{S}}.",
+        "buildPerim": "2 × ({{a}} + {{b}}) = {{P}}, and the two sides are different.",
+        "compPerimeter": "Add all the sides, including the hidden ones: the perimeter is {{value}} {{u}}.",
+        "cutoutArea": "The whole sheet is {{W}} × {{H}}. Take away the cut-out part {{w}} × {{h}}. The area left is {{W}} × {{H}} − {{w}} × {{h}} = {{value}} {{u2}}.",
+        "cutoutPerimeterCorner": "The two edges of the notch together are as long as the two edges of the rectangle they replace, so the perimeter stays 2 × ({{W}} + {{H}}) = {{value}} {{u}}.",
+        "cutoutPerimeterHole": "The outer edge is 2 × ({{W}} + {{H}}). The edge of the hole is 2 × ({{w}} + {{h}}). Together: {{value}} {{u}}.",
+        "diag": {
+          "leftOutSides": "{{claim}} is the sum of only the labelled sides, {{labelled}}. The hidden sides must be added too: the perimeter is {{perimeter}}.",
+          "right": "Adding every side, with the hidden ones found, gives {{perimeter}}. The student is right.",
+          "skippedNotch": "{{claim}} is the perimeter of the box around the shape. The notches add length: the perimeter is {{perimeter}}.",
+          "usedArea": "{{claim}} is the area, not the perimeter. The perimeter is {{perimeter}}."
+        },
+        "existArea": "An area of {{value}} can come from {{w}} × {{l}}, whose perimeter is {{other}}, or from 1 × {{value}}, whose perimeter is {{a2}}. The perimeter is not fixed.",
+        "existBothNo": "The half-perimeter is {{half}}. The sides must add to {{half}}, and the largest area two such sides can have is {{max}}. The area {{S}} is more than that, so there is no such rectangle.",
+        "existBothYes": "The sides {{w}} and {{l}} add to {{half}} and multiply to {{S}}. So such a rectangle exists, with these sides.",
+        "existPerimeter": "A perimeter of {{value}} can come from sides {{w}} and {{l}}, with area {{other}}, or from other sides with a different area. The area is not fixed.",
+        "frameInside": "Outer rectangle: {{W}} × {{H}} = {{outer}}. Inner rectangle: {{a}} × {{b}} = {{inner}}. The frame is the difference: {{value}} {{u2}}.",
+        "growArea": "The new side is {{w}}, so the area is {{w}} × {{h}} = {{value}} {{u2}}. It was {{old}} {{u2}}.",
+        "growPerimeter": "The new sides are {{w}} and {{h}}, so the perimeter is 2 × ({{w}} + {{h}}) = {{value}} {{u}}. It was {{old}} {{u}}.",
+        "lArea": "Split the shape into two rectangles and add their areas: {{a}} + {{b}} = {{area}} {{u2}}. The box around the shape is {{box}} {{u2}}, but part of it is empty.",
+        "missingSide": "The sides that run one way must add to the same total as the sides that run back. The hidden side is {{value}} {{u}}.",
+        "pathAround": "Outer rectangle: {{W}} × {{H}} = {{outer}}. Lawn: {{a}} × {{b}} = {{inner}}. The path is the difference: {{value}} {{u2}}.",
+        "perimCm": "Write both sides in cm: {{mCm}} cm and {{cm}} cm. Perimeter = 2 × ({{mCm}} + {{cm}}) = {{value}} cm.",
+        "rectArea": "Area is length times width: {{w}} × {{h}} = {{value}} {{u2}}.",
+        "rectPerimeter": "Perimeter is twice the sum of the two sides: 2 × ({{w}} + {{h}}) = {{value}} {{u}}.",
+        "reverseDiff": "Half the perimeter is {{half}}, which is the width plus the length. Take away {{l}} − {{w}} from it and share between the two: the width is {{w}} and the length is {{l}}. Area = {{w}} × {{l}} = {{value}} {{u2}}.",
+        "reverseRatio": "The width is {{w}} and the length is {{l}}, because {{f}} × {{w}} × {{w}} = {{S}}. Perimeter = 2 × ({{w}} + {{l}}) = {{value}} {{u}}.",
+        "sameAreaDiff": "Area {{measure}} and perimeter {{other}}. {{right}} also has area {{measure}}, with a different perimeter ({{rightOther}}).",
+        "samePerimDiff": "Perimeter {{measure}} and area {{other}}. {{right}} also has perimeter {{measure}}, with a different area ({{rightOther}}).",
+        "scaleArea": "The old area is {{oldArea}} and the new area is {{newArea}}. That is {{f}} × {{f}} = {{value}} times as large.",
+        "scalePerimeter": "The old perimeter is {{oldPerim}} and the new perimeter is {{newPerim}}. That is {{value}} times as large.",
+        "sideFromArea": "Area = side × side, so the other side is {{total}} ÷ {{w}} = {{h}} {{u}}.",
+        "sideFromPerimeter": "Half the perimeter is {{half}} {{u}}. Subtract the known side {{w}}: the other side is {{h}} {{u}}.",
+        "squareArea": "Area = side × side = {{s}} × {{s}} = {{value}} {{u2}}.",
+        "squareDown": "1 m² is 10 000 cm², so {{given}} cm² is {{value}} m².",
+        "squarePerimeter": "Perimeter = 4 × side = 4 × {{s}} = {{value}} {{u}}.",
+        "squareSideFromArea": "The side times itself is {{stated}}, so the side is {{value}} {{u}}.",
+        "squareSideFromPerimeter": "The perimeter is 4 sides, so the side is {{stated}} ÷ 4 = {{value}} {{u}}.",
+        "squareUp": "1 m² is 10 000 cm², so {{given}} m² is {{value}} cm².",
+        "tilesArea": "Count the tiles inside: {{value}} tiles, so the area is {{value}} {{u2}}. (The distance around is {{other}} {{u}}, which is not the area.)",
+        "tilesPerimeter": "Count the tile edges around the outside: {{value}} {{u}}. (The tiles inside count {{other}}, which is the area.)",
+        "unitsArea": "Area counts square units, so it is measured in {{u2}}.",
+        "unitsPerimeter": "Perimeter is a distance, so it is measured in {{u}}, not in {{u2}}."
+      }
+    },
+    "rt": {
+      "gameName": "Area of a right triangle",
+      "gameDescription": "Half of a rectangle: find the area of a triangle with a right angle.",
+      "prompt": "Read the question carefully and answer.",
+      "intro": "A right triangle is half of a rectangle, so its area is half the product of its two legs.",
+      "difficulty": {
+        "basic": "Spot the legs, find the area from them, and see why it is half.",
+        "intermediate": "A missing leg, comparing triangles, ignoring the hypotenuse, and cut shapes.",
+        "advanced": "Building triangles, what you cannot find, expressions with x, and the slip."
+      },
+      "opt": {
+        "areaOnly": "The area can be found, but not the perimeter",
+        "perimeterOnly": "The perimeter can be found, but not the area",
+        "both": "Both can be found",
+        "neither": "Neither can be found yet",
+        "diag": {
+          "right": "Nothing is wrong: it is half the product of the legs",
+          "noHalf": "They multiplied the legs and forgot to halve",
+          "usedHyp": "They used the hypotenuse as one of the legs",
+          "sumLegs": "They added the legs instead of multiplying"
+        }
+      },
+      "q": {
+        "algebraArea": "The legs of right triangle {{name}} are written with x, in {{u}}. The figure is not drawn to scale. Write an expression for the area.",
+        "areaLegs": "Find the area of right triangle {{name}}, in {{u2}}.",
+        "buildAny": "Find the legs a and b of a right triangle (whole numbers, in {{u}}) whose area is {{S}} {{u2}}.",
+        "buildDiff": "Find the legs a and b of a right triangle (whole numbers, in {{u}}) where b is {{d}} {{u}} longer than a and the area is {{S}} {{u2}}.",
+        "buildEqual": "Find the legs a and b of a right triangle (whole numbers, in {{u}}) that are equal and whose area is {{S}} {{u2}}.",
+        "compareAreas": "Right triangle 1 has legs {{a1}} and {{b1}} {{u}}. Right triangle 2 has legs {{a2}} and {{b2}} {{u}}. Which has the larger area?",
+        "compositeRect": "The shape is a rectangle {{W}} by {{H}} {{u}} with a right triangle on its side, as shown. The triangle's legs are {{W}} and {{t}} {{u}}. Find the area of the whole shape, in {{u2}}.",
+        "coordConstruct": "{{A}} and {{B}} lie on a horizontal line. Mark a point C so that the angle at B is a right angle and the area of triangle ABC is {{S}} square units. (There are two such points; mark either.)",
+        "coordTri": "The triangle has corners {{list}}. Find its area, in square units.",
+        "cutCorner": "A rectangle {{W}} by {{H}} {{u}} has a right-triangle corner cut off. The cut has legs {{p}} and {{q}} {{u}}. Find the area of what is left, in {{u2}}.",
+        "decimalLegs": "Find the area of right triangle {{name}}, in {{u2}}.",
+        "diagnose": "A student says the area of right triangle {{name}} is {{claim}} {{u2}}. What did the student do?",
+        "halfRect": "Rectangle {{rect}} is cut by diagonal {{diagonal}} into two right triangles. Find the area of triangle {{tri}}, in {{u2}}.",
+        "hypTrap": "Find the area of right triangle {{name}}, in {{u2}}.",
+        "identifyLegs": "Which two sides are the legs of right triangle {{name}}? These are the sides you multiply to find the area.",
+        "insufficient": "In right triangle {{name}}, only the marked sides are known. What can you find?",
+        "missingLeg": "Right triangle {{name}} has an area of {{S}} {{u2}} and one leg of {{p}} {{u}}. Find the other leg, in {{u}}.",
+        "scaleLeg": "One leg of right triangle {{name}}, leg {{leg}}, is made {{f}} times as long: it becomes {{newLeg}} {{u}}. The other leg stays the same. Find the new area, in {{u2}}.",
+        "whyHalf": "Right triangle {{tri}} is half of rectangle {{rect}} with sides a and b. Which formula gives its area?"
+      },
+      "x": {
+        "algebraArea": "The area is half the product of the legs: ({{l1}}) × ({{l2}}) ÷ 2 = {{value}}.",
+        "areaLegs": "Area = {{p}} × {{q}} ÷ 2 = {{product}} ÷ 2 = {{value}} {{u2}}.",
+        "buildAny": "{{a}} × {{b}} ÷ 2 = {{S}}, so {{a}} × {{b}} is 2 × {{S}}. Any pair of whole legs with that product works.",
+        "buildDiff": "{{a}} and {{b}} differ by {{d}}, and {{a}} × {{b}} ÷ 2 = {{S}}.",
+        "buildEqual": "{{a}} × {{b}} ÷ 2 = {{S}}, and the two legs are equal.",
+        "compareAreas": "Areas: {{s1}} and {{s2}}. The products are {{p1}} and {{p2}}: compare whole areas.",
+        "compositeRect": "Rectangle: {{W}} × {{H}} = {{rect}}. Triangle: {{W}} × {{t}} ÷ 2 = {{tri}}. Total: {{value}} {{u2}}.",
+        "coordConstruct": "The leg AB is {{L}} long, so the other leg is {{S}} × 2 ÷ {{L}} = {{h}}. C is {{h}} above or below B: {{C1}} or {{C2}}.",
+        "coordTri": "The legs are {{p}} and {{q}}: area = {{p}} × {{q}} ÷ 2 = {{value}}.",
+        "cutCorner": "Rectangle: {{W}} × {{H}} = {{whole}}. The cut-off triangle: {{p}} × {{q}} ÷ 2 = {{cut}}. What is left: {{value}} {{u2}}.",
+        "decimalLegs": "Area = {{p}} × {{q}} ÷ 2 = {{product}} ÷ 2 = {{value}} {{u2}}.",
+        "diag": {
+          "noHalf": "{{claim}} is {{a}} × {{b}}, the whole rectangle. The triangle is half of it: {{right}}.",
+          "right": "{{a}} × {{b}} ÷ 2 = {{right}}. The student did it right.",
+          "sumLegs": "{{claim}} is {{a}} + {{b}}. The area needs the product, halved: {{right}}.",
+          "usedHyp": "{{claim}} uses the hypotenuse {{c}} as a leg. The legs are {{a}} and {{b}}: area {{right}}."
+        },
+        "halfRect": "The diagonal cuts the rectangle in half. The rectangle is {{w}} × {{h}} = {{whole}}, so the triangle is {{value}} {{u2}}.",
+        "hypTrap": "The legs are {{p}} and {{q}}; the hypotenuse {{hyp}} ({{c}}) is not used. Area = {{p}} × {{q}} ÷ 2 = {{value}} {{u2}}.",
+        "identifyLegs": "The legs meet at the right angle {{R}}: {{legs}}. The side opposite the right angle, {{hyp}}, is the hypotenuse.",
+        "insufficient": {
+          "all": "The legs {{a}} and {{b}} give the area {{value}}, and with the hypotenuse {{c}} you can add all three sides for the perimeter. Both can be found.",
+          "legHyp": "With only one leg and the hypotenuse you cannot get the other leg yet (that needs the Pythagorean theorem, which comes later). Without it, neither the area nor the perimeter can be found.",
+          "legs": "The legs {{a}} and {{b}} give the area {{value}}. The perimeter also needs the hypotenuse {{c}}, which is not given."
+        },
+        "missingLeg": "Double the area: {{S}} × 2 = {{double}}. Divide by the known leg: {{double}} ÷ {{p}} = {{q}}.",
+        "scaleLeg": "The old area is {{old}}. The new leg is {{newLeg}}, so the new area is {{newLeg}} × {{q}} ÷ 2 = {{value}}, which is {{f}} times as much.",
+        "whyHalf": "Two copies of the triangle make the rectangle a × b, so one triangle is half of it: a × b ÷ 2."
+      }
+    },
+    "tri": {
+      "gameName": "Height and area of a triangle",
+      "gameDescription": "The height of a triangle is perpendicular to its base. Area is half of base times height.",
+      "prompt": "Read the question carefully and answer.",
+      "intro": "The height of a triangle is the perpendicular from a corner to the line of the opposite side (the base). Area = base × height ÷ 2.",
+      "difficulty": {
+        "basic": "Pick the height, find the area from base and height, and why it is half.",
+        "intermediate": "Obtuse triangles, missing base or height, and comparing triangles.",
+        "advanced": "Moving a corner along a parallel line, building triangles, and one area with three bases."
+      },
+      "opt": {
+        "equal": "The areas are equal",
+        "larger": "Triangle {{name}} has the larger area",
+        "area": "The area stays the same",
+        "perimeter": "The perimeter stays the same",
+        "bothSame": "Both the area and the perimeter stay the same",
+        "neither": "Neither stays the same",
+        "diag": {
+          "right": "Nothing is wrong: it is half of base times height",
+          "noHalf": "They multiplied base and height and forgot to halve",
+          "usedSlanted": "They used a slanted side instead of the height",
+          "sumBH": "They added the base and the height"
+        }
+      },
+      "q": {
+        "algebraTri": "The base and the height of triangle {{name}} are written with x, in {{u}}. The figure is not drawn to scale. Write an expression for the area.",
+        "areaBH": "Triangle {{name}} has base {{base}} and height {{height}}. Find its area, in {{u2}}.",
+        "baseOf": "Segment {{height}} is a height of triangle {{name}}. Which side is its base?",
+        "compareTri": "Triangle 1 has a base of {{b1}} and a height of {{h1}} {{u}}. Triangle 2 has a base of {{b2}} and a height of {{h2}} {{u}}. Which has the larger area?",
+        "constructApex": "Points {{A}} and {{B}} are two corners of a triangle. Mark a point {{C}} so that the triangle has an area of {{S}} square units. Mark any point that works.",
+        "coordTriArea": "The triangle has corners {{list}}. Take {{base}} as the base. Find its area, in square units.",
+        "decimalBH": "Find the area of triangle {{name}}, in {{u2}}.",
+        "diagnose": "A student says the area of triangle {{name}} is {{claim}} {{u2}}. What did the student do?",
+        "dragInvariant": "Triangle {{apex}} on base {{base}}: the corner {{apex}} slides along the line {{line}}, which is parallel to {{base}}, to the position {{moved}}. What stays the same?",
+        "equalBH": "Triangles {{first}} and {{second}} have the same base {{base}}. Compare their areas.",
+        "externalPick": "In triangle {{name}}, the height from {{apex}} goes to the line of {{base}}, outside the triangle. Which segment is it?",
+        "heightPick": "Which segment is the height of triangle {{name}} from corner {{apex}} to base {{base}}?",
+        "heightYesNo": "Is segment {{seg}} a height of triangle {{name}} to base {{base}}?",
+        "missingBase": "Triangle {{name}} has an area of {{S}} {{u2}} and a height of {{known}} {{u}}. Find the length of its base, in {{u}}.",
+        "missingHeight": "Triangle {{name}} has an area of {{S}} {{u2}} and a base of {{known}} {{u}}. Find the length of its height, in {{u}}.",
+        "obtuseExternal": "The height {{height}} of triangle {{name}} falls outside the triangle, on the extended base {{base}}. Find the area, in {{u2}}.",
+        "slanted": "Find the area of triangle {{name}} with base {{base}}, in {{u2}}. Choose the right lengths from the figure.",
+        "threeBases": "In triangle {{name}}, side {{base1}} is {{a}} {{u}} with height {{h1}} {{u}}, and side {{base2}} is {{c}} {{u}}. Find the height to {{base2}}, in {{u}}. (The figure is not to scale.)",
+        "whyFormula": "Which formula gives the area of triangle {{name}} from its base b and its height h?"
+      },
+      "x": {
+        "algebraTri": "Area = base × height ÷ 2 = ({{base}}) × ({{height}}) ÷ 2 = {{value}}.",
+        "areaBH": "Area = {{b}} × {{h}} ÷ 2 = {{product}} ÷ 2 = {{value}} {{u2}}.",
+        "baseOf": "A height is perpendicular to its base. {{height}} is perpendicular to {{base}}, so {{base}} is the base.",
+        "compareTri": "The areas are {{s1}} and {{s2}}. Compare half the products, not the sides.",
+        "constructApex": "The base is {{L}} long, so the height is {{S}} × 2 ÷ {{L}} = {{h}}. The corner is {{h}} above or below the base: on the line y = {{y1}} or y = {{y2}}, anywhere along it.",
+        "coordTriArea": "The base is {{L}} long and the point opposite is {{dist}} from its line (the foot is {{foot}}). Area = {{L}} × {{dist}} ÷ 2 = {{value}}.",
+        "decimalBH": "Area = {{b}} × {{h}} ÷ 2 = {{product}} ÷ 2 = {{value}} {{u2}}.",
+        "diag": {
+          "noHalf": "{{claim}} is {{b}} × {{h}}, the product of base and height. The triangle is half of that: {{right}}.",
+          "right": "{{b}} × {{h}} ÷ 2 = {{right}}. The student did it right.",
+          "sumBH": "{{claim}} is {{b}} + {{h}}. The area is half of their product: {{right}}.",
+          "usedSlanted": "{{claim}} used the slanted side {{s}}. The height is {{h}}: the area is {{right}}."
+        },
+        "dragInvariant": "The base {{b}} and the height {{h}} do not change, so the area stays {{S}}. The slanted sides do change, so the perimeter changes.",
+        "equalBHDiffers": "Both have base {{b}}. Their heights are {{h1}} and {{h2}}, so the areas are {{s1}} and {{s2}}.",
+        "equalBHSame": "Both have base {{b}} and height {{h1}}, so both areas are {{s1}}. Their shapes differ, but not their areas.",
+        "externalPick": "A height meets the line of {{base}} at a right angle, even outside the triangle. That is {{right}}.",
+        "heightNoMedian": "{{seg}} goes to the middle of the base, but it meets it at {{theta}}°, not at a right angle. It is a median, not a height.",
+        "heightNoSlanted": "{{seg}} meets the base at {{theta}}°, not at a right angle. It is not a height.",
+        "heightPick": "The height is the one at a right angle to {{base}}: {{right}}.",
+        "heightYes": "{{seg}} meets the base at {{theta}}°, a right angle. It is a height.",
+        "missingBase": "Double the area: {{S}} × 2 = {{double}}. Divide by the height: {{double}} ÷ {{known}} = {{value}}.",
+        "missingHeight": "Double the area: {{S}} × 2 = {{double}}. Divide by the base: {{double}} ÷ {{known}} = {{value}}.",
+        "obtuseExternal": "The base is {{b}} and the height is {{h}}, even though the foot {{foot}} is outside the triangle. Area = {{b}} × {{h}} ÷ 2 = {{value}} {{u2}}.",
+        "slanted": "The height is {{h}}, not the slanted side {{s}}. Area = {{b}} × {{h}} ÷ 2 = {{value}} {{u2}}.",
+        "threeBases": "Double the area, using the first base: {{a}} × {{h1}} = {{double}}. The same product with the second base: {{c}} × {{h2}}. So the height is {{double}} ÷ {{c}} = {{h2}}.",
+        "whyFormula": "Two copies of the triangle make a parallelogram of base × height, so one triangle is half: b × h ÷ 2."
+      }
+    },
+    "pd": {
+      "gameName": "Quadrilaterals with perpendicular diagonals",
+      "gameDescription": "When the diagonals of a quadrilateral cross at a right angle, the area is half the product of the diagonals.",
+      "prompt": "Read the question carefully and answer.",
+      "intro": "If the diagonals of a quadrilateral are perpendicular, its area is half the product of the diagonals: S = d₁ × d₂ ÷ 2.",
+      "difficulty": {
+        "basic": "Find the area from two perpendicular diagonals, and know when the formula applies.",
+        "intermediate": "Kites and rhombuses, checking a claim, and comparing quadrilaterals.",
+        "advanced": "Points on a grid, joined shapes, expressions with x, and when the formula does not apply."
+      },
+      "opt": {
+        "claim": {
+          "right": "The claim is right: area = d₁ × d₂ ÷ 2",
+          "noHalf": "The claim forgot to halve the product",
+          "notPerp": "The formula cannot be used: the diagonals are not perpendicular"
+        },
+        "diag": {
+          "right": "Nothing is wrong: it is half the product of the diagonals",
+          "noHalf": "They multiplied the diagonals and forgot to halve",
+          "addedDiagonals": "They added the diagonals",
+          "halfSum": "They added the diagonals and halved"
+        }
+      },
+      "q": {
+        "algebraDiag": "The diagonals of quadrilateral {{name}} are perpendicular and are written with x, in {{u}}. The figure is not drawn to scale. Write an expression for the area.",
+        "applies": "The diagonals {{d1}} and {{d2}} of quadrilateral {{name}} are {{len1}} and {{len2}}. Can the area be found as {{len1}} × {{len2}} ÷ 2?",
+        "areaFromDiag": "The diagonals {{d1}} and {{d2}} of quadrilateral {{name}} are perpendicular and are {{len1}} and {{len2}} {{u}}. Find its area, in {{u2}}.",
+        "bisect": "In quadrilateral {{name}} the diagonals {{d1}} ({{len1}} {{u}}) and {{d2}} ({{len2}} {{u}}) are perpendicular, but they do not cut each other in half. Can you still find the area as half the product of the diagonals?",
+        "checkClaim": "The diagonals of quadrilateral {{name}} are {{len1}} and {{len2}}. A student says the area is {{claim}} {{u2}}. Which statement is correct?",
+        "compareKites": "Kite 1 has perpendicular diagonals of {{a1}} and {{b1}} {{u}}. Kite 2 has perpendicular diagonals of {{a2}} and {{b2}} {{u}}. Which has the larger area?",
+        "compareRhombuses": "Rhombus 1 has diagonals of {{a1}} and {{b1}} {{u}}. Rhombus 2 has diagonals of {{a2}} and {{b2}} {{u}}. Which has the larger area?",
+        "compositeCorners": "The midpoints of the sides of rectangle {{rect}} ({{W}} by {{H}} {{u}}) are joined. Find the total area of the four corner triangles outside the joined shape, in {{u2}}.",
+        "compositeRhombus": "The midpoints of the sides of rectangle {{rect}} ({{W}} by {{H}} {{u}}) are joined to make a quadrilateral inside it. Find its area, in {{u2}}.",
+        "coordDiag": "The corners of quadrilateral are {{list}}. Its diagonals {{d1}} and {{d2}} are perpendicular. Find its area, in square units.",
+        "coordMissing": "Quadrilateral has corners {{A}}, {{B}}, {{C}} and a fourth corner {{D}} directly below {{B}}. Its diagonals {{d1}} and {{d2}} are perpendicular and its area is {{S}} square units. Mark {{D}}.",
+        "counterQuad": "Each option lists the corners of a quadrilateral. The formula d₁ × d₂ ÷ 2 works for all but one, whose diagonals are not perpendicular. Which one?",
+        "decimalDiag": "The diagonals {{d1}} and {{d2}} of quadrilateral {{name}} are perpendicular and are {{len1}} and {{len2}} {{u}}. Find its area, in {{u2}}.",
+        "diagnose": "The diagonals {{d1}} and {{d2}} of quadrilateral {{name}} are perpendicular and are {{len1}} and {{len2}} {{u}}. A student says the area is {{claim}} {{u2}}. What did the student do?",
+        "insufficient": "Quadrilateral {{name}} has diagonals {{d1}} = {{len1}} and {{d2}} = {{len2}} {{u}}. Using only what is marked, can the area be found as half the product of the diagonals?",
+        "kiteArea": "Quadrilateral {{name}} is a kite whose diagonals {{d1}} and {{d2}} are perpendicular and are {{len1}} and {{len2}} {{u}}. Find its area, in {{u2}}.",
+        "missingDiag": "Quadrilateral {{name}} has perpendicular diagonals, an area of {{S}} {{u2}}, and diagonal {{knownName}} = {{known}} {{u}}. Find the length of diagonal {{wantedName}}, in {{u}}.",
+        "rhombusArea": "{{name}} is a rhombus with diagonals {{d1}} = {{len1}} and {{d2}} = {{len2}} {{u}}. Find its area, in {{u2}}.",
+        "splitTriangles": "The diagonal {{base}} cuts the quadrilateral in two triangles. Triangle {{tri}} has base {{base}} = {{len1}} {{u}} and its height is {{height}} = {{lenH}} {{u}}. Find the area of triangle {{tri}}, in {{u2}}.",
+        "squareDiag": "{{name}} is a square with diagonals of {{d}} {{u}}. Find its area, in {{u2}}.",
+        "squareFromArea": "{{name}} is a square with an area of {{S}} {{u2}}. Find the length of its diagonal, in {{u}}."
+      },
+      "x": {
+        "algebraDiag": "The diagonals are perpendicular, so the area is half their product: ({{d1}}) × ({{d2}}) ÷ 2 = {{value}}.",
+        "appliesNo": "The diagonals cross at {{phi}}°, not at a right angle, so the formula does not apply to this quadrilateral.",
+        "appliesYes": "The diagonals cross at a right angle, so the area is {{d1}} × {{d2}} ÷ 2 = {{value}}.",
+        "areaFromDiag": "Area = {{d1}} × {{d2}} ÷ 2 = {{product}} ÷ 2 = {{value}} {{u2}}.",
+        "bisect": "Yes. One diagonal splits the quadrilateral into two triangles with the same base. Their heights, {{u}} and {{d}}, add up to the whole other diagonal, so the area is half the product: {{value}} {{u2}}. The parts {{l}} and {{r}} of the first diagonal need not be equal.",
+        "claim": {
+          "noHalf": "{{claim}} is {{d1}} × {{d2}}. The area is half of it: {{right}}.",
+          "notPerp": "The diagonals cross at {{phi}}°. Without a right angle, the formula {{d1}} × {{d2}} ÷ 2 ({{claim}}) does not give the area.",
+          "right": "{{d1}} × {{d2}} ÷ 2 = {{claim}} {{u2}}. The claim is right."
+        },
+        "compareQuad": "The areas are {{s1}} and {{s2}}. Compare half the products.",
+        "compositeCorners": "The whole rectangle is {{W}} × {{H}} = {{whole}}. The joined shape is half of it, so the corners are the other half: {{value}} {{u2}}.",
+        "compositeRhombus": "The joined shape has perpendicular diagonals equal to the sides of the rectangle, {{W}} and {{H}}. Area = {{W}} × {{H}} ÷ 2 = {{value}} {{u2}}. That is half of the rectangle ({{whole}}).",
+        "coordDiag": "The diagonals have lengths {{d1}} and {{d2}} along the grid lines. Area = {{d1}} × {{d2}} ÷ 2 = {{value}}.",
+        "coordMissing": "The horizontal diagonal is {{d1}} long, so the other diagonal is {{S}} × 2 ÷ {{d1}} = {{d2}} long. The missing corner is at {{D}}.",
+        "counterQuad": "In the quadrilateral {{quad}} the diagonals go across and up by {{d1}} and by {{d2}}. Two such directions (a, b) and (c, d) are perpendicular only when a × c + b × d = 0. Here it is {{dot}}, so they are not perpendicular. (Its area is {{area}}.)",
+        "decimalDiag": "Area = {{d1}} × {{d2}} ÷ 2 = {{product}} ÷ 2 = {{value}} {{u2}}.",
+        "diag": {
+          "addedDiagonals": "{{claim}} is {{d1}} + {{d2}}. The area is half of the product: {{right}}.",
+          "halfSum": "{{claim}} is ({{d1}} + {{d2}}) ÷ 2. The area is half of the product: {{right}}.",
+          "noHalf": "{{claim}} is {{d1}} × {{d2}}. The area is half of it: {{right}}.",
+          "right": "{{d1}} × {{d2}} ÷ 2 = {{right}}. The student did it right."
+        },
+        "insufficientNo": "Nothing in the figure says the diagonals are perpendicular. A drawing that looks right is not enough. Without it, you cannot say the area is {{d1}} × {{d2}} ÷ 2.",
+        "insufficientYes": "The right angle is marked, so the diagonals are perpendicular. Area = {{d1}} × {{d2}} ÷ 2 = {{value}} {{u2}}.",
+        "kiteArea": "Area = {{d1}} × {{d2}} ÷ 2 = {{value}} {{u2}}.",
+        "missingDiag": "Double the area: {{S}} × 2 = {{double}}. Divide by the known diagonal {{known}}: {{double}} ÷ {{known}} = {{value}}.",
+        "rhombusArea": "A rhombus has perpendicular diagonals. Area = {{d1}} × {{d2}} ÷ 2 = {{value}} {{u2}}.",
+        "splitTriangles": "Triangle area = base × height ÷ 2 = {{d1}} × {{part}} ÷ 2 = {{value}} {{u2}}. The two triangles together make the whole quadrilateral: {{whole}} {{u2}}.",
+        "squareDiag": "The diagonals of a square are perpendicular and equal: area = {{d}} × {{d}} ÷ 2 = {{S}}.",
+        "squareFromArea": "The diagonal times itself is {{S}} × 2 = {{sq}}, so the diagonal is {{d}}."
+      }
+    },
+    "review": {
+      "gameName": "Perimeter and area: mixed review",
+      "gameDescription": "Questions on rectangles, triangles and perpendicular diagonals, mixed together.",
+      "prompt": "Read the question carefully and answer.",
+      "intro": "Mixed questions on perimeter and area: rectangles, right triangles, triangles with a height, and quadrilaterals with perpendicular diagonals.",
+      "difficulty": {
+        "basic": "A mix of the basic ideas from all four topics.",
+        "intermediate": "Mixed shapes with hidden sides, obtuse triangles, kites and frames.",
+        "advanced": "Cut-outs, joined shapes, moving a corner, and when a formula does not apply."
+      },
+      "q": {
+        "house": "The shape {{name}} is a rectangle {{rect}} ({{W}} by {{H}} {{u}}) with a triangle {{roof}} on top. The triangle's height above the rectangle is {{t}} {{u}}. Find the area of the whole shape, in {{u2}}."
+      },
+      "x": {
+        "house": "Rectangle: {{W}} × {{H}} = {{rectArea}}. Triangle: base {{W}}, height {{t}}: {{W}} × {{t}} ÷ 2 = {{roof}}. Total: {{value}} {{u2}}."
+      }
+    }
+  }
+}

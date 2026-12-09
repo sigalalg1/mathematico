@@ -13,6 +13,47 @@ import { additionActivity } from '../signedNumbers/units/additionQuestions';
 import { subtractionActivity } from '../signedNumbers/units/subtractionQuestions';
 import { notationActivity } from '../signedNumbers/units/notationQuestions';
 import { addSubReviewActivity } from '../signedNumbers/units/addSubReviewQuestions';
+import { multiplicationActivity } from '../signedNumbers/units/multiplicationQuestions';
+import { divisionActivity } from '../signedNumbers/units/divisionQuestions';
+import { fourOpsActivity } from '../signedNumbers/units/fourOpsQuestions';
+import { precedenceActivity } from '../signedNumbers/units/precedenceQuestions';
+import { mulDivReviewActivity } from '../signedNumbers/units/mulDivReviewQuestions';
+import { powersActivity } from '../signedNumbers/units/powersQuestions';
+import { variableActivity } from '../signedNumbers/units/algVariableQuestions';
+import { wordsActivity } from '../signedNumbers/units/algWordsQuestions';
+import { patternsActivity } from '../signedNumbers/units/algPatternsQuestions';
+import { substitutionActivity } from '../signedNumbers/units/algSubstitutionQuestions';
+import { equalityActivity } from '../signedNumbers/units/algEqualityQuestions';
+import { rootsActivity } from '../signedNumbers/units/rootsQuestions';
+import { segmentsActivity } from '../signedNumbers/units/coordSegmentsQuestions';
+import { perimAreaActivity } from '../signedNumbers/units/coordPerimAreaQuestions';
+import { quadrantsActivity } from '../signedNumbers/units/coordQuadrantsQuestions';
+import { readingActivity } from '../signedNumbers/units/coordReadingQuestions';
+import { sumActivity } from '../signedNumbers/units/angleSumQuestions';
+import { bisectorActivity } from '../signedNumbers/units/angleBisectorQuestions';
+import { linearActivity } from '../signedNumbers/units/angleLinearQuestions';
+import { verticalActivity } from '../signedNumbers/units/angleVerticalQuestions';
+import { reviewActivity } from '../signedNumbers/units/angleReviewQuestions';
+import { eqActivity } from '../signedNumbers/units/triEquilateralQuestions';
+import { isoActivity } from '../signedNumbers/units/triIsoscelesQuestions';
+import { triSumActivity } from '../signedNumbers/units/triAngleSumQuestions';
+import { quadActivity } from '../signedNumbers/units/quadAngleSumQuestions';
+import { triReviewActivity } from '../signedNumbers/units/triReviewQuestions';
+import { congruentActivity } from '../signedNumbers/units/transCongruentQuestions';
+import { translateActivity } from '../signedNumbers/units/transTranslateQuestions';
+import { reflectActivity } from '../signedNumbers/units/transReflectQuestions';
+import { rotateActivity } from '../signedNumbers/units/transRotateQuestions';
+import { transReviewActivity } from '../signedNumbers/units/transReviewQuestions';
+import { rectActivity } from '../signedNumbers/units/areaRectQuestions';
+import { rtActivity } from '../signedNumbers/units/areaRightTriQuestions';
+import { triAreaActivity } from '../signedNumbers/units/areaTriQuestions';
+import { diagActivity } from '../signedNumbers/units/areaDiagQuestions';
+import { paReviewActivity } from '../signedNumbers/units/areaReviewQuestions';
+import { solidActivity } from '../signedNumbers/units/solidFeatureQuestions';
+import { netActivity } from '../signedNumbers/units/solidNetQuestions';
+import { surfaceActivity } from '../signedNumbers/units/solidSurfaceQuestions';
+import { volumeActivity } from '../signedNumbers/units/solidVolumeQuestions';
+import { cbReviewActivity } from '../signedNumbers/units/solidReviewQuestions';
 import { signRulesActivity } from '../data/games/signRulesData';
 import { anglesIdentifyActivity } from '../data/games/anglesIdentifyData';
 import { anglesTypesActivity } from '../data/games/anglesTypesData';
@@ -45,6 +86,47 @@ const TRAINING_ACTIVITIES: TrainingActivityDefinition<unknown>[] = [
   subtractionActivity,
   notationActivity,
   addSubReviewActivity,
+  multiplicationActivity,
+  divisionActivity,
+  fourOpsActivity,
+  precedenceActivity,
+  mulDivReviewActivity,
+  powersActivity,
+  variableActivity,
+  wordsActivity,
+  patternsActivity,
+  substitutionActivity,
+  equalityActivity,
+  rootsActivity,
+  segmentsActivity,
+  perimAreaActivity,
+  quadrantsActivity,
+  readingActivity,
+  sumActivity,
+  bisectorActivity,
+  linearActivity,
+  verticalActivity,
+  reviewActivity,
+  eqActivity,
+  isoActivity,
+  triSumActivity,
+  quadActivity,
+  triReviewActivity,
+  congruentActivity,
+  translateActivity,
+  reflectActivity,
+  rotateActivity,
+  transReviewActivity,
+  rectActivity,
+  rtActivity,
+  triAreaActivity,
+  diagActivity,
+  paReviewActivity,
+  solidActivity,
+  netActivity,
+  surfaceActivity,
+  volumeActivity,
+  cbReviewActivity,
   signRulesActivity,
   anglesIdentifyActivity,
   anglesTypesActivity,

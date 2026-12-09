@@ -1,0 +1,253 @@
+{
+  "signedFoundation": {
+    "division": {
+      "gameName": "Dividing signed numbers",
+      "gameDescription": "Division as the opposite of multiplication: signs of quotients, zero and undefined, reciprocals, and what division does to the size of a number.",
+      "intro": "Division undoes multiplication, so the sign rule is the same. Practice quotients, the reciprocal, and the one thing that is never allowed: dividing by zero.",
+      "difficulty": {
+        "basic": "Signs of quotients, direct division, fact families, division by zero, and simple stories.",
+        "intermediate": "Fractions and decimals, reciprocals, missing numbers, chains of divisions, comparing and estimating quotients.",
+        "advanced": "Reasoning: division is not commutative or associative, unknown numbers, \"cannot determine\", counterexamples and open tasks."
+      },
+      "prompt": {
+        "divSign": "What is the sign of the quotient? You do not need to calculate it.",
+        "divDirect": "Calculate the quotient.",
+        "divZeroOne": "Calculate.",
+        "factFamily": "Use the multiplication fact to complete the division.",
+        "zeroUndefined": "What is the value of the expression? Write \"undefined\" if it has no value.",
+        "divContext": {
+          "temp": "The temperature changed by a total of {{total}}° over {{n}} equal hours. What was the change in each hour?",
+          "balance": "A balance changed by a total of {{total}} ₪ over {{n}} equal days. What was the change each day (in ₪)?",
+          "altitude": "A drone changed its height by a total of {{total}} meters over {{n}} equal minutes. What was the change each minute (in meters)?"
+        },
+        "divRational": "Calculate. Any equal form of the answer is accepted.",
+        "reciprocalOf": "Which number goes in the box? (Two numbers whose product is 1 are reciprocals.)",
+        "reciprocalOfX": "Which number is the reciprocal of {{x}}?",
+        "oppositeOfX": "Which number is the opposite of {{x}}?",
+        "noReciprocal": "Which number has no reciprocal?",
+        "divAsMultiplication": "Dividing by a number is the same as multiplying by its reciprocal. Which expression is equal to the division?",
+        "missingDividend": "Which number goes in the box?",
+        "missingDivisor": "Which number goes in the box?",
+        "zeroCases": "How many numbers can replace the box so that the equation is true?",
+        "compareQuotients": "Put <, = or > in the box without calculating the quotients.",
+        "estimateQuotient": "Which number is the best estimate of the quotient?",
+        "divChain": "Calculate from left to right.",
+        "notCommutative": "Is this equation true? Division is not always commutative.",
+        "notAssociative": "Is this equation true?",
+        "magnitudeDivisor": "Without finishing the calculation: compare the absolute value of the quotient with the absolute value of the dividend. Is it smaller, equal or larger?",
+        "openQuotient": "Find two integers a and b (b is not 0) so that the quotient is {{q}}. Many answers are possible.",
+        "openQuotientNegative": "Find two integers a and b (b is not 0) so that the quotient is {{q}}. Many answers are possible.",
+        "openNegativeSum": "Find two integers a and b that satisfy both conditions.",
+        "rewriteChain": "Write the chain of divisions as a chain of multiplications by reciprocals. Which one is equal?",
+        "divChainError": "A student solved the exercise and made a mistake. What kind of mistake is it?",
+        "divReverse": {
+          "temp": "The temperature changed by {{rate}}° each hour, and the total change was {{total}}°. How many hours passed?",
+          "balance": "A balance changed by {{rate}} ₪ each day, and the total change was {{total}} ₪. How many days passed?",
+          "altitude": "A drone changed its height by {{rate}} meters each minute, and the total change was {{total}} meters. How many minutes passed?"
+        },
+        "reciprocalRational": "Calculate by multiplying by the reciprocal. Any equal form of the answer is accepted.",
+        "lettersSign": "The letters mark numbers on the line (A and B are not 0). What is the sign of the quotient?",
+        "lettersMagnitude": "A and B are numbers on the line (B is not 0). Compare the absolute value of A ÷ B with the absolute value of A.",
+        "signTable": {
+          "positive": "The table lists the possible signs of a and b. In how many cells is the quotient positive?",
+          "negative": "The table lists the possible signs of a and b. In how many cells is the quotient negative?",
+          "zero": "The table lists the possible signs of a and b. In how many cells is the quotient 0?",
+          "undefined": "The table lists the possible signs of a and b. In how many cells is the quotient undefined?"
+        }
+      },
+      "explain": {
+        "divSign": {
+          "positive": "{{a}} and {{b}} have the same sign, so the quotient is positive.",
+          "negative": "{{a}} and {{b}} have different signs, so the quotient is negative.",
+          "zero": "0 divided by a nonzero number is 0: it is neither positive nor negative."
+        },
+        "divDirect": "Same signs give a positive quotient, different signs a negative one. {{a}} ÷ {{b}} = {{answer}}. Check: {{check}}.",
+        "divSpecial": {
+          "byOne": "Dividing by 1 leaves the number as it is: {{a}} ÷ 1 = {{answer}}.",
+          "byMinusOne": "Dividing by −1 gives the opposite number: {{a}} becomes {{answer}}.",
+          "bySelf": "A nonzero number divided by itself is 1.",
+          "byOpposite": "A nonzero number divided by its opposite is −1.",
+          "zeroOver": "0 divided by a nonzero number is 0."
+        },
+        "factFamily": "A multiplication fact gives two division facts. From {{a}} × {{b}} = {{p}} we get {{p}} ÷ ({{b}}) = {{answer}}.",
+        "zeroUndefined": {
+          "overZero": "Dividing by 0 is not allowed: no number multiplied by 0 gives {{a}}. The expression is undefined.",
+          "zeroOver": "0 divided by a nonzero number is 0. This one is defined, and its value is 0.",
+          "zeroOverZero": "Dividing by 0 is not allowed, even when the dividend is 0. The expression is undefined."
+        },
+        "divContext": {
+          "down": "Split the total change into equal parts: {{total}} ÷ {{n}} = {{answer}}. The quantity went down in each step.",
+          "up": "Split the total change into equal parts: {{total}} ÷ {{n}} = {{answer}}. The quantity went up in each step."
+        },
+        "divDecimal": "Sign first, then divide. Multiply both numbers by 10 or 100 to remove the decimal points. {{a}} ÷ ({{b}}) = {{answer}}.",
+        "divFraction": "Dividing by {{b}} is multiplying by its reciprocal {{recip}}. {{a}} ÷ ({{b}}) = {{answer}}.",
+        "reciprocalOf": "Two numbers are reciprocals when their product is 1. The reciprocal of {{x}} is {{answer}}, with the same sign.",
+        "reciprocalVsOpposite": {
+          "reciprocal": "The reciprocal of {{x}} is {{reciprocal}}: the product of the two is 1. The opposite is {{opposite}}.",
+          "opposite": "The opposite of {{x}} is {{opposite}}: the sum of the two is 0. The reciprocal is {{reciprocal}}."
+        },
+        "noReciprocal": "No number multiplied by 0 gives 1, so 0 has no reciprocal.",
+        "divAsMultiplication": "Dividing by {{b}} is multiplying by its reciprocal {{recip}}.",
+        "missingDividend": "Multiply the quotient by the divisor: {{q}} × ({{b}}) = {{answer}}.",
+        "missingDivisor": "Divide the dividend by the quotient: {{a}} ÷ ({{q}}) = {{answer}}.",
+        "zeroCases": {
+          "many": "0 divided by any nonzero number is 0, so every nonzero number works.",
+          "none": "A quotient of 0 needs a dividend of 0, but the dividend is {{a}}. No number works.",
+          "noneZeroDivisor": "The only possible divisor would be 0, and dividing by 0 is not allowed. No number works.",
+          "one": "A quotient of 0 needs a dividend of 0, and 0 ÷ ({{a}}) = 0 is allowed. Exactly one number works."
+        },
+        "compareMirror": "Moving the minus sign from one number to the other does not change the quotient: both quotients are equal.",
+        "compareSameDivisor": "The divisor is the same in both. Compare the two quotients: {{left}} and {{right}}.",
+        "compareSameNumerator": "The dividend is the same in both. A larger divisor gives a quotient of a smaller size: {{left}} and {{right}}.",
+        "estimateQuotient": "Round both numbers, decide the sign, and divide: about {{estimate}}. The exact quotient is {{exact}}.",
+        "divChain": "Divisions and multiplications are done from left to right, one step at a time. The result is {{answer}}.",
+        "notCommutative": {
+          "different": "The two sides are {{left}} and {{right}}: they are different. Changing the order of a division changes the result.",
+          "equal": "Both sides are {{left}}. Here the equation happens to be true, but this is not true in general."
+        },
+        "notAssociative": {
+          "different": "The left side is {{left}} and the right side is {{right}}: they are different. Grouping changes a division.",
+          "equal": "Both sides are {{left}}. Here the equation happens to be true, but this is not true in general."
+        },
+        "magnitudeDivisor": {
+          "below": "Dividing by a number whose size is less than 1 makes the size larger: {{a}} ÷ ({{d}}) = {{answer}}.",
+          "equal": "Dividing by a number whose size is 1 keeps the size: {{a}} ÷ ({{d}}) = {{answer}}.",
+          "above": "Dividing by a number whose size is greater than 1 makes the size smaller: {{a}} ÷ ({{d}}) = {{answer}}."
+        },
+        "openQuotient": "For example {{example}}. Any two integers with b not 0 and a ÷ b = {{q}} are correct.",
+        "openNegativeSum": "A negative quotient needs different signs, and a positive sum means the positive number is larger in size. For example: {{example}}.",
+        "rewriteChain": "Every division becomes a multiplication by the reciprocal of the divisor.",
+        "error": {
+          "sign": "The numbers were divided correctly, but the sign is wrong: different signs give a negative quotient.",
+          "arithmetic": "The sign is right, but the division of the sizes is wrong.",
+          "rightFirst": "The student divided the right side first. Divisions are done from left to right."
+        },
+        "lettersSign": "The quotient is positive when A and B are on the same side of 0, and negative when they are on different sides.",
+        "lettersMagnitude": {
+          "smaller": "|B| is greater than 1, so dividing by B makes the size smaller.",
+          "equal": "|B| is exactly 1, so dividing by B keeps the size.",
+          "larger": "|B| is less than 1, so dividing by B makes the size larger."
+        },
+        "reciprocalRational": "Turn the mixed number into an improper fraction ({{improper}}), take its reciprocal ({{recip}}) and multiply. The result is {{answer}}.",
+        "divReverse": "Divide the total change by the change in each step: {{total}} ÷ ({{rate}}) = {{answer}}.",
+        "signTable": {
+          "positive": "The quotient is positive when the signs are the same: {{count}} cells.",
+          "negative": "The quotient is negative when the signs are different: {{count}} cells.",
+          "zero": "The quotient is 0 when a is 0 and b is not 0: {{count}} cells.",
+          "undefined": "The quotient is undefined when b is 0: {{count}} cells."
+        }
+      },
+      "option": {
+        "error": {
+          "sign": "A sign mistake",
+          "arithmetic": "A calculation mistake",
+          "rightFirst": "Wrong order of operations"
+        }
+      },
+      "trap": {
+        "sameSignPositive": "Numbers with the same sign give a positive quotient.",
+        "differentSignNegative": "Numbers with different signs give a negative quotient.",
+        "negNegNegative": "Two negative numbers divide to a positive number.",
+        "zeroNotZero": "0 divided by a nonzero number is 0.",
+        "zeroQuotient": "0 divided by a nonzero number is 0: it is neither positive nor negative.",
+        "minusOneKeeps": "Dividing by −1 changes the sign: it gives the opposite number.",
+        "oneKeeps": "Dividing by 1 does not change the number.",
+        "selfOne": "A nonzero number divided by its opposite is −1, not 1.",
+        "selfZero": "A nonzero number divided by itself is 1, not 0.",
+        "divideByZeroNumber": "Dividing by 0 does not give a number: it is not allowed.",
+        "divideByZeroZero": "0 ÷ 0 is not 0 and not 1: dividing by 0 is never allowed.",
+        "swappedOrder": "Careful with the order: divide the first number by the second, not the other way round.",
+        "signSlip": "Check the sign: same signs give a positive result, different signs a negative one.",
+        "factOther": "Check by multiplying back: the quotient times the divisor must give the dividend.",
+        "contextSign": "Decide whether the quantity goes up or down in each step: a negative total split equally gives a negative change in each step.",
+        "inverseWrong": "Use the inverse operation: multiplication undoes division, and division undoes multiplication.",
+        "reverseSign": "Check the sign of the answer by multiplying back.",
+        "multipliedInstead": "To divide by a number, multiply by its reciprocal. Do not multiply by the number itself.",
+        "reciprocalOpposite": "The reciprocal is not the opposite: two numbers are reciprocals when their product is 1.",
+        "reciprocalSign": "The reciprocal keeps the sign: the product of a number and its reciprocal is 1, which is positive.",
+        "reciprocalWrongNumber": "Take the reciprocal of the divisor only, the number after the division sign.",
+        "reciprocalMissed": "Every division must become a multiplication by the reciprocal of the divisor.",
+        "oppositeBoth": "The opposite changes the sign only. It does not turn the number upside down.",
+        "oppositeReciprocal": "That is the reciprocal. The opposite changes the sign only.",
+        "sameNumber": "The reciprocal is a different number: it turns the fraction upside down.",
+        "noReciprocal": "Check whether the number multiplied by something can give 1. For 0 it cannot.",
+        "zeroCases": {
+          "none": "Try a number: does it work?",
+          "one": "Check whether more than one number could work.",
+          "many": "Check whether every number works, or only some of them."
+        },
+        "compareGeneric": "Think about the signs first, then about the sizes of the quotients.",
+        "negativeFlips": "Careful: with negative numbers the order flips.",
+        "estimateSign": "Check the sign of the quotient first.",
+        "estimateMagnitude": "Check the size: round both numbers and divide.",
+        "rightToLeft": "Work from left to right. Do not start from the right.",
+        "commTrue": "Division is not commutative: swapping the numbers usually changes the result.",
+        "commFalse": "Calculate both sides. Here they happen to be equal.",
+        "assocTrue": "Division is not associative: different grouping usually gives a different result.",
+        "assocFalse": "Calculate both sides. Here they happen to be equal.",
+        "divideAlwaysSmaller": "Dividing does not always make a number smaller. Compare the absolute value of the divisor with 1.",
+        "magnitudeGeneric": "Compare the absolute value of the divisor with 1: above 1 shrinks the size, exactly 1 keeps it, below 1 grows it.",
+        "signGeneric": "Count how many of the letters are on each side of 0: the quotient is positive when the two are on the same side.",
+        "errorOther": "Redo the calculation step by step and compare it with the line that was written.",
+        "signTable": "Go over each cell of the table and decide the quotient in it."
+      }
+    },
+    "lesson": {
+      "division": {
+        "gameName": "Learn and understand: dividing signed numbers",
+        "gameDescription": "Fact families, the signs of a quotient, the reciprocal, why you cannot divide by zero, and why division is not commutative.",
+        "idea": "Division undoes multiplication, so it follows the same sign rule. Dividing by a number is also multiplying by its reciprocal.",
+        "steps": {
+          "family": {
+            "title": "A multiplication fact gives division facts",
+            "intro": "Choose a multiplication fact. See the four facts that go with it.",
+            "pick": "The multiplication fact",
+            "note": "Because division undoes multiplication, the signs of the quotient follow the sign rule."
+          },
+          "signs": {
+            "title": "The signs of a quotient",
+            "intro": "Change the sign of each number and see the sign of the quotient.",
+            "first": "Dividend",
+            "second": "Divisor",
+            "positive": "positive",
+            "negative": "negative",
+            "same": "The signs are the same, so the quotient is positive.",
+            "different": "The signs are different, so the quotient is negative."
+          },
+          "reciprocal": {
+            "title": "Reciprocal and opposite",
+            "intro": "Choose a number. The opposite changes the sign and adds up to 0. The reciprocal multiplies with the number to give 1.",
+            "pick": "The number",
+            "opposite": "Opposite",
+            "reciprocal": "Reciprocal",
+            "none": "0 has no reciprocal: no number times 0 gives 1."
+          },
+          "zero": {
+            "title": "Zero and division",
+            "intro": "Choose an expression and see whether it has a value.",
+            "pick": "The expression",
+            "zeroOver": "0 ÷ 5 = 0, because 0 × 5 = 0. Zero divided by a nonzero number is 0.",
+            "overZero": "No number times 0 gives 5, so 5 ÷ 0 has no value: it is undefined.",
+            "zeroZero": "Every number times 0 gives 0, so there is no single answer. 0 ÷ 0 is also undefined."
+          },
+          "laws": {
+            "title": "Division is not commutative or associative",
+            "intro": "Choose a law and compare the two sides.",
+            "pick": "The law",
+            "commutative": "Changing the order",
+            "associative": "Changing the grouping",
+            "differ": "The two sides are different, so the order and the grouping of a division matter."
+          }
+        }
+      }
+    },
+    "nav": {
+      "sections": {
+        "division": {
+          "title": "8 · Dividing signed numbers",
+          "subtitle": "Division undoes multiplication: signs, zero, the reciprocal and size."
+        }
+      }
+    }
+  }
+}

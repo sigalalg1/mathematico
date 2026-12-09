@@ -30,6 +30,54 @@ import { SignedAdditionPage } from './pages/SignedAdditionPage';
 import { SignedSubtractionPage } from './pages/SignedSubtractionPage';
 import { SignedNotationPage } from './pages/SignedNotationPage';
 import { SignedAddSubReviewPage } from './pages/SignedAddSubReviewPage';
+import { SignedMultiplicationPage } from './pages/SignedMultiplicationPage';
+import { SignedDivisionPage } from './pages/SignedDivisionPage';
+import { SignedPowersPage } from './pages/SignedPowersPage';
+import {
+  AlgebraEqualityPage,
+  AlgebraLessonPage,
+  AlgebraPatternsRulesPage,
+  AlgebraSubstitutePage,
+  AlgebraVariablePage,
+  AlgebraWordsPage,
+} from './pages/AlgebraUnitPages';
+import {
+  AngleBisectorPage,
+  AngleLessonPage,
+  AngleLinearPage,
+  AngleReviewPage,
+  AngleSumPage,
+  AngleVerticalPage,
+} from './pages/AngleUnitPages';
+import {
+  AreaLessonPage,
+  AreaReviewPage,
+  PerpendicularDiagonalsPage,
+  RectanglesAreaPage,
+  RightTriangleAreaPage,
+  TriangleHeightAreaPage,
+} from './pages/AreaUnitPages';
+import {
+  CuboidAndCubePage,
+  CuboidLessonPage,
+  CuboidNetsPage,
+  CuboidReviewPage,
+  CuboidSurfacePage,
+  CuboidVolumePage,
+} from './pages/CuboidUnitPages';
+import { CongruentPage, ReflectionPage, RotationPage, TransformLessonPage, TransformReviewPage, TranslationPage } from './pages/TransformUnitPages';
+import { QuadAngleSumPage, TriAngleSumPage, TriEquilateralPage, TriIsoscelesPage, TriReviewPage, TriangleLessonPage } from './pages/TriangleUnitPages';
+import { SignedRootsPage } from './pages/SignedRootsPage';
+import {
+  CoordinateLessonPage,
+  CoordinatePerimAreaPage,
+  CoordinateQuadrantsPage,
+  CoordinateReadingPage,
+  CoordinateSegmentsPage,
+} from './pages/CoordinateUnitPages';
+import { SignedFourOpsPage } from './pages/SignedFourOpsPage';
+import { SignedPrecedencePage } from './pages/SignedPrecedencePage';
+import { SignedMulDivReviewPage } from './pages/SignedMulDivReviewPage';
 import { SignedOpsLessonPage } from './pages/SignedOpsLessonPage';
 import { SignRulesPage } from './pages/SignRulesPage';
 import { AlgebraPage } from './pages/AlgebraPage';
@@ -131,6 +179,13 @@ function App() {
         <Route path="/grade/7/coordinate-system/coordinate-mission" element={<CoordinateMissionPage />} />
         <Route path="/grade/7/coordinate-system/draw-by-coordinates" element={<DrawByCoordinatesPage />} />
         <Route path="/grade/7/coordinate-system/coordinate-scale" element={<CoordinateScalePage />} />
+        <Route path="/grade/7/coordinate-system/segment-lengths-lesson" element={<CoordinateLessonPage mode="segments" />} />
+        <Route path="/grade/7/coordinate-system/segment-lengths" element={<CoordinateSegmentsPage />} />
+        <Route path="/grade/7/coordinate-system/perimeter-area-lesson" element={<CoordinateLessonPage mode="perimArea" />} />
+        <Route path="/grade/7/coordinate-system/perimeter-area" element={<CoordinatePerimAreaPage />} />
+        <Route path="/grade/7/coordinate-system/four-quadrants-lesson" element={<CoordinateLessonPage mode="quadrants" />} />
+        <Route path="/grade/7/coordinate-system/four-quadrants" element={<CoordinateQuadrantsPage />} />
+        <Route path="/grade/7/coordinate-system/read-the-plane" element={<CoordinateReadingPage />} />
         <Route path="/grade/7/signed-numbers" element={<SignedNumbersPage />} />
         <Route path="/grade/7/signed-numbers/number-line-lesson" element={<SignedLessonPage mode="numberLine" />} />
         <Route path="/grade/7/signed-numbers/absolute-value-lesson" element={<SignedLessonPage mode="absolute" />} />
@@ -148,6 +203,28 @@ function App() {
         <Route path="/grade/7/signed-numbers/abbreviated-notation-lesson" element={<SignedOpsLessonPage mode="notation" />} />
         <Route path="/grade/7/signed-numbers/abbreviated-notation" element={<SignedNotationPage />} />
         <Route path="/grade/7/signed-numbers/add-sub-review" element={<SignedAddSubReviewPage />} />
+        <Route path="/grade/7/signed-numbers/multiplication-lesson" element={<SignedOpsLessonPage mode="multiplication" />} />
+        <Route path="/grade/7/signed-numbers/multiplication" element={<SignedMultiplicationPage />} />
+        <Route path="/grade/7/signed-numbers/division-lesson" element={<SignedOpsLessonPage mode="division" />} />
+        <Route path="/grade/7/signed-numbers/division" element={<SignedDivisionPage />} />
+        <Route path="/grade/7/signed-numbers/order-of-operations-lesson" element={<SignedOpsLessonPage mode="orderOps" />} />
+        <Route path="/grade/7/signed-numbers/four-operations" element={<SignedFourOpsPage />} />
+        <Route path="/grade/7/signed-numbers/order-of-operations" element={<SignedPrecedencePage />} />
+        <Route path="/grade/7/signed-numbers/mul-div-review" element={<SignedMulDivReviewPage />} />
+        <Route path="/grade/7/signed-numbers/powers-lesson" element={<SignedOpsLessonPage mode="powers" />} />
+        <Route path="/grade/7/signed-numbers/powers" element={<SignedPowersPage />} />
+        <Route path="/grade/7/algebra/variable-meaning-lesson" element={<AlgebraLessonPage mode="variable" />} />
+        <Route path="/grade/7/algebra/variable-meaning" element={<AlgebraVariablePage />} />
+        <Route path="/grade/7/algebra/words-to-expressions-lesson" element={<AlgebraLessonPage mode="words" />} />
+        <Route path="/grade/7/algebra/words-to-expressions" element={<AlgebraWordsPage />} />
+        <Route path="/grade/7/algebra/number-patterns-lesson" element={<AlgebraLessonPage mode="patterns" />} />
+        <Route path="/grade/7/algebra/number-patterns" element={<AlgebraPatternsRulesPage />} />
+        <Route path="/grade/7/algebra/substituting-lesson" element={<AlgebraLessonPage mode="substitution" />} />
+        <Route path="/grade/7/algebra/substituting" element={<AlgebraSubstitutePage />} />
+        <Route path="/grade/7/algebra/equal-expressions-lesson" element={<AlgebraLessonPage mode="equality" />} />
+        <Route path="/grade/7/algebra/equal-expressions" element={<AlgebraEqualityPage />} />
+        <Route path="/grade/7/signed-numbers/square-roots-lesson" element={<SignedOpsLessonPage mode="roots" />} />
+        <Route path="/grade/7/signed-numbers/square-roots" element={<SignedRootsPage />} />
         <Route path="/grade/7/signed-numbers/the-sign-rule" element={<SignRulesPage />} />
         <Route path="/grade/7/algebra" element={<AlgebraPage />} />
         <Route path="/grade/7/algebra/patterns-and-variables" element={<AlgebraPatternsPage />} />
@@ -165,6 +242,51 @@ function App() {
         <Route path="/grade/7/geometry/compare-angles" element={<AnglesComparePage />} />
         <Route path="/grade/7/geometry/construct-an-angle" element={<AnglesConstructPage />} />
         <Route path="/grade/7/geometry/measure-an-angle" element={<AnglesMeasurePage />} />
+        <Route path="/grade/7/geometry/angle-sum-lesson" element={<AngleLessonPage mode="sum" />} />
+        <Route path="/grade/7/geometry/angle-sum" element={<AngleSumPage />} />
+        <Route path="/grade/7/geometry/angle-bisector-lesson" element={<AngleLessonPage mode="bis" />} />
+        <Route path="/grade/7/geometry/angle-bisector" element={<AngleBisectorPage />} />
+        <Route path="/grade/7/geometry/linear-pair-lesson" element={<AngleLessonPage mode="lin" />} />
+        <Route path="/grade/7/geometry/linear-pair" element={<AngleLinearPage />} />
+        <Route path="/grade/7/geometry/vertical-angles-lesson" element={<AngleLessonPage mode="vert" />} />
+        <Route path="/grade/7/geometry/vertical-angles" element={<AngleVerticalPage />} />
+        <Route path="/grade/7/geometry/angle-properties-review" element={<AngleReviewPage />} />
+        <Route path="/grade/7/geometry/equilateral-triangle-lesson" element={<TriangleLessonPage mode="eq" />} />
+        <Route path="/grade/7/geometry/equilateral-triangle" element={<TriEquilateralPage />} />
+        <Route path="/grade/7/geometry/isosceles-triangle-lesson" element={<TriangleLessonPage mode="iso" />} />
+        <Route path="/grade/7/geometry/isosceles-triangle" element={<TriIsoscelesPage />} />
+        <Route path="/grade/7/geometry/triangle-angle-sum-lesson" element={<TriangleLessonPage mode="sum" />} />
+        <Route path="/grade/7/geometry/triangle-angle-sum" element={<TriAngleSumPage />} />
+        <Route path="/grade/7/geometry/quadrilateral-angle-sum-lesson" element={<TriangleLessonPage mode="quad" />} />
+        <Route path="/grade/7/geometry/quadrilateral-angle-sum" element={<QuadAngleSumPage />} />
+        <Route path="/grade/7/geometry/triangles-quadrilaterals-review" element={<TriReviewPage />} />
+        <Route path="/grade/7/geometry/congruent-shapes-lesson" element={<TransformLessonPage mode="cong" />} />
+        <Route path="/grade/7/geometry/congruent-shapes" element={<CongruentPage />} />
+        <Route path="/grade/7/geometry/translation-lesson" element={<TransformLessonPage mode="tr" />} />
+        <Route path="/grade/7/geometry/translation" element={<TranslationPage />} />
+        <Route path="/grade/7/geometry/reflection-lesson" element={<TransformLessonPage mode="rf" />} />
+        <Route path="/grade/7/geometry/reflection" element={<ReflectionPage />} />
+        <Route path="/grade/7/geometry/rotation-lesson" element={<TransformLessonPage mode="rot" />} />
+        <Route path="/grade/7/geometry/rotation" element={<RotationPage />} />
+        <Route path="/grade/7/geometry/congruence-transformations-review" element={<TransformReviewPage />} />
+        <Route path="/grade/7/geometry/rectangles-area-lesson" element={<AreaLessonPage mode="rect" />} />
+        <Route path="/grade/7/geometry/rectangles-area" element={<RectanglesAreaPage />} />
+        <Route path="/grade/7/geometry/right-triangle-area-lesson" element={<AreaLessonPage mode="rt" />} />
+        <Route path="/grade/7/geometry/right-triangle-area" element={<RightTriangleAreaPage />} />
+        <Route path="/grade/7/geometry/triangle-height-area-lesson" element={<AreaLessonPage mode="tri" />} />
+        <Route path="/grade/7/geometry/triangle-height-area" element={<TriangleHeightAreaPage />} />
+        <Route path="/grade/7/geometry/perpendicular-diagonals-lesson" element={<AreaLessonPage mode="pd" />} />
+        <Route path="/grade/7/geometry/perpendicular-diagonals" element={<PerpendicularDiagonalsPage />} />
+        <Route path="/grade/7/geometry/perimeter-area-review" element={<AreaReviewPage />} />
+        <Route path="/grade/7/geometry/cuboid-and-cube-lesson" element={<CuboidLessonPage mode="solid" />} />
+        <Route path="/grade/7/geometry/cuboid-and-cube" element={<CuboidAndCubePage />} />
+        <Route path="/grade/7/geometry/cuboid-nets-lesson" element={<CuboidLessonPage mode="net" />} />
+        <Route path="/grade/7/geometry/cuboid-nets" element={<CuboidNetsPage />} />
+        <Route path="/grade/7/geometry/cuboid-surface-area-lesson" element={<CuboidLessonPage mode="surface" />} />
+        <Route path="/grade/7/geometry/cuboid-surface-area" element={<CuboidSurfacePage />} />
+        <Route path="/grade/7/geometry/cuboid-volume-lesson" element={<CuboidLessonPage mode="volume" />} />
+        <Route path="/grade/7/geometry/cuboid-volume" element={<CuboidVolumePage />} />
+        <Route path="/grade/7/geometry/cuboids-cubes-review" element={<CuboidReviewPage />} />
         <Route path="/grade/4/decimal-place-value" element={<DecimalExamPrepPage />} />
         <Route path="/grade/4/decimal-place-value/place-value-and-conversions" element={<DecimalPlaceValuePage />} />
         <Route path="/grade/4/decimal-place-value/build-and-break-numbers" element={<DecimalDecompositionPage />} />

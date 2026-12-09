@@ -1,0 +1,297 @@
+{
+  "signedFoundation": {
+    "multiplication": {
+      "gameName": "Multiplying signed numbers",
+      "gameDescription": "Sign first, then size: products of signed numbers, zero and ±1, many factors, fractions and decimals, and what multiplying does to a number.",
+      "intro": "Decide the sign first, then multiply the sizes. Practice products, missing factors and reasoning about signs.",
+      "difficulty": {
+        "basic": "Signs of products, direct products, patterns across zero, zero and ±1, and simple stories.",
+        "intermediate": "Fractions, decimals and mixed numbers, missing factors and signs, many factors, comparing without calculating, smart grouping and open tasks.",
+        "advanced": "Reasoning: parity of negative factors, unknown numbers, \"cannot determine\", counterexamples, open constructions and error diagnosis."
+      },
+      "prompt": {
+        "signOnly": "What is the sign of the product? You do not need to calculate the number.",
+        "productDirect": "Calculate the product.",
+        "patternAcrossZero": "Look at the pattern and complete the missing product.",
+        "zeroAndOne": "Calculate.",
+        "minusRoleProduct": "Which expression means: multiply {{a}} by negative {{b}}?",
+        "minusRoleSubtraction": "In which expression is the minus a subtraction, and not the sign of a number?",
+        "contextRate": {
+          "temp": "The temperature changes by {{rate}}° every hour, for {{time}} hours. What is the total change in temperature?",
+          "balance": "A bank account changes by {{rate}} ₪ every day, for {{time}} days. What is the total change in the balance (in ₪)?",
+          "altitude": "A drone changes its height by {{rate}} meters every minute, for {{time}} minutes. What is the total change in height (in meters)?"
+        },
+        "magnitudeFactor": "Without finishing the calculation: compare the absolute value of {{a}} × {{b}} with the absolute value of {{b}}. Is it smaller, equal or larger?",
+        "productRational": "Calculate. Any equal form of the answer is accepted: a fraction, a mixed number or a decimal.",
+        "missingFactor": "Which number goes in the box?",
+        "missingSign": "Which sign goes in the box so that the equation is true?",
+        "zeroProductCases": "How many numbers can replace the box so that the equation is true?",
+        "multiFactorsSign": "What is the sign of the product? Count the negative factors.",
+        "parityPositive": "The product of {{n}} nonzero numbers is positive. How many of them could be negative? More than one answer may be right: choose any one.",
+        "parityNegative": "The product of {{n}} nonzero numbers is negative. How many of them could be negative? More than one answer may be right: choose any one.",
+        "compareProducts": "Put <, = or > in the box without calculating the products.",
+        "estimateProduct": "Which number is the best estimate of the product? Think about the sign and about the size.",
+        "efficientGrouping": "Calculate in a smart way: group the factors that are easy to multiply together.",
+        "cancelFractions": "Calculate. Cancel common factors before you multiply.",
+        "validRewrite": "Which expression is NOT equal to the given product?",
+        "openProduct": "Write three nonzero integers whose product is {{target}}. Many answers are possible.",
+        "openFourPositive": "Write four different nonzero integers, at least one of them negative, whose product is positive.",
+        "openFourNegative": "Write four different nonzero integers, at least one negative and at least one positive, whose product is negative.",
+        "openSignConstraint": "Find two numbers a and b that satisfy both conditions.",
+        "lettersSign": "The letters mark numbers on the line. The picture shows only on which side of 0 each number is. What is the sign of the expression?",
+        "lettersMagnitude": "A and B are numbers on the line (B is not 0). Compare the absolute value of A × B with the absolute value of B.",
+        "errorDiagnosis": "A student wrote this equation, and it is wrong. Which rule did the student break?"
+      },
+      "explain": {
+        "signOnly": {
+          "positive": "The signs of {{a}} and {{b}} are the same, so the product is positive.",
+          "negative": "The signs of {{a}} and {{b}} are different, so the product is negative.",
+          "zero": "One of the factors is 0, so the product is 0: it is neither positive nor negative."
+        },
+        "productDirect": "Sign first: same signs give a positive product, different signs a negative one. Then multiply the sizes. {{a}} × {{b}} = {{answer}}.",
+        "patternAcrossZero": "Each time the first factor goes down by 1, the product changes by {{step}}. The pattern goes on past 0, and gives {{answer}}.",
+        "zero": "Anything times 0 is 0, and 0 times anything is 0.",
+        "one": "Multiplying by 1 leaves the number as it is.",
+        "minusOne": "Multiplying by −1 gives the opposite number: {{a}} becomes {{answer}}.",
+        "minusRoleProduct": "Multiplication is written with ×. The minus in the brackets is the sign of the number ({{b}} is negative), so the expression is {{expr}}.",
+        "minusRoleSubtraction": "In {{expr}} the minus sits between two numbers: it is the operation of subtraction. In the other expressions every minus is the sign of a number, and the operation is multiplication.",
+        "contextRate": {
+          "down": "The quantity changes by {{rate}} each time, {{time}} times: {{rate}} × {{time}} = {{answer}}. It went down by {{size}} in total.",
+          "up": "The quantity changes by {{rate}} each time, {{time}} times: {{rate}} × {{time}} = {{answer}}. It went up by {{size}} in total."
+        },
+        "magnitude": {
+          "below": "|{{a}}| is less than 1, so multiplying by it makes the size smaller: {{a}} × {{b}} = {{answer}}.",
+          "equal": "|{{a}}| is exactly 1, so the size does not change (only the sign may): {{a}} × {{b}} = {{answer}}.",
+          "above": "|{{a}}| is greater than 1, so multiplying by it makes the size larger: {{a}} × {{b}} = {{answer}}."
+        },
+        "productDecimal": "Decide the sign first, multiply as if there were no decimal points, then place the point. {{a}} × {{b}} = {{answer}}.",
+        "productFraction": "Sign first. Then multiply numerators and denominators (cancel first if you can): {{a}} × {{b}} = {{answer}}.",
+        "missingFactor": "Divide the product by the known factor: {{p}} ÷ ({{a}}) = {{answer}}. Check by multiplying back.",
+        "missingSign": "The known factor is {{a}} and the product is {{p}}. Same signs give a positive product, different signs a negative one, so the sign is {{answer}}.",
+        "zeroCases": {
+          "many": "0 times any number is 0, so every number works.",
+          "none": "0 times any number is 0, never {{k}}, so no number works.",
+          "one": "A product is 0 only when one of its factors is 0. The first factor is not 0, so the box must be 0: exactly one number."
+        },
+        "signCount": {
+          "even": "Negative factors: {{count}}, an even number, so the product is positive.",
+          "odd": "Negative factors: {{count}}, an odd number, so the product is negative.",
+          "zero": "One factor is 0, so the product is 0 whatever the other factors are."
+        },
+        "parityPositive": "A product of nonzero numbers is positive exactly when the number of negative factors is even: 0, 2, 4, ...",
+        "parityNegative": "A product of nonzero numbers is negative exactly when the number of negative factors is odd: 1, 3, 5, ...",
+        "compareNear": {
+          "positive": "Both products use the same positive factor, so the number with the larger size gives the larger product.",
+          "negative": "The common factor is negative, so the order flips: the number with the larger size gives the smaller product."
+        },
+        "compareSigns": "One product is positive and the other negative. A positive number is always greater than a negative one.",
+        "compareMirror": "Moving the minus sign from one factor to the other does not change the product: both products are equal.",
+        "estimateProduct": "Round the factors ({{a}} and {{b}}), decide the sign, and multiply the rounded numbers: about {{estimate}}. The exact product is {{exact}}.",
+        "efficientGrouping": "Group the two factors that make a round product ({{pair}}), then multiply by the last factor: {{answer}}.",
+        "cancelFractions": "Sign first, cancel numerators against denominators, then multiply: {{a}} × {{b}} = {{answer}}.",
+        "validRewrite": "{{wrong}} changes the value: changing the sign of only one factor (or changing the operation) changes the product. Changing the order or the grouping of factors does not.",
+        "openProduct": "For example {{example}} = {{target}}. Any three integers whose product is {{target}} are correct.",
+        "openFourPositive": "A product is positive when the number of negative factors is even. For example: {{example}}.",
+        "openFourNegative": "A product is negative when the number of negative factors is odd. For example: {{example}}.",
+        "openSign": {
+          "bothNegative": "A positive product needs the same signs, and a negative sum means they are both negative. For example: {{example}}.",
+          "bothPositive": "A positive product needs the same signs, and a positive sum means they are both positive. For example: {{example}}.",
+          "negativeSmaller": "A negative product needs different signs, and a positive sum means the positive number is larger in size. For example: {{example}}.",
+          "negativeLarger": "A negative product needs different signs, and a negative sum means the negative number is larger in size. For example: {{example}}.",
+          "opposites": "A negative product needs different signs, and a sum of 0 means the numbers are opposites. For example: {{example}}."
+        },
+        "lettersSign": "{{count}} of the numbers are to the left of 0, so they are negative. An even number of negatives gives a positive product, an odd number a negative one.",
+        "lettersMagnitude": {
+          "smaller": "A is between −1 and 1, so |A| < 1: multiplying by A makes the size smaller.",
+          "equal": "A is exactly at 1 or −1, so |A| = 1: multiplying by A keeps the size.",
+          "larger": "A is further than 1 from 0, so |A| > 1: multiplying by A makes the size larger."
+        },
+        "mistake": {
+          "negNeg": "The correct product is {{correct}}, not {{claimed}}: two negative factors give a positive product.",
+          "zero": "The correct product is {{correct}}, not {{claimed}}: a product with a zero factor is 0.",
+          "minusOne": "The correct product is {{correct}}, not {{claimed}}: multiplying by −1 gives the opposite number.",
+          "parity": "The correct product is {{correct}}, not {{claimed}}: three negative factors, an odd number, give a negative product."
+        }
+      },
+      "option": {
+        "mistake": {
+          "negNeg": "Two negative numbers multiply to a positive number",
+          "zero": "A product with a zero factor is 0",
+          "minusOne": "Multiplying by −1 gives the opposite number",
+          "parity": "An odd number of negative factors gives a negative product"
+        }
+      },
+      "trap": {
+        "sameSignPositive": "Two numbers with the same sign, both positive or both negative, give a positive product.",
+        "differentSignNegative": "Numbers with different signs give a negative product.",
+        "negNegNegative": "Two negative numbers multiply to a positive number.",
+        "zeroProduct": "A product with a zero factor is 0.",
+        "zeroNotZero": "If one of the factors is 0, the whole product is 0.",
+        "patternSign": "Keep the pattern going: the product changes by the same amount each step, even after 0.",
+        "minusOneKeeps": "Multiplying by −1 changes the sign: it gives the opposite number.",
+        "oneKeeps": "Multiplying by 1 does not change the number.",
+        "minusRole": "Look at what sits between the numbers: a minus between two numbers is a subtraction, a minus inside brackets is the sign of a number.",
+        "contextSign": "Decide whether the quantity goes up or down: a negative change repeated several times is a negative total change.",
+        "alwaysBigger": "Multiplying does not always make a number bigger. Compare the absolute value of the factor with 1.",
+        "magnitudeGeneric": "Compare the absolute value of the factor with 1: below 1 shrinks the size, exactly 1 keeps it, above 1 grows it.",
+        "signSlip": "Check the sign: the same signs give a positive result, different signs a negative one.",
+        "decimalPlace": "Check where the decimal point goes: count the digits after the point in both factors.",
+        "multipliedAgain": "To find a missing factor, divide the product by the other factor.",
+        "missingSign": "Compare the sign of the known factor with the sign of the product.",
+        "zeroCases": {
+          "none": "Try some numbers. Does any of them work?",
+          "one": "Check whether more than one number could work.",
+          "many": "Check whether every number works, or only some of them."
+        },
+        "parityPositive": "Count the negative factors: an odd number of them gives a negative product.",
+        "parityNegative": "Count the negative factors: an even number of them gives a positive product.",
+        "parityCount": "Think about odd and even: an even number of negative factors gives a positive product, an odd number gives a negative product.",
+        "parityGeneric": "Count how many of the letters are to the left of 0.",
+        "negativeFlips": "Careful: multiplying by a negative number flips the order.",
+        "compareGeneric": "Think about the signs of the products first, then about their sizes.",
+        "estimateSign": "Check the sign of the product first.",
+        "estimateMagnitude": "Check the size: round each factor to the nearest whole number and multiply them.",
+        "validRewrite": "This one has the same value as the original. Look for the one that changes the value.",
+        "mistakeOther": "Calculate the product yourself and check which rule the written answer contradicts."
+      }
+    },
+    "signedMulDiv": {
+      "sign": {
+        "positive": "Positive",
+        "negative": "Negative",
+        "zero": "Zero",
+        "unknown": "Cannot be determined from the facts",
+        "undefined": "Undefined"
+      },
+      "stmt": {
+        "always": "Always true",
+        "sometimes": "Sometimes true",
+        "never": "Never true"
+      },
+      "verdict": {
+        "true": "True: it must hold",
+        "false": "False: it never holds",
+        "cannot": "Cannot be determined"
+      },
+      "magnitude": {
+        "smaller": "Smaller",
+        "equal": "Equal",
+        "larger": "Larger"
+      },
+      "count": {
+        "none": "No number",
+        "one": "Exactly one number",
+        "many": "Many numbers (every allowed number)"
+      },
+      "undefinedWord": "undefined",
+      "trap": {
+        "signGeneric": "Use the sign rule: the same signs give a positive result, different signs give a negative result, and a zero numerator or factor gives zero.",
+        "inferSureTooSoon": "The facts leave more than one possibility. Try different numbers that fit the facts and compare the signs.",
+        "inferGeneric": "Try numbers that fit all the facts and see which signs can come out. If only one sign is possible, that is the answer.",
+        "statement": {
+          "always": "Look for one example where the statement fails. One failing example is enough to show it is not always true.",
+          "sometimes": "Check whether it holds every time, or whether it never holds.",
+          "never": "Look for one example where the statement holds.",
+          "true": "Look for one example where the claim fails. If there is one, it is not always true.",
+          "false": "Look for one example where the claim holds.",
+          "cannot": "Check whether the facts force the claim to be always true or always false."
+        }
+      },
+      "prompt": {
+        "inferSign": "Given: {{facts}}. What can we say about the sign of {{expr}}?",
+        "statement": "Is the statement always true, sometimes true, or never true?",
+        "statementGivens": "Given: {{givens}}. Is the statement always true, sometimes true, or never true?",
+        "claim": "Is this claim true, false, or impossible to determine?",
+        "claimGivens": "Given: {{givens}}. Is the claim true, false, or impossible to determine?",
+        "counterexample": "Find numbers that make the statement false (a counterexample).",
+        "counterexampleGivens": "Given: {{givens}}. Find numbers that fit the givens and make the statement false (a counterexample)."
+      },
+      "explain": {
+        "inferSign": {
+          "positive": "Every choice that fits {{facts}} gives a positive {{expr}}.",
+          "negative": "Every choice that fits {{facts}} gives a negative {{expr}}.",
+          "zero": "Every choice that fits {{facts}} gives {{expr}} = 0.",
+          "unknown": "The facts {{facts}} still allow different signs for {{expr}}, so we cannot tell. Cannot be determined is different from false.",
+          "undefined": "The facts {{facts}} force a division by zero in {{expr}}, so it is undefined."
+        },
+        "statement": {
+          "always": "It held for every allowed choice we tried, for example {{holds}}. Checked over many numbers (integers, halves, thirds), it never failed, so it is always true.",
+          "sometimes": "It holds for some numbers ({{holds}}) and fails for others ({{fails}}), so it is sometimes true. One failing example is enough to show it is not always true.",
+          "never": "It fails for every allowed choice, for example {{fails}}, so it is never true."
+        },
+        "counterexample": "For {{example}} the statement {{claim}} is false, so these numbers are a counterexample."
+      },
+      "open": {
+        "hint": "Type a number in every box. Any numbers that fit are accepted.",
+        "fieldLabel": "The value of {{name}}",
+        "count": "Fill in every number.",
+        "domain": "One of the numbers is not allowed by the conditions. Check each one.",
+        "distinct": "The numbers must all be different.",
+        "negatives": "Check how many of the numbers must be negative (or positive).",
+        "undefined": "Your choice makes a division by zero, which is undefined.",
+        "condition": "These numbers do not satisfy the condition. Calculate to check."
+      }
+    },
+    "lesson": {
+      "multiplication": {
+        "gameName": "Learn and understand: multiplying signed numbers",
+        "gameDescription": "Continue a pattern across zero, discover the sign rule, count negative factors and see what multiplying does to a number.",
+        "idea": "Multiplication is repeated adding, and the pattern of products goes on past zero. This gives one rule: decide the sign first, then multiply the sizes.",
+        "steps": {
+          "pattern": {
+            "title": "A pattern that crosses zero",
+            "intro": "Multiply −2 by numbers that go down by 1 each time. Tap to add the next row and watch the products.",
+            "next": "Next row",
+            "reset": "Start again",
+            "start": "Add rows to see the pattern.",
+            "goes": "Each row, the product goes up by 2. The pattern is steady.",
+            "crossed": "The first factor became negative, and the pattern still goes up by 2. So a negative times a negative is a positive."
+          },
+          "signs": {
+            "title": "The sign rule",
+            "intro": "Change the sign of each number and see the sign of the product.",
+            "first": "First number",
+            "second": "Second number",
+            "positive": "positive",
+            "negative": "negative",
+            "same": "The signs are the same, so the product is positive.",
+            "different": "The signs are different, so the product is negative."
+          },
+          "parity": {
+            "title": "Many factors",
+            "intro": "Tap a factor to make it negative or positive. Count the negative factors.",
+            "tap": "The factors",
+            "even": "Negative factors: {{count}}, an even number: the product is positive.",
+            "odd": "Negative factors: {{count}}, an odd number: the product is negative."
+          },
+          "magnitude": {
+            "title": "What does multiplying do to the size?",
+            "intro": "Choose a factor and multiply it by 6. Compare the size of the product with 6.",
+            "pick": "The factor",
+            "zero": "Multiplying by 0 gives 0.",
+            "smaller": "The factor is between −1 and 1, so the size gets smaller.",
+            "equal": "The factor is 1 or −1: the size stays the same (the sign may change).",
+            "larger": "The factor is further than 1 from zero, so the size gets larger."
+          },
+          "laws": {
+            "title": "Smart grouping",
+            "intro": "You may change the order and the grouping of factors. Compare the two ways of calculating the same product.",
+            "pick": "Way of calculating",
+            "left": "Left to right",
+            "smart": "Smart grouping",
+            "leftNote": "Correct, but the numbers get harder.",
+            "smartNote": "The two factors that make 100 were grouped first. The result is the same."
+          }
+        }
+      }
+    },
+    "nav": {
+      "sections": {
+        "multiplication": {
+          "title": "7 · Multiplying signed numbers",
+          "subtitle": "Sign first, then size. Patterns across zero, many factors and the sign rule."
+        }
+      }
+    }
+  }
+}

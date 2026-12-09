@@ -6,8 +6,11 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { formatRational, parseRational, sortAscending, toNumber } from '../signedNumbers/rational';
 import { intervalCount } from '../signedNumbers/numberLineModel';
-import { blankCellIds, puzzleSolutionKind, rowSolutions, bankSolutions, type SignedQuestion } from '../signedNumbers/question';
+import { blankCellIds, gradeAnswer, puzzleSolutionKind, rowSolutions, bankSolutions, type SignedQuestion } from '../signedNumbers/question';
 import { formatAbbreviated } from '../signedNumbers/expression';
+import { canonicalAnswer } from '../signedNumbers/answers';
+import { UNDEFINED_ANSWER, readyPaths } from '../signedNumbers/exprSolver';
+import { pathKey } from '../signedNumbers/exprTree';
 
 const type = (testId: string, text: string) => fireEvent.change(screen.getByTestId(testId), { target: { value: text } });
 
@@ -23,6 +26,15 @@ function placeByKeyboard(question: SignedQuestion, target: string) {
   const handle = screen.getByTestId('number-line-handle');
   fireEvent.keyDown(handle, { key: 'Home' });
   for (let step = 0; step < position; step += 1) fireEvent.keyDown(screen.getByTestId('number-line-handle'), { key: 'ArrowRight' });
+}
+
+/** Takes every point the student has already listed away (the chips re-number, so look again each time). */
+function clearPointChips() {
+  for (let guard = 0; guard < 50; guard += 1) {
+    const chip = document.querySelector<HTMLElement>('[data-testid^="sn-pt-chip-"]');
+    if (!chip) return;
+    fireEvent.click(chip);
+  }
 }
 
 /** Answer text that is correct for a question, as a student would produce it. */
@@ -52,6 +64,8 @@ export function answerCorrectly(question: SignedQuestion) {
       fireEvent.click(screen.getByTestId('sn-check'));
       return;
     case 'set':
+      // A retry starts from what the student left: take any earlier answers away first.
+      for (const chip of Array.from(document.querySelectorAll<HTMLElement>('.sn-chip'))) fireEvent.click(chip);
       if (spec.solutions.length === 0) {
         fireEvent.click(screen.getByTestId('sn-none'));
       } else {
@@ -119,6 +133,53 @@ export function answerCorrectly(question: SignedQuestion) {
       for (const id of bankSolutions(spec)[0]) fireEvent.click(screen.getByTestId(`op-tile-${id}`));
       fireEvent.click(screen.getByTestId('sn-check'));
       return;
+    case 'pickOp':
+      fireEvent.click(screen.getByTestId(`ev-op-${pathKey(readyPaths(spec.tree)[0])}`));
+      return;
+    case 'solve': {
+      // The "just the answer" mode is always available before the first step.
+      const switcher = screen.queryByTestId('solver-mode-final');
+      if (switcher && switcher.getAttribute('aria-pressed') !== 'true') fireEvent.click(switcher);
+      const answer = canonicalAnswer(question);
+      if (answer === UNDEFINED_ANSWER) fireEvent.click(screen.getByTestId('solver-final-undefined'));
+      else {
+        type('solver-final-input', answer);
+        fireEvent.click(screen.getByTestId('sn-check'));
+      }
+      return;
+    }
+    case 'open': {
+      const values = JSON.parse(canonicalAnswer(question)) as string[];
+      spec.vars.forEach((name, index) => type(`sn-open-${name}`, values[index]));
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return;
+    }
+    case 'typedExpr':
+      type('sn-expr', spec.example);
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return;
+    case 'algExpr':
+      type('sn-alg', spec.example);
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return;
+    case 'points': {
+      // A retry starts from what the student left: take any earlier points away first.
+      clearPointChips();
+      const answer = spec.mode === 'set' ? spec.solutions! : spec.example;
+      for (const point of spec.mode === 'one' ? answer.slice(0, 1) : answer) {
+        type('sn-pt-x', formatRational(point.x));
+        type('sn-pt-y', formatRational(point.y));
+        if (spec.mode !== 'one') fireEvent.click(screen.getByTestId('sn-pt-add'));
+      }
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return;
+    }
+    case 'multi':
+      // A retry keeps the earlier choices: switch off whatever is on first.
+      for (const on of Array.from(document.querySelectorAll<HTMLElement>('[data-testid^="sn-multi-"][aria-pressed="true"]'))) fireEvent.click(on);
+      for (const id of spec.correctIds) fireEvent.click(screen.getByTestId(`sn-multi-${id}`));
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return;
     case 'table':
       spec.rows.forEach((row, index) => {
         const solutions = rowSolutions(row.given);
@@ -179,6 +240,64 @@ export function answerWrongly(question: SignedQuestion): boolean {
       // Pick the opposite of the first correct choice for every slot.
       const right = spec.expected ?? spec.slots.map(() => '+' as const);
       right.forEach((sign, index) => fireEvent.click(screen.getByTestId(`op-sign-${index}-${sign === '+' ? 'minus' : 'plus'}`)));
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return true;
+    }
+    case 'pickOp': {
+      const ready = readyPaths(spec.tree).map(pathKey);
+      const wrong = Array.from(document.querySelectorAll<HTMLElement>('[data-testid^="ev-op-"]')).find(
+        (element) => !ready.includes((element.dataset.testid ?? '').replace('ev-op-', '')),
+      );
+      if (!wrong) return false;
+      fireEvent.click(wrong);
+      return true;
+    }
+    case 'solve': {
+      const switcher = screen.queryByTestId('solver-mode-final');
+      if (switcher && switcher.getAttribute('aria-pressed') !== 'true') fireEvent.click(switcher);
+      if (canonicalAnswer(question) === UNDEFINED_ANSWER) type('solver-final-input', '9999');
+      else type('solver-final-input', '99999');
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return true;
+    }
+    case 'open': {
+      // A counterexample task may accept almost anything: look for a value the question really refuses.
+      let values = spec.vars.map(() => '0');
+      if (!spec.holds) {
+        const refused = Array.from({ length: 19 }, (_, index) => String(index - 9)).find((candidate) => !gradeAnswer(question, JSON.stringify(spec.vars.map(() => candidate))));
+        if (refused === undefined) return false;
+        values = spec.vars.map(() => refused);
+      }
+      spec.vars.forEach((name, index) => type(`sn-open-${name}`, values[index]));
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return true;
+    }
+    case 'typedExpr':
+      type('sn-expr', '1+1');
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return true;
+    case 'algExpr': {
+      const letter = spec.vars[0];
+      type('sn-alg', `${letter}^6+7`);
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return true;
+    }
+    case 'points':
+      clearPointChips();
+      // Far outside every figure: never part of an answer, so always wrong.
+      for (let index = 0; index < (spec.mode === 'list' ? (spec.count ?? 4) : 1); index += 1) {
+        type('sn-pt-x', String(9000 + index));
+        type('sn-pt-y', '9001');
+        if (spec.mode !== 'one') fireEvent.click(screen.getByTestId('sn-pt-add'));
+      }
+      fireEvent.click(screen.getByTestId('sn-check'));
+      return true;
+    case 'multi': {
+      // Choosing nothing is not allowed, so pick one wrong option alone (or a partial answer when all are correct).
+      const wrong = spec.options.find((option) => !spec.correctIds.includes(option.id));
+      if (wrong) fireEvent.click(screen.getByTestId(`sn-multi-${wrong.id}`));
+      else if (spec.correctIds.length > 1) fireEvent.click(screen.getByTestId(`sn-multi-${spec.correctIds[0]}`));
+      else return false;
       fireEvent.click(screen.getByTestId('sn-check'));
       return true;
     }

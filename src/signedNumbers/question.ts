@@ -16,6 +16,7 @@ import {
   eq,
   formatRational,
   isInteger,
+  isPerfectSquare,
   mul,
   neg,
   parseRational,
@@ -31,8 +32,129 @@ import {
 import { isWithinTolerance, type LabelPlan, type LineScale } from './numberLineModel';
 import { parseAbbreviated, samePermutation, sameSequence, sumOf, type Sign } from './expression';
 import { solveLinear, type LinearEquation } from './reasoning';
+import {
+  UNDEFINED,
+  evaluate,
+  isUndefined,
+  literalsOf,
+  operatorsOf,
+  parseExpr,
+  parsePathKey,
+  contains,
+  type Node,
+  type Op,
+  type Undefined,
+} from './exprTree';
+import { UNDEFINED_ANSWER, checkFinalAnswer, isReady, whyNotReady } from './exprSolver';
+import { diagnoseAlg, type AlgExprResponse } from './algebra/algExpr';
+import { parseAlgebra } from './algebra/algParse';
+import { polyEquals, polyOf } from './algebra/poly';
+import {
+  decodePoints,
+  diagnoseShape,
+  samePointSet,
+  satisfiesPoint,
+  swapPt,
+  uniquePoints,
+  type PlaneFigure,
+  type PointRule,
+  type Pt,
+  type ShapeProblem,
+  type ShapeRule,
+} from './plane/planeModel';
 
-export type SignedUnit = 'numberLine' | 'absolute' | 'opposite' | 'addition' | 'subtraction' | 'notation' | 'review';
+import type { AngleFigure } from './angles/angleModel';
+import type { PolyFigure } from './polygons/polyModel';
+import type { SolidFigure } from './solids/solidModel';
+
+export type { AlgExprResponse };
+
+/** Points the student gives: one point meeting a rule, every point meeting it, or the ordered vertices of a shape. */
+export interface PointsResponse {
+  type: 'points';
+  mode: 'one' | 'set' | 'list';
+  /** `one`: any point meeting this rule is right. */
+  rule?: PointRule;
+  /** `set`: this is the complete set (the order never matters). */
+  solutions?: Pt[];
+  /** `list`: the points, in order, form a shape meeting this rule. */
+  shape?: ShapeRule;
+  /** `list`: how many vertices to give. */
+  count?: number;
+  /** One right answer, for the explanation and for tests. */
+  example: Pt[];
+  /** Offer to place the point by tapping the plane (mode `one`). */
+  tap?: boolean;
+}
+
+/** Choose every statement that is true (or every item that fits). */
+export interface MultiResponse {
+  type: 'multi';
+  options: ChoiceOption[];
+  correctIds: string[];
+}
+
+export const encodeMulti = (ids: string[]): string => [...ids].sort().join(',');
+
+/** A drawing a question carries: a growing dot pattern (fixed and growing parts) or a rectangle split into parts. */
+export type AlgFigure =
+  | {
+      kind: 'dots';
+      /** The number of the first stage shown (stages are numbered from here, and the question says so). */
+      first: number;
+      stages: { cells: [number, number, 'fixed' | 'grow'][] }[];
+    }
+  | { kind: 'rect'; height: string; parts: { label: string; width: number }[] };
+
+export type SignedUnit =
+  | 'numberLine'
+  | 'absolute'
+  | 'opposite'
+  | 'addition'
+  | 'subtraction'
+  | 'notation'
+  | 'review'
+  | 'multiplication'
+  | 'division'
+  | 'fourOperations'
+  | 'precedence'
+  | 'mulDivReview'
+  | 'powers'
+  | 'roots'
+  | 'algVariable'
+  | 'algWords'
+  | 'algPatterns'
+  | 'algSubstitution'
+  | 'algEquality'
+  | 'coordSegments'
+  | 'coordPerimArea'
+  | 'coordQuadrants'
+  | 'coordReading'
+  | 'angleSum'
+  | 'angleBisector'
+  | 'angleLinear'
+  | 'angleVertical'
+  | 'angleReview'
+  | 'triEquilateral'
+  | 'triIsosceles'
+  | 'triAngleSum'
+  | 'quadAngleSum'
+  | 'triReview'
+  | 'transCongruent'
+  | 'transTranslate'
+  | 'transReflect'
+  | 'transRotate'
+  | 'transReview'
+  | 'paRect'
+  | 'paRightTri'
+  | 'paTri'
+  | 'paDiag'
+  | 'paReview'
+  | 'cbSolid'
+  | 'cbNet'
+  | 'cbSurface'
+  | 'cbVolume'
+  | 'cbReview';
 export type SignedDifficulty = 'basic' | 'intermediate' | 'advanced';
 
 // --- constraints ------------------------------------------------------------
@@ -48,6 +170,8 @@ export type Constraint =
   | { kind: 'distanceFrom'; center: Rational; distance: Rational }
   | { kind: 'integer' }
   | { kind: 'equalsOwnAbs' }
+  /** A positive rational whose numerator and denominator are both perfect squares (4, 9/16, 0.25). */
+  | { kind: 'perfectSquare' }
   | { kind: 'not'; of: Constraint }
   | { kind: 'all'; of: Constraint[] };
 
@@ -79,6 +203,8 @@ export function satisfies(value: Rational, constraint: Constraint): boolean {
       return isInteger(value);
     case 'equalsOwnAbs':
       return eq(value, abs(value));
+    case 'perfectSquare':
+      return sign(value) > 0 && isPerfectSquare(value);
     case 'not':
       return !satisfies(value, constraint.of);
     case 'all':
@@ -129,6 +255,8 @@ export interface ChoiceOption {
   label?: string;
   /** Translated label, for words ("True", "No solution"). */
   labelKey?: string;
+  /** Values interpolated into the translated label (a phrase such as "{{a}} more than {{v}}"). */
+  labelValues?: Record<string, string | number>;
 }
 
 export interface OrderItem {
@@ -223,7 +351,53 @@ export type ResponseSpec =
       style: NumberStyle;
     }
   /** Pick tiles from a bank so that they sum to the target. */
-  | { type: 'bank'; tiles: BankTile[]; target: Rational; count?: number; style: NumberStyle };
+  | { type: 'bank'; tiles: BankTile[]; target: Rational; count?: number; style: NumberStyle }
+  /** Tap the operation that may be done next. Every ready operation is correct (independent groups). */
+  | { type: 'pickOp'; tree: Node }
+  /** Evaluate the whole expression: step by step with the solver, or by typing only the final answer (or "undefined"). */
+  | { type: 'solve'; tree: Node; guided: boolean; style: NumberStyle }
+  | OpenResponse
+  | TypedExprResponse
+  | AlgExprResponse
+  | PointsResponse
+  | MultiResponse;
+
+/** One comparison between two expressions of the open task's unknowns, e.g. `a × b × c = -24`. */
+export interface OpenCondition {
+  left: Node;
+  cmp: '<' | '<=' | '=' | '>=' | '>' | '!=';
+  right: Node;
+}
+
+export type OpenResponse = {
+  type: 'open';
+  /** The unknowns the student supplies, in the order of the entry fields. */
+  vars: string[];
+  /** Per-unknown requirement (parallel to `vars`). */
+  domains?: Constraint[];
+  /** The numbers must all differ. */
+  distinct?: boolean;
+  /** How many of the numbers may be negative. */
+  negatives?: { min?: number; max?: number };
+  /** `true`: every condition must hold. `false`: a counterexample — the conditions must all be defined and NOT all hold. */
+  holds: boolean;
+  conditions: OpenCondition[];
+  style: NumberStyle;
+  /** One valid answer, for the explanation and for tests; any answer meeting the conditions is accepted. */
+  example: Rational[];
+};
+
+/** A short expression typed by the student from given numbers and operations. */
+export type TypedExprResponse = {
+  type: 'typedExpr';
+  /** Each of these numbers must be used exactly once. */
+  numbers: Rational[];
+  /** The only operations that may be used. */
+  ops: Op[];
+  target: Rational;
+  style: NumberStyle;
+  example: string;
+};
 
 /** A known wrong answer and the explanation that addresses the idea behind it. */
 export interface Trap {
@@ -241,11 +415,25 @@ export interface SignedQuestion {
   difficulty: SignedDifficulty;
   promptKey: string;
   promptValues?: Record<string, string | number>;
+  /** Phrases translated on their own and placed into the prompt (`{{phrase}}`): a sentence such as "twice the sum of x and 3". */
+  promptRefs?: Record<string, { key: string; values?: Record<string, string | number> }>;
   /** Maths shown under the prompt, rendered LTR (`|-7| = ?`, `-8 □ -3`). */
   expression?: string;
   /** A counter model: positive and negative counters (a zero pair is one of each). */
   counters?: { positive: number; negative: number; caption?: string };
   line?: LineSpec;
+  /** The expression as a tree, drawn with real fraction bars and brackets (and tappable for `pickOp`/`solve`). */
+  tree?: Node;
+  /** A dot pattern or a rectangle (algebra units). */
+  figure?: AlgFigure;
+  /** A coordinate plane with points, segments and shapes (coordinate units). */
+  plane?: PlaneFigure;
+  /** An angle diagram built from the semantic ray model (angle units). */
+  angle?: AngleFigure;
+  /** A triangle or quadrilateral drawn from real coordinates (G7A-09 units). */
+  poly?: PolyFigure;
+  /** A cuboid, a stack of unit cubes or nets, drawn from the 3D model (G7A-12 units). */
+  solid?: SolidFigure;
   response: ResponseSpec;
   /** Short, child-facing explanation shown after an answer. */
   explanationKey: string;
@@ -561,7 +749,154 @@ export function gradeAnswer(question: SignedQuestion, answer: string): boolean {
       if (spec.count !== undefined && chosen.length !== spec.count) return false;
       return eq(sumOf(chosen), spec.target);
     }
+    case 'pickOp': {
+      const path = parsePathKey(answer);
+      return path !== null && isReady(spec.tree, path);
+    }
+    case 'solve':
+      return checkFinalAnswer(spec.tree, answer);
+    case 'open': {
+      const values = decodeSet(answer);
+      return values !== null && values !== 'none' && diagnoseOpen(spec, values) === null;
+    }
+    case 'typedExpr':
+      return diagnoseTyped(spec, answer) === null;
+    case 'algExpr':
+      return diagnoseAlg(spec, answer) === null;
+    case 'points':
+      return diagnosePoints(spec, answer) === null;
+    case 'multi': {
+      const chosen = answer.split(',').filter(Boolean);
+      return new Set(chosen).size === chosen.length && chosen.length === spec.correctIds.length && chosen.every((id) => spec.correctIds.includes(id));
+    }
   }
+}
+
+export type PointsProblem = 'unreadable' | 'count' | 'rule' | 'missing' | 'extra' | 'wrongSet' | ShapeProblem;
+
+/** `null` when the points answer the task; otherwise the first thing wrong. */
+export function diagnosePoints(spec: PointsResponse, answer: string): PointsProblem | null {
+  const points = decodePoints(answer);
+  if (!points) return 'unreadable';
+  if (spec.mode === 'one') return points.length === 1 && spec.rule && satisfiesPoint(points[0], spec.rule) ? null : points.length === 1 ? 'rule' : 'count';
+  if (spec.mode === 'set') {
+    const wanted = spec.solutions ?? [];
+    if (points.length === 0) return 'count';
+    if (samePointSet(points, wanted)) return null;
+    const given = uniquePoints(points);
+    const inWanted = given.filter((p) => wanted.some((q) => satisfiesPoint(p, { kind: 'is', points: [q] })));
+    if (inWanted.length === given.length) return 'missing';
+    return inWanted.length === wanted.length ? 'extra' : 'wrongSet';
+  }
+  if (points.length !== (spec.count ?? 4)) return 'count';
+  return diagnoseShape(spec.shape!, points);
+}
+
+// --- open tasks and typed expressions -------------------------------------------------------------
+
+export type OpenProblem = 'count' | 'domain' | 'distinct' | 'negatives' | 'undefined' | 'condition';
+
+function conditionHolds(condition: OpenCondition, env: Record<string, Rational>): boolean | null {
+  const left = evaluate(condition.left, env);
+  const right = evaluate(condition.right, env);
+  if (isUndefined(left) !== isUndefined(right) && (condition.cmp === '=' || condition.cmp === '!=')) {
+    // The square root of a rational that is not a perfect square is irrational, so it can never equal a rational number.
+    const missing = isUndefined(left) ? left : (right as Undefined);
+    if (missing.reason === 'notExact') return condition.cmp === '!=';
+  }
+  if (isUndefined(left) || isUndefined(right)) return null;
+  const c = cmp(left, right);
+  switch (condition.cmp) {
+    case '<':
+      return c < 0;
+    case '<=':
+      return c <= 0;
+    case '=':
+      return c === 0;
+    case '>=':
+      return c >= 0;
+    case '>':
+      return c > 0;
+    case '!=':
+      return c !== 0;
+  }
+}
+
+/** `null` when the numbers answer the open task; otherwise the first thing wrong with them. */
+export function diagnoseOpen(spec: OpenResponse, values: Rational[]): OpenProblem | null {
+  if (values.length !== spec.vars.length) return 'count';
+  if (spec.domains && !values.every((value, index) => !spec.domains![index] || satisfies(value, spec.domains![index]))) return 'domain';
+  if (spec.distinct && uniqueValues(values).length !== values.length) return 'distinct';
+  const negatives = values.filter((value) => sign(value) < 0).length;
+  if (spec.negatives?.min !== undefined && negatives < spec.negatives.min) return 'negatives';
+  if (spec.negatives?.max !== undefined && negatives > spec.negatives.max) return 'negatives';
+  const env = Object.fromEntries(spec.vars.map((name, index) => [name, values[index]]));
+  const results = spec.conditions.map((condition) => conditionHolds(condition, env));
+  if (results.some((result) => result === null)) return 'undefined';
+  const all = results.every((result) => result === true);
+  return all === spec.holds ? null : 'condition';
+}
+
+export type TypedProblem = 'empty' | 'syntax' | 'brackets' | 'notAllowed' | 'numbers' | 'operators' | 'value' | 'undefined';
+
+/** `null` when the typed expression uses exactly the given numbers, only allowed operations, and reaches the target. */
+export function diagnoseTyped(spec: TypedExprResponse, answer: string): TypedProblem | null {
+  const parsed = parseExpr(answer);
+  if (!parsed.ok) return parsed.problem === 'number' ? 'syntax' : parsed.problem;
+  const { node } = parsed;
+  if (contains(node, 'neg') || contains(node, 'var') || contains(node, 'abs') || contains(node, 'frac') || contains(node, 'pow') || contains(node, 'sqrt')) return 'notAllowed';
+  const used = literalsOf(node);
+  const rest = [...spec.numbers];
+  for (const value of used) {
+    const at = rest.findIndex((candidate) => eq(candidate, value));
+    if (at < 0) return 'numbers';
+    rest.splice(at, 1);
+  }
+  if (rest.length > 0) return 'numbers';
+  if (operatorsOf(node).some((op) => !spec.ops.includes(op))) return 'operators';
+  const value = evaluate(node);
+  if (isUndefined(value)) return 'undefined';
+  return eq(value, spec.target) ? null : 'value';
+}
+
+/** The result of reading an expression with no precedence at all: every chain strictly left to right. */
+export function naiveValue(node: Node): Rational | typeof UNDEFINED {
+  const operands: Node[] = [];
+  const ops: Op[] = [];
+  const walk = (current: Node): void => {
+    if (current.kind === 'bin') {
+      walk(current.left);
+      ops.push(current.op);
+      walk(current.right);
+    } else {
+      operands.push(current);
+    }
+  };
+  walk(node);
+  const read = (operand: Node): Rational | typeof UNDEFINED => {
+    switch (operand.kind) {
+      case 'group':
+        return naiveValue(operand.arg);
+      case 'neg': {
+        const inner = naiveValue(operand.arg);
+        return isUndefined(inner) ? inner : neg(inner);
+      }
+      case 'frac': {
+        const top = naiveValue(operand.num);
+        const bottom = naiveValue(operand.den);
+        const v = isUndefined(top) || isUndefined(bottom) ? UNDEFINED : evaluate({ kind: 'frac', num: { kind: 'num', value: top }, den: { kind: 'num', value: bottom } });
+        return v;
+      }
+      default:
+        return evaluate(operand);
+    }
+  };
+  let total = read(operands[0]);
+  ops.forEach((op, index) => {
+    const right = read(operands[index + 1]);
+    total = isUndefined(total) || isUndefined(right) ? UNDEFINED : evaluate({ kind: 'bin', op, left: { kind: 'num', value: total }, right: { kind: 'num', value: right } });
+  });
+  return total;
 }
 
 /** Canonical text for an answer, so traps written as `-7` match a typed `-7.0` or `−7`. */
@@ -577,6 +912,10 @@ function normaliseForTraps(spec: ResponseSpec, answer: string): string {
   return answer;
 }
 
+/** The feedback for tapping an operation that is not ready; the two reasons only powers and roots have live in the powers copy. */
+export const pickReasonKey = (reason: string): string =>
+  reason === 'powerFirst' || reason === 'radicand' ? `signedFoundation.powers.misconception.pick.${reason}` : `signedFoundation.precedence.misconception.pick.${reason}`;
+
 /**
  * The explanation key for a recognised wrong idea, or `null`. Checks the
  * question's own declared traps first, then the generic ones every question
@@ -586,6 +925,17 @@ export function findMisconception(
   question: SignedQuestion,
   answer: string,
 ): { key: string; values?: Record<string, string | number> } | null {
+  if (question.response.type === 'algExpr') return algMisconception(question, question.response, answer);
+  if (question.response.type === 'points') return pointsMisconception(question, question.response, answer);
+  if (question.response.type === 'multi') {
+    const declared = question.traps?.find((trap) => trap.answer === encodeMulti(answer.split(',').filter(Boolean)));
+    if (declared) return { key: declared.messageKey, values: declared.values };
+    const chosen = answer.split(',').filter(Boolean);
+    const right = question.response.correctIds;
+    if (chosen.every((id) => right.includes(id)) && chosen.length < right.length) return { key: 'coordUnit.fb.multiMissing' };
+    if (right.every((id) => chosen.includes(id)) && chosen.length > right.length) return { key: 'coordUnit.fb.multiExtra' };
+    return null;
+  }
   const normalised = normaliseForTraps(question.response, answer);
   // A pair is two numbers in either order, written however the student typed them.
   const response = question.response;
@@ -596,6 +946,42 @@ export function findMisconception(
   if (declared) return { key: declared.messageKey, values: declared.values };
 
   const spec = question.response;
+  if (spec.type === 'pickOp') {
+    const path = parsePathKey(answer);
+    if (path === null || isReady(spec.tree, path)) return null;
+    return { key: pickReasonKey(whyNotReady(spec.tree, path)) };
+  }
+  if (spec.type === 'solve') {
+    if (gradeAnswer(question, answer)) return null;
+    const expected = evaluate(spec.tree);
+    const typed = answer.trim().toLowerCase() === UNDEFINED_ANSWER ? null : parseRational(answer);
+    if (isUndefined(expected)) return typed ? { key: 'signedFoundation.precedence.misconception.shouldBeUndefined' } : null;
+    if (answer.trim().toLowerCase() === UNDEFINED_ANSWER) return { key: 'signedFoundation.precedence.misconception.notUndefined' };
+    if (!typed) return { key: 'signedFoundation.precedence.misconception.unreadable' };
+    if (eq(typed, neg(expected))) return { key: 'signedFoundation.precedence.misconception.signSlip' };
+    const naive = naiveValue(spec.tree);
+    if (!isUndefined(naive) && eq(naive, typed)) return { key: 'signedFoundation.precedence.misconception.ignoredPrecedence' };
+    return null;
+  }
+  if (spec.type === 'open') {
+    const values = decodeSet(answer);
+    if (values === null || values === 'none') return { key: 'signedFoundation.signedMulDiv.open.count' };
+    const problem = diagnoseOpen(spec, values);
+    if (problem === 'condition' && question.unit === 'algEquality') {
+      // A counterexample task: the typed input made both expressions equal.
+      const env = Object.fromEntries(spec.vars.map((name, index) => [name, values[index]]));
+      const same = evaluate(spec.conditions[0].left, env);
+      return { key: 'algebraUnit.fb.notCounter', values: { at: spec.vars.map((name, index) => `${name} = ${formatRational(values[index])}`).join(', ').replace(/-/g, '−'), v: isUndefined(same) ? '?' : formatRational(same) } };
+    }
+    if (problem === 'undefined' && spec.conditions.some((condition) => contains(condition.left, 'sqrt') || contains(condition.right, 'sqrt'))) {
+      return { key: 'signedFoundation.powers.open.undefinedRoot' };
+    }
+    return problem ? { key: `signedFoundation.signedMulDiv.open.${problem}` } : null;
+  }
+  if (spec.type === 'typedExpr') {
+    const problem = diagnoseTyped(spec, answer);
+    return problem ? { key: `signedFoundation.precedence.misconception.typed.${problem}` } : null;
+  }
   if (spec.type === 'expression') {
     const parsed = parseAbbreviated(answer);
     if (!parsed.ok) return { key: `signedFoundation.misconception.parse.${parsed.problem}` };
@@ -621,6 +1007,56 @@ export function findMisconception(
     if (gradeOrder(spec, reversed)) return { key: 'signedFoundation.misconception.orderReversed' };
   }
   return null;
+}
+
+/** Feedback for typed or tapped points: swapped x and y, a missing or extra point, or what is wrong with a shape. */
+function pointsMisconception(question: SignedQuestion, spec: PointsResponse, answer: string): { key: string; values?: Record<string, string | number> } | null {
+  const declared = question.traps?.find((trap) => trap.answer === answer);
+  if (declared) return { key: declared.messageKey, values: declared.values };
+  const problem = diagnosePoints(spec, answer);
+  if (!problem) return null;
+  const points = decodePoints(answer);
+  if (problem === 'unreadable' || !points) return { key: 'coordUnit.fb.unreadable' };
+  if (spec.mode === 'one' && problem === 'rule' && spec.rule && satisfiesPoint(swapPt(points[0]), spec.rule)) return { key: 'coordUnit.fb.swapped' };
+  if (spec.mode === 'set' && points.length > 0 && !(problem === 'missing' || problem === 'extra') && points.every((p) => satisfiesPoint(swapPt(p), { kind: 'is', points: spec.solutions ?? [] }))) {
+    return { key: 'coordUnit.fb.swapped' };
+  }
+  return { key: `coordUnit.fb.points.${problem}` };
+}
+
+/**
+ * Feedback for a typed algebraic expression. A declared trap matches by
+ * equivalence (so `3 + x` is recognised as `x + 3`); otherwise the message
+ * says what is wrong with the text, or names an input where it differs from
+ * the target.
+ */
+function algMisconception(question: SignedQuestion, spec: AlgExprResponse, answer: string): { key: string; values?: Record<string, string | number> } | null {
+  const mine = parseAlgebra(answer, spec.vars);
+  if (mine.ok) {
+    const mineResult = polyOf(mine.node);
+    for (const trap of question.traps ?? []) {
+      const theirs = parseAlgebra(trap.answer, spec.vars);
+      const theirsResult = theirs.ok ? polyOf(theirs.node) : null;
+      if (mineResult.ok && theirsResult?.ok && polyEquals(mineResult.poly, theirsResult.poly)) return { key: trap.messageKey, values: trap.values };
+    }
+  }
+  const diagnosis = diagnoseAlg(spec, answer);
+  if (!diagnosis) return null;
+  const base = 'algebraUnit.fb';
+  switch (diagnosis.problem) {
+    case 'notEquivalent':
+      return diagnosis.counter
+        ? { key: `${base}.notEquivalent`, values: { at: diagnosis.counter.label, yours: diagnosis.counter.yours, target: diagnosis.counter.target } }
+        : { key: `${base}.notEquivalentNoWitness` };
+    case 'notMatching':
+      return { key: `${base}.notMatching`, values: { at: diagnosis.miss!.at, yours: diagnosis.miss!.yours, target: diagnosis.miss!.target } };
+    case 'unknownVariable':
+      return { key: `${base}.unknownVariable`, values: { letter: diagnosis.detail ?? '?', allowed: spec.vars.join(', ') } };
+    case 'degree':
+      return { key: `${base}.degree`, values: { max: diagnosis.detail ?? '2' } };
+    default:
+      return { key: `${base}.${diagnosis.problem}` };
+  }
 }
 
 /** Display text for the right answer when a question has several: the first. */

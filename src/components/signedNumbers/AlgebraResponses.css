@@ -1,0 +1,110 @@
+.alg-preview {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.alg-problem {
+  margin: 0;
+  max-width: 28em;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--error-border);
+  border-radius: var(--radius-md);
+  background: var(--error-bg);
+  color: var(--error);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.alg-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.alg-stages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: var(--space-4);
+  width: 100%;
+  direction: ltr;
+}
+
+.alg-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+}
+
+.alg-stage figcaption {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.alg-dot-grow {
+  fill: var(--accent);
+  background: var(--accent);
+}
+
+.alg-dot-fixed {
+  fill: var(--muted);
+  background: var(--muted);
+}
+
+.alg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.alg-key {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+}
+
+.alg-rect {
+  width: min(100%, 22rem);
+  height: auto;
+}
+
+.alg-rect-part-0 {
+  fill: var(--accent-bg);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.alg-rect-part-1 {
+  fill: var(--primary-bg);
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+
+.alg-rect-label {
+  fill: var(--text-h);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.alg-rect-area {
+  fill: var(--text);
+  font-size: 14px;
+}

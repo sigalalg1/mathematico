@@ -1,0 +1,143 @@
+{
+  "transUnit": {
+    "lesson": {
+      "cong": {
+        "gameName": "Learn: congruent shapes",
+        "gameDescription": "Slide, flip or turn a shape and see what stays the same.",
+        "idea": "Two shapes are congruent when one can be placed exactly on the other by a slide, a flip or a turn. Same size and same shape, maybe a different place.",
+        "steps": {
+          "same": {
+            "title": "Move it, keep it",
+            "intro": "Choose a move. The shape A B C goes to A′ B′ C′. Compare the two shapes.",
+            "pick": "Move",
+            "slide": "Slide",
+            "flip": "Flip",
+            "turn": "Turn",
+            "note": {
+              "slide": "A slide keeps every length and every angle. Only the place changes, so the two shapes are congruent.",
+              "flip": "A flip keeps every length and every angle, but it reverses the order of the corners. The two shapes are still congruent.",
+              "turn": "A turn keeps every length and every angle. Only the place and the direction change, so the two shapes are congruent."
+            }
+          },
+          "match": {
+            "title": "Matching corners",
+            "intro": "The triangle is turned a quarter turn. Choose a corner and see where it went.",
+            "pick": "Corner",
+            "note": "{{v}} went to {{w}}, so the side {{side}} went to the side {{sideImage}}. Matching parts are found by following the move, not by where they sit in the picture."
+          },
+          "area": {
+            "title": "Equal area is not enough",
+            "intro": "Compare the two rectangles. Both cover 12 squares.",
+            "pick": "Pair",
+            "same": "6 by 2 and 3 by 4",
+            "turned": "6 by 2 and 2 by 6",
+            "yes": "These are congruent: the second is the first turned a quarter turn. The sides are the same two lengths.",
+            "no": "These are not congruent, although both cover 12 squares. No slide, flip or turn puts one exactly on the other."
+          }
+        }
+      },
+      "tr": {
+        "gameName": "Learn: translation",
+        "gameDescription": "Slide a shape with buttons and read the slide as a pair of numbers.",
+        "idea": "A translation slides every point the same distance in the same direction. Right and up add to a coordinate; left and down subtract.",
+        "steps": {
+          "slide": {
+            "title": "Slide step by step",
+            "intro": "Press the buttons to slide the triangle one square at a time. You can undo or start again.",
+            "pick": "Slide",
+            "right": "One right",
+            "left": "One left",
+            "up": "One up",
+            "down": "One down",
+            "undo": "Undo",
+            "reset": "Start again",
+            "note": "Every corner moved {{dx}} across (negative means left) and {{dy}} up (negative means down). The shape did not turn or flip."
+          },
+          "vector": {
+            "title": "Read a slide",
+            "intro": "Choose a slide. P goes to P′. The first number moves x, the second number moves y.",
+            "pick": "Slide",
+            "note": "x changed by {{dx}} and y changed by {{dy}}. The slide is the pair ({{dx}}, {{dy}})."
+          },
+          "never": {
+            "title": "What a slide never does",
+            "intro": "Compare three moves of the same triangle. Only one is a slide.",
+            "pick": "Move",
+            "slide": "Slide",
+            "flip": "Flip",
+            "turn": "Turn",
+            "note": {
+              "slide": "This is a slide: every side stays parallel to where it came from, and the corners go round in the same order.",
+              "flip": "This is not a slide. The shape is a mirror image: the corners go round in the opposite order.",
+              "turn": "This is not a slide. The shape is turned: its sides now point in other directions."
+            }
+          }
+        }
+      },
+      "rf": {
+        "gameName": "Learn: reflection",
+        "gameDescription": "Reflect a shape in a mirror line and find lines of symmetry.",
+        "idea": "A reflection puts every point on the other side of the mirror line, the same distance away. A point on the line stays where it is.",
+        "steps": {
+          "mirror": {
+            "title": "Choose a mirror",
+            "intro": "Choose a mirror line. The dashed line is the mirror. A goes to A′.",
+            "pick": "Mirror line",
+            "yAxis": "The y-axis",
+            "xAxis": "The x-axis",
+            "note": "A is {{d}} units from the mirror, so A′ is {{d}} units from the mirror on the other side."
+          },
+          "onLine": {
+            "title": "Points on the mirror",
+            "intro": "The mirror is the line {{line}}. Choose a point and see its image.",
+            "pick": "Point",
+            "stays": "This point is on the mirror line {{line}}, so it is its own image. It does not move.",
+            "moves": "This point is off the mirror line {{line}}, so its image is on the other side, the same distance away."
+          },
+          "axes": {
+            "title": "Lines of symmetry",
+            "intro": "A mirror line is a line of symmetry when the reflection lands the shape exactly on itself. Choose a shape and a line.",
+            "pickShape": "Shape",
+            "pickLine": "Line",
+            "square": "Square",
+            "rectangle": "Rectangle",
+            "parallelogram": "Parallelogram",
+            "axis": "The reflection in {{line}} lands the shape exactly on itself. This line is a line of symmetry.",
+            "notAxis": "The reflection in {{line}} does not land the shape on itself. This line is not a line of symmetry."
+          }
+        }
+      },
+      "rot": {
+        "gameName": "Learn: rotation",
+        "gameDescription": "Turn a shape about a centre and find which turns fit it onto itself.",
+        "idea": "A rotation turns every point about a centre by the same angle. The centre stays where it is. Direction matters: clockwise and counterclockwise are different.",
+        "steps": {
+          "quarter": {
+            "title": "Turn about the origin",
+            "intro": "Choose a turn about the origin O. The rule for every point is shown.",
+            "pick": "Turn",
+            "note": "A at {{from}} goes to {{to}}. It stays the same distance from O."
+          },
+          "centre": {
+            "title": "Another centre",
+            "intro": "Choose where the centre is. The turn is always a quarter turn counterclockwise.",
+            "pick": "Centre",
+            "note": "The centre stays still. A and A′ are the same distance from it: the squared distance is {{sq}} for both."
+          },
+          "symmetry": {
+            "title": "Turns that fit",
+            "intro": "Choose a shape and a turn about its centre. Does the shape land exactly on itself?",
+            "pickShape": "Shape",
+            "pickTurn": "Turn",
+            "square": "Square",
+            "rectangle": "Rectangle",
+            "parallelogram": "Parallelogram",
+            "triangle": "Triangle",
+            "fits": "Yes. After this turn the shape lies exactly on itself.",
+            "doesNot": "No. After this turn the shape does not lie on itself."
+          }
+        }
+      }
+    }
+  }
+}

@@ -3,6 +3,14 @@ import { useTranslation } from 'react-i18next';
 import { MathExpr } from './MathExpr';
 import { NumberEntry } from './NumberEntry';
 import { SignedLine } from './SignedLine';
+import { ExprView } from './ExprView';
+import { OpenResponse, PickOpResponse, SolveResponse, TypedExprResponse } from './MulDivResponses';
+import { AlgExprResponse, AlgFigureView } from './AlgebraResponses';
+import { MultiResponse, PointsResponse } from './PlaneResponses';
+import { PlaneView } from './PlaneView';
+import { AngleView } from './AngleView';
+import { PolyView } from './PolyView';
+import { SolidView } from './SolidView';
 import { BankResponse, BuildResponse, CellsResponse, Counters, ExpressionResponse, SignsResponse } from './OperationResponses';
 import {
   formatRational,
@@ -12,6 +20,8 @@ import {
   type NumberStyle,
   type Rational,
 } from '../../signedNumbers/rational';
+import { display, superscripts } from '../../signedNumbers/exprTree';
+import { ptText } from '../../signedNumbers/plane/planeModel';
 import { intervalCount } from '../../signedNumbers/numberLineModel';
 import {
   NO_SOLUTION,
@@ -27,6 +37,7 @@ import {
   type TableColumn,
 } from '../../signedNumbers/question';
 import type { TrainingQuestionRenderProps } from '../../training/components/TrainingPlayScreen';
+import { isolateRuns } from './isolateRuns';
 import './SignedQuestionView.css';
 
 const LRI = '⁦';
@@ -34,7 +45,13 @@ const PDI = '⁩';
 
 /** Wraps interpolated maths in a left-to-right isolate so a `-3` can never be bidi-reordered inside a Hebrew sentence. */
 function isolate(values: Record<string, string | number> | undefined): Record<string, string> {
-  return Object.fromEntries(Object.entries(values ?? {}).map(([key, value]) => [key, `${LRI}${value}${PDI}`]));
+  // A hyphen in front of a number is printed as a real minus sign, as everywhere else in the app.
+  return Object.fromEntries(Object.entries(values ?? {}).map(([key, value]) => [key, `${LRI}${String(value).replace(/(^|[^\p{L}\p{N}])-(?=\d)/gu, '$1−')}${PDI}`]));
+}
+
+/** Phrases a prompt embeds (`{{phrase}}`), each translated with its own maths isolated. */
+function resolveRefs(refs: SignedQuestion['promptRefs'], t: (key: string, values?: Record<string, string>) => string): Record<string, string> {
+  return Object.fromEntries(Object.entries(refs ?? {}).map(([name, ref]) => [name, t(ref.key, isolate(ref.values))]));
 }
 
 /** The text of `value` in a given style, or the raw text when it is not a number. */
@@ -57,13 +74,14 @@ export function SignedQuestionView({
   return (
     <section className="sn-scene" data-family={question.family} data-unit={question.unit} data-testid="sn-scene">
       <p className="sn-prompt" data-testid="sn-prompt">
-        {t(question.promptKey, isolate(question.promptValues))}
+        {superscripts(isolateRuns(question.promptKey, t(question.promptKey, { ...isolate(question.promptValues), ...resolveRefs(question.promptRefs, t) })))}
       </p>
-      {question.expression && (
-        <MathExpr className={`sn-expression${question.expression.length > 16 ? ' is-long' : ''}`} size="lg">
-          {question.expression}
-        </MathExpr>
-      )}
+      {question.figure && <AlgFigureView figure={question.figure} />}
+      {question.plane && !(question.response.type === 'points' && question.response.tap) && <PlaneView figure={question.plane} revealed={answered} />}
+      {question.angle && <AngleView figure={question.angle} revealed={answered} />}
+      {question.poly && <PolyView figure={question.poly} revealed={answered} />}
+      {question.solid && <SolidView figure={question.solid} revealed={answered} />}
+      <QuestionExpression question={question} />
 
       {question.counters && <Counters {...question.counters} />}
 
@@ -82,8 +100,8 @@ export function SignedQuestionView({
         {answered && lastAnswer && (
           <div className={`sn-feedback ${right ? 'is-correct' : 'is-wrong'}`} data-testid="sn-feedback">
             <p className="sn-feedback-title">{t(right ? 'signedFoundation.common.correct' : 'signedFoundation.common.notQuite')}</p>
-            {misconception && <p className="sn-feedback-misconception">{t(misconception.key, isolate(misconception.values))}</p>}
-            <p className="sn-feedback-explain">{t(question.explanationKey, isolate(question.explanationValues))}</p>
+            {misconception && <p className="sn-feedback-misconception">{superscripts(isolateRuns(misconception.key, t(misconception.key, isolate(misconception.values))))}</p>}
+            <p className="sn-feedback-explain">{superscripts(isolateRuns(question.explanationKey, t(question.explanationKey, isolate(question.explanationValues))))}</p>
             {question.steps && question.steps.length > 0 && (
               <ul className="sn-steps">
                 {question.steps.map((step, index) => (
@@ -95,7 +113,12 @@ export function SignedQuestionView({
             )}
             {wrong && (
               <p className="sn-feedback-answer">
-                {t('signedFoundation.common.answerIs')} <AnswerText question={question} />
+                {t(
+                  question.response.type === 'algExpr' || (question.response.type === 'points' && question.response.mode !== 'set' && question.response.rule?.kind !== 'is')
+                    ? 'algebraUnit.common.oneAnswer'
+                    : 'signedFoundation.common.answerIs',
+                )}{' '}
+                <AnswerText question={question} />
               </p>
             )}
           </div>
@@ -105,15 +128,63 @@ export function SignedQuestionView({
   );
 }
 
+/** The maths under the prompt: a drawn tree (fraction bars, brackets), several lines, or one expression. */
+function QuestionExpression({ question }: { question: SignedQuestion }) {
+  const type = question.response.type;
+  // The interactive responses draw the expression themselves, so it can be tapped.
+  if (type === 'solve' || type === 'pickOp') return null;
+  if (question.tree) {
+    return (
+      <div className="sn-tree" data-testid="sn-tree">
+        <ExprView node={question.tree} size="lg" />
+      </div>
+    );
+  }
+  if (!question.expression) return null;
+  const lines = question.expression.split('\n');
+  if (lines.length > 1) {
+    return (
+      <div className="sn-lines" data-testid="sn-lines">
+        {lines.map((line, index) => (
+          <MathExpr key={index} className="sn-line" size="lg">
+            {line}
+          </MathExpr>
+        ))}
+      </div>
+    );
+  }
+  return (
+    <MathExpr className={`sn-expression${question.expression.length > 16 ? ' is-long' : ''}`} size="lg">
+      {question.expression}
+    </MathExpr>
+  );
+}
+
 /** The correct answer, in words where it is a word ("No such number", "True") and as maths otherwise. */
 function AnswerText({ question }: { question: SignedQuestion }) {
   const { t } = useTranslation();
   const { response } = question;
   if (response.type === 'choice') {
     const option = response.options.find((candidate) => candidate.id === response.correctIds[0]);
-    if (option?.labelKey) return <>{t(option.labelKey)}</>;
+    if (option?.labelKey) return <>{superscripts(isolateRuns(option.labelKey, t(option.labelKey, isolate(option.labelValues))))}</>;
   }
+  if (response.type === 'multi') {
+    const right = response.options.filter((candidate) => response.correctIds.includes(candidate.id));
+    return (
+      <>
+        {right.map((option, index) => (
+          <span key={option.id}>
+            {index > 0 && '; '}
+            {option.labelKey ? superscripts(isolateRuns(option.labelKey, t(option.labelKey, isolate(option.labelValues)))) : <MathExpr>{option.label ?? option.id}</MathExpr>}
+          </span>
+        ))}
+      </>
+    );
+  }
+  if (response.type === 'points' && response.mode === 'set') return <MathExpr>{display(response.example.map(ptText).join('  '))}</MathExpr>;
+  if (response.type === 'points') return <MathExpr>{display(question.answerText)}</MathExpr>;
   if (response.type === 'set' && response.solutions.length === 0) return <>{t('signedFoundation.common.noSolution')}</>;
+  if (question.answerText === 'undefined') return <>{t('signedFoundation.signedMulDiv.undefinedWord')}</>;
   return <MathExpr>{question.answerText}</MathExpr>;
 }
 
@@ -156,6 +227,20 @@ function ResponseArea(props: ResponseAreaProps) {
       return <CellsResponse {...props} spec={spec} />;
     case 'bank':
       return <BankResponse {...props} spec={spec} />;
+    case 'pickOp':
+      return <PickOpResponse {...props} spec={spec} />;
+    case 'solve':
+      return <SolveResponse {...props} spec={spec} />;
+    case 'open':
+      return <OpenResponse {...props} spec={spec} />;
+    case 'typedExpr':
+      return <TypedExprResponse {...props} spec={spec} />;
+    case 'algExpr':
+      return <AlgExprResponse {...props} spec={spec} />;
+    case 'points':
+      return <PointsResponse {...props} spec={spec} />;
+    case 'multi':
+      return <MultiResponse {...props} spec={spec} />;
   }
 }
 
@@ -169,8 +254,8 @@ function Line({ question, answered, ...rest }: { question: SignedQuestion; answe
 
 // --- choice ----------------------------------------------------------------
 
-function optionLabel(option: ChoiceOption, t: (key: string) => string) {
-  return option.labelKey ? t(option.labelKey) : <MathExpr>{option.label ?? option.id}</MathExpr>;
+function optionLabel(option: ChoiceOption, t: (key: string, values?: Record<string, string>) => string) {
+  return option.labelKey ? superscripts(isolateRuns(option.labelKey, t(option.labelKey, isolate(option.labelValues)))) : <MathExpr>{option.label ?? option.id}</MathExpr>;
 }
 
 function ChoiceResponse({ question, spec, answered, locked, lastValue, submit }: Props<'choice'>) {

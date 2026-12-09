@@ -1,0 +1,32 @@
+/* Exponents and radicals inside MathExpr text. Maths is always left-to-right. */
+
+.math-exp {
+  margin-inline-start: 0.04em;
+  font-size: 0.62em;
+  font-weight: 800;
+  line-height: 0;
+  vertical-align: 0.75em;
+}
+
+.math-root {
+  display: inline-flex;
+  align-items: stretch;
+  white-space: nowrap;
+}
+
+.math-root-sign {
+  align-self: flex-end;
+  margin-inline-end: -0.04em;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+/* The bar sits over the whole radicand and meets the top of the radical sign. */
+.math-root-bar {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 0.14em 0.08em;
+  border-top: 0.085em solid currentColor;
+  margin-top: 0.06em;
+  line-height: 1.1;
+}
