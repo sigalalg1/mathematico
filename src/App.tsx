@@ -57,6 +57,14 @@ import {
   RightTriangleAreaPage,
   TriangleHeightAreaPage,
 } from './pages/AreaUnitPages';
+import {
+  CuboidAndCubePage,
+  CuboidLessonPage,
+  CuboidNetsPage,
+  CuboidReviewPage,
+  CuboidSurfacePage,
+  CuboidVolumePage,
+} from './pages/CuboidUnitPages';
 import { CongruentPage, ReflectionPage, RotationPage, TransformLessonPage, TransformReviewPage, TranslationPage } from './pages/TransformUnitPages';
 import { QuadAngleSumPage, TriAngleSumPage, TriEquilateralPage, TriIsoscelesPage, TriReviewPage, TriangleLessonPage } from './pages/TriangleUnitPages';
 import { SignedRootsPage } from './pages/SignedRootsPage';
@@ -270,6 +278,15 @@ function App() {
         <Route path="/grade/7/geometry/perpendicular-diagonals-lesson" element={<AreaLessonPage mode="pd" />} />
         <Route path="/grade/7/geometry/perpendicular-diagonals" element={<PerpendicularDiagonalsPage />} />
         <Route path="/grade/7/geometry/perimeter-area-review" element={<AreaReviewPage />} />
+        <Route path="/grade/7/geometry/cuboid-and-cube-lesson" element={<CuboidLessonPage mode="solid" />} />
+        <Route path="/grade/7/geometry/cuboid-and-cube" element={<CuboidAndCubePage />} />
+        <Route path="/grade/7/geometry/cuboid-nets-lesson" element={<CuboidLessonPage mode="net" />} />
+        <Route path="/grade/7/geometry/cuboid-nets" element={<CuboidNetsPage />} />
+        <Route path="/grade/7/geometry/cuboid-surface-area-lesson" element={<CuboidLessonPage mode="surface" />} />
+        <Route path="/grade/7/geometry/cuboid-surface-area" element={<CuboidSurfacePage />} />
+        <Route path="/grade/7/geometry/cuboid-volume-lesson" element={<CuboidLessonPage mode="volume" />} />
+        <Route path="/grade/7/geometry/cuboid-volume" element={<CuboidVolumePage />} />
+        <Route path="/grade/7/geometry/cuboids-cubes-review" element={<CuboidReviewPage />} />
         <Route path="/grade/4/decimal-place-value" element={<DecimalExamPrepPage />} />
         <Route path="/grade/4/decimal-place-value/place-value-and-conversions" element={<DecimalPlaceValuePage />} />
         <Route path="/grade/4/decimal-place-value/build-and-break-numbers" element={<DecimalDecompositionPage />} />

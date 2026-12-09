@@ -49,6 +49,11 @@ import { rtActivity } from '../signedNumbers/units/areaRightTriQuestions';
 import { triAreaActivity } from '../signedNumbers/units/areaTriQuestions';
 import { diagActivity } from '../signedNumbers/units/areaDiagQuestions';
 import { paReviewActivity } from '../signedNumbers/units/areaReviewQuestions';
+import { solidActivity } from '../signedNumbers/units/solidFeatureQuestions';
+import { netActivity } from '../signedNumbers/units/solidNetQuestions';
+import { surfaceActivity } from '../signedNumbers/units/solidSurfaceQuestions';
+import { volumeActivity } from '../signedNumbers/units/solidVolumeQuestions';
+import { cbReviewActivity } from '../signedNumbers/units/solidReviewQuestions';
 import { signRulesActivity } from '../data/games/signRulesData';
 import { anglesIdentifyActivity } from '../data/games/anglesIdentifyData';
 import { anglesTypesActivity } from '../data/games/anglesTypesData';
@@ -117,6 +122,11 @@ const TRAINING_ACTIVITIES: TrainingActivityDefinition<unknown>[] = [
   triAreaActivity,
   diagActivity,
   paReviewActivity,
+  solidActivity,
+  netActivity,
+  surfaceActivity,
+  volumeActivity,
+  cbReviewActivity,
   signRulesActivity,
   anglesIdentifyActivity,
   anglesTypesActivity,

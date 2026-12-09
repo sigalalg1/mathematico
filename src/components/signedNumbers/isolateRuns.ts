@@ -12,8 +12,13 @@ const TOKEN = String.raw`\(*${ATOM}\)*`;
 const SEPARATOR = String.raw`\s*(?:[=+−×÷]|,)\s*`;
 const RUN = new RegExp(`${TOKEN}(?:${SEPARATOR}${TOKEN})+`, 'gu');
 
-export const needsRuns = (key: string): boolean => key.startsWith('triUnit.') || key.startsWith('transUnit.') || key.startsWith('areaUnit.');
+export const needsRuns = (key: string): boolean => key.startsWith('triUnit.') || key.startsWith('transUnit.') || key.startsWith('areaUnit.') || key.startsWith('cuboidUnit.');
+
+/** A value and its unit (`5 cm`, `12 cm²`) stay together, so a right-to-left line does not turn them into `cm 5`. */
+const WITH_UNIT = new RegExp(`⁦([^⁩]*)⁩(\\s+)⁦((?:cm|m|mm)[²³23]?)⁩`, 'gu');
 
 export function isolateRuns(key: string, text: string): string {
-  return needsRuns(key) ? text.replace(RUN, (run) => `${LRI}${run}${PDI}`) : text;
+  if (!needsRuns(key)) return text;
+  const joined = key.startsWith('cuboidUnit.') ? text.replace(WITH_UNIT, (_all, value: string, gap: string, unit: string) => `${LRI}${value}${gap}${unit}${PDI}`) : text;
+  return joined.replace(RUN, (run) => `${LRI}${run}${PDI}`);
 }
