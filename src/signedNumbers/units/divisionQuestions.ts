@@ -25,6 +25,7 @@ import {
   type Random,
 } from '../generatorKit';
 import type { TrainingMode } from '../../types/training';
+import { STORY_FAMILIES, storyBuilders, storyFamilyInfo } from './debtStoryQuestions';
 import {
   COUNT_OPTIONS,
   MAGNITUDE_OPTIONS,
@@ -65,8 +66,9 @@ const key = (name: string): string => `${PREFIX}.${name}`;
 const make = factory('division');
 
 export const DIVISION_FAMILIES: Record<SignedDifficulty, string[]> = {
-  basic: ['divSign', 'divDirect', 'divZeroOne', 'factFamily', 'zeroUndefined', 'divContext'],
+  basic: ['divSign', 'divDirect', 'divZeroOne', 'factFamily', 'zeroUndefined', 'divContext', ...STORY_FAMILIES.division.basic],
   intermediate: [
+    ...STORY_FAMILIES.division.intermediate,
     'divRational',
     'reciprocalOf',
     'reciprocalVsOpposite',
@@ -96,6 +98,7 @@ export const DIVISION_FAMILIES: Record<SignedDifficulty, string[]> = {
     'zeroCases',
     'missingDivisor',
     'notCommutativeAssociative',
+    ...STORY_FAMILIES.division.advanced,
   ],
 };
 
@@ -138,6 +141,7 @@ export const FAMILIES: FamilyInfo[] = [
   { family: 'reciprocalRational', skill: 'Divide by a fraction or negative mixed number via its reciprocal', response: 'numeric' },
   { family: 'lettersLine', skill: 'Letters on the number line: quotient sign and magnitude relative to +-1', response: 'choice' },
   { family: 'signTableCount', skill: 'Sign table: in how many sign combinations is a quotient positive / negative / zero / undefined', response: 'numeric' },
+  ...storyFamilyInfo('division'),
 ];
 
 // --- helpers ------------------------------------------------------------------------------------------------------
@@ -1058,6 +1062,7 @@ const BUILDERS: Record<string, (ctx: Ctx) => SignedQuestion> = {
   reciprocalRational,
   lettersLine,
   signTableCount,
+  ...storyBuilders('division'),
 };
 
 export function buildDivisionQuestion(input: { family: string; difficulty: SignedDifficulty; random: Random; id: string }): SignedQuestion {
