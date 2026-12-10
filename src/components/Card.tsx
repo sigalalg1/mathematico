@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useLockedActivity } from '../licensing/access';
+import { LockBadge } from '../licensing/LockBadge';
 import './Card.css';
 
 interface CardProps {
@@ -27,6 +29,8 @@ export function Card({
   accent = 'mint',
 }: CardProps) {
   const { t } = useTranslation();
+  // Licensing: a locked activity stays visible and clickable (the route shows the lock screen).
+  const locked = useLockedActivity(to) !== undefined;
   const className = `card card-${layout} card-accent-${accent}`;
   const comingSoon = t('common.comingSoon');
   // Placeholder topics use the coming-soon text as their description; showing
@@ -45,7 +49,11 @@ export function Card({
         {shownDescription && <p className="card-description">{shownDescription}</p>}
         {disabled && <span className="card-badge">{comingSoon}</span>}
       </span>
-      {statusBadge && <span className="card-status-badge">{statusBadge}</span>}
+      {locked ? (
+        <LockBadge className="card-status-badge card-lock-badge" />
+      ) : (
+        statusBadge && <span className="card-status-badge">{statusBadge}</span>
+      )}
       {!disabled && to && layout === 'row' && (
         <span className="card-chevron" aria-hidden="true">
           ›

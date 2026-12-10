@@ -1,0 +1,42 @@
+import { TOPIC_GAMES, topics } from '../data/topics';
+
+export interface ActivityLicenseInfo {
+  topicId: string;
+  gradeId: number;
+  topicPath: string | undefined;
+  /** Zero-based position among the topic's playable activities, in registry order. */
+  index: number;
+  free: boolean;
+}
+
+let cache: Map<string, ActivityLicenseInfo> | null = null;
+
+function build(): Map<string, ActivityLicenseInfo> {
+  const map = new Map<string, ActivityLicenseInfo>();
+  for (const topic of topics) {
+    const games = TOPIC_GAMES[topic.id];
+    if (!games) continue;
+    let index = 0;
+    for (const game of games) {
+      // Coming-soon entries must not use up a free slot.
+      if (!game.enabled || !game.path) continue;
+      if (!map.has(game.path)) {
+        map.set(game.path, {
+          topicId: topic.id,
+          gradeId: topic.gradeId,
+          topicPath: topic.path,
+          index,
+          free: game.free === true,
+        });
+      }
+      index += 1;
+    }
+  }
+  return map;
+}
+
+/** Looks up an activity route. Paths that are not in a topic's activity list are not licensed (undefined). */
+export function getActivityLicenseInfo(path: string): ActivityLicenseInfo | undefined {
+  cache ??= build();
+  return cache.get(path.length > 1 ? path.replace(/\/+$/, '') : path);
+}

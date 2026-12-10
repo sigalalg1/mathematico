@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { AuthProvider } from './auth/AuthContext'
+import { EntitlementProvider } from './licensing/EntitlementProvider'
 import './i18n'
 import './index.css'
 import './styles/buttons.css'
@@ -17,7 +18,9 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
       <AuthProvider>
-        <App />
+        <EntitlementProvider>
+          <App />
+        </EntitlementProvider>
       </AuthProvider>
     </BrowserRouter>
   </StrictMode>,

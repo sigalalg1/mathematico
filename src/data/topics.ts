@@ -114,7 +114,7 @@ export function getTopicsForGrade(gradeId: number): Topic[] {
  * the array actually contains a playable game, not just that the topic is
  * flagged enabled.
  */
-const TOPIC_GAMES: Partial<Record<string, Game[]>> = {
+export const TOPIC_GAMES: Partial<Record<string, Game[]>> = {
   arithmeticFluency: arithmeticFluencyGames,
   geometryAnglesTriangles: geometryAnglesTrianglesGames,
   divisionWithRemainder: divisionWithRemainderGames,
