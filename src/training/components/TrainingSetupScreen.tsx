@@ -1,4 +1,7 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useIsDifficultyLocked } from '../../licensing/access';
+import { LockBadge } from '../../licensing/LockBadge';
 import type { TrainingActivityDefinition, TrainingMode } from '../../types/training';
 import { isChallengeEligible } from '../configuration';
 import { secondsPerQuestion } from '../metrics';
@@ -41,6 +44,8 @@ export function TrainingSetupScreen<TPayload = never>({
 }: TrainingSetupScreenProps<TPayload>) {
   const { t } = useTranslation();
   const { capabilities } = activity;
+  const isDifficultyLocked = useIsDifficultyLocked();
+  const [showLockNote, setShowLockNote] = useState(false);
 
   const counts =
     mode === 'challenge'
@@ -78,20 +83,36 @@ export function TrainingSetupScreen<TPayload = never>({
             {t('training.setup.difficultyLabel')}
           </h2>
           <div className="tr-difficulty-choices">
-            {capabilities.difficulties.map((option) => (
-              <button
-                key={option.id}
-                type="button"
-                className={`tr-choice tr-difficulty${difficultyId === option.id ? ' tr-choice-on' : ''}`}
-                data-testid={`tr-difficulty-${option.id}`}
-                aria-pressed={difficultyId === option.id}
-                onClick={() => onDifficultyChange(option.id)}
-              >
-                <span className="tr-choice-name">{t(option.labelKey)}</span>
-                <span className="tr-choice-text">{t(option.descriptionKey)}</span>
-              </button>
-            ))}
+            {capabilities.difficulties.map((option) => {
+              const locked = isDifficultyLocked(option.id);
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  className={`tr-choice tr-difficulty${difficultyId === option.id ? ' tr-choice-on' : ''}${locked ? ' tr-choice-locked' : ''}`}
+                  data-testid={`tr-difficulty-${option.id}`}
+                  aria-pressed={difficultyId === option.id}
+                  data-locked={locked ? 'true' : undefined}
+                  onClick={() => {
+                    if (locked) {
+                      setShowLockNote(true);
+                      return;
+                    }
+                    onDifficultyChange(option.id);
+                  }}
+                >
+                  <span className="tr-choice-name">{t(option.labelKey)}</span>
+                  <span className="tr-choice-text">{t(option.descriptionKey)}</span>
+                  {locked && <LockBadge />}
+                </button>
+              );
+            })}
           </div>
+          {showLockNote && (
+            <p className="tr-lock-note" role="status" data-testid="tr-lock-note">
+              {t('licensing.difficultyLocked')}
+            </p>
+          )}
         </section>
       )}
 

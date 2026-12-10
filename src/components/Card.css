@@ -145,6 +145,12 @@
   white-space: nowrap;
 }
 
+.card-status-badge.card-lock-badge {
+  color: var(--muted);
+  background: var(--surface-sunken);
+  border-color: var(--border);
+}
+
 .card-tile .card-status-badge {
   position: absolute;
   top: var(--space-3);

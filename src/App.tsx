@@ -150,6 +150,7 @@ import { NumberLineSkillsPage } from './pages/NumberLineSkillsPage';
 import { OppositeNumbersPage } from './pages/OppositeNumbersPage';
 import { SignedLessonPage } from './pages/SignedLessonPage';
 import { DevEnvironmentBanner } from './components/DevEnvironmentBanner';
+import { LicensedRoutes } from './licensing/Gate';
 
 function App() {
   useDocumentDirection();
@@ -158,6 +159,8 @@ function App() {
     <>
       <DevEnvironmentBanner />
       <Routes>
+        {/* Licensing: gates registered activity paths; a no-op while VITE_LICENSING is off. */}
+        <Route element={<LicensedRoutes />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/grade/:gradeId" element={<GradePage />} />
         <Route path="/grade/2/arithmetic-fluency" element={<ArithmeticFluencyPage />} />
@@ -345,6 +348,7 @@ function App() {
         <Route path="/account" element={<AccountPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/activity" element={<ActivityPage />} />
+        </Route>
       </Routes>
     </>
   );
