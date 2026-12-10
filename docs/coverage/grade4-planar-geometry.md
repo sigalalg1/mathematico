@@ -10,7 +10,7 @@ One row per skill, with page range, route, evidence and status. No Grade 4 textb
 | G4G-02 | Quadrilaterals, rectangles, squares, triangles (pp. 37-70) | DONE (rows below; details in `docs/coverage/G4G-02.md`) |
 | G4G-03 | Area of rectangles and composite shapes, shared grid engine (pp. 72-91) | DONE (rows below; details in `docs/coverage/G4G-03.md`) |
 | G4G-04 | Perimeter versus area (pp. 92-108) | DONE (rows below; details in `docs/coverage/G4G-04.md`) |
-| G4G-05 | not yet specified in this file | NOT STARTED |
+| G4G-05 | Reflection and rotational symmetry (pp. 110-136) | DONE (rows below; details in `docs/coverage/G4G-05.md`) |
 
 ## G4G-01 rows (pp. 26-36)
 
@@ -78,6 +78,21 @@ Perimeter as the length around the boundary, kept distinct from area. Engine ext
 | Fencing, paving, paths, relevant data, units cm/m vs cm2/m2 | `/perimeter` (+ `/learn` steps 6-7) | `fencing`, `paving`, `relevantData`, `whichData`, `claimCheck` | FULL (new) |
 | Source page coverage pp. 92-108; native Hebrew review | | no textbook scans | UNVERIFIED |
 
-## G4G-05
+## G4G-05 rows (pp. 110-136, UNVERIFIED anchor)
 
-NOT STARTED.
+Reflection and rotational symmetry in three independent units. Shared transformation engine in the neutral `src/geometry/transform/` (re-exports the exact Grade 7 motion model, adds polygon, square-grid and triangular-lattice symmetry). Details in `docs/coverage/G4G-05.md`.
+
+| Skill | Route | Evidence | Status |
+|---|---|---|---|
+| Line of symmetry by folding; is a line an axis; count all axes (slanted, none); near-miss figures | `/grade/4/geometry/reflection` (+ `/learn` steps 1-3) | `hasAxis`, `isAxis`, `countAxes`, `selectAxes`, `claimCount`, `equalHalves`; `g4g05.facts.test.ts` (independent point-set reflection) | FULL (new), source UNVERIFIED |
+| Mirror images of points and patterns; complete across vertical, horizontal, diagonal, two axes at once; both sides missing | `/reflection` (+ `/learn` step 4) | `mirrorPoint`, `completeOne`, `completeTwo`, `drawAxes`; completion accepts any pattern equal to the exact closure | FULL (new) |
+| Fold and cut; holes on the fold join | `/reflection` (+ `/learn` step 5) | `foldCutCount` | FULL (new) |
+| Turning a figure about a centre; does a turn fit; order of rotation (full turn counted once); turn to match | `/grade/4/geometry/rotation` (+ `/learn` steps 1-2) | `turnTest`, `orderCount`, `selectTurns`, `turnToMatch`, `findCenter`; slider, snap and step buttons | FULL (new) |
+| Four classes: reflection only, rotation only, both, neither; ideal against a real (approximate) design | `/rotation` (+ `/learn` steps 3 and 7) | `classify`, `patternClass`, `ideal` | FULL (new) |
+| Complete patterns under half and quarter turns; triangular grid with turns of 60, 120, 180 degrees | `/rotation` (+ `/learn` steps 4-5) | `completeTurn`, `completeTri`, `patternOrder` | FULL (new) |
+| Optional mandala builder | `/rotation/learn` step 6 | `PaintDemo` mode `mandala`, `TriPaintDemo` | FULL (new, cheap) |
+| Axes and order of familiar shapes (triangles, quadrilaterals, isosceles trapezoid, regular polygons); diagonal is not always an axis | `/grade/4/geometry/symmetry-shapes` (+ `/learn` steps 1-2) | `shapeAxes`, `shapeOrder`, `shapeFacts`, `diagonalVsAxis`, `trueFalse` | FULL (new) |
+| Circle: infinitely many axes, every turn fits | `/symmetry-shapes` (+ `/learn` step 3) | `circle` | FULL (new) |
+| Claims, counterexamples, find a shape from its properties | `/symmetry-shapes` (+ `/learn` steps 4-5) | `counterexample`, `inferShape` | FULL (new) |
+| Reflection on the triangular lattice; free-form drawing of mirror images | | not implemented | GAP |
+| Source page coverage pp. 110-136; native Hebrew review | | no textbook scans | UNVERIFIED |

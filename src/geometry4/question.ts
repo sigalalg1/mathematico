@@ -2,6 +2,7 @@ import type { TrainingActivityDefinition, TrainingCapabilities, TrainingQuestion
 import { createSeededRandom } from '../utils/seededRandom';
 import type { GeoScene, SelectTarget } from './scene';
 import type { GridFigure } from '../geometry/grid/figure';
+import type { SymFig } from './symFigure';
 
 export type Geo4Difficulty = 'basic' | 'intermediate' | 'advanced';
 export const GEO4_DIFFICULTIES: Geo4Difficulty[] = ['basic', 'intermediate', 'advanced'];
@@ -26,6 +27,8 @@ export interface ChoiceOption {
   labelKey?: string;
   /** A small figure drawn inside the option button. */
   scene?: GeoScene;
+  /** A small symmetry figure drawn inside the option button (G4G-05). */
+  sym?: SymFig;
 }
 
 /**
@@ -69,6 +72,14 @@ export type Geo4Response =
   | CellsResponse
   /** Trace the boundary of a shape by tapping its unit edges (G4G-04): edge keys "h:x,y" / "v:x,y" sorted, joined with ";". */
   | TraceResponse
+  /** Complete a pattern on a square or triangular grid (G4G-05): the full pattern, cell keys sorted and joined with ";". */
+  | SymGridResponse
+  /** Pick every mirror line of a figure (G4G-05): the picked line ids, sorted, joined with ","; "" is "no axis". */
+  | AxesResponse
+  /** Pick every option that applies (G4G-05): the option ids, sorted, joined with ","; "" is "none". */
+  | { type: 'multi'; options: ChoiceOption[]; columns?: 2 | 3 | 4 }
+  /** Turn the figure about its marked centre with a slider (G4G-05): the whole number of degrees, 0 to 360. */
+  | { type: 'turn'; /** Snap step of the slider and the step buttons, in degrees. */ step: number }
   /** Place right isosceles triangles (half grid cells) on a board: "x,y,o;x,y,o;…" (see trianglePieces.ts). */
   | { type: 'compose'; cols: number; rows: number; pieces: number }
   | {
@@ -127,6 +138,24 @@ export interface TraceResponse {
   scope: 'all' | 'outer' | 'holes';
 }
 
+export interface SymGridResponse {
+  type: 'symgrid';
+  lattice: 'square' | 'tri';
+  /** Square lattice: the board size in cells. Ignored for the triangular lattice. */
+  cols: number;
+  rows: number;
+  /** Triangular lattice: every triangle of the board (keys "a,b,u" / "a,b,d"). */
+  region?: string[];
+  /** Cells already filled (they stay; the student adds the rest). */
+  given: string[];
+}
+
+export interface AxesResponse {
+  type: 'axes';
+  /** Ids of the candidate lines drawn in `symFigure.lines`. */
+  candidates: string[];
+}
+
 export interface Geo4Question {
   id: string;
   /** Stable machine name of the question family, for coverage tests and reports. */
@@ -139,6 +168,8 @@ export interface Geo4Question {
   scene?: GeoScene;
   /** A picture made of unit squares (area tasks, G4G-03); shown above choice and count answers. */
   figure?: GridFigure;
+  /** A symmetry figure (G4G-05): outlines, mirror lines, a turn centre. Drawn above choice, count and multi answers; the turn and axes tasks work on it. */
+  symFigure?: SymFig;
   response: Geo4Response;
   /** Pure function of the student's value. Must never throw for any string. */
   evaluate: (value: string) => Evaluation;
