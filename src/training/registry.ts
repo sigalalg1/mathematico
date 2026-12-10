@@ -70,6 +70,7 @@ import { geo4AreaActivity } from '../geometry4/units/area/questions';
 import { geo4PerimeterActivity } from '../geometry4/units/perimeter/questions';
 import { geo4FamiliarShapesActivity, geo4ReflectionActivity, geo4RotationActivity } from '../geometry4/units/symmetry/questions';
 import { geo4CuboidDiagonalsActivity, geo4CuboidsActivity } from '../geometry4/units/cuboids/questions';
+import { geo4NetsActivity, geo4SurfaceAreaActivity } from '../geometry4/units/surface/questions';
 import { anglesMeasureActivity } from '../data/games/anglesMeasureData';
 
 /**
@@ -151,6 +152,8 @@ const TRAINING_ACTIVITIES: TrainingActivityDefinition<unknown>[] = [
   geo4FamiliarShapesActivity,
   geo4CuboidsActivity,
   geo4CuboidDiagonalsActivity,
+  geo4SurfaceAreaActivity,
+  geo4NetsActivity,
   anglesMeasureActivity,
 ];
 

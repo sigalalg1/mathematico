@@ -9,7 +9,7 @@ Cumulative file for the Grade 4 3D tasks. It extends, and does not overwrite, `d
 | Task | Topic | Status |
 |---|---|---|
 | G4G-06 | Cuboids, cubes, dimensions and diagonals (pp. 139-149, 161-162, 164-165) | DONE (this file; details in `docs/coverage/G4G-06.md`) |
-| G4G-07 | Nets and surface area | not started |
+| G4G-07 | Nets and surface area | DONE (details in `docs/coverage/G4G-07.md`) |
 | G4G-08 | Volume and unit cubes | not started |
 
 ## Shared 3D infrastructure (who owns what)
@@ -21,8 +21,10 @@ Cumulative file for the Grade 4 3D tasks. It extends, and does not overwrite, `d
 | SVG solid renderer (`SolidView`) with modes, selection by id, segments, unit grid | `src/components/signedNumbers/SolidView.tsx` | G7A-12, extended additively by G4G-06 |
 | Interactive viewer `CuboidViewer` (viewpoints, drag, modes, selection with accessible buttons) | `src/components/solids/CuboidViewer.tsx` | G4G-06 |
 | Geo4 `solid` response, `SolidSpec`, panels, room figure | `src/geometry4/question.ts`, `src/components/geometry4/units/cuboids/` | G4G-06 |
+| Net engine: diagnosis, five-panel mode, hinge-tree 3D fold, cube rotations, colourings, slots, box-net enumeration; surface helpers | `src/geometry/solids/net.ts`, `surface.ts` | G4G-07 |
+| `NetFigure`, `NetFolder` (fold animation), Geo4 `netslots` response, `NetSpec`/`CornerSpec` | `src/components/solids/`, `src/geometry4/question.ts` | G4G-07 |
 
-For G4G-07 and G4G-08: build on `solidModel` nets (`checkBoxNet`, `foldNet3D`, `unfoldOver`) and voxels (`voxelsOfBox`,
+For G4G-08: build on `solidModel` nets (`checkBoxNet`, `foldNet3D`, `unfoldOver`) and voxels (`voxelsOfBox`,
 `exposedFaces`, `visibleVoxels`), draw them with `SolidView` (`nets`, `voxels` figures) and put new pure helpers in
 `src/geometry/solids/`. Keep Grade 4 exercise level in the question files.
 

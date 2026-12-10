@@ -117,6 +117,11 @@ export function answerWith(question: Geo4Question, value: string): void {
       }
       submit();
       return;
+    case 'netslots':
+      // The places for the missing panels are tapped on the net (each is a keyboard-reachable button).
+      for (const id of decodeIds(value)) fireEvent.click(screen.getByTestId(`net-slot-${id}`));
+      submit();
+      return;
     case 'match':
     case 'matrix': {
       const handler = extra.get(response.type);

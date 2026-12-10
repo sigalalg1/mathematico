@@ -882,6 +882,8 @@ export const GEOMETRY4_UNITS = [
   { id: 'familiarShapes', slug: 'symmetry-shapes', icon: '❖' },
   { id: 'cuboids', slug: 'cuboids', icon: '🧊' },
   { id: 'cuboidDiagonals', slug: 'cuboid-diagonals', icon: '⤢' },
+  { id: 'surfaceArea', slug: 'surface-area', icon: '▤' },
+  { id: 'nets', slug: 'nets', icon: '✂' },
 ] as const;
 
 export type Geometry4UnitId = (typeof GEOMETRY4_UNITS)[number]['id'];

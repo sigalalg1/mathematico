@@ -1,0 +1,34 @@
+{
+  "solids": {
+    "net": {
+      "slotFree": "A place for a {{w}} by {{h}} panel",
+      "slotPicked": "A chosen place for a {{w}} by {{h}} panel",
+      "color": {
+        "red": "red",
+        "blue": "blue",
+        "green": "green",
+        "yellow": "yellow",
+        "orange": "orange",
+        "purple": "purple"
+      },
+      "fold": "Fold",
+      "unfold": "Unfold",
+      "flat": "Flat",
+      "foldSlider": "How far the net is folded",
+      "state": {
+        "flat": "The net is flat.",
+        "folding": "The net is folding.",
+        "folded": "The net is folded into a box."
+      },
+      "fault": {
+        "count": "A net of a closed box has exactly six panels.",
+        "overlap": "Two panels overlap, so this is not a net.",
+        "disconnected": "The panels are not all joined along a whole side.",
+        "mismatch": "Panels that meet do not have matching sides, so it does not fold.",
+        "conflict": "Panels that go round a point cannot be folded together, so it does not fold.",
+        "duplicate": "Two panels land on the same face when folded, so it does not fold into a box.",
+        "noBox": "These panels do not fold into any box."
+      }
+    }
+  }
+}

@@ -14,6 +14,7 @@ import { SymFigure } from './units/symmetry/SymFigure';
 import { CellGridFigure } from '../geometry/grid/CellGridFigure';
 import { PanelsFigure, ShapeIcon } from './units/cuboids/CuboidFigures';
 import { QuestionSolids, SolidPickBlock } from './units/cuboids/CuboidBlocks';
+import { FoldReveal, NetSlotsBlock, OptionFigure, QuestionNets } from './units/nets/NetBlocks';
 import { MatchBlock } from './MatchBlock';
 import { MatrixBlock } from './MatrixBlock';
 import type { BlockProps } from './blockTypes';
@@ -47,7 +48,9 @@ export function Geo4QuestionView({ question, phase, lastAnswer, submit }: Traini
     <section className="geo4-q" data-testid="geo4-question" data-family={q.family} data-type={q.response.type}>
       <p className="geo4-prompt">{t(q.promptKey, params)}</p>
       {q.noteKey && <p className="geo4-note">{t(q.noteKey)}</p>}
+      <QuestionNets question={q} />
       {renderBlock(block)}
+      {answered && <FoldReveal question={q} />}
       {answered && evaluation && showMarks && (
         <p className={`geo4-feedback ${evaluation.correct ? 'is-correct' : 'is-wrong'}`} role="status" aria-live="polite" data-testid="geo4-feedback">
           <span className="geo4-feedback-icon" aria-hidden="true">{evaluation.correct ? '✓' : '✕'}</span>
@@ -94,6 +97,8 @@ function renderBlock(block: BlockProps) {
       return <TurnBlock {...block} />;
     case 'solid':
       return <SolidPickBlock {...block} />;
+    case 'netslots':
+      return <NetSlotsBlock {...block} />;
     default:
       return null;
   }
@@ -131,6 +136,7 @@ function ChoiceBlock({ question: q, locked, marks, submit, onEdit }: BlockProps)
             {option.sym && <SymFigure fig={option.sym} label={t('geometry4.symmetry.optionLabel', { name: option.label ?? option.id })} className="sf-thumb" testId={`sym-opt-${option.id}`} />}
             {option.icon && <ShapeIcon id={option.icon} />}
             {option.panels && <PanelsFigure panels={option.panels} label={t('geometry4.cuboids.panelsOption', { name: option.label ?? option.id })} compact />}
+            <OptionFigure option={option} />
             {option.labelKey && <span>{t(option.labelKey)}</span>}
             {option.label && <MathText>{option.label}</MathText>}
           </button>

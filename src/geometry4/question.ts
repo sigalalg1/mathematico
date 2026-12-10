@@ -3,8 +3,38 @@ import { createSeededRandom } from '../utils/seededRandom';
 import type { GeoScene, SelectTarget } from './scene';
 import type { GridFigure } from '../geometry/grid/figure';
 import type { SymFig } from './symFigure';
-import type { EdgeLabel, Vec, View } from '../signedNumbers/solids/solidModel';
+import type { Dir, EdgeLabel, NetRect, Vec, View } from '../signedNumbers/solids/solidModel';
 import type { Panel, Placed, Room } from '../geometry/solids/cuboid';
+import type { NetSlot } from '../geometry/solids/net';
+
+/** G4G-07: the colours of a coloured cube net; the picture adds a symbol to each so colour is never the only cue. */
+export type NetColor = 'red' | 'blue' | 'green' | 'yellow' | 'orange' | 'purple';
+export const NET_COLORS: NetColor[] = ['red', 'blue', 'green', 'yellow', 'orange', 'purple'];
+/** A symbol for every colour, so a coloured face can be told apart without seeing the colour. */
+export const NET_COLOR_SYMBOL: Record<NetColor, string> = { red: '●', blue: '▲', green: '■', yellow: '◆', orange: '★', purple: '✚' };
+
+/** G4G-07: a net drawn on a unit grid: rectangles with integer corners (y up), optionally coloured or labelled. Mathematics only; the style lives in CSS. */
+export interface NetSpec {
+  rects: NetRect[];
+  /** Colour of each panel (null: plain, or the panel to find when `unknown` is set). */
+  colors?: (NetColor | null)[];
+  /** The panel whose colour is asked (drawn with a question mark). */
+  unknown?: number;
+  /** Literal text inside a panel (a letter, a number, `?`). */
+  texts?: Record<number, string>;
+  /** Draw the unit grid inside every panel: the net is to scale and lengths can be counted. */
+  grid?: boolean;
+  /** A length written beside a side of a panel (literal text). */
+  sides?: { rect: number; side: Dir; text: string }[];
+  caption?: string;
+}
+
+/** G4G-07: what a cube shows from one corner: its top, front and right faces (null: the face asked, drawn with a question mark). */
+export interface CornerSpec {
+  top: NetColor | null;
+  front: NetColor | null;
+  right: NetColor | null;
+}
 
 export type Geo4Difficulty = 'basic' | 'intermediate' | 'advanced';
 export const GEO4_DIFFICULTIES: Geo4Difficulty[] = ['basic', 'intermediate', 'advanced'];
@@ -35,6 +65,10 @@ export interface ChoiceOption {
   icon?: SolidIconId;
   /** G4G-06: six rectangular panels drawn to scale inside the option. */
   panels?: Panel[];
+  /** G4G-07: a small net drawn inside the option. */
+  net?: NetSpec;
+  /** G4G-07: a small coloured cube seen from a corner. */
+  corner?: CornerSpec;
 }
 
 /** G4G-06: the original shape pictures of the cuboid unit. */
@@ -120,6 +154,12 @@ export type Geo4Response =
    * builds segments between two different vertices (tap both ends), encoded as their ids "000-111".
    */
   | { type: 'solid'; kind: 'face' | 'edge' | 'vertex' | 'segment'; /** Most parts (or segments) that may be picked. */ max?: number }
+  /**
+   * Complete a partial net by tapping the places where the missing panels go (G4G-07): the picked slot ids
+   * ("x.y.w.h" of the panel's rectangle) sorted and joined with ",". Exactly `pick` slots are placed; every
+   * completion that folds is right, not just the one the generator started from.
+   */
+  | { type: 'netslots'; slots: NetSlot[]; pick: number }
   | {
       type: 'match';
       left: ChoiceOption[];
@@ -214,6 +254,12 @@ export interface Geo4Question {
   panels?: Panel[];
   /** A room seen from above with objects (G4G-06). */
   room?: RoomFigure;
+  /** A net on a grid (G4G-07), shown above choice, count and multi answers (the `netslots` task draws it itself). */
+  net?: NetSpec;
+  /** A coloured cube seen from a corner (G4G-07). */
+  corner?: CornerSpec;
+  /** A net the student may fold, shown only after the answer is submitted (never before: it would give the answer away). */
+  foldReveal?: NetSpec;
   response: Geo4Response;
   /** Pure function of the student's value. Must never throw for any string. */
   evaluate: (value: string) => Evaluation;
