@@ -11,6 +11,9 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { decodeGridPoints, decodeIds, type Geo4Question } from '../geometry4/question';
 import { splitSegmentKey } from '../geometry4/math';
+import { parsePieces } from '../geometry4/trianglePieces';
+import { decodePlan } from '../geometry/grid';
+import { cellState } from '../components/geometry4/units/quadrilaterals/pieceCells';
 
 type Handler = (question: Geo4Question, value: string) => void;
 const extra = new Map<string, Handler>();
@@ -48,6 +51,93 @@ export function answerWith(question: Geo4Question, value: string): void {
       fireEvent.change(screen.getByTestId('geo4-count-input'), { target: { value } });
       submit();
       return;
+    case 'compose': {
+      // Each cell cycles empty -> 4 turns -> two whole-cell splits; tap it until it shows the wanted state.
+      const pieces = parsePieces(value, { cols: response.cols, rows: response.rows }) ?? [];
+      const cells = new Set(pieces.map((p) => `${p.x},${p.y}`));
+      for (const cell of cells) {
+        const [x, y] = cell.split(',').map(Number);
+        for (let i = 0; i < cellState(pieces, x, y); i += 1) fireEvent.click(screen.getByTestId(`cell-${x}-${y}`));
+      }
+      submit();
+      return;
+    }
+    case 'rects': {
+      // Pick each slot, tap its two corner cells, then check.
+      const plan = decodePlan(value, response.slots.map((s) => s.id));
+      for (const slot of response.slots) {
+        const rect = plan[slot.id];
+        if (!rect) continue;
+        fireEvent.click(screen.getByTestId(`slot-pick-${slot.id}`));
+        fireEvent.click(screen.getByTestId(`gcell-${rect.c}-${rect.r}`));
+        fireEvent.click(screen.getByTestId(`gcell-${rect.c + rect.w - 1}-${rect.r + rect.h - 1}`));
+      }
+      submit();
+      return;
+    }
+    case 'cells': {
+      for (const key of value === '' ? [] : value.split(';')) {
+        const [c, r] = key.split(',');
+        fireEvent.click(screen.getByTestId(`sg-${c}-${r}`));
+      }
+      submit();
+      return;
+    }
+    case 'trace':
+      for (const key of value === '' ? [] : value.split(';')) fireEvent.click(screen.getByTestId(`edge-${key}`));
+      submit();
+      return;
+    case 'symgrid': {
+      // Tap every cell of the answer that was not given.
+      const wanted = value === '' ? [] : value.split(';');
+      for (const key of wanted) if (!response.given.includes(key)) fireEvent.click(screen.getByTestId(`sym-cell-${key}`));
+      submit();
+      return;
+    }
+    case 'axes':
+      if (value === '') fireEvent.click(screen.getByTestId('axes-none'));
+      else {
+        for (const id of decodeIds(value)) fireEvent.click(screen.getByTestId(`axis-${id}`));
+        submit();
+      }
+      return;
+    case 'multi':
+      for (const id of decodeIds(value)) fireEvent.click(screen.getByTestId(`geo4-multi-${id}`));
+      submit();
+      return;
+    case 'turn':
+      fireEvent.change(screen.getByTestId('sym-turn-slider'), { target: { value } });
+      submit();
+      return;
+    case 'solid':
+      // Faces, edges and vertices are tapped through the accessible buttons; a segment is its two end vertices.
+      for (const id of decodeIds(value)) {
+        if (response.kind === 'segment') for (const end of id.split('-')) fireEvent.click(screen.getByTestId(`sv-chip-${end}`));
+        else fireEvent.click(screen.getByTestId(`sv-chip-${id}`));
+      }
+      submit();
+      return;
+    case 'netslots':
+      // The places for the missing panels are tapped on the net (each is a keyboard-reachable button).
+      for (const id of decodeIds(value)) fireEvent.click(screen.getByTestId(`net-slot-${id}`));
+      submit();
+      return;
+    case 'dims': {
+      // Each stepper starts at 1: press its plus until it shows the wanted edge.
+      value.split(',').forEach((edge, axis) => {
+        for (let i = 1; i < Number(edge); i += 1) fireEvent.click(screen.getByTestId(`dims-${axis}-more`));
+      });
+      submit();
+      return;
+    }
+    case 'plan': {
+      // Each column of the plan gets its cubes one tap at a time.
+      value.split(';').forEach((row, y) => row.split(',').forEach((h, x) => {
+        for (let i = 0; i < Number(h); i += 1) fireEvent.click(screen.getByTestId(`stack-cell-${y}-${x}`));
+      }));
+      submit();
+      return;
+    }
     case 'match':
     case 'matrix': {
       const handler = extra.get(response.type);

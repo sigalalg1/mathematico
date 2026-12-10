@@ -205,13 +205,13 @@ export interface NetRect {
   h: number;
 }
 
-interface FaceRef {
+export interface FaceRef {
   axis: 0 | 1 | 2;
   sign: 1 | -1;
 }
 export const faceLabel = (f: FaceRef): string => `${'xyz'[f.axis]}${f.sign > 0 ? '+' : '-'}`;
 
-interface Roll {
+export interface Roll {
   bottom: FaceRef;
   top: FaceRef;
   north: FaceRef;
@@ -284,7 +284,7 @@ const PERMUTATIONS: [0 | 1 | 2, 0 | 1 | 2, 0 | 1 | 2][] = [
   [2, 1, 0],
 ];
 
-function startRoll([ax, ay, az]: [0 | 1 | 2, 0 | 1 | 2, 0 | 1 | 2]): Roll {
+export function startRoll([ax, ay, az]: [0 | 1 | 2, 0 | 1 | 2, 0 | 1 | 2]): Roll {
   return {
     bottom: { axis: az, sign: -1 },
     top: { axis: az, sign: 1 },
@@ -296,7 +296,7 @@ function startRoll([ax, ay, az]: [0 | 1 | 2, 0 | 1 | 2, 0 | 1 | 2]): Roll {
 }
 
 /** Rolls a box with these dimensions over the net starting at rectangle `root`. */
-function rollAll(rects: NetRect[], dims: Vec, root: number, perm: (typeof PERMUTATIONS)[number]): { problem?: NetProblem; states: (Roll | undefined)[] } {
+export function rollAll(rects: NetRect[], dims: Vec, root: number, perm: (typeof PERMUTATIONS)[number]): { problem?: NetProblem; states: (Roll | undefined)[] } {
   const states: (Roll | undefined)[] = Array(rects.length).fill(undefined);
   states[root] = startRoll(perm);
   const queue = [root];
@@ -355,22 +355,22 @@ export const faceOpposite =(label: string): string => `${label[0]}${label[1] ===
 
 // --- folding a net in 3D (the independent check, and the picture of folding) ---------------------------------------------
 
-type Mat = { r: Vec[]; t: Vec };
-const IDENTITY: Mat = { r: [[1, 0, 0], [0, 1, 0], [0, 0, 1]], t: [0, 0, 0] };
+export type Mat = { r: Vec[]; t: Vec };
+export const IDENTITY: Mat = { r: [[1, 0, 0], [0, 1, 0], [0, 0, 1]], t: [0, 0, 0] };
 const cross = (a: Vec, b: Vec): Vec => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const applyR = (r: Vec[], v: Vec): Vec => [r[0][0] * v[0] + r[1][0] * v[1] + r[2][0] * v[2], r[0][1] * v[0] + r[1][1] * v[1] + r[2][1] * v[2], r[0][2] * v[0] + r[1][2] * v[1] + r[2][2] * v[2]];
-const apply = (m: Mat, p: Vec): Vec => {
+export const apply = (m: Mat, p: Vec): Vec => {
   const v = applyR(m.r, p);
   return [v[0] + m.t[0], v[1] + m.t[1], v[2] + m.t[2]];
 };
-const compose = (outer: Mat, inner: Mat): Mat => {
+export const compose = (outer: Mat, inner: Mat): Mat => {
   const columns = inner.r.map((column) => applyR(outer.r, column));
   const shift = apply(outer, inner.t);
   return { r: columns, t: shift };
 };
 
 /** The map from a neighbour's plane into its parent's frame when folded up by an angle with this cosine and sine. */
-function hinge(parent: NetRect, dir: Dir, c: number, s: number): Mat {
+export function hinge(parent: NetRect, dir: Dir, c: number, s: number): Mat {
   const x0 = parent.x;
   const x1 = parent.x + parent.w;
   const y0 = parent.y;

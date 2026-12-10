@@ -22,6 +22,9 @@ export interface DrawSpec {
   orientation?: 'horizontal' | 'vertical';
   okKey: string;
   okParams?: Params;
+  /** Message for a drawn diagonal that is not in the required set (tasks that are not tied to one vertex or an orientation). */
+  offKey?: string;
+  offParams?: Params;
   /** Message when part of a required set is missing. */
   missingKey?: string;
   missingParams?: Params;
@@ -73,6 +76,7 @@ export function drawEvaluator(spec: DrawSpec): (value: string) => Evaluation {
       const segs = namesOf(off.map((p) => p.key));
       if (vertex) return { correct: false, messageKey: `${P}.draw.notFromVertex`, messageParams: { segs, v: vertex }, marks };
       if (orientation) return { correct: false, messageKey: `${P}.draw.not${orientation === 'horizontal' ? 'Horizontal' : 'Vertical'}`, messageParams: { segs }, marks };
+      if (spec.offKey) return { correct: false, messageKey: spec.offKey, messageParams: { ...spec.offParams, segs }, marks };
       return { correct: false, messageKey: `${P}.draw.invalid`, marks };
     }
     if (mode === 'one') {
@@ -85,7 +89,7 @@ export function drawEvaluator(spec: DrawSpec): (value: string) => Evaluation {
       return {
         correct: false,
         messageKey: spec.missingKey ?? `${P}.draw.missingSome`,
-        messageParams: { ...spec.missingParams, v: vertex ?? '', count: missing.length },
+        messageParams: { v: vertex ?? '', ...spec.missingParams, count: missing.length },
         marks,
       };
     }
@@ -154,9 +158,10 @@ export function selectEvaluator(spec: SelectSpec): (value: string) => Evaluation
     const decoy = chosen.filter((id) => decoys.includes(id));
     const other = chosen.filter((id) => !correct.includes(id) && !sides.includes(id) && !decoys.includes(id));
     const missing = correct.filter((id) => !chosen.includes(id));
-    if (side.length > 0) return { correct: false, messageKey: spec.sideKey ?? `${P}.select.side`, messageParams: { segs: namesOf(side) }, marks };
-    if (decoy.length > 0) return { correct: false, messageKey: spec.decoyKey ?? `${P}.select.decoy`, messageParams: { segs: decoy.length }, marks };
-    if (other.length > 0) return { correct: false, messageKey: spec.otherKey ?? `${P}.select.other`, messageParams: { segs: namesOf(other) }, marks };
+    // `missingParams` (for example the named vertex) are available to every explanation of the same question.
+    if (side.length > 0) return { correct: false, messageKey: spec.sideKey ?? `${P}.select.side`, messageParams: { ...spec.missingParams, segs: namesOf(side) }, marks };
+    if (decoy.length > 0) return { correct: false, messageKey: spec.decoyKey ?? `${P}.select.decoy`, messageParams: { ...spec.missingParams, segs: decoy.length }, marks };
+    if (other.length > 0) return { correct: false, messageKey: spec.otherKey ?? `${P}.select.other`, messageParams: { ...spec.missingParams, segs: namesOf(other) }, marks };
     if (missing.length > 0) return { correct: false, messageKey: spec.missingKey, messageParams: { ...spec.missingParams, count: missing.length }, marks };
     return { correct: true, messageKey: spec.okKey, messageParams: spec.okParams, marks };
   };

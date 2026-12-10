@@ -867,13 +867,26 @@ export function findGame(gameId: string): Game | undefined {
 
 const GEOMETRY4_PATH = '/grade/4/geometry';
 
-/** Grade 4 geometry: five units, each a short "learn and understand" lesson plus a practice activity. */
+/** Grade 4 geometry: eleven units, each a short "learn and understand" lesson plus a practice activity. */
 export const GEOMETRY4_UNITS = [
   { id: 'concepts', slug: 'concepts', icon: '△' },
   { id: 'lines', slug: 'parallel-perpendicular', icon: '∥' },
   { id: 'polygons', slug: 'polygons', icon: '⬠' },
   { id: 'triangles', slug: 'triangles', icon: '▲' },
   { id: 'diagonals', slug: 'diagonals', icon: '◇' },
+  { id: 'quadrilaterals', slug: 'quadrilaterals', icon: '▭' },
+  { id: 'area', slug: 'area', icon: '▦' },
+  { id: 'perimeter', slug: 'perimeter', icon: '⬚' },
+  { id: 'reflection', slug: 'reflection', icon: '⇋' },
+  { id: 'rotation', slug: 'rotation', icon: '↻' },
+  { id: 'familiarShapes', slug: 'symmetry-shapes', icon: '❖' },
+  { id: 'cuboids', slug: 'cuboids', icon: '🧊' },
+  { id: 'cuboidDiagonals', slug: 'cuboid-diagonals', icon: '⤢' },
+  { id: 'surfaceArea', slug: 'surface-area', icon: '▤' },
+  { id: 'nets', slug: 'nets', icon: '✂' },
+  { id: 'volume', slug: 'volume', icon: '🧱' },
+  { id: 'capacity', slug: 'capacity', icon: '🥛' },
+  { id: 'density', slug: 'density', icon: '⚖' },
 ] as const;
 
 export type Geometry4UnitId = (typeof GEOMETRY4_UNITS)[number]['id'];

@@ -1,0 +1,590 @@
+{
+  "geometry4": {
+    "symmetry": {
+      "opt": {
+        "yes": "Yes",
+        "no": "No",
+        "true": "True",
+        "false": "False",
+        "class": {
+          "reflection": "Reflection symmetry only",
+          "rotation": "Rotation symmetry only",
+          "both": "Both reflection and rotation",
+          "neither": "Neither"
+        }
+      },
+      "fb": {
+        "invalid": "That answer is not one of the choices. Pick from the choices shown."
+      },
+      "figureLabel": "Figure for the symmetry question",
+      "optionLabel": "Choice: {{name}}",
+      "fold": {
+        "group": "Fold along a line",
+        "v": "Vertical fold",
+        "h": "Horizontal fold",
+        "u": "Fold on the rising diagonal",
+        "d": "Fold on the falling diagonal",
+        "reset": "Unfold"
+      },
+      "turn": {
+        "slider": "Turn angle",
+        "minus": "Turn back {{step}} degrees",
+        "plus": "Turn forward {{step}} degrees",
+        "angleLabel": "Turned by {{deg}} degrees",
+        "snaps": "Quick turns",
+        "reset": "Back to the start",
+        "fits": "The figure lands exactly on its outline.",
+        "noFit": "The figure does not land on its outline."
+      },
+      "ui": {
+        "gridHintSquare": "Tap squares to colour them. The marked line or point shows how the pattern must match. Keyboard: Tab to a square, Enter to tap.",
+        "gridHintTri": "Tap triangles to colour them. The marked point is the centre of the turns. Keyboard: Tab to a triangle, Enter to tap.",
+        "boardLabel": "Grid for completing the pattern",
+        "added": "Squares you added: {{n}}",
+        "cellSquare": "Square at column {{col}}, row {{row}}: {{state}}",
+        "cellTri": "Triangle {{n}}: {{state}}",
+        "filled": "coloured",
+        "empty": "empty",
+        "axesHint": "Tap each line that is a line of symmetry. If there is none, press the button for no line. Keyboard: Tab to a line, Enter to tap.",
+        "lineName": "Line {{name}}: {{state}}",
+        "picked": "chosen",
+        "notPicked": "not chosen",
+        "pickedCount": "Lines chosen: {{n}}",
+        "noAxis": "There is no axis",
+        "multiLabel": "Choices, pick all that apply",
+        "multiHint": "Chosen: {{n}}. Pick every answer that fits, or none."
+      },
+      "demo": {
+        "figures": "Choose a figure",
+        "fig": {
+          "butterfly": "Butterfly",
+          "H": "Letter H",
+          "F": "Letter F",
+          "scalene": "Scalene triangle",
+          "pinwheel4": "Pinwheel",
+          "snowflake6": "Snowflake",
+          "S": "Letter S",
+          "equilateral": "Equilateral triangle",
+          "pinwheel5": "Five-blade pinwheel"
+        },
+        "foldMatch": "The two halves land exactly on each other. This line is an axis of symmetry.",
+        "foldNoMatch": "The halves do not match. This line is not an axis of symmetry.",
+        "showAxes": "Show the axes",
+        "hideAxes": "Hide the axes",
+        "axesCount": "Axes of symmetry: {{n}}",
+        "diagonalAxis": "This diagonal is an axis of symmetry: folding along it makes the halves match.",
+        "diagonalNotAxis": "This diagonal is not an axis of symmetry: folding along it leaves the halves not matching.",
+        "paint": {
+          "modes": "Kind of symmetry",
+          "none": "Free drawing",
+          "v": "Vertical mirror",
+          "h": "Horizontal mirror",
+          "vh": "Two mirrors",
+          "up": "Diagonal mirror",
+          "diagonals": "Both diagonals",
+          "turn2": "Half turn",
+          "turn4": "Quarter turns",
+          "mandala": "Mandala",
+          "count": "Coloured squares: {{n}}"
+        },
+        "tri": {
+          "6": "Six turns of 60 degrees",
+          "3": "Three turns of 120 degrees",
+          "2": "Half turns of 180 degrees"
+        },
+        "foldcut": {
+          "openedLabel": "The paper opened",
+          "foldedLabel": "The paper folded: tap squares to cut them out",
+          "fold": "Fold the paper",
+          "open": "Open the paper",
+          "hint": "Cut some squares from the folded paper, then open it to see the holes.",
+          "holes": "You cut {{cuts}} squares. Opened, the paper has {{n}} separate holes. Holes on the fold join into one."
+        },
+        "order": {
+          "none": "No turn smaller than a full turn fits this figure.",
+          "turns": "Turns that fit: {{list}}",
+          "result": "Order of rotation symmetry: {{n}} (the full turn counts once)"
+        },
+        "classify": {
+          "result": "Axes: {{axes}}. Order: {{order}}. Kind: {{class}}."
+        },
+        "ideal": {
+          "slider": "How far the corners were moved",
+          "level": {
+            "0": "Ideal design",
+            "1": "Moved a little",
+            "2": "Moved more",
+            "3": "Moved a lot"
+          },
+          "result": "{{level}}: {{axes}} axes, order {{order}}. A real object is only almost symmetric; in mathematics the design must match exactly."
+        },
+        "table": {
+          "shape": "Shape",
+          "axes": "Axes",
+          "order": "Order",
+          "note": "The order counts the full turn once. A shape with order 1 has no turn that fits except the full turn."
+        },
+        "circle": {
+          "more": "More lines",
+          "text": "{{n}} lines through the centre are drawn, and every one is an axis. Every turn about the centre fits the circle, so it has infinitely many axes and no finite order."
+        },
+        "claims": {
+          "pick": "Choose a claim",
+          "result": "Counterexample: a {{shape}} has {{sides}} sides, {{axes}} axes and order {{order}}."
+        },
+        "infer": {
+          "axes": "Axes",
+          "order": "Order",
+          "right": "Right angles",
+          "any": "any",
+          "none": "No shape has all of these properties.",
+          "matches": "Shapes that fit: {{list}}"
+        }
+      }
+    },
+    "familiarShapes": {
+      "name": {
+        "equilateral": "equilateral triangle",
+        "isosceles": "isosceles triangle",
+        "scalene": "scalene triangle",
+        "square": "square",
+        "rectangle": "rectangle",
+        "parallelogram": "parallelogram",
+        "rhombus": "rhombus",
+        "kite": "kite",
+        "trapezoid": "trapezoid",
+        "isoTrapezoid": "isosceles trapezoid",
+        "pentagon": "regular pentagon",
+        "hexagon": "regular hexagon",
+        "circle": "circle"
+      },
+      "fact": {
+        "axes": {
+          "0": "0 axes of symmetry",
+          "1": "1 axis of symmetry",
+          "2": "2 axes of symmetry",
+          "3": "3 axes of symmetry",
+          "4": "4 axes of symmetry",
+          "5": "5 axes of symmetry",
+          "6": "6 axes of symmetry",
+          "7": "7 axes of symmetry",
+          "8": "8 axes of symmetry"
+        },
+        "order": {
+          "0": "order 0",
+          "1": "order 1",
+          "2": "order 2",
+          "3": "order 3",
+          "4": "order 4",
+          "5": "order 5",
+          "6": "order 6",
+          "7": "order 7",
+          "8": "order 8"
+        },
+        "sides": {
+          "3": "3 sides",
+          "4": "4 sides",
+          "5": "5 sides",
+          "6": "6 sides",
+          "7": "7 sides",
+          "8": "8 sides"
+        },
+        "rightAngles": {
+          "0": "no right angles",
+          "4": "4 right angles",
+          "1": "1 right angle",
+          "2": "2 right angles",
+          "3": "3 right angles"
+        },
+        "equalSides": {
+          "yes": "all sides equal",
+          "no": "sides not all equal"
+        },
+        "parallelPairs": {
+          "0": "no pair of parallel sides",
+          "1": "one pair of parallel sides",
+          "2": "two pairs of parallel sides",
+          "3": "three pairs of parallel sides"
+        }
+      },
+      "claim": {
+        "axisThenTurn": "If a shape has an axis of symmetry, it also has a turn that fits.",
+        "turnThenAxis": "If a shape has a turn that fits, it also has an axis of symmetry.",
+        "fourSidesAxis": "Every shape with four sides has an axis of symmetry.",
+        "axesEqualSides": "The number of axes always equals the number of sides.",
+        "twoAxesOrderFour": "A shape with two axes has order 4.",
+        "orderEqualsAxes": "The order of rotation always equals the number of axes."
+      },
+      "title": "Symmetry of familiar shapes",
+      "gameName": "Symmetry of familiar shapes",
+      "intro": "How many axes and what order of rotation do triangles, quadrilaterals, regular polygons and the circle have? Check claims with counterexamples.",
+      "prompt": "Solve the question about the symmetry of a shape.",
+      "lessonName": "Learn and understand",
+      "lessonDescription": "A table of familiar shapes, diagonals that are not axes, the circle, claims and counterexamples, and finding a shape from its properties.",
+      "practiceName": "Practice",
+      "practiceDescription": "Axes and order of triangles, quadrilaterals and regular polygons, the circle, true or false, and counterexamples.",
+      "difficulty": {
+        "basic": "Axes and order of the familiar shapes, with the shape drawn.",
+        "intermediate": "Diagonals and axes, the circle, true or false, and finding a shape from its facts.",
+        "advanced": "Shapes in other positions, hidden properties and counterexamples to claims."
+      },
+      "q": {
+        "shapeAxes": "How many axes of symmetry does this {{shape}} have?",
+        "shapeOrder": "What is the order of rotation symmetry of this {{shape}}?",
+        "shapeFacts": "Which shape has {{axes}} axes of symmetry and order {{order}}?",
+        "diagonalVsAxis": "Is a diagonal of this {{shape}} an axis of symmetry?",
+        "circleAxes": "How many axes of symmetry does a circle have?",
+        "circleTurns": "How many turns about its centre fit a circle onto itself?",
+        "inferShape": {
+          "2": "Which shape has two properties: {{f1}} and {{f2}}?",
+          "3": "Which shape has three properties: {{f1}}, {{f2}} and {{f3}}?"
+        },
+        "counterexample": {
+          "axisThenTurn": "Choose a shape that shows this claim is false: \"If a shape has an axis of symmetry, it also has a turn that fits.\"",
+          "turnThenAxis": "Choose a shape that shows this claim is false: \"If a shape has a turn that fits, it also has an axis of symmetry.\"",
+          "fourSidesAxis": "Choose a shape that shows this claim is false: \"Every shape with four sides has an axis of symmetry.\"",
+          "axesEqualSides": "Choose a shape that shows this claim is false: \"The number of axes always equals the number of sides.\"",
+          "twoAxesOrderFour": "Choose a shape that shows this claim is false: \"A shape with two axes has order 4.\"",
+          "orderEqualsAxes": "Choose a shape that shows this claim is false: \"The order of rotation always equals the number of axes.\""
+        },
+        "trueFalse": {
+          "axes": "True or false: this {{shape}} has {{n}} axes of symmetry.",
+          "order": "True or false: this {{shape}} has order {{n}} rotation symmetry."
+        }
+      },
+      "note": {
+        "shapeAxes": "Fold the shape in your mind. Count every line that makes the halves match; slanted lines count too.",
+        "shapeOrder": "Count how many times the shape lands on itself in one full turn. The full turn counts once.",
+        "shapeFacts": "Check both numbers: the axes and the order.",
+        "diagonalVsAxis": "A diagonal joins two opposite corners. Fold along it and see whether the halves match.",
+        "circle": "A circle looks the same from every direction.",
+        "inferShape": "Use every property to rule shapes out.",
+        "counterexample": "A counterexample is a shape for which the first part is true and the second part is false."
+      },
+      "opt": {
+        "circle": {
+          "axes": {
+            "one": "1 axis",
+            "two": "2 axes",
+            "four": "4 axes",
+            "infinite": "Infinitely many axes"
+          },
+          "turns": {
+            "one": "Only the full turn",
+            "two": "2 turns",
+            "four": "4 turns",
+            "infinite": "Every turn fits"
+          }
+        }
+      },
+      "fb": {
+        "shapeAxes": {
+          "none": "A {{shape}} has no axis of symmetry: no fold makes its halves match.",
+          "some": "A {{shape}} has {{n}} axes of symmetry.",
+          "diagonals": "A {{shape}} has {{n}} axes. Not every four-sided shape has all of its lines of symmetry.",
+          "sides": "A {{shape}} has {{sides}} sides but {{n}} axes. The number of axes need not equal the number of sides."
+        },
+        "shapeOrder": {
+          "ok": "A {{shape}} fits onto itself {{n}} times in a full turn (the full turn counts once): order {{n}}.",
+          "one": "A {{shape}} fits onto itself only after a full turn. Its order is 1.",
+          "double": "A {{shape}} has order {{n}}. The full turn is already counted among the turns that fit.",
+          "axes": "A {{shape}} has order {{n}} but {{axes}} axes. Axes and order are different counts."
+        },
+        "shapeFacts": "The {{shape}} has {{axes}} axes and order {{order}}.",
+        "diagonalVsAxis": {
+          "yes": "Yes. In a {{shape}} folding along a diagonal makes the halves match.",
+          "no": "No. In a {{shape}} the halves do not match when folded along a diagonal, so a diagonal is not an axis."
+        },
+        "circleAxes": "Every line through the centre is an axis of a circle, so it has infinitely many.",
+        "circleTurns": "Every turn about the centre fits a circle onto itself.",
+        "inferShape": "The shape is the {{shape}}.",
+        "counterexample": {
+          "ok": "Right. The {{shape}} has {{sides}} sides, {{axes}} axes and order {{order}}, so the claim fails for it.",
+          "no": "That shape does not break the claim. Look at the {{shape}}: {{sides}} sides, {{axes}} axes, order {{order}}."
+        },
+        "trueFalse": {
+          "axes": "A {{shape}} has {{n}} axes of symmetry.",
+          "order": "A {{shape}} has order {{n}}."
+        }
+      },
+      "lesson": {
+        "table": {
+          "title": "Axes and order of familiar shapes",
+          "body": "Look at the table. A square has 4 axes and order 4, a rectangle has 2 axes and order 2, and a parallelogram has no axis but order 2."
+        },
+        "diagonal": {
+          "title": "Diagonals and axes",
+          "body": "Fold along a diagonal. For a square and a rhombus the halves match, for a rectangle and a parallelogram they do not."
+        },
+        "circle": {
+          "title": "The circle",
+          "body": "Every line through the centre is an axis of a circle, and every turn about the centre fits it. A circle has infinitely many axes."
+        },
+        "claims": {
+          "title": "Claims and counterexamples",
+          "body": "One shape that breaks a claim shows that the claim is false. Choose a claim and see a counterexample."
+        },
+        "infer": {
+          "title": "Which shape is it?",
+          "body": "Choose properties and see which shapes have all of them."
+        }
+      }
+    },
+    "reflection": {
+      "title": "Reflection symmetry",
+      "gameName": "Reflection symmetry",
+      "intro": "Fold a figure along a line, find all the lines of symmetry, and complete patterns so that they are mirror images.",
+      "prompt": "Solve the reflection symmetry question.",
+      "lessonName": "Learn and understand",
+      "lessonDescription": "Folding along a line, finding axes of symmetry, diagonals, painting mirror patterns and fold-and-cut.",
+      "practiceName": "Practice",
+      "practiceDescription": "Does it have a line of symmetry, how many, complete the mirror image, find mirror points, fold and cut.",
+      "difficulty": {
+        "basic": "Does a figure have a line of symmetry, is a line an axis, and complete a pattern across a vertical or horizontal line.",
+        "intermediate": "Count all the axes, diagonal axes, mirror points and patterns missing cells on both sides.",
+        "advanced": "Two axes at once, picking axes among many lines, fold and cut, and claims to check."
+      },
+      "q": {
+        "hasAxis": "Does this figure have a line of symmetry?",
+        "isAxis": "Is the dashed line a line of symmetry of the figure?",
+        "countAxes": "How many lines of symmetry does this figure have?",
+        "selectAxes": "Which of the lines are lines of symmetry? Pick all of them.",
+        "mirrorPoint": "Which of the points A, B, C and D is the mirror image of the point P in the drawn line?",
+        "complete": {
+          "v": "Complete the pattern so that the vertical dashed line is a line of symmetry.",
+          "h": "Complete the pattern so that the horizontal dashed line is a line of symmetry.",
+          "up": "Complete the pattern so that the diagonal dashed line is a line of symmetry.",
+          "down": "Complete the pattern so that the diagonal dashed line is a line of symmetry.",
+          "both": {
+            "v": "Squares are missing on both sides of the vertical line. Complete the pattern so that the line is a line of symmetry.",
+            "h": "Squares are missing on both sides of the horizontal line. Complete the pattern so that the line is a line of symmetry.",
+            "up": "Squares are missing on both sides of the diagonal. Complete the pattern so that the diagonal is a line of symmetry.",
+            "down": "Squares are missing on both sides of the diagonal. Complete the pattern so that the diagonal is a line of symmetry."
+          },
+          "two": {
+            "vh": "Complete the pattern so that both the vertical and the horizontal dashed lines are lines of symmetry.",
+            "diagonals": "Complete the pattern so that both diagonals are lines of symmetry."
+          }
+        },
+        "unfold": {
+          "v": "The paper was folded on the vertical line and the shape drawn on one side. Draw the whole shape as it looks when unfolded."
+        },
+        "drawAxes": "Pick every line of symmetry of the pattern, or the button for no axis.",
+        "foldCut": {
+          "one": "The paper is folded in half on the line. Squares are cut out. How many separate holes are there when it is opened?",
+          "two": "The paper is folded twice, in half and in half again. Squares are cut out. How many separate holes are there when it is opened?"
+        },
+        "claimCount": "A student says this figure has {{n}} lines of symmetry. Is the student right?",
+        "equalHalves": "The line cuts the shape into two parts of equal area. Is it a line of symmetry?"
+      },
+      "note": {
+        "hasAxis": "Imagine folding the figure. Do the two halves land exactly on each other?",
+        "isAxis": "Fold along the dashed line in your mind. Every point must land on a matching point.",
+        "countAxes": "Count every line, slanted ones included. Use the fold buttons to test a line.",
+        "selectAxes": "Some of the lines only look like axes. Test each one.",
+        "mirrorPoint": "A point and its mirror image are the same distance from the line, on opposite sides.",
+        "complete": "Each coloured square needs a matching coloured square on the other side of the dashed line, at the same distance.",
+        "completeBoth": "Squares are missing on both sides. A coloured square on either side needs a match on the other.",
+        "completeTwo": "Colouring a square for one line may call for more squares for the other line. Check both lines.",
+        "drawAxes": "Test each line with a fold. A diagonal is only an axis if the halves match.",
+        "foldCut": "When the paper is opened, a hole on the fold joins to its mirror image and becomes one hole.",
+        "equalHalves": "Equal areas are not enough. Fold along the line: do the halves match exactly?"
+      },
+      "fb": {
+        "hasAxis": {
+          "yes": "Yes, it has {{n}} lines of symmetry.",
+          "no": "No. No fold makes the halves match.",
+          "near": "It looks almost symmetric, but a small difference means the halves do not match exactly. It has no line of symmetry."
+        },
+        "isAxis": {
+          "yes": "Yes. Folding along this line makes the halves match.",
+          "diagonal": "No. This diagonal is not a line of symmetry: the halves do not match when you fold along it.",
+          "shifted": "No. The line is in the wrong place: the two sides are not mirror images of each other.",
+          "turned": "No. The line is tilted the wrong way, so the halves do not match.",
+          "none": "No. This figure has no line of symmetry at all."
+        },
+        "countAxes": {
+          "ok": "This figure has {{n}} lines of symmetry.",
+          "sides": "This figure has {{n}} lines of symmetry, not as many as it has sides ({{sides}})."
+        },
+        "selectAxes": {
+          "ok": "Right. You found all {{n}} lines of symmetry and nothing else.",
+          "missing": "You missed {{missing}} lines of symmetry.",
+          "extra": "{{extra}} of the lines you picked are not lines of symmetry.",
+          "both": "You missed {{missing}} lines of symmetry and picked {{extra}} that are not."
+        },
+        "mirrorPoint": {
+          "ok": "Right. The mirror image is the same distance from {{line}} on the other side.",
+          "no": "Not that one. The mirror image is the same distance from {{line}} on the other side."
+        },
+        "complete": {
+          "ok": "Right. You added {{n}} squares and the line is now a line of symmetry.",
+          "missing": "{{missing}} squares are still missing.",
+          "extra": "{{extra}} of the squares you coloured have no match on the other side.",
+          "both": "{{missing}} squares are still missing and {{extra}} squares have no match.",
+          "invalid": "Colour only squares of the grid."
+        },
+        "foldCut": {
+          "ok": "There are {{n}} separate holes. You cut {{cuts}} squares; holes on a fold or touching each other join up.",
+          "same": "Each cut square appears again as its mirror image, so there are more holes than {{cuts}}. But holes that touch join up: the answer is {{n}}.",
+          "double": "Do not just double or quadruple {{cuts}}. Holes that touch the fold join up with their mirror images: the answer is {{n}}."
+        },
+        "claimCount": {
+          "yes": "Yes, the student is right: the figure has {{n}} lines of symmetry.",
+          "no": "The student is wrong. The figure has {{n}} lines of symmetry, not {{claimed}}."
+        },
+        "equalHalves": {
+          "yes": "Yes. In this case the halves also match, so the line is a line of symmetry.",
+          "no": "No. Equal areas do not make a line of symmetry. The halves do not match when folded."
+        }
+      },
+      "lesson": {
+        "fold": {
+          "title": "Fold along a line",
+          "body": "Pick a figure and a fold. When the two halves land exactly on each other, the fold line is a line of symmetry. Try the butterfly and then the letter F."
+        },
+        "axes": {
+          "title": "Find all the axes",
+          "body": "A figure can have no axis, one axis, or several. Show the axes of each shape and count them. Slanted axes count too."
+        },
+        "diagonal": {
+          "title": "A diagonal is not always an axis",
+          "body": "The diagonal of a square is an axis. The diagonal of a rectangle is not: fold along it and the halves do not match. Check each shape."
+        },
+        "paint": {
+          "title": "Paint a mirror pattern",
+          "body": "Choose a mirror and colour squares. Each square you colour also colours its mirror image, so the pattern is always symmetric."
+        },
+        "foldcut": {
+          "title": "Fold and cut",
+          "body": "Fold the paper, cut out squares, then open it. Every cut appears again as a mirror image, and cuts on the fold join up."
+        }
+      }
+    },
+    "rotation": {
+      "title": "Rotation symmetry",
+      "gameName": "Rotation symmetry",
+      "intro": "Turn a figure about its centre, count how many turns fit, tell reflection from rotation symmetry, and complete patterns.",
+      "prompt": "Solve the rotation symmetry question.",
+      "lessonName": "Learn and understand",
+      "lessonDescription": "Turning a figure, the order of rotation, four kinds of symmetry, patterns with half and quarter turns, triangular grids, mandalas and real objects.",
+      "practiceName": "Practice",
+      "practiceDescription": "Does a turn fit, how many turns, which kind of symmetry, find the centre, and complete patterns by turning.",
+      "difficulty": {
+        "basic": "Test a turn, count the turns, and classify familiar designs.",
+        "intermediate": "Turn to match, find the centre, half and quarter turn patterns, and the order of a pattern.",
+        "advanced": "Triangular grids with turns of 60 degrees, picking all the turns, and telling an ideal design from a real copy."
+      },
+      "q": {
+        "turnTest": "Turn the figure by {{deg}} degrees about the marked centre. Does it land exactly on its own outline?",
+        "orderCount": "How many times does the figure fit onto its outline in one full turn about the centre? Count the full turn once.",
+        "classify": "Which kind of symmetry does this figure have?",
+        "classifyPattern": "Which kind of symmetry does this pattern have?",
+        "selectTurns": "Which turns about the centre carry the figure onto itself? Pick all of them, or none.",
+        "turnToMatch": "Turn the figure about its centre until it fits its own outline, using a turn smaller than a full turn.",
+        "completeTurn": {
+          "turn2": "Complete the pattern so that it fits onto itself after a half turn about the marked point.",
+          "turn4": "Complete the pattern so that it fits onto itself after a quarter turn about the marked point."
+        },
+        "completeTri": {
+          "2": "Complete the pattern so that it fits onto itself after a half turn (180 degrees) about the marked point.",
+          "3": "Complete the pattern so that it fits onto itself after a turn of 120 degrees about the marked point.",
+          "6": "Complete the pattern so that it fits onto itself after a turn of 60 degrees about the marked point."
+        },
+        "findCenter": "Which of the marked points is the centre of rotation of the pattern?",
+        "patternOrder": {
+          "square": "What is the order of rotation symmetry of this pattern? Count the full turn once.",
+          "tri": "What is the order of rotation symmetry of this pattern on the triangular grid? Count the full turn once."
+        },
+        "ideal": "Which of these designs is exactly symmetric? The others have a corner moved a little."
+      },
+      "note": {
+        "turnTest": "Use the slider or the buttons to turn the figure over its dashed outline.",
+        "orderCount": "Turn the figure slowly and count each place where it fits, up to and including the full turn.",
+        "classify": "A figure can have mirror lines, turns that fit, both, or neither.",
+        "selectTurns": "Test each turn over the outline.",
+        "turnToMatch": "Use a snap button, or the plus and minus buttons, and watch the message.",
+        "completeTurn": "Each coloured square must have a matching square after the turn. Turning twice by a quarter turn is a half turn.",
+        "completeTri": "Each coloured triangle must have matching triangles after every turn of the order.",
+        "findCenter": "The centre does not move when the pattern turns. Test each point.",
+        "patternOrder": "Turn the pattern about its centre and count where it fits. The full turn counts once.",
+        "ideal": "Real objects are only almost symmetric. Here the design must be exact."
+      },
+      "fb": {
+        "turnTest": {
+          "yes": "Yes. A turn of {{deg}} degrees fits this figure. Its order is {{order}}.",
+          "no": "No. A turn of {{deg}} degrees does not land the figure on its outline."
+        },
+        "orderCount": {
+          "ok": "The figure fits {{n}} times in a full turn (the full turn counted once): order {{n}}.",
+          "one": "The figure fits only after the full turn. Its order is 1: it has no turn symmetry.",
+          "double": "Count the full turn once. The order is {{n}}.",
+          "zero": "The full turn always fits, so the order is at least {{n}}."
+        },
+        "classify": {
+          "reflection": "Reflection symmetry only: {{axes}} axes and no turn that fits (order {{order}}).",
+          "rotation": "Rotation symmetry only: order {{order}} and {{axes}} axes.",
+          "both": "Both: {{axes}} axes and order {{order}}.",
+          "neither": "Neither: {{axes}} axes and order {{order}}."
+        },
+        "selectTurns": {
+          "ok": "Right. The turns that fit are exactly the ones you picked (order {{order}}).",
+          "missing": "You missed a turn that fits. The order is {{order}}.",
+          "extra": "One of the turns you picked does not fit. The order is {{order}}.",
+          "both": "You missed a turn that fits and picked one that does not. The order is {{order}}."
+        },
+        "turnToMatch": {
+          "ok": "Yes. A turn of {{deg}} degrees fits. The order is {{order}}.",
+          "no": "That turn does not fit. Try again; the order is {{order}}.",
+          "full": "The full turn always fits. Find a turn smaller than a full turn."
+        },
+        "complete": {
+          "ok": "Right. You added {{n}} squares and the pattern fits onto itself after the turn.",
+          "missing": "{{missing}} squares are still missing.",
+          "extra": "{{extra}} of the squares you coloured have no match after the turn.",
+          "both": "{{missing}} squares are still missing and {{extra}} squares have no match.",
+          "invalid": "Colour only squares of the grid."
+        },
+        "findCenter": {
+          "ok": "Right. This point stays in place when the pattern turns.",
+          "no": "Not that point. The centre is the only point that stays in place when the pattern turns."
+        },
+        "patternOrder": {
+          "square": "The pattern fits {{n}} times in a full turn: order {{n}}.",
+          "tri": "On the triangular grid the pattern fits {{n}} times in a full turn: order {{n}}."
+        },
+        "ideal": "This is the exactly symmetric design: {{axes}} axes and order {{order}}. In the others a moved corner breaks the symmetry."
+      },
+      "lesson": {
+        "turn": {
+          "title": "Turn a figure",
+          "body": "Turn the figure about its centre. Whenever it lands exactly on its dashed outline, that turn fits the figure."
+        },
+        "order": {
+          "title": "The order of rotation",
+          "body": "Count how many turns fit in one full turn, counting the full turn once. A figure that fits only after the full turn has order 1."
+        },
+        "classify": {
+          "title": "Four kinds of symmetry",
+          "body": "A design can have reflection symmetry only, rotation symmetry only, both, or neither. Choose a design and read its axes and order."
+        },
+        "paint": {
+          "title": "Patterns with turns",
+          "body": "Colour squares and watch the turns. A half turn makes two copies; quarter turns make four."
+        },
+        "tri": {
+          "title": "The triangular grid",
+          "body": "On a triangular grid you can turn by 60 degrees. Six turns make a snowflake."
+        },
+        "mandala": {
+          "title": "Make a mandala",
+          "body": "A mandala combines turns and mirrors. Colour squares and see the whole pattern grow."
+        },
+        "ideal": {
+          "title": "Ideal and real",
+          "body": "A real snowflake is only almost symmetric. Move the corners and see the symmetry break: in mathematics the design must match exactly."
+        }
+      }
+    }
+  }
+}

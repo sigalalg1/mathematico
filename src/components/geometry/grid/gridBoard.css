@@ -1,0 +1,134 @@
+/*
+ * Presentation layer of the shared grid renderers. Every colour, stroke width and
+ * pattern is a CSS variable with a default taken from the app theme (so dark theme
+ * works), which lets an age-specific skin override them without touching the maths.
+ */
+.gf,
+.gb {
+  --grid-line: var(--border, #b8b8c8);
+  --grid-ink: var(--text-h, #222);
+  --grid-line-width: 1;
+  --grid-outline-width: 2.5;
+  --grid-shape: var(--pastel-sky, #b5dcff);
+  --grid-alt: var(--pastel-mint, #bff0d4);
+  --grid-strip: var(--pastel-peach, #ffd9b8);
+  --grid-cut: var(--pastel-lavender, #dccbff);
+  --grid-a: var(--pastel-sky, #b5dcff);
+  --grid-b: var(--pastel-peach, #ffd9b8);
+  --grid-locked: var(--muted, #888);
+  --grid-room-0: var(--pastel-sky, #b5dcff);
+  --grid-room-1: var(--pastel-mint, #bff0d4);
+  --grid-room-2: var(--pastel-peach, #ffd9b8);
+  --grid-room-3: var(--pastel-lavender, #dccbff);
+  --grid-room-4: var(--pastel-yellow, #fff2a8);
+  --grid-room-5: var(--pastel-pink, #ffc9de);
+  --grid-fill-opacity: 0.8;
+  --grid-font: var(--font-sans, inherit);
+  display: block;
+  width: 100%;
+  margin-inline: auto;
+  direction: ltr;
+  touch-action: manipulation;
+}
+.gf-cell {
+  stroke: var(--grid-line);
+  stroke-width: var(--grid-line-width);
+  fill-opacity: var(--grid-fill-opacity);
+}
+.gf-flat {
+  stroke: none;
+  shape-rendering: crispEdges;
+}
+.gf-shape { fill: var(--grid-shape); }
+.gf-alt { fill: var(--grid-alt); }
+.gf-strip { fill: var(--grid-strip); }
+.gf-cut { fill: var(--grid-cut); fill-opacity: 0.35; }
+.gf-ghost { fill: transparent; }
+.gf-a { fill: var(--grid-a); }
+.gf-b { fill: var(--grid-b); }
+.gf-locked { fill: var(--grid-locked); fill-opacity: 0.55; }
+.gf-outline {
+  fill: none;
+  stroke: var(--grid-ink);
+  stroke-width: var(--grid-outline-width);
+  stroke-linecap: round;
+}
+.gf-outline.is-dashed { stroke-dasharray: 6 4; }
+.gf-text {
+  fill: var(--grid-ink);
+  font-family: var(--grid-font);
+  font-size: 15px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+.gf-text-label { font-size: 20px; }
+.gf-text-big { font-size: 24px; }
+
+/* interactive board */
+.gb-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  direction: ltr;
+  -webkit-overflow-scrolling: touch;
+}
+.gb-wrap .gb { margin-inline: auto; }
+.gb-void { fill: none; stroke: none; }
+.gb-free {
+  fill: transparent;
+  stroke: var(--grid-line);
+  stroke-width: var(--grid-line-width);
+}
+.gb-locked { fill: var(--grid-locked); fill-opacity: 0.55; stroke: var(--grid-line); stroke-width: var(--grid-line-width); }
+.gb-room {
+  stroke: var(--grid-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  fill-opacity: var(--grid-fill-opacity);
+}
+.gb-room-0 { fill: var(--grid-room-0); }
+.gb-room-1 { fill: var(--grid-room-1); }
+.gb-room-2 { fill: var(--grid-room-2); }
+.gb-room-3 { fill: var(--grid-room-3); }
+.gb-room-4 { fill: var(--grid-room-4); }
+.gb-room-5 { fill: var(--grid-room-5); }
+.gb-room.is-active { stroke-width: 3.5; }
+.gb-room.is-wrong { stroke-dasharray: 6 4; }
+.gb-room.is-correct { stroke-width: 3; }
+.gb-badge {
+  fill: var(--grid-ink);
+  font-family: var(--grid-font);
+  font-size: 16px;
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+.gb-anchor { fill: none; stroke: var(--grid-ink); stroke-width: 4; stroke-dasharray: 5 3; pointer-events: none; }
+.gb-cursor { fill: none; stroke: var(--pastel-sky, #5aa9ff); stroke-width: 4; pointer-events: none; }
+.gb-hit { fill: transparent; cursor: pointer; }
+.gb-hit:hover { fill: color-mix(in srgb, var(--pastel-sky, #5aa9ff) 20%, transparent); }
+.gb[aria-disabled='true'] .gb-hit { cursor: default; }
+.gb:focus-visible { outline: 3px solid var(--pastel-sky, #5aa9ff); outline-offset: 2px; }
+.gb-selected { fill: var(--grid-shape); fill-opacity: var(--grid-fill-opacity); stroke: var(--grid-ink); stroke-width: 1.5; }
+
+/* tracing the boundary (perimeter): the traced path is drawn over the unit edges */
+.gb { --grid-trace: var(--pastel-coral, #e8573d); --grid-trace-width: 6; }
+.gb-trace-line {
+  stroke: var(--grid-trace);
+  stroke-width: var(--grid-trace-width);
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.gb-trace-line.is-wrong { stroke-dasharray: 4 5; opacity: 0.7; }
+.gb-trace-line.is-missing { stroke-dasharray: 3 7; opacity: 0.8; }
+.gb-trace-hit {
+  stroke: transparent;
+  stroke-width: 18;
+  stroke-linecap: round;
+  cursor: pointer;
+}
+.gb-trace-hit:hover { stroke: color-mix(in srgb, var(--grid-trace) 25%, transparent); }
+.gb-trace-hit:focus-visible { stroke: color-mix(in srgb, var(--pastel-sky, #5aa9ff) 55%, transparent); outline: none; }
+.gb-trace[aria-disabled='true'] .gb-trace-hit { cursor: default; }

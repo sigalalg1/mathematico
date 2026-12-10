@@ -6,6 +6,16 @@ import { encodeGridPoints, encodeIds, type Evaluation, type Geo4Question } from 
 import { segmentKey } from '../../geometry4/math';
 import { ltr } from '../../geometry4/format';
 import { GeoCanvas, type DrawnSegment } from './GeoCanvas';
+import { ComposeBlock } from './ComposeBlock';
+import { RectsBlock } from './units/area/RectsBlock';
+import { CellsBlock, TraceBlock } from './units/perimeter/PerimeterBlocks';
+import { AxesBlock, FigureWithTool, MultiBlock, SymGridBlock, TurnBlock } from './units/symmetry/SymBlocks';
+import { SymFigure } from './units/symmetry/SymFigure';
+import { CellGridFigure } from '../geometry/grid/CellGridFigure';
+import { PanelsFigure, ShapeIcon } from './units/cuboids/CuboidFigures';
+import { QuestionSolids, SolidPickBlock } from './units/cuboids/CuboidBlocks';
+import { FoldReveal, NetSlotsBlock, OptionFigure, QuestionNets } from './units/nets/NetBlocks';
+import { DimsBlock, StackBlock } from './units/volume/VolumeBlocks';
 import { MatchBlock } from './MatchBlock';
 import { MatrixBlock } from './MatrixBlock';
 import type { BlockProps } from './blockTypes';
@@ -39,7 +49,9 @@ export function Geo4QuestionView({ question, phase, lastAnswer, submit }: Traini
     <section className="geo4-q" data-testid="geo4-question" data-family={q.family} data-type={q.response.type}>
       <p className="geo4-prompt">{t(q.promptKey, params)}</p>
       {q.noteKey && <p className="geo4-note">{t(q.noteKey)}</p>}
+      <QuestionNets question={q} />
       {renderBlock(block)}
+      {answered && <FoldReveal question={q} />}
       {answered && evaluation && showMarks && (
         <p className={`geo4-feedback ${evaluation.correct ? 'is-correct' : 'is-wrong'}`} role="status" aria-live="polite" data-testid="geo4-feedback">
           <span className="geo4-feedback-icon" aria-hidden="true">{evaluation.correct ? '✓' : '✕'}</span>
@@ -68,6 +80,30 @@ function renderBlock(block: BlockProps) {
       return <MatchBlock {...block} />;
     case 'matrix':
       return <MatrixBlock {...block} />;
+    case 'compose':
+      return <ComposeBlock {...block} />;
+    case 'rects':
+      return <RectsBlock {...block} />;
+    case 'cells':
+      return <CellsBlock {...block} />;
+    case 'trace':
+      return <TraceBlock {...block} />;
+    case 'symgrid':
+      return <SymGridBlock {...block} />;
+    case 'axes':
+      return <AxesBlock {...block} />;
+    case 'multi':
+      return <MultiBlock {...block} />;
+    case 'turn':
+      return <TurnBlock {...block} />;
+    case 'solid':
+      return <SolidPickBlock {...block} />;
+    case 'netslots':
+      return <NetSlotsBlock {...block} />;
+    case 'dims':
+      return <DimsBlock {...block} />;
+    case 'plan':
+      return <StackBlock {...block} />;
     default:
       return null;
   }
@@ -85,6 +121,9 @@ function ChoiceBlock({ question: q, locked, marks, submit, onEdit }: BlockProps)
   return (
     <>
       {q.scene && <GeoCanvas scene={q.scene} label={t(q.promptKey)} marks={marks} />}
+      {q.figure && <CellGridFigure figure={q.figure} label={t('geometry4.area.figureLabel')} />}
+      {q.symFigure && <FigureWithTool question={q} marks={marks} />}
+      <QuestionSolids question={q} />
       <div className="geo4-options" data-columns={columns}>
         {options.map((option) => (
           <button
@@ -99,8 +138,13 @@ function ChoiceBlock({ question: q, locked, marks, submit, onEdit }: BlockProps)
             }}
           >
             {option.scene && <GeoCanvas scene={option.scene} label={option.label ?? option.id} className="geo4-thumb" />}
+            {option.sym && <SymFigure fig={option.sym} label={t('geometry4.symmetry.optionLabel', { name: option.label ?? option.id })} className="sf-thumb" testId={`sym-opt-${option.id}`} />}
+            {option.icon && <ShapeIcon id={option.icon} />}
+            {option.panels && <PanelsFigure panels={option.panels} label={t('geometry4.cuboids.panelsOption', { name: option.label ?? option.id })} compact />}
+            <OptionFigure option={option} />
             {option.labelKey && <span>{t(option.labelKey)}</span>}
             {option.label && <MathText>{option.label}</MathText>}
+            {option.unit && <span className="geo4-option-unit">{t(option.unit)}</span>}
           </button>
         ))}
       </div>
@@ -151,13 +195,39 @@ function DrawBlock({ question: q, locked, marks, submit, onEdit }: BlockProps) {
     if (active === id) return setActive(null);
     const key = segmentKey(active, id);
     setActive(null);
-    setDrawn((current) => (current.some((s) => s.key === key) || (max !== undefined && current.length >= max) ? current : [...current, { key, a: active, b: id }]));
+    // Tapping the same two vertices again takes the segment away (toggle); AC and CA are one segment.
+    setDrawn((current) => {
+      if (current.some((s) => s.key === key)) return current.filter((s) => s.key !== key);
+      return max !== undefined && current.length >= max ? current : [...current, { key, a: active, b: id }];
+    });
+  };
+  const removeSegment = (key: string) => {
+    onEdit();
+    setDrawn((current) => current.filter((s) => s.key !== key));
   };
   const drawnShown: DrawnSegment[] = drawn;
   return (
     <>
       <p className="geo4-hint">{active ? t('geometry4.common.drawPickSecond', { vertex: ltr(nameOf(active)) }) : t('geometry4.common.drawPickFirst')}</p>
       <GeoCanvas scene={q.scene} label={t(q.promptKey)} interaction={{ mode: 'draw', activeVertex: active, onVertex, disabled: locked }} drawn={drawnShown} marks={marks} nameOf={nameOf} />
+      <p className="geo4-note" data-testid="geo4-draw-hint">{t('g4g01.draw.removeHint')}</p>
+      <div className="geo4-drawn" role="group" aria-label={t('g4g01.draw.listLabel')} data-testid="geo4-drawn-list">
+        {drawn.length === 0 && <span className="geo4-drawn-empty">{t('g4g01.draw.listEmpty')}</span>}
+        {drawn.map((s) => (
+          <button
+            key={s.key}
+            type="button"
+            className="geo4-chip"
+            disabled={locked}
+            data-testid={`geo4-drawn-${s.key}`}
+            aria-label={t('g4g01.draw.remove', { segs: nameOf(s.key) })}
+            onClick={() => removeSegment(s.key)}
+          >
+            <span dir="ltr">{nameOf(s.key)}</span>
+            <span aria-hidden="true"> ✕</span>
+          </button>
+        ))}
+      </div>
       <div className="geo4-actions">
         <button type="button" className="geo4-secondary" data-testid="geo4-undo" disabled={locked || (drawn.length === 0 && active === null)} onClick={() => { onEdit(); if (active) setActive(null); else setDrawn((c) => c.slice(0, -1)); }}>
           {t('geometry4.common.undo')}
@@ -213,6 +283,9 @@ function CountBlock({ question: q, locked, submit, onEdit, marks }: BlockProps) 
   return (
     <>
       {q.scene && <GeoCanvas scene={q.scene} label={t(q.promptKey)} marks={marks} />}
+      {q.figure && <CellGridFigure figure={q.figure} label={t('geometry4.area.figureLabel')} />}
+      {q.symFigure && <FigureWithTool question={q} marks={marks} />}
+      <QuestionSolids question={q} />
       <form
         className="geo4-count"
         onSubmit={(event) => {
@@ -232,9 +305,15 @@ function CountBlock({ question: q, locked, submit, onEdit, marks }: BlockProps) 
           disabled={locked}
           onChange={(event) => {
             onEdit();
-            setText(event.target.value.replace(/[^\d]/g, '').slice(0, 3));
+            // as many digits as the largest answer the question accepts (three, unless the question says more)
+            setText(event.target.value.replace(/[^\d]/g, '').slice(0, String(q.response.type === 'count' ? (q.response.max ?? 999) : 999).length));
           }}
         />
+        {q.response.unit && (
+          <span className="geo4-unit" dir="ltr" data-testid="geo4-count-unit">
+            {q.response.unit.startsWith('i18n:') ? t(q.response.unit.slice(5)) : q.response.unit}
+          </span>
+        )}
         <button type="submit" className="geo4-primary" data-testid="geo4-check" disabled={locked || !/^\d+$/.test(text)}>
           {t('geometry4.common.check')}
         </button>

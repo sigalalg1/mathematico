@@ -1,6 +1,40 @@
 import type { TrainingActivityDefinition, TrainingCapabilities, TrainingQuestion } from '../types/training';
 import { createSeededRandom } from '../utils/seededRandom';
 import type { GeoScene, SelectTarget } from './scene';
+import type { GridFigure } from '../geometry/grid/figure';
+import type { SymFig } from './symFigure';
+import type { Dir, EdgeLabel, NetRect, Vec, View, Voxel } from '../signedNumbers/solids/solidModel';
+import type { Panel, Placed, Room } from '../geometry/solids/cuboid';
+import type { NetSlot } from '../geometry/solids/net';
+
+/** G4G-07: the colours of a coloured cube net; the picture adds a symbol to each so colour is never the only cue. */
+export type NetColor = 'red' | 'blue' | 'green' | 'yellow' | 'orange' | 'purple';
+export const NET_COLORS: NetColor[] = ['red', 'blue', 'green', 'yellow', 'orange', 'purple'];
+/** A symbol for every colour, so a coloured face can be told apart without seeing the colour. */
+export const NET_COLOR_SYMBOL: Record<NetColor, string> = { red: '●', blue: '▲', green: '■', yellow: '◆', orange: '★', purple: '✚' };
+
+/** G4G-07: a net drawn on a unit grid: rectangles with integer corners (y up), optionally coloured or labelled. Mathematics only; the style lives in CSS. */
+export interface NetSpec {
+  rects: NetRect[];
+  /** Colour of each panel (null: plain, or the panel to find when `unknown` is set). */
+  colors?: (NetColor | null)[];
+  /** The panel whose colour is asked (drawn with a question mark). */
+  unknown?: number;
+  /** Literal text inside a panel (a letter, a number, `?`). */
+  texts?: Record<number, string>;
+  /** Draw the unit grid inside every panel: the net is to scale and lengths can be counted. */
+  grid?: boolean;
+  /** A length written beside a side of a panel (literal text). */
+  sides?: { rect: number; side: Dir; text: string }[];
+  caption?: string;
+}
+
+/** G4G-07: what a cube shows from one corner: its top, front and right faces (null: the face asked, drawn with a question mark). */
+export interface CornerSpec {
+  top: NetColor | null;
+  front: NetColor | null;
+  right: NetColor | null;
+}
 
 export type Geo4Difficulty = 'basic' | 'intermediate' | 'advanced';
 export const GEO4_DIFFICULTIES: Geo4Difficulty[] = ['basic', 'intermediate', 'advanced'];
@@ -25,6 +59,55 @@ export interface ChoiceOption {
   labelKey?: string;
   /** A small figure drawn inside the option button. */
   scene?: GeoScene;
+  /** A small symmetry figure drawn inside the option button (G4G-05). */
+  sym?: SymFig;
+  /** G4G-06: a small picture of a solid shape (cuboid, cylinder, pyramid ...) drawn inside the option. */
+  icon?: SolidIconId;
+  /** G4G-06: six rectangular panels drawn to scale inside the option. */
+  panels?: Panel[];
+  /** G4G-07: a small net drawn inside the option. */
+  net?: NetSpec;
+  /** G4G-07: a small coloured cube seen from a corner. */
+  corner?: CornerSpec;
+  /** G4G-08: an i18n key of a unit (`solids.unit.cm3`), shown after the label. */
+  unit?: string;
+}
+
+/** G4G-06: the original shape pictures of the cuboid unit. */
+export type SolidIconId = 'cuboid' | 'cube' | 'cylinder' | 'pyramid' | 'prism' | 'stepped';
+
+/** G4G-06: a 3D question figure, drawn by the shared `CuboidViewer`; mathematical dimensions and a camera, never pixels. */
+export interface SolidSpec {
+  dims: Vec;
+  view: View;
+  /** The way it is first drawn; the student can change it. Default transparent. */
+  mode?: 'solid' | 'transparent' | 'wireframe';
+  /** Labels on edges by their letters (`AB`): a length, or `?`. */
+  labels?: EdgeLabel[];
+  highlightEdges?: string[];
+  /** Segments between vertex ids drawn on the solid (a diagonal to classify). */
+  segments?: { id: string; tone?: 'main' | 'accent' | 'warn' }[];
+  unitGrid?: boolean;
+  tintFaces?: boolean;
+  letters?: boolean;
+  drawDims?: Vec;
+  /** G4G-08: water in the box, up to this fraction (0 to 1) of its height. The numbers in the question are the truth; the drawing only shows the level. */
+  water?: { fraction: number };
+}
+
+/** G4G-08: a solid made of unit cubes (integer cells, y toward the back, z up). `plan` prints the height of each column, so a count never depends on a hidden cube. */
+export interface VoxelSpec {
+  cells: Voxel[];
+  view: View;
+  plan?: number[][];
+  /** Cubes drawn in a second tone (a layer, the cubes to count). */
+  accent?: Voxel[];
+}
+
+/** G4G-06: a room seen from above with objects standing on the floor (all lengths are the stated ones, to scale). */
+export interface RoomFigure {
+  room: Room;
+  items: Placed[];
 }
 
 /**
@@ -35,6 +118,7 @@ export interface ChoiceOption {
  *  - draw   : the drawn segment keys (`A-C`, ids sorted within a key), sorted, joined with ","
  *  - grid   : the tapped grid points in order, "x,y;x,y;…" in grid units
  *  - count  : the typed whole number
+ *  - compose: the placed pieces "x,y,o" (cell column, cell row, right-angle corner 0-3), sorted, joined with ";"
  *  - match  : "left:right" pairs sorted and joined with ","
  *  - matrix : "item:side/angle" assignments sorted and joined with ","
  */
@@ -57,7 +141,48 @@ export type Geo4Response =
       /** Close the shape automatically when drawing (polygon) or leave it a path. Default true. */
       closed?: boolean;
     }
-  | { type: 'count'; max?: number }
+  | { type: 'count'; max?: number; /** A unit label shown after the number, e.g. "cm²" (literal text, shown left to right). */ unit?: string }
+  /**
+   * Draw rectangles on a cell grid (G4G-03): rooms of a plan or the parts of a partition. Encoded as
+   * "slot:c,r,w,h;slot:c,r,w,h" sorted by slot id (see src/geometry/grid/architect.ts).
+   */
+  | RectsResponse
+  /** Build a shape by tapping squares of a grid (G4G-04): "c,r;c,r" in reading order (see src/geometry/grid/perimeter.ts). */
+  | CellsResponse
+  /** Trace the boundary of a shape by tapping its unit edges (G4G-04): edge keys "h:x,y" / "v:x,y" sorted, joined with ";". */
+  | TraceResponse
+  /** Complete a pattern on a square or triangular grid (G4G-05): the full pattern, cell keys sorted and joined with ";". */
+  | SymGridResponse
+  /** Pick every mirror line of a figure (G4G-05): the picked line ids, sorted, joined with ","; "" is "no axis". */
+  | AxesResponse
+  /** Pick every option that applies (G4G-05): the option ids, sorted, joined with ","; "" is "none". */
+  | { type: 'multi'; options: ChoiceOption[]; columns?: 2 | 3 | 4 }
+  /** Turn the figure about its marked centre with a slider (G4G-05): the whole number of degrees, 0 to 360. */
+  | { type: 'turn'; /** Snap step of the slider and the step buttons, in degrees. */ step: number }
+  /** Place right isosceles triangles (half grid cells) on a board: "x,y,o;x,y,o;…" (see trianglePieces.ts). */
+  | { type: 'compose'; cols: number; rows: number; pieces: number }
+  /**
+   * Pick parts of a cuboid on the interactive solid (G4G-06): the picked ids sorted and joined with ",".
+   * Faces are "x0".."z1", edges "000-100", vertices "101" (see src/geometry/solids/cuboid.ts); `segment`
+   * builds segments between two different vertices (tap both ends), encoded as their ids "000-111".
+   */
+  | { type: 'solid'; kind: 'face' | 'edge' | 'vertex' | 'segment'; /** Most parts (or segments) that may be picked. */ max?: number }
+  /**
+   * Complete a partial net by tapping the places where the missing panels go (G4G-07): the picked slot ids
+   * ("x.y.w.h" of the panel's rectangle) sorted and joined with ",". Exactly `pick` slots are placed; every
+   * completion that folds is right, not just the one the generator started from.
+   */
+  | { type: 'netslots'; slots: NetSlot[]; pick: number }
+  /**
+   * Build a box by setting its three dimensions with steppers (G4G-08): the value is "a,b,c" in the order length, width,
+   * height. Every box that matches the description is right, so the grader reads the numbers, not one stored answer.
+   */
+  | { type: 'dims'; min: number; max: number; /** A unit label shown beside the numbers (literal text or `i18n:` key). */ unit?: string }
+  /**
+   * Build a solid out of unit cubes standing in columns on a `cols` by `rows` floor (G4G-08): the value is the heights of the
+   * columns, rows joined by ";" and heights by ",". Any solid that matches the description is right.
+   */
+  | { type: 'plan'; cols: number; rows: number; maxHeight: number }
   | {
       type: 'match';
       left: ChoiceOption[];
@@ -70,6 +195,68 @@ export type Geo4Response =
       cols: string[];
     };
 
+/** One thing to draw on a `rects` board: a room (named) or a part (numbered), with the rules the rectangle must follow. */
+export interface RectSlot {
+  id: string;
+  /** i18n key of the room's name; without it the slot is shown as a number (a part of a partition). */
+  nameKey?: string;
+  /** Short rules shown beside the slot: i18n key + parameters (numbers are shown as they are). */
+  rules?: { key: string; params?: Record<string, string | number> }[];
+}
+
+export interface RectsResponse {
+  type: 'rects';
+  cols: number;
+  rows: number;
+  /** Fixed cells nothing can be built on. */
+  locked?: string[];
+  /** When set, only these cells are usable (a shape to cut into rectangles); the rest of the grid is blank. */
+  target?: string[];
+  slots: RectSlot[];
+  /** A slot's rectangle size ("3 × 4 = 12") is shown as it is drawn. Default true. */
+  showArea?: boolean;
+  /** Unit label for the live area read-out, e.g. "m²" (literal text). */
+  unit?: string;
+  /** G4G-04: also show the perimeter 2 × (w + h) of each rectangle as it is drawn. */
+  showPerimeter?: boolean;
+}
+
+export interface CellsResponse {
+  type: 'cells';
+  cols: number;
+  rows: number;
+  /** Squares nothing can be built on. */
+  locked?: string[];
+  /** Show the area and the perimeter of what is built, live. Default true. */
+  showStats?: boolean;
+}
+
+export interface TraceResponse {
+  type: 'trace';
+  /** The shape whose unit edges can be tapped. */
+  cells: string[];
+  /** Short wording of what is asked (outer boundary, hole boundary, or everything): used in the screen reader label. */
+  scope: 'all' | 'outer' | 'holes';
+}
+
+export interface SymGridResponse {
+  type: 'symgrid';
+  lattice: 'square' | 'tri';
+  /** Square lattice: the board size in cells. Ignored for the triangular lattice. */
+  cols: number;
+  rows: number;
+  /** Triangular lattice: every triangle of the board (keys "a,b,u" / "a,b,d"). */
+  region?: string[];
+  /** Cells already filled (they stay; the student adds the rest). */
+  given: string[];
+}
+
+export interface AxesResponse {
+  type: 'axes';
+  /** Ids of the candidate lines drawn in `symFigure.lines`. */
+  candidates: string[];
+}
+
 export interface Geo4Question {
   id: string;
   /** Stable machine name of the question family, for coverage tests and reports. */
@@ -80,6 +267,24 @@ export interface Geo4Question {
   promptParams?: Record<string, string | number>;
   /** The main figure. Selection, drawing and grid tasks interact with it directly. */
   scene?: GeoScene;
+  /** A picture made of unit squares (area tasks, G4G-03); shown above choice and count answers. */
+  figure?: GridFigure;
+  /** A symmetry figure (G4G-05): outlines, mirror lines, a turn centre. Drawn above choice, count and multi answers; the turn and axes tasks work on it. */
+  symFigure?: SymFig;
+  /** A cuboid (G4G-06): the interactive solid; selection tasks work on it, choice and count tasks show it. */
+  solid?: SolidSpec;
+  /** Six panels drawn to scale (G4G-06), shown above choice and count answers. */
+  panels?: Panel[];
+  /** A room seen from above with objects (G4G-06). */
+  room?: RoomFigure;
+  /** A solid of unit cubes (G4G-08), shown above choice, count and multi answers. */
+  voxels?: VoxelSpec;
+  /** A net on a grid (G4G-07), shown above choice, count and multi answers (the `netslots` task draws it itself). */
+  net?: NetSpec;
+  /** A coloured cube seen from a corner (G4G-07). */
+  corner?: CornerSpec;
+  /** A net the student may fold, shown only after the answer is submitted (never before: it would give the answer away). */
+  foldReveal?: NetSpec;
   response: Geo4Response;
   /** Pure function of the student's value. Must never throw for any string. */
   evaluate: (value: string) => Evaluation;

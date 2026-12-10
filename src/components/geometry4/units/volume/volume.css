@@ -1,0 +1,105 @@
+/* Volume, capacity and density labs (G4G-08). Only CSS variables and classes: a later age theme restyles these without touching the model. */
+.geo4-option-unit {
+  margin-inline-start: 0.3em;
+  unicode-bidi: isolate;
+}
+
+.vb-floor {
+  display: grid;
+  gap: 6px;
+  justify-content: center;
+  direction: ltr;
+}
+
+.vb-cell {
+  min-height: 3.25rem;
+  min-width: 3.25rem;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+  color: var(--text-h);
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.vb-cell:focus-visible {
+  outline: 3px solid var(--pastel-sky, var(--primary));
+  outline-offset: 2px;
+}
+
+.vb-cell:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* A layer of unit squares, ten by ten (the decimetre cube lesson). */
+.vb-layer {
+  direction: ltr;
+  width: 100%;
+  max-width: 16rem;
+  height: auto;
+}
+
+.vb-layer-cell {
+  fill: var(--primary);
+  fill-opacity: 0.28;
+  stroke: var(--text-h);
+  stroke-opacity: 0.4;
+  stroke-width: 0.5;
+}
+
+.vb-layer-cell.is-lit {
+  fill-opacity: 0.6;
+}
+
+.vb-table {
+  border-collapse: collapse;
+  direction: ltr;
+  margin: 0 auto;
+}
+
+.vb-table th,
+.vb-table td {
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  text-align: center;
+  color: var(--text-h);
+}
+
+.vb-table tr.is-match td,
+.vb-table tr.is-match th {
+  background: color-mix(in srgb, #4cd97b 18%, transparent);
+  font-weight: 800;
+}
+
+.vb-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 8px);
+  justify-content: center;
+}
+
+.vb-box {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: transparent;
+  color: var(--text-h);
+  font: inherit;
+  font-weight: 700;
+  direction: ltr;
+  cursor: pointer;
+}
+
+.vb-box[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+  border-color: var(--primary);
+}
+
+.vb-box.is-turned {
+  border-style: dashed;
+  opacity: 0.8;
+}

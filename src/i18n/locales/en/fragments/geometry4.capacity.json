@@ -1,0 +1,229 @@
+{
+  "geometry4": {
+    "capacity": {
+      "title": "Units of volume and capacity",
+      "gameName": "Units of volume and capacity",
+      "intro": "A cube of 1 dm holds 1000 cubes of 1 cm. Learn cm³, dm³, m³, millilitres and litres, convert between them exactly, and choose a sensible unit.",
+      "prompt": "Solve a question about units of volume and capacity.",
+      "lessonName": "Learn and understand",
+      "lessonDescription": "The decimetre cube, litres and millilitres, the ladder of units, the cubic metre, and choosing a sensible unit.",
+      "practiceName": "Practice",
+      "practiceDescription": "The decimetre cube, converting units, cartons and cups, combining bottles, cubic metres, pools and tanks, a sensible unit, soil bags and aquariums.",
+      "difficulty": {
+        "basic": "The decimetre cube, litres and millilitres, cartons and simple conversions.",
+        "intermediate": "Converting dm³ and cm³, cups, bottles, rooms in m³, and tanks.",
+        "advanced": "Cubic metres and litres, cartons in cm, pools, mixed units and aquariums."
+      },
+      "note": {
+        "thinWalls": "Assume the walls are very thin, so the inside is as big as the picture.",
+        "notToScale": "The picture is not to scale. Use the numbers.",
+        "approx": "Real sizes are only approximate. Choose the unit that fits best."
+      },
+      "thing": {
+        "dice": "a die",
+        "eraser": "an eraser",
+        "sugarCube": "a sugar cube",
+        "shoeBox": "a shoe box",
+        "microwave": "a microwave oven",
+        "suitcase": "a suitcase",
+        "classroom": "a classroom",
+        "truckBox": "the cargo box of a truck",
+        "gym": "a gym hall"
+      },
+      "ask": {
+        "dmCube": {
+          "row": "A cube has an edge of 1 {{dm}}, which is 10 {{cm}}. How many cubes of 1 {{cm}} fit in one row along an edge?",
+          "layer": "A cube has an edge of 1 {{dm}}, which is 10 {{cm}}. How many cubes of 1 {{cm}} make one layer at the bottom?",
+          "layers": "A cube has an edge of 1 {{dm}}, which is 10 {{cm}}. How many layers of cubes of 1 {{cm}} fill it?",
+          "total": "A cube has an edge of 1 {{dm}}. How many cubes of 1 {{cm}} fill it?"
+        },
+        "dm3Build": {
+          "any": "Build a box with a volume of {{v}} {{cm3}}, which is 1 {{dm3}}. Give its edges in {{cm}}.",
+          "notCube": "Build a box with a volume of {{v}} {{cm3}}, which is 1 {{dm3}}, that is not a cube. Give its edges in {{cm}}."
+        },
+        "convert": "How many {{to}} is {{n}} {{from}}?",
+        "fact": "How many {{to}} are in 1 {{from}}?",
+        "kind": {
+          "edge": "Which unit measures the length of an edge of a box?",
+          "height": "Which unit measures the height of a door?",
+          "floor": "Which unit measures the area of the floor of a room?",
+          "wall": "Which unit measures the area of a wall?",
+          "pool": "Which unit measures how much water a pool holds?",
+          "bottle": "Which unit measures how much a bottle holds?",
+          "room": "Which unit measures the space inside a room?",
+          "bag": "Which unit measures how heavy a bag is?",
+          "brick": "Which unit measures how heavy a brick is?"
+        },
+        "carton": {
+          "ml": "A drink carton is a box measuring {{dims}} {{g}} inside. How many mL does it hold?",
+          "litres": "A drink carton is a box measuring {{dims}} {{g}} inside. How many litres does it hold?"
+        },
+        "cups": {
+          "cups": "A carton holds {{l}} L, which is {{ml}} mL. A cup holds {{cup}} mL. How many cups does the carton fill?",
+          "half": "A cup holds {{cup}} mL. How many mL are in half a cup?",
+          "halfCups": "A carton holds {{l}} L, which is {{ml}} mL. A cup holds {{cup}} mL. How many half cups does the carton fill?"
+        },
+        "bottle": {
+          "short": "You need {{t}} L of water. You already have two bottles, of {{a}} L and {{b}} L. How many mL are still missing?",
+          "exact": "You need {{t}} L of water. You have two bottles, of {{a}} L and {{b}} L. You need {{need}} mL more. Which bottle gives exactly that?",
+          "smallest": "You need {{t}} L of water. You have two bottles, of {{a}} L and {{b}} L. You need {{need}} mL more. Which is the smallest bottle that is enough? A little extra water is fine."
+        },
+        "room": {
+          "volume": "A room is a box measuring {{dims}} {{m}}. What is its volume?",
+          "floor": "A room is a box measuring {{dims}} {{m}}. What is the area of its floor?",
+          "volumeFromArea": "A room has a floor of {{floor}} {{m2}} and a height of {{h}} {{m}}. What is its volume?"
+        },
+        "buildRoom": {
+          "height": "A room has a volume of {{v}} {{m3}} and a height of {{h}} {{m}}. Build a box for it: give its edges in {{m}}.",
+          "other": "A room measuring {{dims}} {{m}} has a volume of {{v}} {{m3}}. Build a different room with the same volume."
+        },
+        "tank": {
+          "dm": "A tank is a box measuring {{dims}} {{dm}} inside. How many litres of water does it hold?",
+          "m": "A pool is a box measuring {{dims}} {{m}} inside. How many litres of water does it hold? Remember: 1 {{m3}} is 1000 {{dm3}}.",
+          "bottles": "A pool is a box measuring {{dims}} {{m}} inside. It is filled using bottles of {{size}} L. How many bottles fill it?"
+        },
+        "sensible": "Which unit of volume is the best choice for {{thing}}?",
+        "soil": "A flower bed is a box measuring {{dims}} {{dm}} and it must be full of soil. You buy {{bags}} bags of {{bag}} L. Is that enough?",
+        "aquarium": "Which of these aquariums hold exactly {{n}} {{l}}? Choose all of them.",
+        "buildTank": {
+          "any": "Build an aquarium that holds {{n}} {{l}}. Give its edges in {{dm}}.",
+          "edge": "Build an aquarium that holds {{n}} {{l}} and has an edge of {{e}} {{dm}}. Give its edges in {{dm}}."
+        }
+      },
+      "fb": {
+        "invalidBox": "A box needs three edges, each at least 1.",
+        "dmCube": {
+          "row": "10 cubes of 1 {{cm}} fit along 1 {{dm}}, because 1 {{dm}} is {{side}} {{cm}}.",
+          "layer": "One layer is {{side}} rows of {{side}} cubes: {{side}} × {{side}} = {{layer}} cubes.",
+          "layers": "The cube is {{side}} {{cm}} high, so it takes {{side}} layers of cubes of 1 {{cm}}.",
+          "total": "One layer has {{layer}} cubes and there are {{side}} layers: {{layer}} × {{side}} = {{n}} cubes. So 1 {{dm3}} = {{n}} {{cm3}}."
+        },
+        "dm3Build": {
+          "volume": "{{dims}} = {{n}} {{cm3}}, not {{v}} {{cm3}}. Multiply the three edges to check.",
+          "cube": "{{dims}} is a cube. The question asks for a box that is not a cube.",
+          "ok": "Yes. {{dims}} {{cm}} gives {{v}} {{cm3}}, which is 1 {{dm3}}."
+        },
+        "convert": {
+          "same": "The two units are the same size: {{n}} {{from}} is {{a}} {{to}}.",
+          "up": "A {{to}} is {{f}} times as big as a {{from}}, so divide: {{n}} ÷ {{f}} = {{a}} {{to}}.",
+          "down": "A {{from}} is {{f}} times as big as a {{to}}, so multiply: {{n}} × {{f}} = {{a}} {{to}}."
+        },
+        "fact": "1 {{from}} = {{n}} {{to}}.",
+        "kind": {
+          "ok": {
+            "length": "A length is measured in units such as {{u}}.",
+            "area": "An area is measured in square units such as {{u}}.",
+            "volume": "A volume or capacity is measured in cubic units such as {{u}}, or in litres and mL.",
+            "mass": "How heavy something is is measured in units such as {{u}}."
+          },
+          "is": {
+            "length": "{{p}} measures a length, not this.",
+            "area": "{{p}} measures an area, a flat surface, not this.",
+            "volume": "{{p}} measures a volume or capacity, not this.",
+            "mass": "{{p}} measures how heavy something is, not this."
+          }
+        },
+        "carton": {
+          "dm": "The box holds {{dims}} = {{n}} dm³, and 1 dm³ is 1 L. So it holds {{n}} L.",
+          "ml": "The box holds {{dims}} = {{cm3}} cm³, and 1 cm³ is 1 mL. So it holds {{n}} mL.",
+          "litres": "The box holds {{dims}} = {{cm3}} cm³, and 1 cm³ is 1 mL. {{cm3}} mL is {{n}} L, because 1000 mL is 1 L."
+        },
+        "cups": {
+          "cups": "{{ml}} ÷ {{cup}} = {{n}} cups.",
+          "half": "Half of {{cup}} is {{half}} mL.",
+          "halfCups": "A half cup is {{half}} mL. {{ml}} ÷ {{half}} = {{n}} half cups."
+        },
+        "bottle": {
+          "short": "The bottles hold {{a}} L + {{b}} L = {{sumL}} L, which is {{sum}} mL. {{t}} L is {{tml}} mL. {{tml}} − {{sum}} = {{n}} mL are still missing.",
+          "shortHave": "{{sum}} mL is what you already have. You need {{tml}} mL, so {{tml}} − {{sum}} = {{n}} mL are missing.",
+          "tooSmall": "A bottle of that size gives less than the {{need}} mL that are missing. Choose a bigger one.",
+          "exact": "{{need}} mL is exactly {{sizeL}} L. That bottle gives exactly what is missing.",
+          "smallest": "{{need}} mL are missing. {{sizeL}} L is the smallest bottle that is enough, and a little extra is fine."
+        },
+        "room": {
+          "volume": "Volume = floor × height: {{a}} × {{b}} × {{h}} = {{v}} {{m3}}.",
+          "floor": "The floor is {{a}} × {{b}} = {{floor}} {{m2}}. An area is in square units.",
+          "volumeFromArea": "The floor is {{floor}} {{m2}} and the height is {{h}} {{m}}: {{floor}} × {{h}} = {{v}} {{m3}}.",
+          "mix": "That is a different quantity. The floor is {{floor}} {{m2}}, and the volume is {{floor}} × {{h}} = {{v}} {{m3}}. Square units and cubic units are not the same."
+        },
+        "buildRoom": {
+          "volume": "{{dims}} = {{n}} {{m3}}, not {{v}} {{m3}}. Multiply the edges to check.",
+          "height": "The height of the room should be {{h}} {{m}}. {{dims}} does not have that edge.",
+          "same": "{{dims}} is the same room as the one in the question. Build a different one.",
+          "ok": "Yes. {{dims}} {{m}} has a volume of {{v}} {{m3}}."
+        },
+        "tank": {
+          "dm": "{{dims}} = {{n}} {{dm3}}, and 1 {{dm3}} is 1 {{l}}. So it holds {{n}} {{l}}.",
+          "m": "{{dims}} = {{v}} {{m3}}, and 1 {{m3}} is 1000 {{dm3}} = 1000 {{l}}. {{v}} × 1000 = {{n}} {{l}}.",
+          "bottles": "{{dims}} = {{v}} {{m3}} = {{lit}} {{l}}. {{lit}} ÷ {{size}} = {{n}} bottles."
+        },
+        "sensible": {
+          "ok": "Yes. For {{thing}}, {{u}} is a good fit.",
+          "tooSmall": "That unit is too small for {{thing}}. The numbers would be huge. {{u}} fits better.",
+          "tooBig": "That unit is too big for {{thing}}. It would be a tiny fraction. {{u}} fits better."
+        },
+        "soil": {
+          "yes": "The bed holds {{need}} dm³ = {{need}} L. {{bags}} bags of {{bag}} L give {{total}} L, which is enough.",
+          "no": "The bed holds {{need}} dm³ = {{need}} L. {{bags}} bags of {{bag}} L give only {{total}} L, which is {{diff}} L short."
+        },
+        "aquarium": "{{list}} of the aquariums hold exactly {{n}} {{l}}. Change every edge to dm first, because 10 cm is 1 dm, and 1 dm³ is 1 L.",
+        "buildTank": {
+          "volume": "{{dims}} {{dm}} holds {{n}} {{l}}, not {{want}} {{l}}. Multiply the three edges.",
+          "edge": "{{dims}} does not have an edge of {{e}} {{dm}}. Keep one edge at {{e}}.",
+          "ok": "Yes. {{dims}} {{dm}} holds {{n}} {{l}}."
+        }
+      },
+      "demo": {
+        "dm": {
+          "layerLabel": "One layer: {{n}} cubes of 1 cm",
+          "layers": "Layers shown",
+          "fact": "A layer is {{rows}} rows of {{cols}}: {{layer}} cubes. {{k}} layers have {{n}} cubes of 1 {{cm}}.",
+          "full": "All {{n}} layers fill the cube: 1 {{dm3}} = {{n}} {{cm3}}, and 1 {{dm3}} = 1 {{l}}."
+        },
+        "lab": {
+          "fill": "Fill the tank",
+          "summary": "A tank partly filled with water.",
+          "fact": "The tank {{dims}} dm holds {{litres}} {{dm3}} = {{litres}} {{l}} = {{total}} {{ml}}. It has {{water}} {{ml}} of water: {{waterL}} {{l}}, which is {{cups}} cups of 250 {{ml}}."
+        },
+        "ladder": {
+          "from": "Start with this unit",
+          "amount": "How many",
+          "facts": "1 {{dm3}} = 1 {{l}} = 1000 {{cm3}}, 1 {{l}} = 1000 {{ml}}, and 1 {{m3}} = 1000 {{dm3}}.",
+          "try": "Try a conversion that is not allowed",
+          "tryTo": "To {{u}}",
+          "refused": "{{from}} cannot be converted to {{to}}: they measure different kinds of quantity."
+        },
+        "floor": {
+          "fact": "The floor is {{a}} × {{b}} = {{floor}} {{m2}}. With a height of {{h}} {{m}}, the volume is {{floor}} × {{h}} = {{v}} {{m3}}.",
+          "litres": "{{v}} {{m3}} = {{dm}} {{dm3}} = {{n}} {{l}}. 1 {{m3}} = {{big}} {{cm3}}."
+        },
+        "sensible": {
+          "ask": "Which unit fits {{thing}}?",
+          "next": "Another object"
+        }
+      },
+      "lesson": {
+        "dm": {
+          "title": "The decimetre cube",
+          "body": "1 dm is 10 cm. A cube of 1 dm has 10 rows of 10 cubes in a layer, and 10 layers. So 1 dm³ = 1000 cm³."
+        },
+        "lab": {
+          "title": "Litres and millilitres",
+          "body": "1 dm³ holds 1 litre, and 1 cm³ holds 1 millilitre. Build a tank and see how much water it holds."
+        },
+        "ladder": {
+          "title": "The ladder of units",
+          "body": "Between units of volume, we multiply or divide by 10, 100 or 1000. We never convert between different kinds, such as a length and a volume."
+        },
+        "floor": {
+          "title": "The cubic metre",
+          "body": "A cubic metre is a cube of 1 m by 1 m by 1 m. Volume = floor area × height. 1 m³ = 1000 dm³ = 1000 L = 1,000,000 cm³."
+        },
+        "sensible": {
+          "title": "A sensible unit",
+          "body": "Small things use cm³, medium things use dm³ or litres, and rooms use m³. Sizes in real life are approximate."
+        }
+      }
+    }
+  }
+}

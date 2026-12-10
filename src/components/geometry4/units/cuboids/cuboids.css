@@ -1,0 +1,184 @@
+/* Cuboid unit figures (G4G-06). Only CSS variables and classes: a later age theme restyles these without touching the model. */
+/* Pictures read left to right whatever the page direction. */
+.cb-icon,
+.cb-panels,
+.cb-room svg {
+  direction: ltr;
+}
+
+.cb-icon {
+  width: 100%;
+  max-width: 120px;
+  height: auto;
+}
+
+.cb-icon .cb-f1,
+.cb-icon .cb-f2,
+.cb-icon .cb-f3 {
+  stroke: var(--text-h);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.cb-icon .cb-f1 {
+  fill: var(--primary);
+  fill-opacity: 0.3;
+}
+
+.cb-icon .cb-f2 {
+  fill: var(--primary);
+  fill-opacity: 0.55;
+}
+
+.cb-icon .cb-f3 {
+  fill: var(--primary);
+  fill-opacity: 0.18;
+}
+
+.cb-icon .cb-hidden {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 4;
+}
+
+.cb-panels {
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+}
+
+.cb-panels.is-compact {
+  max-width: 16rem;
+}
+
+.cb-panel {
+  fill: var(--primary);
+  fill-opacity: 0.25;
+  stroke: var(--text-h);
+  stroke-width: 2;
+}
+
+.cb-panel-text {
+  fill: var(--text-h);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.cb-room {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2, 8px);
+}
+
+.cb-room svg {
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+}
+
+.cb-grid {
+  stroke: var(--muted);
+  stroke-opacity: 0.35;
+  stroke-width: 0.8;
+}
+
+.cb-room-box {
+  fill: none;
+  stroke: var(--text-h);
+  stroke-width: 3;
+}
+
+.cb-item {
+  fill: var(--secondary);
+  fill-opacity: 0.4;
+  stroke: var(--text-h);
+  stroke-width: 2;
+}
+
+.cb-item-text {
+  fill: var(--text-h);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.cb-room-legend p {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-h);
+  text-align: center;
+}
+
+.cb-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3, 12px);
+  width: 100%;
+}
+
+.cb-steppers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 8px);
+  justify-content: center;
+}
+
+.cb-stepper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cb-step {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 1.25rem;
+}
+
+.cb-step-value {
+  min-width: 5.5rem;
+  text-align: center;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.cb-fact {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+  color: var(--text-h);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.cb-fact.is-right {
+  background: color-mix(in srgb, #4cd97b 16%, transparent);
+}
+
+.cb-fact.is-off {
+  background: color-mix(in srgb, var(--pastel-peach) 18%, transparent);
+}
+
+.cb-pick-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.cb-segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 8px);
+  justify-content: center;
+  min-height: 44px;
+  align-items: center;
+}

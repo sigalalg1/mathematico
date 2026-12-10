@@ -1,0 +1,90 @@
+{
+  "g4g01": {
+    "q": {
+      "concaveSelect": "This polygon has a dent. Tap all the diagonals in the drawing.",
+      "selectFrom": "All the diagonals are drawn. Tap all the diagonals that start at vertex {{v}}.",
+      "countFrom": "All the diagonals are drawn. How many diagonals start at vertex {{v}}?",
+      "nonAdjacent": "Tap all the vertices that are not neighbours of vertex {{v}}. Do not tap {{v}} itself.",
+      "concaveDrawFrom": "This polygon has a dent. Draw all the diagonals from vertex {{v}}.",
+      "compareVertices": "Look at vertex {{v}} and vertex {{w}} of the same polygon. Which of them has more diagonals starting at it?",
+      "busiest": "Some diagonals are drawn. Which vertex has the most drawn diagonals starting at it?",
+      "drawTwo": "Draw all the diagonals from vertex {{v}} and all the diagonals from vertex {{w}}."
+    },
+    "note": {
+      "concaveSelect": "A diagonal that goes outside the polygon is still a diagonal. A side is not.",
+      "selectFrom": "Look only at the segments that touch this vertex. A side is not a diagonal.",
+      "nonAdjacent": "Neighbours are joined to the vertex by a side. The others can be joined by a diagonal.",
+      "concaveDrawFrom": "Draw every one. A diagonal may run outside the polygon.",
+      "compareVertices": "You can count the diagonals at each vertex, or think about which vertices it can be joined to.",
+      "drawTwo": "A diagonal that joins the two vertices belongs to both lists. Draw it only once."
+    },
+    "opt": {
+      "same": "The same number"
+    },
+    "fb": {
+      "concSel": {
+        "ok": "Right. You found all the diagonals, including the ones that go outside the polygon. Each one joins two vertices that are not neighbours.",
+        "side": "{{segs}} joins neighbouring vertices, so it is a side and not a diagonal.",
+        "missing": "You found some of the diagonals. Look near the dent: a segment that leaves the polygon can still join two vertices that are not neighbours."
+      },
+      "selFrom": {
+        "ok": "Right. {{count}} diagonals start at {{v}}. Each one joins {{v}} to a vertex that is not its neighbour.",
+        "side": "{{segs}} joins neighbouring vertices, so it is a side and not a diagonal.",
+        "other": "{{segs}} is a diagonal, but it does not start at {{v}}. Choose only the diagonals that touch {{v}}.",
+        "missing": "You found some of the diagonals from {{v}}. Check every other vertex: which ones are not neighbours of {{v}}?"
+      },
+      "countFrom": {
+        "ok": "Right. {{count}} diagonals start at {{v}}: {{segs}}.",
+        "wrong": "Count only the diagonals that touch {{v}}. There are {{count}}: {{segs}}."
+      },
+      "nonAdj": {
+        "ok": "Right. These are all the vertices that are not neighbours of {{v}}. A diagonal from {{v}} can end at each of them.",
+        "neighbour": "{{segs}} is a neighbour of {{v}}: a side joins them. Tap only the vertices that are not neighbours.",
+        "self": "A vertex is not joined to itself. Do not tap the vertex that is named in the question.",
+        "other": "{{segs}} is not the right choice.",
+        "missing": "You found some of them. Check each vertex: is it a neighbour of {{v}}, or not?"
+      },
+      "concFrom": {
+        "ok": "You drew all {{count}} diagonals from {{v}}. A diagonal may run outside the polygon and still be a diagonal.",
+        "missing": "You found some of the diagonals from {{v}}. Check every vertex that is not a neighbour of {{v}}, even if the segment leaves the polygon."
+      },
+      "cmpV": {
+        "ok": "Right. {{v}} and {{w}} have the same number of diagonals: {{count}} each. Every vertex can be joined by a diagonal to all the vertices except itself and its two neighbours.",
+        "notSame": "Count the diagonals that start at each vertex, one by one. {{v}} and {{w}} both have {{count}}.",
+        "more": "Count the diagonals that start at each vertex, one by one. {{v}} and {{w}} both have {{count}}, so neither has more."
+      },
+      "busiest": {
+        "ok": "Right. {{v}} has {{count}} drawn diagonals, more than any other vertex.",
+        "wrong": "{{v}} has {{count}} drawn diagonals. {{best}} has {{top}}, and that is the most."
+      },
+      "two": {
+        "ok": "You drew all {{count}} diagonals from {{v}} and from {{w}}. The diagonal that joins {{v}} and {{w}} is counted once.",
+        "missing": "You found some of the diagonals. Go to {{v}}, then to {{w}}, and check each vertex that is not a neighbour.",
+        "off": "{{segs}} does not start at {{v}} or at {{w}}. Draw only the diagonals that touch one of them."
+      }
+    },
+    "draw": {
+      "listLabel": "Segments drawn",
+      "listEmpty": "No segments yet.",
+      "remove": "Remove {{segs}}",
+      "removeHint": "Tap two vertices to draw a segment. Tap the same two vertices again, or press a segment below, to remove it."
+    },
+    "lesson": {
+      "vc": {
+        "title": "Different vertices of one polygon",
+        "body": "Tap a vertex to see the diagonals that start at it. Try several vertices of the same polygon and compare how many each one has.",
+        "canvasLabel": "Polygon. Tap a vertex to see its diagonals.",
+        "pick": "Choose a polygon",
+        "hexagon": "Hexagon",
+        "dent": "Pentagon with a dent",
+        "idle": "Tap a vertex.",
+        "shown": "{{v}} has {{count}} diagonals: {{segs}}.",
+        "none": "{{v}} has no diagonals.",
+        "tableVertex": "Vertex",
+        "tableCount": "Diagonals from it",
+        "keepGoing": "Try at least three different vertices and compare their numbers.",
+        "same": "Look at the numbers: every vertex you tried has {{count}} diagonals, even a vertex at the dent. In one polygon, different vertices have the same number of diagonals."
+      }
+    }
+  }
+}

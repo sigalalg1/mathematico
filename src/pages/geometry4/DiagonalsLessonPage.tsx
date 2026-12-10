@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Geo4LessonShell, StepLesson, type LessonStep } from '../../components/geometry4/StepLesson';
 import { DiagonalExplorer } from '../../components/geometry4/units/diagonals/DiagonalExplorer';
 import { DiscoveryDemo } from '../../components/geometry4/units/diagonals/DiscoveryDemo';
+import { VertexCompare } from '../../components/geometry4/units/diagonals/VertexCompare';
 import { RotationDemo } from '../../components/geometry4/units/diagonals/RotationDemo';
 import type { PresetId } from '../../components/geometry4/units/diagonals/demoShapes';
 
@@ -43,6 +44,12 @@ const STEPS: LessonStep[] = [
   step('rotate', <RotationDemo />),
   step('triangle', <DiagonalExplorer preset="triangle" />),
   step('count', <DiscoveryDemo />),
+  {
+    id: 'vertices',
+    titleKey: 'g4g01.lesson.vc.title',
+    bodyKey: 'g4g01.lesson.vc.body',
+    demo: <VertexCompare />,
+  },
 ];
 
 /** Unit 5 lesson: pick two vertices and see what the segment is; discover how diagonals behave and how many there are. */

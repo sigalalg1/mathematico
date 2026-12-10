@@ -1,0 +1,181 @@
+{
+  "geometry4": {
+    "surfaceArea": {
+      "title": "Surface area of a box",
+      "gameName": "Surface area of a box",
+      "intro": "Count the unit squares that cover every face, add the six faces in pairs, work out the surface area of a cube and go back from the surface area to the edge.",
+      "prompt": "Solve a question about the surface area of a box.",
+      "lessonName": "Learn and understand",
+      "lessonDescription": "Predict, then reveal and count the unit squares on each face, six rectangles, pairs of opposite faces, the cube, and covering versus filling.",
+      "practiceName": "Practice",
+      "practiceDescription": "Faces covered with unit squares, the area of each face, the total of six faces, calculations that work, comparing boxes, cubes forwards and backwards, wrapping and tiling.",
+      "difficulty": {
+        "basic": "Small boxes covered with unit squares, one face at a time, the total, and the cube.",
+        "intermediate": "Any face, pairs of opposite faces, comparing boxes, cubes from the surface area, wrapping and a box without a lid.",
+        "advanced": "Larger boxes, equal volume but different surface area, all the ways to calculate, and a mistake to repair."
+      },
+      "note": {
+        "notToScale": "The picture is not to scale. Use the numbers, not how long an edge looks."
+      },
+      "ask": {
+        "cover": {
+          "seen": "The face {{face}} is covered with unit squares. How many unit squares cover it?",
+          "any": "How many unit squares cover the face {{face}}?"
+        },
+        "pickArea": "Select every face whose area is {{n}} square units.",
+        "total": {
+          "squares": "The whole box is covered with unit squares, the hidden faces too. How many unit squares cover all of it?",
+          "plain": "What is the surface area of the box, in square units?"
+        },
+        "pairs": "Select every calculation that gives the surface area of the box {{dims}}.",
+        "compare": {
+          "least": "Which box has the smallest surface area?",
+          "most": "Which box has the largest surface area?"
+        },
+        "units": {
+          "paint": "You work out how much paint covers the outside of a box. In which unit do you measure it?",
+          "wrap": "You work out how much wrapping paper covers a gift box. In which unit do you measure it?",
+          "tiles": "You work out how many square tiles cover the walls and floor of a box. In which unit do you measure the area?",
+          "cardboard": "You work out how much cardboard makes the six faces of a box. In which unit do you measure it?"
+        },
+        "cubeEdge": "A cube has edges of {{e}} units. What is its surface area, in square units?",
+        "cubeReverse": "The surface area of a cube is {{s}} square units. How long is one edge, in units?",
+        "wrap": {
+          "closed": {
+            "gift": "A gift box measures {{dims}} cm. It is covered completely with square tiles, each 1 cm by 1 cm. How many tiles are needed?",
+            "tank": "A box measures {{dims}} cm. Every face is painted, and each 1 cm by 1 cm square needs one drop of paint. How many drops are needed?",
+            "crate": "A crate measures {{dims}} cm. Every face is covered with square stickers, each 1 cm by 1 cm. How many stickers are needed?"
+          },
+          "open": {
+            "gift": "A tray measures {{dims}} cm. Its open face, with no lid, measures {{open}} cm. The other five faces are covered on the outside with square tiles, each 1 cm by 1 cm. How many tiles are needed?",
+            "tank": "A tank measures {{dims}} cm. Its open top, which measures {{open}} cm, has no glass. Every other face is glass, cut from 1 cm by 1 cm squares. How many squares of glass are needed?",
+            "crate": "A crate measures {{dims}} cm. It has no lid: the open face measures {{open}} cm. Every other face is covered with square stickers, each 1 cm by 1 cm. How many stickers are needed?"
+          }
+        },
+        "sixCube": "Mia worked out the surface area of a box by finding the area of one face and multiplying it by 6. For which of these boxes is that always right?",
+        "sixFix": "Ben says that the surface area of the box {{dims}} is 6 × {{face}} = {{six}}. His answer is wrong. What is the surface area of the box?",
+        "contrast": {
+          "surface": "Which of these needs the surface area?",
+          "volume": "Which of these needs the volume, how much the box holds inside?"
+        },
+        "areasSum": "A box has two faces of {{x}} square units, two faces of {{y}} square units and two faces of {{z}} square units. What is its surface area?"
+      },
+      "unit": {
+        "len": "cm (a length)",
+        "sq": "cm² (square units)",
+        "cube": "cm³ (cubic units)"
+      },
+      "contrast": {
+        "paintOutside": "Paint to cover the outside of a box",
+        "wrapGift": "Wrapping paper to cover a gift",
+        "cardboardBox": "Cardboard to make the six faces of a box",
+        "tilePool": "Tiles to cover the walls and floor of a pool",
+        "fillWater": "Water to fill a tank",
+        "sandBox": "Sand to fill a sandbox",
+        "cubesInside": "How many 1 cm cubes fit inside a box"
+      },
+      "fb": {
+        "cover": "The face {{face}} is a rectangle of {{a}} rows with {{b}} squares in each: {{a}} × {{b}} = {{n}} unit squares.",
+        "coverEdge": "{{a}} + {{b}} counts the edge, not the squares that cover the face. The face {{face}} has {{a}} × {{b}} = {{n}} unit squares.",
+        "pickArea": {
+          "ok": "Yes. {{k}} faces have an area of {{n}} square units. Opposite faces are always equal.",
+          "no": "The faces with an area of {{n}} square units are {{k}}. Opposite faces are equal, so they come in pairs, and a face is a rectangle: multiply its two sides."
+        },
+        "total": {
+          "ok": "The box has three pairs of equal faces: {{ab}}, {{ac}} and {{bc}} square units. Adding all six: 2 × ({{ab}} + {{ac}} + {{bc}}) = 2 × {{half}} = {{n}} square units.",
+          "three": "Three faces add up to {{half}}, but the box has six faces, and opposite faces are equal. Double it: 2 × {{half}} = {{n}} square units.",
+          "volume": "Multiplying the three edges gives how much the box holds (its volume), not its covering. Add the six faces: 2 × ({{ab}} + {{ac}} + {{bc}}) = {{n}} square units.",
+          "six": "Six times one face works only when all six faces are equal. The faces of this box are {{ab}}, {{ac}} and {{bc}}, twice each: 2 × ({{ab}} + {{ac}} + {{bc}}) = {{n}} square units."
+        },
+        "pairs": "The box {{dims}} has faces of {{ab}}, {{ac}} and {{bc}} square units, two of each. Every calculation that adds all six faces gives {{n}}. Adding only three faces ({{half}}), the three edges multiplied, or six times one face does not.",
+        "compare": {
+          "least": "The surface areas are: {{all}}. The smallest is {{best}} with {{n}} square units.",
+          "most": "The surface areas are: {{all}}. The largest is {{best}} with {{n}} square units."
+        },
+        "units": {
+          "ok": "Yes. Surface area covers a surface, so it is measured in square units, such as cm².",
+          "len": "cm measures a length, such as an edge. Area is measured in square units, such as cm².",
+          "cube": "cm³ measures how much fits inside (volume). Area is measured in square units, such as cm²."
+        },
+        "cubeEdge": {
+          "ok": "A cube has six equal faces. One face is {{e}} × {{e}} = {{face}}, and 6 × {{face}} = {{n}} square units.",
+          "face": "{{face}} is one face. A cube has six faces: 6 × {{face}} = {{n}} square units.",
+          "volume": "{{face}} × {{e}} is how much the cube holds. For the covering, take six faces of {{face}}: 6 × {{face}} = {{n}} square units."
+        },
+        "cubeReverse": {
+          "ok": "The six faces are equal: {{s}} ÷ 6 = {{face}} for one face. Which number times itself is {{face}}? {{e}} × {{e}} = {{face}}, so the edge is {{e}}.",
+          "face": "{{face}} is the area of one face, not the edge. Which number times itself is {{face}}? {{e}} × {{e}} = {{face}}, so the edge is {{e}}."
+        },
+        "wrap": {
+          "closed": "Add all six faces of {{dims}}. The surface area is {{n}}, so {{n}} unit squares are needed.",
+          "open": "Without the open face ({{lid}} square units) there are five faces. All six give {{closed}}, and {{closed}} − {{lid}} = {{n}}.",
+          "forgotLid": "{{closed}} covers all six faces. This box is open: take away the open face, {{lid}} square units. {{closed}} − {{lid}} = {{n}}."
+        },
+        "sixCube": "Six times one face is right only when all six faces are equal, and only the cube has that. For {{dims}} it gives {{six}}, and the surface area is {{n}}. The cube here is {{cube}}.",
+        "sixFix": {
+          "ok": "A box whose faces differ has three kinds of face. Add them all: 2 × ({{face}} + the other two faces) = {{n}} square units for {{dims}}.",
+          "same": "{{six}} is six times one face, but the faces of {{dims}} are not all {{face}}. Find all three kinds of face and double their sum: {{n}} square units."
+        },
+        "contrast": {
+          "surface": "Surface area covers the outside, in square units. Volume is how much the box holds inside, in cubic units.",
+          "volume": "Volume is how much the box holds inside, in cubic units. Surface area covers the outside, in square units."
+        },
+        "areasSum": {
+          "ok": "Each area is on two faces. Add the three and double: 2 × ({{x}} + {{y}} + {{z}}) = 2 × {{half}} = {{n}} square units.",
+          "once": "{{half}} counts each pair of faces once. Every area is on two faces, so double it: 2 × {{half}} = {{n}} square units."
+        }
+      },
+      "demo": {
+        "predict": "Predict how many unit squares cover the whole box, then tap the faces to count them.",
+        "tapFace": "Tap a face, or its button, to count its unit squares. The hidden faces have buttons too.",
+        "faceFact": "The face {{face}} has {{a}} × {{b}} = {{n}} unit squares.",
+        "sofar": "{{k}} of 6 faces counted: {{n}} unit squares so far.",
+        "revealAll": "Show all six faces",
+        "total": "All six faces: {{n}} unit squares. Counting every square of the box one by one also gives {{counted}}. The box {{dims}} has a surface area of {{n}}.",
+        "guessRight": "Your prediction of {{guess}} was right.",
+        "guessOff": "Your prediction of {{guess}} was not the number.",
+        "sixFact": "The box {{dims}} has six faces: two of {{ab}}, two of {{ac}} and two of {{bc}} unit squares. 2 × {{ab}} + 2 × {{ac}} + 2 × {{bc}} = {{total}}.",
+        "pairStart": "Tap a face. Its opposite face is chosen with it.",
+        "pairFact": "The faces {{f}} and {{g}} are opposite, each {{a}} × {{b}} = {{n}}. Together: 2 × {{n}} = {{two}}.",
+        "pairsSoFar": "{{k}} of 3 pairs counted. The three pairs add up to {{sum}}.",
+        "pairsTotal": "All three pairs: the surface area is 2 × ({{sum}}) = {{total}}. That is 2 × (ab + ac + bc).",
+        "edge": "Edge",
+        "direction": "Which way",
+        "forward": "From the edge",
+        "reverse": "From the surface area",
+        "cubeForward": "A cube with edges of {{e}}: one face is {{e}} × {{e}} = {{face}}. Six faces: 6 × {{face}} = {{total}} square units.",
+        "cubeReverse": "The surface area is {{total}}. Divide by 6: {{total}} ÷ 6 = {{face}} for one face. Which number times itself is {{face}}?",
+        "guessEdge": "Which number times itself is the face?",
+        "cubeRight": "Yes: {{g}} × {{g}} = {{sq}}, so the edge is {{g}}.",
+        "cubeNotYet": "{{g}} × {{g}} = {{sq}}, which is not {{face}}. Try another number. The edge is {{e}}.",
+        "contrastLabel": "Covering or filling",
+        "cover": "Cover the outside",
+        "fill": "Fill the inside",
+        "coverFact": "Covering the outside: count the unit squares on the faces. That is the surface area, in square units.",
+        "fillFact": "Filling the inside: count the unit cubes that fit. That is the volume, in cubic units, and it is a different question."
+      },
+      "lesson": {
+        "workshop": {
+          "title": "Count the squares on every face",
+          "body": "A box is covered by its six faces. Predict how many unit squares cover the whole box, then tap the faces, the hidden ones too, and count."
+        },
+        "six": {
+          "title": "Six rectangles",
+          "body": "Open the box into its six faces. Every face is a rectangle: multiply its two sides. Add the areas of all six faces to get the surface area."
+        },
+        "pairs": {
+          "title": "Pairs of opposite faces",
+          "body": "Opposite faces are equal. Count one face of each pair twice. Three pairs give 2 × (ab + ac + bc). Any way of adding all six faces is right."
+        },
+        "cube": {
+          "title": "The cube, and back again",
+          "body": "A cube has six equal faces, so its surface area is 6 × edge × edge. Going back: divide the surface area by 6, then find the number that times itself gives one face."
+        },
+        "contrast": {
+          "title": "Covering or filling",
+          "body": "Surface area is about covering the outside, in square units. Volume is about filling the inside, in cubic units. They answer different questions."
+        }
+      }
+    }
+  }
+}

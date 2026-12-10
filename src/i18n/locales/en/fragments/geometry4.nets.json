@@ -1,0 +1,135 @@
+{
+  "geometry4": {
+    "nets": {
+      "title": "Nets of a cube and of a box",
+      "gameName": "Nets of a cube and of a box",
+      "intro": "Predict which arrangements of squares and rectangles fold into a cube or a box, see why the others do not, follow colours round a folded cube, and complete nets.",
+      "prompt": "Solve a question about a net.",
+      "lessonName": "Learn and understand",
+      "lessonDescription": "Predict, then fold. The eleven cube nets, coloured cubes, the net of a box on a grid, and completing a net.",
+      "practiceName": "Practice",
+      "practiceDescription": "Does it fold into a cube, why not, opposite colours, colours seen from a corner, nets of a box, the same box from different nets, the dimensions from a net, and completing nets.",
+      "difficulty": {
+        "basic": "Six squares: does it fold into a cube, opposite colours, the dimensions on a grid, and one missing square.",
+        "intermediate": "Why a net fails, the colour on the right, nets of a box with exact sides, the same box from different nets, and two missing panels.",
+        "advanced": "Coloured nets and a mirror image that is not a turn, nets of a box with repeated sides, a box with no lid, and completing a net of a box."
+      },
+      "note": {
+        "complete": "Tap the places where the missing panels go. Any place that folds into the box is right."
+      },
+      "ask": {
+        "cubeYesNo": "Does this arrangement of six squares fold into a cube?",
+        "cubePick": "Select every arrangement that folds into a cube.",
+        "whyNot": "These six squares are joined edge to edge but do not fold into a cube. Why?",
+        "colorOpposite": "The net is folded into a cube. Which colour is opposite the {{c}} face?",
+        "colorPairs": "Opposite faces of the cube have the same colour. The net is folded into a cube. What colour is the face marked with a question mark?",
+        "colorCorner": "The net is folded into a cube. The cube is turned so that {{top}} is on top and {{front}} faces you. Which colour is on the right?",
+        "colorWhich": "Which net folds into the cube in the picture? Check every way of turning the cube.",
+        "boxYesNo": "Does this net fold into the box {{dims}}? Each square of the grid is one unit.",
+        "boxPick": "Select every net that folds into the box {{dims}}. Each square of the grid is one unit.",
+        "sameBox": "Net A folds into a box. Select every net that folds into the same box.",
+        "inferDims": "This net folds into a box. Each square of the grid is one unit. What are the dimensions of the box?",
+        "netSurface": "This net folds into a box, and each square of the grid is one unit. How many unit squares cover the whole box?",
+        "completeCube": "Some squares of a cube net are missing. Tap the {{k}} places where they go so that it folds into a cube.",
+        "completeBox": "Some panels of a net of the box {{dims}} are missing. Tap the {{k}} places where they go so that it folds into the box.",
+        "openBox": "Select every net that folds into the box {{dims}} with no lid: five faces, one open."
+      },
+      "opt": {
+        "why": {
+          "twoSame": "Two squares land on the same face, and one face of the cube stays empty.",
+          "block": "Four squares meet at one point, but only three faces of a cube meet at a corner.",
+          "notSix": "A net of a cube must have more than six squares.",
+          "sizes": "The squares must be different sizes.",
+          "folds": "It does fold into a cube."
+        }
+      },
+      "fb": {
+        "cubeNet": {
+          "yes": "Yes. When it is folded, each square becomes a different face of the cube, and all six faces are covered.",
+          "no": {
+            "twoSame": "No. When it is folded, two of the squares land on the same face, and one face of the cube stays empty.",
+            "block": "No. Four squares meet round one point, but only three faces of a cube meet at a corner, so it cannot be folded."
+          }
+        },
+        "cubePick": "{{n}} of the arrangements fold into a cube: {{list}}. When a net is folded, each square must land on a different face.",
+        "why": {
+          "folds": "It does not fold: when the squares are folded, two of them cover the same face or they cannot be folded at all."
+        },
+        "colorOpposite": "When the net is folded, the {{c}} face is opposite the {{o}} face.",
+        "colorPairs": "The face with the question mark is opposite a visible face, and opposite faces have the same colour. It is {{c}}.",
+        "colorCorner": {
+          "ok": "With {{top}} on top and {{front}} in front, the face on the right is {{right}}.",
+          "mirror": "{{left}} is on the left, not on the right. A mirror image is not a turn of the cube: with {{top}} on top and {{front}} in front, the right face is {{right}}.",
+          "bottom": "That face is opposite the top, so it cannot be seen next to it. With {{top}} on top and {{front}} in front, the right face is {{right}}."
+        },
+        "colorWhich": "Only one net gives the same cube. Turning a cube cannot swap two of its colours, and a mirror image is a different cube.",
+        "boxNet": {
+          "yes": "Yes. Every square fits against its neighbour, and the six faces fold into the box {{dims}}.",
+          "no": {
+            "mismatch": "No. Two panels that meet do not have matching sides, so the net cannot fold into the box {{dims}}. Equal areas are not enough.",
+            "otherBox": "No. This net is a net of a different box. Count the squares along the sides to find its dimensions; they are not {{dims}}.",
+            "layout": "No. These panels fit the box {{dims}} by area, but two of them land on the same face when folded, so it cannot fold."
+          }
+        },
+        "boxPick": "The nets that fold into the box {{dims}} are {{list}}. A net folds only when every panel lands on its own face of the box.",
+        "sameBox": "The nets that fold into the box {{dims}} are {{list}}. Different nets can make the same box: the dimensions are the same three numbers, in any order.",
+        "inferDims": "Count the squares along the sides: the box is {{dims}}.",
+        "netSurface": "The net folds into the box {{dims}}. Its squares are all the faces, so the surface area is {{n}} unit squares.",
+        "complete": {
+          "count": "Choose exactly {{k}} places.",
+          "ok": "It folds into the box {{dims}}. Several places can work: any completion that folds is right.",
+          "overlap": "Two of the panels would cover the same place on the page, so this is not a net.",
+          "mismatch": "The panels do not fit: sides that meet must be the same length, so it cannot fold into the box {{dims}}.",
+          "fold": "It does not fold into the box {{dims}}: two panels would land on the same face, or a face is left open."
+        },
+        "openBox": "The nets that fold into the box {{dims}} with no lid are {{list}}. Five panels give an open box, never a closed one."
+      },
+      "ui": {
+        "netLabel": "A net made of squares",
+        "netGridLabel": "A net on a grid. Each square of the grid is one unit.",
+        "cornerLabel": "A cube seen from a corner. Top: {{top}}. Front: {{front}}. Right: {{right}}.",
+        "optionNet": "Net {{name}}",
+        "optionCorner": "Cube {{name}}",
+        "foldIt": "Now fold it and see.",
+        "foldLabel": "The net being folded into a box",
+        "slotsHint": "{{n}} of {{pick}} places chosen.",
+        "slotsLabel": "A net with dashed places for the {{pick}} missing panels"
+      },
+      "demo": {
+        "predict": "Predict: does it fold into a cube? Then see.",
+        "right": "Right.",
+        "notYet": "Not this time.",
+        "otherNet": "Another arrangement",
+        "galleryItem": "Cube net {{n}} of 11",
+        "elevenFact": "There are exactly {{n}} different nets of a cube. Turning or flipping a net gives the same net.",
+        "pickColor": "Tap a colour to see which colour is opposite it.",
+        "oppositeFact": "{{c}} is opposite {{o}}.",
+        "another": "Another net",
+        "breakIt": "Make one panel too wide",
+        "boxFolds": "A net of the box {{dims}}. Its panels cover {{area}} unit squares: the surface area."
+      },
+      "lesson": {
+        "predict": {
+          "title": "Predict, then fold",
+          "body": "Six squares joined edge to edge are not always a net of a cube. Say yes or no first, then fold to find out, and see why it works or why it does not."
+        },
+        "eleven": {
+          "title": "The eleven nets",
+          "body": "There are exactly eleven ways to join six squares so that they fold into a cube. Turned or flipped, a net is still the same net."
+        },
+        "colors": {
+          "title": "Colours on a cube",
+          "body": "Fold a coloured net in your mind. Opposite faces never touch; tap a colour to see which colour is opposite it, then fold the net to check."
+        },
+        "box": {
+          "title": "The net of a box",
+          "body": "The panels of a box are rectangles, and the sides that meet must be the same length. Count the squares of the grid to find the dimensions. Make a panel too wide and watch the net fail."
+        },
+        "complete": {
+          "title": "Complete the net",
+          "body": "Some panels are missing. Tap places for them. Many places can work, and the check says at once whether your net folds."
+        }
+      }
+    }
+  }
+}
