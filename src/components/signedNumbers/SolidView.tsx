@@ -20,6 +20,7 @@ import {
   type Vec,
   type View,
 } from '../../signedNumbers/solids/solidModel';
+import { CUBOID_EDGES, FACE_IDS, vertexIdOf, vertexIndexOf } from '../../geometry/solids/cuboid';
 import './SolidView.css';
 
 const W = 300;
@@ -28,6 +29,32 @@ const PAD = 34;
 const f = (n: number): string => n.toFixed(1);
 
 export type PickKind = 'face' | 'edge' | 'vertex';
+
+/** How a cuboid is drawn: `solid` hides what is behind, `transparent` shows it dashed (the default), `wireframe` draws edges only. */
+export type SolidMode = 'solid' | 'transparent' | 'wireframe';
+export type SelectMark = 'correct' | 'wrong' | 'missing';
+
+/**
+ * G4G-06: selection by stable ids (face "x0", edge "000-100", vertex "101"), shared by Grade 4 and Grade 7.
+ * The picture only reports taps; what is selected lives in the caller.
+ */
+export interface SolidSelection {
+  /** Which kinds of element can be tapped. */
+  kinds: PickKind[];
+  selected: string[];
+  /** Feedback marks by id, drawn on top of the selection. */
+  marks?: Record<string, SelectMark>;
+  /** A vertex waiting for its partner (building a segment). */
+  active?: string | null;
+  onToggle: (kind: PickKind, id: string) => void;
+  disabled?: boolean;
+}
+
+export interface SolidSegment {
+  /** Two vertex ids joined by "-". */
+  id: string;
+  tone?: 'main' | 'accent' | 'warn';
+}
 
 interface Fit {
   at: (p: [number, number]) => [number, number];
@@ -54,17 +81,23 @@ interface Props {
   /** A tap or key press on a face, an edge or a vertex (lessons). */
   onPick?: (kind: PickKind, name: string) => void;
   picked?: { kind: PickKind; name: string } | null;
+  /** Cuboids only (G4G-06): drawing mode, selection by id, segments between vertices, unit grid on the faces seen, tinted faces. */
+  mode?: SolidMode;
+  selection?: SolidSelection;
+  segments?: SolidSegment[];
+  unitGrid?: boolean;
+  tintFaces?: boolean;
 }
 
 /** A cuboid, a stack of unit cubes or nets, drawn left to right whatever the page direction. */
-export function SolidView({ figure, revealed = false, testId = 'solid-view', className, onPick, picked = null }: Props) {
+export function SolidView({ figure, revealed = false, testId = 'solid-view', className, onPick, picked = null, mode, selection, segments, unitGrid, tintFaces }: Props) {
   const { t } = useTranslation();
   const summary = t(figure.summary, { defaultValue: figure.summary });
   const clamped = figure.kind === 'box' && figure.drawDims === undefined && drawDimsFor(figure.dims).scaled;
   const notToScale = (figure.kind === 'box' && (figure.notToScale || clamped)) || false;
   return (
     <figure className={`sv${className ? ` ${className}` : ''}`} data-testid={testId} dir="ltr">
-      {figure.kind === 'box' && <BoxSvg figure={figure} revealed={revealed} label={summary} onPick={onPick} picked={picked} />}
+      {figure.kind === 'box' && <BoxSvg figure={figure} revealed={revealed} label={summary} onPick={onPick} picked={picked} extras={{ mode, selection, segments, unitGrid, tintFaces }} />}
       {figure.kind === 'voxels' && <VoxelSvg figure={figure} label={summary} />}
       {figure.kind === 'nets' && <NetsSvg nets={figure.nets} stacked={figure.stacked} revealed={revealed} label={summary} />}
       {figure.kind === 'voxels' && figure.plan && (
@@ -85,7 +118,18 @@ export function SolidView({ figure, revealed = false, testId = 'solid-view', cla
 
 type BoxFigure = Extract<SolidFigure, { kind: 'box' }>;
 
-function BoxSvg({ figure, revealed, label, onPick, picked }: { figure: BoxFigure; revealed: boolean; label: string; onPick?: Props['onPick']; picked: Props['picked'] }) {
+type BoxExtras = Pick<Props, 'mode' | 'selection' | 'segments' | 'unitGrid' | 'tintFaces'>;
+
+const markClass = (selection: SolidSelection | undefined, id: string): string => {
+  if (!selection) return '';
+  const mark = selection.marks?.[id];
+  return `${selection.selected.includes(id) ? ' is-sel' : ''}${mark ? ` is-${mark}` : ''}`;
+};
+
+function BoxSvg({ figure, revealed, label, onPick, picked, extras }: { figure: BoxFigure; revealed: boolean; label: string; onPick?: Props['onPick']; picked: Props['picked']; extras: BoxExtras }) {
+  const { selection, segments, unitGrid, tintFaces } = extras;
+  const mode: SolidMode = extras.mode ?? 'transparent';
+  const hideBack = Boolean(figure.hideHidden) || mode === 'solid';
   const draw: Vec = figure.drawDims ?? drawDimsFor(figure.dims).draw;
   const vertices = boxVertices(draw);
   const shown = vertices.map((p) => project(p, figure.view));
@@ -108,16 +152,37 @@ function BoxSvg({ figure, revealed, label, onPick, picked }: { figure: BoxFigure
       {faces.map((face) => {
         const open = figure.open && face.index === 5;
         const visible = faceVisible(face, figure.view);
+        if (mode === 'wireframe' || (mode === 'solid' && !visible)) return null;
         const points = face.verts.map((i) => at(i).map(f).join(',')).join(' ');
         return (
           <polygon
             key={face.name}
-            className={`sv-face${visible ? '' : ' is-back'}${shade.has(face.name) || isPicked('face', face.name) ? ' is-shade' : ''}${open ? ' is-open' : ''}`}
+            className={`sv-face${visible ? '' : ' is-back'}${mode === 'solid' ? ' is-solid' : ''}${tintFaces ? ` sv-axis-${face.axis}` : ''}${shade.has(face.name) || isPicked('face', face.name) ? ' is-shade' : ''}${markClass(selection, FACE_IDS[face.index])}${open ? ' is-open' : ''}`}
             points={points}
             data-testid={`sv-face-${face.name}`}
           />
         );
       })}
+      {unitGrid &&
+        mode !== 'wireframe' &&
+        FACES.filter((face) => faceVisible(face, figure.view)).map((face) => {
+          const [p0, p1, p2, p3] = face.verts.map((i) => at(i));
+          const spans = [(face.axis + 1) % 3, (face.axis + 2) % 3];
+          const lines: [number, number][][] = [];
+          const lerp = (a: [number, number], b: [number, number], t: number): [number, number] => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+          // the vertices of a face run (0,0) (1,0) (1,1) (0,1) over axes i = axis + 1 and j = axis + 2 (mod 3)
+          const first = figure.dims[spans[0]];
+          const second = figure.dims[spans[1]];
+          for (let k = 1; k < first; k += 1) lines.push([lerp(p0, p1, k / first), lerp(p3, p2, k / first)]);
+          for (let k = 1; k < second; k += 1) lines.push([lerp(p0, p3, k / second), lerp(p1, p2, k / second)]);
+          return (
+            <g key={face.name} className="sv-unit-grid" data-testid={`sv-grid-${face.name}`}>
+              {lines.map(([a, b], i) => (
+                <line key={i} className="sv-grid" x1={f(a[0])} y1={f(a[1])} x2={f(b[0])} y2={f(b[1])} />
+              ))}
+            </g>
+          );
+        })}
       {figure.water && (
         <g data-testid="sv-water" data-fraction={figure.water.fraction}>
           {FACES.filter((face) => faceVisible(face, figure.view)).map((face) => {
@@ -149,11 +214,11 @@ function BoxSvg({ figure, revealed, label, onPick, picked }: { figure: BoxFigure
         const [x1, y1] = at(edge.from);
         const [x2, y2] = at(edge.to);
         const seen = edgeVisible(edge, figure.view);
-        if (!seen && figure.hideHidden) return null;
+        if (!seen && hideBack) return null;
         return (
           <line
             key={edge.name}
-            className={`sv-edge${seen ? '' : ' is-hidden'}${hi.has(edge.name) || isPicked('edge', edge.name) ? ' is-hi' : ''}`}
+            className={`sv-edge${seen ? '' : ' is-hidden'}${hi.has(edge.name) || isPicked('edge', edge.name) ? ' is-hi' : ''}${markClass(selection, CUBOID_EDGES[EDGES.indexOf(edge)].id)}`}
             x1={f(x1)}
             y1={f(y1)}
             x2={f(x2)}
@@ -171,7 +236,7 @@ function BoxSvg({ figure, revealed, label, onPick, picked }: { figure: BoxFigure
           const [x, y] = at(i);
           const [tx, ty] = outward(x, y, 13);
           const seen = vertexVisible(i, figure.view);
-          if (!seen && figure.hideHidden) return null;
+          if (!seen && hideBack) return null;
           return (
             <text key={i} className={`sv-vertex${seen ? '' : ' is-hidden'}`} x={f(tx)} y={f(ty)} textAnchor="middle" dominantBaseline="central" data-testid={`sv-vertex-${VERTEX_NAMES[i]}`}>
               {VERTEX_NAMES[i]}
@@ -180,8 +245,14 @@ function BoxSvg({ figure, revealed, label, onPick, picked }: { figure: BoxFigure
         })}
       {vertices.map((_, i) => {
         const [x, y] = at(i);
-        if (figure.hideHidden && !vertexVisible(i, figure.view)) return null;
-        return <circle key={i} className={`sv-dot${vertexVisible(i, figure.view) ? '' : ' is-hidden'}${isPicked('vertex', VERTEX_NAMES[i]) ? ' is-hi' : ''}`} cx={f(x)} cy={f(y)} r={isPicked('vertex', VERTEX_NAMES[i]) ? 5.5 : 3} />;
+        if (hideBack && !vertexVisible(i, figure.view)) return null;
+        const id = vertexIdOf(i);
+        const chosen = Boolean(selection && (selection.selected.includes(id) || selection.active === id));
+        return <circle key={i} className={`sv-dot${vertexVisible(i, figure.view) ? '' : ' is-hidden'}${isPicked('vertex', VERTEX_NAMES[i]) ? ' is-hi' : ''}${markClass(selection, id)}${selection?.active === id ? ' is-active' : ''}`} cx={f(x)} cy={f(y)} r={isPicked('vertex', VERTEX_NAMES[i]) || chosen ? 5.5 : 3} />;
+      })}
+      {(segments ?? []).map((segment) => {
+        const [a, b] = segment.id.split('-').map((v) => at(vertexIndexOf(v)));
+        return <line key={segment.id} className={`sv-seg sv-seg-${segment.tone ?? 'accent'}`} x1={f(a[0])} y1={f(a[1])} x2={f(b[0])} y2={f(b[1])} data-testid={`sv-seg-${segment.id}`} />;
       })}
       {(figure.edgeLabels ?? []).map((edgeLabel) => {
         const edge = EDGES.find((e) => e.name === edgeLabel.edge)!;
@@ -248,6 +319,77 @@ function BoxSvg({ figure, revealed, label, onPick, picked }: { figure: BoxFigure
               />
             );
           })}
+        </g>
+      )}
+      {selection && (
+        <g className="sv-hits" data-testid="sv-selectable">
+          {selection.kinds.includes('face') &&
+            FACES.filter((face) => faceVisible(face, figure.view)).map((face) => {
+              const id = FACE_IDS[face.index];
+              return (
+                <polygon
+                  key={id}
+                  className="sv-hit"
+                  points={face.verts.map((i) => at(i).map(f).join(',')).join(' ')}
+                  role="button"
+                  tabIndex={selection.disabled ? -1 : 0}
+                  aria-pressed={selection.selected.includes(id)}
+                  aria-disabled={selection.disabled || undefined}
+                  aria-label={face.name}
+                  data-testid={`sv-sel-face-${id}`}
+                  onClick={() => !selection.disabled && selection.onToggle('face', id)}
+                  onKeyDown={(event) => (event.key === 'Enter' || event.key === ' ') && (event.preventDefault(), !selection.disabled && selection.onToggle('face', id))}
+                />
+              );
+            })}
+          {selection.kinds.includes('edge') &&
+            EDGES.map((edge, index) => {
+              if (hideBack && !edgeVisible(edge, figure.view)) return null;
+              const id = CUBOID_EDGES[index].id;
+              const [x1, y1] = at(edge.from);
+              const [x2, y2] = at(edge.to);
+              return (
+                <line
+                  key={id}
+                  className="sv-hit sv-hit-line"
+                  x1={f(x1)}
+                  y1={f(y1)}
+                  x2={f(x2)}
+                  y2={f(y2)}
+                  role="button"
+                  tabIndex={selection.disabled ? -1 : 0}
+                  aria-pressed={selection.selected.includes(id)}
+                  aria-disabled={selection.disabled || undefined}
+                  aria-label={edge.name}
+                  data-testid={`sv-sel-edge-${id}`}
+                  onClick={() => !selection.disabled && selection.onToggle('edge', id)}
+                  onKeyDown={(event) => (event.key === 'Enter' || event.key === ' ') && (event.preventDefault(), !selection.disabled && selection.onToggle('edge', id))}
+                />
+              );
+            })}
+          {selection.kinds.includes('vertex') &&
+            vertices.map((_, i) => {
+              if (hideBack && !vertexVisible(i, figure.view)) return null;
+              const id = vertexIdOf(i);
+              const [x, y] = at(i);
+              return (
+                <circle
+                  key={id}
+                  className="sv-hit"
+                  cx={f(x)}
+                  cy={f(y)}
+                  r={17}
+                  role="button"
+                  tabIndex={selection.disabled ? -1 : 0}
+                  aria-pressed={selection.selected.includes(id) || selection.active === id}
+                  aria-disabled={selection.disabled || undefined}
+                  aria-label={VERTEX_NAMES[i]}
+                  data-testid={`sv-sel-vertex-${id}`}
+                  onClick={() => !selection.disabled && selection.onToggle('vertex', id)}
+                  onKeyDown={(event) => (event.key === 'Enter' || event.key === ' ') && (event.preventDefault(), !selection.disabled && selection.onToggle('vertex', id))}
+                />
+              );
+            })}
         </g>
       )}
     </svg>

@@ -1,0 +1,445 @@
+{
+  "geometry4": {
+    "cuboids": {
+      "title": "Cuboids and cubes",
+      "gameName": "Cuboids and cubes",
+      "intro": "Turn a box around, find its faces, edges and vertices, see which faces are squares, use its three dimensions, and stack and place boxes.",
+      "prompt": "Solve the cuboid question.",
+      "lessonName": "Learn and understand",
+      "lessonDescription": "Explore a box you can turn, build one from its dimensions, the six panels, parallel and equal edges, and stacking.",
+      "practiceName": "Practice",
+      "practiceDescription": "Recognise cuboids, count and select faces, edges and vertices, square faces, edge lengths, panels, stacking, estimating and fitting boxes in a room.",
+      "difficulty": {
+        "basic": "Which objects are cuboids, the six panels, counting parts, square faces and the cube.",
+        "intermediate": "Hidden parts, parallel and equal edges, finding a length from three, stacking, panels and sizes.",
+        "advanced": "Repeated dimensions, impossible square faces, whether the labels are enough, and boxes in a room."
+      },
+      "panelsLabel": "Six rectangular panels drawn to scale, each with its sides written under it",
+      "panelsOption": "Set {{name}}: six rectangular panels",
+      "icon": {
+        "cuboid": "A cuboid",
+        "cube": "A cube",
+        "cylinder": "A cylinder",
+        "pyramid": "A pyramid",
+        "prism": "A prism with triangular ends",
+        "stepped": "A solid with steps"
+      },
+      "obj": {
+        "shoebox": "A shoe box",
+        "brick": "A brick",
+        "book": "A closed book",
+        "fridge": "A fridge",
+        "tissueBox": "A box of tissues",
+        "matchbox": "A matchbox",
+        "dice": "A die",
+        "giftBox": "A square gift box",
+        "can": "A can of soup",
+        "candle": "A round candle",
+        "drum": "A drum",
+        "pyramidToy": "A toy pyramid",
+        "pyramidCake": "A pyramid-shaped cake",
+        "tent": "A tent with a triangular front",
+        "chocolateBar": "A triangular chocolate box",
+        "doorStop": "A wedge door stop",
+        "stairs": "A staircase block",
+        "stepBlock": "A block with steps"
+      },
+      "est": {
+        "shoebox": "a shoe box",
+        "fridge": "a fridge",
+        "classroom": "a classroom",
+        "cerealBox": "a cereal box",
+        "brick": "a brick",
+        "bookshelf": "a bookshelf",
+        "pool": "a swimming pool"
+      },
+      "note": {
+        "panels": "A square counts as a rectangle. Compare the sizes, not how the panels are turned.",
+        "notToScale": "The drawing is not to scale. Use the numbers, not how long an edge looks.",
+        "roomVolume": "Careful: the objects together take up less space than the room. Does that settle whether they fit?"
+      },
+      "opt": {
+        "cube": "A cube (six square faces)",
+        "two": "Exactly two square faces",
+        "none": "No square face",
+        "yesPossible": "Yes, it is possible",
+        "noPossible": "No, it is impossible",
+        "yesEnough": "Yes, every edge length is known",
+        "noEnough": "No, some length cannot be found",
+        "room": {
+          "fits": "Everything fits",
+          "outside": "One object sticks out of the room",
+          "overlap": "Two objects overlap",
+          "tooTall": "One object is taller than the room"
+        }
+      },
+      "room": {
+        "label": "The room seen from above on a grid, with the objects in it",
+        "size": "Room: floor {{base}}, height {{h}}.",
+        "item": "{{id}}: stands on a {{base}} base, {{h}} high; its corner nearest the origin is at {{corner}}."
+      },
+      "demo": {
+        "kindLabel": "What to select",
+        "kind": {
+          "face": "Faces",
+          "edge": "Edges",
+          "vertex": "Vertices"
+        },
+        "selectAll": "Select all",
+        "exploreFact": {
+          "face": "Faces selected: {{n}} of {{total}}. A cuboid has 6 faces.",
+          "edge": "Edges selected: {{n}} of {{total}}. A cuboid has 12 edges.",
+          "vertex": "Vertices selected: {{n}} of {{total}}. A cuboid has 8 vertices."
+        },
+        "length": "Length",
+        "width": "Width",
+        "height": "Height",
+        "predict": "Before you look: how many square faces will this box have?",
+        "guessRight": "Yes, {{n}}.",
+        "guessWrong": "Not quite: it has {{n}}.",
+        "panelsFact": "A box {{dims}} is made of six panels: two of each of its three face sizes. Squares count as rectangles.",
+        "edgesBy": "Which edges to find",
+        "by": {
+          "parallel": "Parallel edges",
+          "equal": "Equal lengths"
+        },
+        "edgesStart": "Tap an edge. Choose parallel edges or equal lengths, and try the box with a repeated dimension.",
+        "edgesFact": {
+          "parallel": "Edge {{e}} has {{n}} edges in the same direction (including itself). Each has length {{len}}.",
+          "equal": "Edge {{e}} has length {{len}}. {{n}} edges have that length. When two dimensions are equal, edges of equal length are not always parallel."
+        },
+        "bottomHeight": "Bottom",
+        "topHeight": "Top",
+        "stackFact": "The faces that touch are {{base}}. The total height is {{h1}} + {{h2}} = {{total}}."
+      },
+      "lesson": {
+        "explore": {
+          "title": "A box you can turn",
+          "body": "Turn the box and look at it from above and below. Change how it is drawn to see the hidden parts. Select faces, edges or vertices and count them."
+        },
+        "workshop": {
+          "title": "Build a box",
+          "body": "Choose the length, width and height. Guess how many square faces the box will have, then check. A cube is a cuboid with six square faces."
+        },
+        "panels": {
+          "title": "Six panels make a box",
+          "body": "A box is made of six rectangles: two of each of three sizes. When two dimensions are equal, some of the panels are squares."
+        },
+        "edges": {
+          "title": "Edges and dimensions",
+          "body": "Three edges that meet at a vertex show the length, width and height. Edges in the same direction are parallel and equal. Equal edges need not be parallel."
+        },
+        "stack": {
+          "title": "Boxes on top of each other",
+          "body": "Two boxes can be stacked in line when the faces that touch are exactly the same size. The heights then add up."
+        }
+      },
+      "fb": {
+        "shape": {
+          "cuboid": "A cuboid has six rectangular faces, and a cube is a cuboid with six square faces.",
+          "cylinder": "A cylinder has a curved surface, so it is not a cuboid.",
+          "pyramid": "A pyramid comes to a point and has triangular faces, so it is not a cuboid.",
+          "prism": "A prism with triangular ends has triangles among its faces, so it is not a cuboid.",
+          "stepped": "A solid with steps has more than six faces, so it is not a cuboid."
+        },
+        "panels": {
+          "ok": "These six panels make a box {{dims}}: two panels of each of the three sizes.",
+          "no": "A box needs two panels of each of three sizes that match along the edges. The panels that make a box {{dims}} do."
+        },
+        "count": {
+          "faces": "A cuboid has 6 faces, including the ones you cannot see.",
+          "edges": "A cuboid has 12 edges, including the hidden ones: 4 in each of the three directions.",
+          "vertices": "A cuboid has 8 vertices, including the hidden one.",
+          "edgesAtVertex": "Exactly 3 edges meet at every vertex: its length, its width and its height.",
+          "facesAtVertex": "Exactly 3 faces meet at every vertex.",
+          "edgesOfFace": "Every face is a rectangle with 4 edges.",
+          "verticesOfFace": "Every face is a rectangle with 4 vertices."
+        },
+        "select": {
+          "ok": {
+            "allVertices": "Right: all 8 vertices, the hidden one too.",
+            "allFaces": "Right: all 6 faces.",
+            "facesAtVertex": "Right: three faces meet at vertex {{v}}.",
+            "edgesAtVertex": "Right: three edges meet at vertex {{v}}.",
+            "edgesOfFace": "Right: the four edges around face {{f}}.",
+            "verticesOfFace": "Right: the four vertices of face {{f}}.",
+            "oppositeFace": "Right: that face is opposite face {{f}}. They never touch."
+          },
+          "no": {
+            "allVertices": "A cuboid has 8 vertices, and one of them is hidden. Turn the box or use the see-through view.",
+            "allFaces": "A cuboid has 6 faces. Three of them can be hidden from you.",
+            "facesAtVertex": "Three faces meet at vertex {{v}}. Turn the box and look at that corner.",
+            "edgesAtVertex": "Three edges meet at vertex {{v}}, one in each direction.",
+            "edgesOfFace": "Face {{f}} is a rectangle: select the four edges around it.",
+            "verticesOfFace": "Face {{f}} is a rectangle: select its four corners.",
+            "oppositeFace": "The face opposite {{f}} is the one that does not share any edge or vertex with it."
+          }
+        },
+        "hidden": {
+          "ok": {
+            "edges": "Right: from here {{n}} edges are hidden behind the box.",
+            "vertices": "Right: the vertex hidden behind the box."
+          },
+          "no": {
+            "edges": "From this view {{n}} edges are hidden behind faces. See-through mode shows them dashed.",
+            "vertices": "One vertex is hidden behind the box from this view. See-through mode shows it."
+          }
+        },
+        "square": {
+          "cube": "{{dims}}: all three dimensions are equal, so all {{n}} faces are squares. It is a cube.",
+          "two": "{{dims}}: two dimensions are equal, so there are {{n}} square faces, opposite each other.",
+          "none": "{{dims}}: no two dimensions are equal, so no face is a square.",
+          "impossible": "Square faces come in opposite pairs, so a cuboid has 0, 2 or 6 of them. For {{dims}} it is {{n}}."
+        },
+        "impossible": {
+          "yes": "It is possible: for example {{dims}} has {{n}} square faces.",
+          "no": "It is impossible. Square faces come in opposite pairs, and when all three pairs are squares, it is a cube with six. So a cuboid has 0, 2 or 6 square faces, never {{n}}."
+        },
+        "edges": {
+          "ok": {
+            "parallel": "Right: edge {{e}} has {{n}} other edges in its direction, all of length {{len}}.",
+            "equal": "Right: {{n}} other edges are as long as {{e}}, which is {{len}}."
+          },
+          "no": {
+            "parallel": "Parallel edges point in the same direction: {{n}} others besides {{e}}.",
+            "equal": "Compare lengths, not directions: {{n}} other edges are as long as {{e}} ({{len}}). Edges of equal length need not be parallel."
+          }
+        },
+        "transfer": "Edge {{e}} points the same way as a labelled edge, so its length is {{n}}.",
+        "enough": {
+          "yes": "Yes: there is a label in each of the three directions, so the length, the width and the height are all known.",
+          "no": "No: the labels cover only {{n}} of the three directions. Labels on parallel edges tell the same dimension again."
+        },
+        "stack": {
+          "height": "The heights add: {{h1}} + {{h2}} = {{n}}.",
+          "dims": "The base stays the same and the heights add: {{h1}} + {{h2}}. The whole box is {{dims}}.",
+          "fitsYes": "A box {{top}} has a face {{base}} that matches exactly.",
+          "fitsNo": "A box {{top}} has no face {{base}}. Equal area is not enough: the sides must match."
+        },
+        "panelsToDims": "The six panels are two of each of three sizes. Together they make a box {{dims}}.",
+        "estimate": "A sensible size for {{thing}} is about {{dims}} {{unit}} (length, width, height).",
+        "room": {
+          "fits": "Everything stays inside the floor plan, nothing overlaps and nothing is too tall: it fits in the {{w}} × {{d}} × {{h}} room.",
+          "outside": "One object goes past a wall of the room. Check the corner and the sides against the floor size.",
+          "overlap": "Two objects cover the same part of the floor. Objects cannot stand inside each other.",
+          "tooTall": "One object is taller than the room. The volume alone does not tell you whether it fits."
+        }
+      },
+      "ask": {
+        "recognise": "Which object has the shape of a cuboid?",
+        "recogniseNot": "Which object does NOT have the shape of a cuboid?",
+        "panels": "Which set of six rectangular panels can make a closed box?",
+        "count": {
+          "faces": "How many faces does a cuboid have? Count the ones you cannot see too.",
+          "edges": "How many edges does a cuboid have? Count the hidden ones too.",
+          "vertices": "How many vertices does a cuboid have? Count the hidden one too.",
+          "edgesAtVertex": "How many edges meet at vertex {{v}}?",
+          "facesAtVertex": "How many faces meet at vertex {{v}}?",
+          "edgesOfFace": "How many edges does face {{f}} have?",
+          "verticesOfFace": "How many vertices does face {{f}} have?"
+        },
+        "select": {
+          "allVertices": "Select all the vertices of the cuboid, the hidden one too.",
+          "allFaces": "Select all the faces of the cuboid.",
+          "facesAtVertex": "Select the three faces that meet at vertex {{v}}.",
+          "edgesAtVertex": "Select the three edges that meet at vertex {{v}}.",
+          "edgesOfFace": "Select the four edges of face {{f}}.",
+          "verticesOfFace": "Select the four vertices of face {{f}}.",
+          "oppositeFace": "Select the face opposite face {{f}}."
+        },
+        "hiddenEdges": "Select the {{n}} edges you cannot see from this side.",
+        "hiddenVertices": "Select the vertex you cannot see from this side.",
+        "squareFaces": {
+          "figure": "How many of the faces of this box are squares?",
+          "text": "A box is {{dims}}. How many of its faces are squares?"
+        },
+        "cubeOrNot": "A box is {{dims}}. Which sentence is true?",
+        "impossible": "Can a cuboid have exactly {{n}} square faces?",
+        "buildSquares": "Which box has exactly {{n}} square faces?",
+        "edges": {
+          "parallel": "Select the other edges that are parallel to edge {{e}}.",
+          "equal": "Select the other edges that are as long as edge {{e}}."
+        },
+        "transfer": {
+          "vertex": "The three edges at one vertex are labelled. What is the length of edge {{e}}?",
+          "scattered": "Three edges are labelled. What is the length of edge {{e}}?"
+        },
+        "enough": "Do the numbers on the drawing give the length of every edge of the box?",
+        "stack": {
+          "height": "A box {{bottom}} has a box {{top}} stood on top of it. The faces that touch are {{base}} and match exactly. What is the height of the whole solid?",
+          "dims": "A box {{bottom}} has a box {{top}} stood on top of it. The faces that touch are {{base}} and match exactly. What are the dimensions of the whole solid?",
+          "fits": "Which box can be stood on top of the box {{bottom}} so that its face {{base}} matches the top face exactly, with the edges in line?"
+        },
+        "panelsToDims": "These six panels make a box. What are the dimensions of the box?",
+        "estimate": "Which sizes are sensible for {{thing}}? The numbers are length, width and height in {{unit}}.",
+        "room": "Do the objects fit in the room? Their sides are parallel to the walls and each stands on the floor."
+      }
+    },
+    "cuboidDiagonals": {
+      "title": "Diagonals of a cuboid",
+      "gameName": "Diagonals of a cuboid",
+      "intro": "Join two vertices of a box: is it an edge, a diagonal of a face, or a body diagonal? Find them all, count them and say what is true about them.",
+      "prompt": "Solve the diagonal question.",
+      "lessonName": "Learn and understand",
+      "lessonDescription": "Choose two vertices, guess what joins them, and see all four body diagonals.",
+      "practiceName": "Practice",
+      "practiceDescription": "Classify segments between vertices, draw body diagonals and face diagonals, count them, and decide what is true.",
+      "difficulty": {
+        "basic": "Is the segment an edge, a face diagonal or a body diagonal? Draw one, and count simple cases.",
+        "intermediate": "Hidden vertices, diagonals of a given face, counting from a vertex, and true or false statements.",
+        "advanced": "Draw every diagonal, count all the segments between vertices, and reason about equal and longest diagonals."
+      },
+      "opt": {
+        "edge": "An edge",
+        "face": "A diagonal of a face",
+        "body": "A body diagonal",
+        "true": "True",
+        "false": "False"
+      },
+      "name": {
+        "edge": "an edge",
+        "face": "a face diagonal",
+        "body": "a body diagonal"
+      },
+      "note": {
+        "pickTwo": "Two different vertices make one segment. The see-through and edges-only views show the hidden vertices."
+      },
+      "ask": {
+        "classify":"The marked segment joins vertex {{a}} and vertex {{b}}. What is it?",
+        "pick": {
+          "body": "Make a body diagonal: join two vertices that are not on a common face.",
+          "face": "Make a diagonal of a face: join two vertices on a common face that are not joined by an edge.",
+          "edge": "Make an edge: join two vertices that are ends of an edge.",
+          "faceOf": "Make a diagonal of face {{f}}."
+        },
+        "all": {
+          "body": "Draw all {{n}} body diagonals of the cuboid.",
+          "faceOf": "Draw both diagonals of face {{f}}."
+        },
+        "count": {
+          "bodyTotal": "How many body diagonals does a cuboid have?",
+          "faceDiagsOfFace": "How many diagonals does one face have?",
+          "bodyFromVertex": "How many body diagonals start at vertex {{v}}?",
+          "faceDiagsFromVertex": "How many face diagonals start at vertex {{v}}?",
+          "edgesFromVertex": "How many edges start at vertex {{v}}?",
+          "faceDiagsTotal": "How many face diagonals does a cuboid have in all?",
+          "segmentsTotal": "How many different segments can join two of the 8 vertices?"
+        }
+      },
+      "fact": {
+        "bodyOnFace": "A body diagonal lies on a face of the cuboid.",
+        "faceDiagOnFace": "Every face diagonal lies on a face of the cuboid.",
+        "bodyCount": "A cuboid has {{n}} body diagonals.",
+        "faceDiagCount": "A cuboid has {{n}} diagonals of faces in all.",
+        "edgeIsDiagonal": "An edge of a cuboid is a diagonal.",
+        "bodyEqual": "The four body diagonals of a cuboid are equal in length.",
+        "bodyLongest": "A body diagonal is longer than every edge of the cuboid.",
+        "faceDiagEqual": "The two diagonals of one face are equal in length.",
+        "allEqual": "Every segment that joins two vertices has the same length.",
+        "bodyThroughInside": "A body diagonal passes through the inside of the cuboid."
+      },
+      "fb": {
+        "classify": {
+          "edge": "Faces that {{a}} and {{b}} share: {{n}}. They are the two ends of an edge.",
+          "face": "Faces that {{a}} and {{b}} share: {{n}}. They are on one face but not joined by an edge: it is a diagonal of that face.",
+          "body": "Faces that {{a}} and {{b}} share: {{n}}. With no face in common it is a body diagonal, inside the box."
+        },
+        "pick": {
+          "count": "Choose exactly one segment: tap one vertex, then a different vertex.",
+          "same": "A segment needs two different vertices: the same vertex twice is only a point.",
+          "ok": {
+            "body": "Right: {{a}} and {{b}} share no face, so it is a body diagonal.",
+            "face": "Right: {{a}} and {{b}} are on a common face and not joined by an edge.",
+            "edge": "Right: {{a}} and {{b}} are the two ends of an edge.",
+            "faceOf": "Right: {{a}} and {{b}} are opposite corners of that face."
+          },
+          "no": {
+            "body": "{{a}} and {{b}} make {{kind}}. A body diagonal joins two vertices that share no face.",
+            "face": "{{a}} and {{b}} make {{kind}}. A face diagonal joins two vertices on a common face that are not ends of an edge.",
+            "edge": "{{a}} and {{b}} make {{kind}}. An edge joins two vertices that are neighbours.",
+            "faceOf": "{{a}} and {{b}} make {{kind}}, not a diagonal of face {{f}}. Use opposite corners of that face."
+          }
+        },
+        "all": {
+          "ok": {
+            "body": "Right: {{n}} body diagonals, one from each vertex to the opposite vertex.",
+            "faceOf": "Right: the two diagonals of face {{f}} join its opposite corners."
+          },
+          "no": {
+            "body": "{{right}} of your segments are body diagonals. There are {{n}}: each vertex is joined to the vertex at the opposite end.",
+            "faceOf": "{{right}} of your segments are diagonals of face {{f}}. A face has two diagonals, between opposite corners."
+          }
+        },
+        "count": {
+          "bodyTotal": "A cuboid has 4 body diagonals, one for each pair of opposite vertices.",
+          "faceDiagsOfFace": "A face is a rectangle with 2 diagonals.",
+          "bodyFromVertex": "Exactly one body diagonal starts at each vertex, to the opposite vertex.",
+          "faceDiagsFromVertex": "From each vertex there are 3 diagonals of faces, one on each of the 3 faces that meet there.",
+          "edgesFromVertex": "From each vertex 3 edges start.",
+          "faceDiagsTotal": "6 faces with 2 diagonals each make 12 diagonals of faces.",
+          "segmentsTotal": "There are 28 segments between two vertices: {{e}} edges, {{fd}} face diagonals and {{bd}} body diagonals."
+        },
+        "fact": {
+          "bodyOnFace": {
+            "false": "A body diagonal joins two vertices that share no face, so it never lies on a face."
+          },
+          "faceDiagOnFace": {
+            "true": "A face diagonal joins two vertices of one face, so it lies on that face."
+          },
+          "bodyCount": {
+            "true": "There are 4 body diagonals.",
+            "false": "There are 4 body diagonals: one for each pair of opposite vertices."
+          },
+          "faceDiagCount": {
+            "true": "6 faces with 2 diagonals each: 12.",
+            "false": "6 faces with 2 diagonals each make 12 diagonals of faces."
+          },
+          "edgeIsDiagonal": {
+            "false": "An edge is not a diagonal: a diagonal joins two vertices that are not neighbours."
+          },
+          "bodyEqual": {
+            "true": "All four body diagonals are equal in length."
+          },
+          "bodyLongest": {
+            "true": "A body diagonal is longer than any edge or face diagonal: it is the longest segment inside the cuboid."
+          },
+          "faceDiagEqual": {
+            "true": "The two diagonals of a rectangle are equal in length."
+          },
+          "allEqual": {
+            "false": "Edges, face diagonals and body diagonals are different lengths."
+          },
+          "bodyThroughInside": {
+            "true": "A body diagonal goes through the inside of the box, from one corner to the opposite corner."
+          }
+        }
+      },
+      "demo": {
+        "pickTwo": "Tap two vertices. Use the buttons below the box to reach the hidden ones.",
+        "pickedTwo": "Now guess what joins these two vertices.",
+        "predict": "Vertex {{a}} and vertex {{b}}: what is the segment between them?",
+        "predictLabel": "Your guess",
+        "right": "Yes!",
+        "notYet": "Not quite.",
+        "addOne": "Add a body diagonal",
+        "showAll": "Show all four",
+        "hideAll": "Hide them",
+        "fourFact": "Body diagonals shown: {{n}} of 4. They all pass through the middle of the box."
+      },
+      "lesson": {
+        "pairs": {
+          "title": "Two vertices",
+          "body": "Choose two vertices and guess what joins them: an edge, a diagonal of a face, or a body diagonal. Count the faces the two vertices share: 2, 1 or none."
+        },
+        "four": {
+          "title": "The four body diagonals",
+          "body": "A body diagonal joins two vertices that are not on a common face. A cuboid has four of them, and they all cross in the middle."
+        },
+        "remember": {
+          "title": "What to remember",
+          "body": "A cuboid has 12 edges, 12 diagonals of faces (2 on each face) and 4 body diagonals. The four body diagonals are equal in length, and they are the longest segments inside the cuboid."
+        }
+      }
+    }
+  }
+}

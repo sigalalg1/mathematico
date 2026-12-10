@@ -109,6 +109,14 @@ export function answerWith(question: Geo4Question, value: string): void {
       fireEvent.change(screen.getByTestId('sym-turn-slider'), { target: { value } });
       submit();
       return;
+    case 'solid':
+      // Faces, edges and vertices are tapped through the accessible buttons; a segment is its two end vertices.
+      for (const id of decodeIds(value)) {
+        if (response.kind === 'segment') for (const end of id.split('-')) fireEvent.click(screen.getByTestId(`sv-chip-${end}`));
+        else fireEvent.click(screen.getByTestId(`sv-chip-${id}`));
+      }
+      submit();
+      return;
     case 'match':
     case 'matrix': {
       const handler = extra.get(response.type);
