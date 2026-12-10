@@ -19,6 +19,8 @@ alter table public.game_sessions enable row level security;
 
 -- Students can only ever see, create, or update their own sessions.
 -- There is intentionally no delete policy — activity history is append-only.
+-- (Rows are removed only when the owner deletes their account, via the
+-- delete_my_account() function in migrations/0002_delete_account.sql.)
 
 create policy "select own game sessions"
   on public.game_sessions

@@ -131,6 +131,7 @@ import { DecimalDiagnosticPage } from './pages/DecimalDiagnosticPage';
 import { DecimalMockExamPage } from './pages/DecimalMockExamPage';
 import { AccountPage } from './pages/AccountPage';
 import { ResetPasswordPage } from './pages/ResetPasswordPage';
+import { PrivacyPage, TermsPage } from './pages/LegalPages';
 import { ActivityPage } from './pages/ActivityPage';
 import { useDocumentDirection } from './i18n/useDocumentDirection';
 import { PenaltyShootoutPage } from './pages/PenaltyShootoutPage';
@@ -349,6 +350,8 @@ function App() {
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/activity" element={<ActivityPage />} />
         </Route>
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
       </Routes>
     </>
   );
