@@ -22,7 +22,7 @@ import { toNumber } from '../../../signedNumbers/rational';
 import type { Evaluation, Mark } from '../../question';
 import type { SymFig } from '../../symFigure';
 import { gridLine, makeFig, pointAt, squarePoly, trianglePoly } from './draw';
-import { int, pick, type Rand } from './common';
+import { int, pick, shuffled, type Rand } from './common';
 
 const sameSet = (a: ReadonlySet<string>, b: ReadonlySet<string>): boolean => a.size === b.size && [...a].every((k) => b.has(k));
 
@@ -94,7 +94,7 @@ export function squareCompletion(random: Rand, options: SquareOptions): SquareTa
           keep = [orbit[flip ? 0 : 1]];
           flip = !flip;
         } else {
-          keep = [...orbit].sort(() => random() - 0.5).slice(0, keepCount);
+          keep = shuffled(random, orbit).slice(0, keepCount);
         }
         keep.forEach((k) => given.add(k));
       }
@@ -167,7 +167,7 @@ export function triCompletion(random: Rand, order: 2 | 3 | 6, size: { min: numbe
       orbits.push(orbit);
     }
     const given = new Set<string>();
-    for (const orbit of orbits) given.add(orbit.sort(() => random() - 0.5)[0]);
+    for (const orbit of orbits) given.add(shuffled(random, orbit)[0]);
     const closed = closeTri(given, center, steps, region);
     if (!closed || !sameSet(closed, full) || given.size === full.size) continue;
     return { steps, region, given, full, order };

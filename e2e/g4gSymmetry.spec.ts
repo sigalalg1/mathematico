@@ -88,13 +88,6 @@ for (const [language, dir] of LANGUAGES) {
       const base = `/grade/4/geometry/${unit.slug}`;
       for (const level of ['basic', 'intermediate', 'advanced'] as const) {
         test(`${unit.name}: the whole ${level} session can be completed correctly, with no overflow or raw keys`, async ({ page }) => {
-          // Open issue: in the browser the pattern-completion boards of these sessions are not the ones generated in Node for the
-          // same seed (the given cells differ), so the Node solution cannot be replayed. The same sessions are fully played through
-          // the real UI in jsdom (src/pages/__tests__/Geo4G4g05*.test.tsx).
-          test.fixme(
-            (unit.name === 'reflection' && level === 'advanced') || (unit.name === 'rotation' && level !== 'basic'),
-            'completion boards differ between the browser and Node for one seed',
-          );
           await open(page, language, base);
           await expect(page.locator('html')).toHaveAttribute('dir', dir);
           await start(page, level);
