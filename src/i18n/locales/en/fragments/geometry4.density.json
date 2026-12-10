@@ -1,0 +1,135 @@
+{
+  "geometry4": {
+    "density": {
+      "title": "Density",
+      "gameName": "Density",
+      "intro": "How heavy is one cubic centimetre of a material? Water is about 1 g for each cm³. Use it to find the mass of a sample from its volume, the volume from its mass, or which material it is.",
+      "prompt": "Solve a question about density.",
+      "lessonName": "Learn and understand",
+      "lessonDescription": "Water, 1 g for each cm³, the mass of one cubic centimetre of different materials, and finding which material a sample is made of.",
+      "practiceName": "Practice",
+      "practiceDescription": "Water in grams and litres, what density is, which sample is heaviest, the mass from the volume, the volume from the mass, which material it is, and masses in g and kg.",
+      "difficulty": {
+        "basic": "Water, the mass of 1 cm³, which of equal samples is heaviest, and small samples.",
+        "intermediate": "Litres of water in kg, the volume from the mass, which material it is, and bigger samples.",
+        "advanced": "Boxes of material, masses in kg, and several materials side by side."
+      },
+      "note": {
+        "approx": "Water is about 1 g in each cm³. This is a good approximation, not an exact value.",
+        "exercise": "The numbers are the exercise densities: water 1, iron 8, copper 9, silver 10 and gold 19 g for each cm³. The samples are solid and the same all through."
+      },
+      "material": {
+        "water": "water",
+        "iron": "iron",
+        "copper": "copper",
+        "silver": "silver",
+        "gold": "gold"
+      },
+      "ask": {
+        "water": {
+          "litreGrams": "About how many {{g}} does {{n}} L of water weigh?",
+          "mlGrams": "About how many {{g}} do {{n}} {{ml}} of water weigh?",
+          "litresKg": "About how many {{kg}} do {{n}} {{l}} of water weigh?",
+          "gramsMl": "A sample of water weighs {{n}} {{g}}. About how many {{ml}} is it?",
+          "kgLitres": "A sample of water weighs {{n}} {{kg}}. About how many {{l}} is it?"
+        },
+        "idea": "The density of {{material}} is {{d}} {{g}} for each {{cm3}}. What does that tell us?",
+        "heaviest": "Samples of {{v}} {{cm3}} are made of these materials. Which sample is the heaviest?",
+        "lightest": "Samples of {{v}} {{cm3}} are made of these materials. Which sample is the lightest?",
+        "mass": {
+          "box": "A box of {{material}} measures {{dims}} cm, and 1 {{cm3}} of {{material}} weighs {{d}} {{g}}. How many {{g}} does the box weigh?",
+          "volume": "A sample of {{material}} has a volume of {{v}} {{cm3}}, and 1 {{cm3}} of {{material}} weighs {{d}} {{g}}. How many {{g}} does it weigh?"
+        },
+        "volumeFromMass": "A sample of {{material}} weighs {{m}} {{g}}, and 1 {{cm3}} of {{material}} weighs {{d}} {{g}}. What is the volume of the sample, in {{cm3}}?",
+        "identify": "A sample has a volume of {{v}} {{cm3}} and weighs {{m}} {{mu}}. Which material is it made of?",
+        "labels": "A sample weighs {{g}} {{gu}}. Which of these are the same weight? Choose all of them.",
+        "tank": "A tank of {{dims}} {{dm}} is full of water. It holds {{l}} {{lu}}. About how many {{kg}} does the water weigh?",
+        "blockKg": "A block of {{material}} has a volume of {{v}} {{cm3}}, and 1 {{cm3}} of {{material}} weighs {{d}} {{gu}}. How many {{ku}} does the block weigh?"
+      },
+      "opt": {
+        "idea": {
+          "mass": "The mass of 1 cm³ of it",
+          "volume": "The volume of 1 gram of it",
+          "size": "How big a sample of it can be"
+        }
+      },
+      "fb": {
+        "water": {
+          "litreGrams": "1 {{ml}} of water is about 1 {{g}}, and 1 L is 1000 {{ml}}. So 1 L weighs about {{a}} {{g}}.",
+          "mlGrams": "Water is about 1 {{g}} in each 1 {{ml}}. So {{n}} {{ml}} weigh about {{a}} {{g}}.",
+          "litresKg": "1 L of water weighs about 1000 {{g}} = 1 {{kg}}. So {{n}} {{l}} weigh about {{a}} {{kg}}.",
+          "gramsMl": "1 {{g}} of water is about 1 {{ml}}. So {{n}} {{g}} is about {{a}} {{ml}}.",
+          "kgLitres": "1 {{kg}} of water is about 1 {{l}}. So {{n}} {{kg}} is about {{a}} {{l}}."
+        },
+        "idea": {
+          "ok": "Yes. The density is the mass of one cubic centimetre: {{d}} {{g}} for each {{cm3}} of {{material}}.",
+          "volume": "That is not it. The density is not a volume. It is the mass of one {{cm3}}: {{d}} {{g}}.",
+          "size": "That is not it. The density tells how heavy one {{cm3}} is, not how big a sample can be: {{d}} {{g}}."
+        },
+        "heaviest": "Samples of the same volume, {{v}} {{cm3}}: the larger the density, the larger the mass. {{best}} is the heaviest: {{v}} × {{d}} = {{n}} {{g}}.",
+        "lightest": "Samples of the same volume, {{v}} {{cm3}}: the smaller the density, the smaller the mass. {{best}} is the lightest: {{v}} × {{d}} = {{n}} {{g}}.",
+        "mass": {
+          "ok": "Mass = volume × the mass of 1 {{cm3}}. {{v}} × {{d}} = {{n}} {{g}}.",
+          "added": "Do not add the numbers. Each of the {{v}} {{cm3}} weighs {{d}} {{g}}, so multiply: {{v}} × {{d}} = {{n}} {{g}}."
+        },
+        "volumeFromMass": {
+          "ok": "Each {{cm3}} weighs {{d}} {{g}}. How many times does {{d}} fit in {{m}}? {{m}} ÷ {{d}} = {{n}} {{cm3}}.",
+          "mass": "{{m}} {{g}} is the mass, not the volume. Each {{cm3}} weighs {{d}} {{g}}, so the volume is {{m}} ÷ {{d}} = {{n}} {{cm3}}."
+        },
+        "identify": {
+          "mass": "{{m}} ÷ {{v}} = {{d}}, so 1 {{cm3}} weighs {{d}} {{gu}}. That is {{material}}.",
+          "kg": "{{m}} {{mu}} is {{g}} {{gu}}. {{g}} ÷ {{v}} = {{d}}, so 1 {{cm3}} weighs {{d}} {{gu}}. That is {{material}}."
+        },
+        "labels": "{{g}} {{gu}} is the same as {{kg}} {{ku}}, because 1000 {{gu}} = 1 {{ku}}. A number that is ten times too big or too small is not the same weight.",
+        "tank": "The tank {{dims}} {{dm}} holds {{l}} {{lu}} of water. 1 {{lu}} weighs about 1 {{kg}}, so the water weighs about {{n}} {{kg}}.",
+        "blockKg": {
+          "ok": "{{v}} × {{d}} = {{g}} {{gu}}. 1000 {{gu}} = 1 {{ku}}, so {{g}} ÷ 1000 = {{n}} {{ku}}.",
+          "grams": "{{g}} is in grams. The question asks for {{ku}}. {{g}} ÷ 1000 = {{n}} {{ku}}."
+        }
+      },
+      "demo": {
+        "water": {
+          "litres": "Litres of water",
+          "fact": "{{l}} {{lu}} = {{ml}} {{mlu}}. Each {{mlu}} of water is about 1 {{gu}}, so it weighs about {{g}} {{gu}} = {{kg}} {{ku}}. That is {{per}} {{gu}} for each {{lu}}."
+        },
+        "lab": {
+          "material": "Material",
+          "volume": "Volume of the sample",
+          "predict": "A sample of {{material}} of {{v}} {{cm3}}. Every {{cm3}} weighs {{d}} {{g}}. Predict its mass, then check.",
+          "guess": "Your guess",
+          "reveal": "Check on the scale",
+          "scale": "The scale shows {{v}} × {{d}} = {{n}} {{g}}, which is {{kg}} {{ku}}.",
+          "right": "Your guess of {{guess}} was right.",
+          "off": "Your guess of {{guess}} was not the mass."
+        },
+        "identify": {
+          "pick": "Choose a sample",
+          "found": "{{g}} ÷ {{v}} = {{d}}, so every {{cm3}} weighs {{d}} {{gu}}. That is {{material}}.",
+          "none": "{{g}} ÷ {{v}} does not match any material in the table."
+        },
+        "mixed": {
+          "pick": "Choose a mass in grams",
+          "fact": "{{g}} {{gu}} = {{kg}} {{ku}}, because 1000 {{gu}} = 1 {{ku}}."
+        }
+      },
+      "lesson": {
+        "water": {
+          "title": "Water: 1 g for each cm³",
+          "body": "A cubic centimetre of water weighs about 1 gram, so 1 mL is about 1 g. A litre is 1000 mL, so it weighs about 1000 g, which is 1 kg."
+        },
+        "lab": {
+          "title": "The mass of one cubic centimetre",
+          "body": "Different materials have different densities: the mass of 1 cm³ of each. Choose a material and a volume, predict the mass, and check. Mass = volume × density."
+        },
+        "identify": {
+          "title": "Which material is it?",
+          "body": "Divide the mass by the volume. The answer is the mass of 1 cm³. Find it in the table."
+        },
+        "mixed": {
+          "title": "Grams and kilograms",
+          "body": "1000 g = 1 kg. Take care: a number that is ten times too big or too small is not the same mass."
+        }
+      }
+    }
+  }
+}

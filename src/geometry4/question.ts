@@ -3,7 +3,7 @@ import { createSeededRandom } from '../utils/seededRandom';
 import type { GeoScene, SelectTarget } from './scene';
 import type { GridFigure } from '../geometry/grid/figure';
 import type { SymFig } from './symFigure';
-import type { Dir, EdgeLabel, NetRect, Vec, View } from '../signedNumbers/solids/solidModel';
+import type { Dir, EdgeLabel, NetRect, Vec, View, Voxel } from '../signedNumbers/solids/solidModel';
 import type { Panel, Placed, Room } from '../geometry/solids/cuboid';
 import type { NetSlot } from '../geometry/solids/net';
 
@@ -69,6 +69,8 @@ export interface ChoiceOption {
   net?: NetSpec;
   /** G4G-07: a small coloured cube seen from a corner. */
   corner?: CornerSpec;
+  /** G4G-08: an i18n key of a unit (`solids.unit.cm3`), shown after the label. */
+  unit?: string;
 }
 
 /** G4G-06: the original shape pictures of the cuboid unit. */
@@ -89,6 +91,17 @@ export interface SolidSpec {
   tintFaces?: boolean;
   letters?: boolean;
   drawDims?: Vec;
+  /** G4G-08: water in the box, up to this fraction (0 to 1) of its height. The numbers in the question are the truth; the drawing only shows the level. */
+  water?: { fraction: number };
+}
+
+/** G4G-08: a solid made of unit cubes (integer cells, y toward the back, z up). `plan` prints the height of each column, so a count never depends on a hidden cube. */
+export interface VoxelSpec {
+  cells: Voxel[];
+  view: View;
+  plan?: number[][];
+  /** Cubes drawn in a second tone (a layer, the cubes to count). */
+  accent?: Voxel[];
 }
 
 /** G4G-06: a room seen from above with objects standing on the floor (all lengths are the stated ones, to scale). */
@@ -160,6 +173,16 @@ export type Geo4Response =
    * completion that folds is right, not just the one the generator started from.
    */
   | { type: 'netslots'; slots: NetSlot[]; pick: number }
+  /**
+   * Build a box by setting its three dimensions with steppers (G4G-08): the value is "a,b,c" in the order length, width,
+   * height. Every box that matches the description is right, so the grader reads the numbers, not one stored answer.
+   */
+  | { type: 'dims'; min: number; max: number; /** A unit label shown beside the numbers (literal text or `i18n:` key). */ unit?: string }
+  /**
+   * Build a solid out of unit cubes standing in columns on a `cols` by `rows` floor (G4G-08): the value is the heights of the
+   * columns, rows joined by ";" and heights by ",". Any solid that matches the description is right.
+   */
+  | { type: 'plan'; cols: number; rows: number; maxHeight: number }
   | {
       type: 'match';
       left: ChoiceOption[];
@@ -254,6 +277,8 @@ export interface Geo4Question {
   panels?: Panel[];
   /** A room seen from above with objects (G4G-06). */
   room?: RoomFigure;
+  /** A solid of unit cubes (G4G-08), shown above choice, count and multi answers. */
+  voxels?: VoxelSpec;
   /** A net on a grid (G4G-07), shown above choice, count and multi answers (the `netslots` task draws it itself). */
   net?: NetSpec;
   /** A coloured cube seen from a corner (G4G-07). */

@@ -118,6 +118,8 @@ import { CuboidsPage as Geo4CuboidsPage, CuboidDiagonalsPage as Geo4CuboidDiagon
 import { CuboidsLessonPage as Geo4CuboidsLessonPage, CuboidDiagonalsLessonPage as Geo4CuboidDiagonalsLessonPage } from './pages/geometry4/CuboidsLessonPage';
 import { NetsPage as Geo4NetsPage, SurfaceAreaPage as Geo4SurfaceAreaPage } from './pages/geometry4/SurfaceNetsPage';
 import { NetsLessonPage as Geo4NetsLessonPage, SurfaceAreaLessonPage as Geo4SurfaceAreaLessonPage } from './pages/geometry4/SurfaceNetsLessonPage';
+import { CapacityPage as Geo4CapacityPage, DensityPage as Geo4DensityPage, VolumePage as Geo4VolumePage } from './pages/geometry4/VolumePage';
+import { CapacityLessonPage as Geo4CapacityLessonPage, DensityLessonPage as Geo4DensityLessonPage, VolumeLessonPage as Geo4VolumeLessonPage } from './pages/geometry4/VolumeLessonPage';
 import { DecimalDecompositionPage } from './pages/DecimalDecompositionPage';
 import { DecimalOrderingPage } from './pages/DecimalOrderingPage';
 import { DecimalRoundingPage } from './pages/DecimalRoundingPage';
@@ -196,6 +198,12 @@ function App() {
         <Route path="/grade/4/geometry/surface-area/learn" element={<Geo4SurfaceAreaLessonPage />} />
         <Route path="/grade/4/geometry/nets" element={<Geo4NetsPage />} />
         <Route path="/grade/4/geometry/nets/learn" element={<Geo4NetsLessonPage />} />
+        <Route path="/grade/4/geometry/volume" element={<Geo4VolumePage />} />
+        <Route path="/grade/4/geometry/volume/learn" element={<Geo4VolumeLessonPage />} />
+        <Route path="/grade/4/geometry/capacity" element={<Geo4CapacityPage />} />
+        <Route path="/grade/4/geometry/capacity/learn" element={<Geo4CapacityLessonPage />} />
+        <Route path="/grade/4/geometry/density" element={<Geo4DensityPage />} />
+        <Route path="/grade/4/geometry/density/learn" element={<Geo4DensityLessonPage />} />
         <Route path="/grade/4/fractions-part-1" element={<FractionsPart1Page />} />
         <Route path="/grade/4/fractions-part-1/:activityId" element={<FractionsPart1ActivityPage />} />
         <Route path="/grade/4/multiplication" element={<MultiplicationPage />} />

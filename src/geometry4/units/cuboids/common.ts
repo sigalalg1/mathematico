@@ -32,6 +32,8 @@ export type DimsKind = 'distinct' | 'two' | 'cube';
 
 /** Bounded positive whole dimensions of the stated kind, in a random order (so no axis is always the longest). */
 export function randomDims(r: Rand, kind: DimsKind, lo = 1, hi = 8): Vec {
+  // a range too small for the kind would never end: say so instead of hanging
+  if ((kind === 'distinct' && hi - lo < 2) || (kind === 'two' && hi - lo < 1)) throw new Error(`no ${kind} dimensions from ${lo} to ${hi}`);
   if (kind === 'cube') {
     const a = int(r, lo, hi);
     return [a, a, a];
