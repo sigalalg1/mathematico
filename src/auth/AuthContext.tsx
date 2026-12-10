@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { supabase } from '../lib/supabase';
 import { AuthContext, type AuthContextValue, type AuthResult } from './authContextValue';
+import { buildConsentMetadata } from '../legal/consent';
+import { clearUserMockExamHistory } from '../tracking/decimalExamPrepStore';
 import type { User } from '@supabase/supabase-js';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -44,7 +46,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signUp = useCallback(async (email: string, password: string): Promise<AuthResult> => {
     if (!supabase) return { error: 'unavailable' };
     try {
-      const { data, error } = await supabase.auth.signUp({ email, password });
+      // The form only submits after the parent/guardian consent box is checked;
+      // the agreed version and time are kept in the user's metadata.
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: { data: buildConsentMetadata() },
+      });
       if (error) return { error: error.message };
       // Supabase returns a session immediately only when email confirmation is off.
       return { error: null, needsEmailConfirmation: data.session === null };
@@ -78,6 +86,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { error: 'unexpected' };
     }
   }, []);
+
+  const deleteAccount = useCallback(async (): Promise<AuthResult> => {
+    if (!supabase) return { error: 'unavailable' };
+    try {
+      const { error } = await supabase.rpc('delete_my_account');
+      if (error) return { error: 'deleteFailed' };
+    } catch {
+      return { error: 'deleteFailed' };
+    }
+    // The account is gone server-side; clear what this browser kept for it.
+    const deletedId = user?.id;
+    if (deletedId) clearUserMockExamHistory(deletedId);
+    try {
+      await supabase.auth.signOut();
+    } catch {
+      // The session is already invalid; local sign-out below is what matters.
+    }
+    setUser(null);
+    setIsPasswordRecovery(false);
+    return { error: null };
+  }, [user?.id]);
 
   const resetPassword = useCallback(async (email: string): Promise<AuthResult> => {
     if (!supabase) return { error: 'unavailable' };
@@ -116,10 +145,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       signUp,
       signIn,
       signOut,
+      deleteAccount,
       resetPassword,
       updatePassword,
     }),
-    [user, isInitializing, isPasswordRecovery, signUp, signIn, signOut, resetPassword, updatePassword],
+    [user, isInitializing, isPasswordRecovery, signUp, signIn, signOut, deleteAccount, resetPassword, updatePassword],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

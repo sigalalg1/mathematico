@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { PageLayout } from '../components/PageLayout';
 import { Card } from '../components/Card';
 import { TrainingGlyphs } from '../components/TrainingGlyphs';
+import { LegalLinks } from '../components/LegalLinks';
 import { grades } from '../data/grades';
 import { findGame } from '../data/games';
 import { useAuth } from '../auth/useAuth';
@@ -95,6 +96,8 @@ export function HomePage() {
             ))}
           </div>
         </section>
+
+        <LegalLinks />
       </div>
     </PageLayout>
   );
