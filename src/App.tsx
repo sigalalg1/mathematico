@@ -108,6 +108,12 @@ import { AreaPage as Geo4AreaPage } from './pages/geometry4/AreaPage';
 import { AreaLessonPage as Geo4AreaLessonPage } from './pages/geometry4/AreaLessonPage';
 import { PerimeterPage as Geo4PerimeterPage } from './pages/geometry4/PerimeterPage';
 import { PerimeterLessonPage as Geo4PerimeterLessonPage } from './pages/geometry4/PerimeterLessonPage';
+import { ReflectionPage as Geo4ReflectionPage } from './pages/geometry4/ReflectionPage';
+import { ReflectionLessonPage as Geo4ReflectionLessonPage } from './pages/geometry4/ReflectionLessonPage';
+import { RotationPage as Geo4RotationPage } from './pages/geometry4/RotationPage';
+import { RotationLessonPage as Geo4RotationLessonPage } from './pages/geometry4/RotationLessonPage';
+import { FamiliarShapesPage as Geo4FamiliarShapesPage } from './pages/geometry4/FamiliarShapesPage';
+import { FamiliarShapesLessonPage as Geo4FamiliarShapesLessonPage } from './pages/geometry4/FamiliarShapesLessonPage';
 import { DecimalDecompositionPage } from './pages/DecimalDecompositionPage';
 import { DecimalOrderingPage } from './pages/DecimalOrderingPage';
 import { DecimalRoundingPage } from './pages/DecimalRoundingPage';
@@ -172,6 +178,12 @@ function App() {
         <Route path="/grade/4/geometry/area/learn" element={<Geo4AreaLessonPage />} />
         <Route path="/grade/4/geometry/perimeter" element={<Geo4PerimeterPage />} />
         <Route path="/grade/4/geometry/perimeter/learn" element={<Geo4PerimeterLessonPage />} />
+        <Route path="/grade/4/geometry/reflection" element={<Geo4ReflectionPage />} />
+        <Route path="/grade/4/geometry/reflection/learn" element={<Geo4ReflectionLessonPage />} />
+        <Route path="/grade/4/geometry/rotation" element={<Geo4RotationPage />} />
+        <Route path="/grade/4/geometry/rotation/learn" element={<Geo4RotationLessonPage />} />
+        <Route path="/grade/4/geometry/symmetry-shapes" element={<Geo4FamiliarShapesPage />} />
+        <Route path="/grade/4/geometry/symmetry-shapes/learn" element={<Geo4FamiliarShapesLessonPage />} />
         <Route path="/grade/4/fractions-part-1" element={<FractionsPart1Page />} />
         <Route path="/grade/4/fractions-part-1/:activityId" element={<FractionsPart1ActivityPage />} />
         <Route path="/grade/4/multiplication" element={<MultiplicationPage />} />

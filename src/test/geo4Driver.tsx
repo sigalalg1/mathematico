@@ -87,6 +87,28 @@ export function answerWith(question: Geo4Question, value: string): void {
       for (const key of value === '' ? [] : value.split(';')) fireEvent.click(screen.getByTestId(`edge-${key}`));
       submit();
       return;
+    case 'symgrid': {
+      // Tap every cell of the answer that was not given.
+      const wanted = value === '' ? [] : value.split(';');
+      for (const key of wanted) if (!response.given.includes(key)) fireEvent.click(screen.getByTestId(`sym-cell-${key}`));
+      submit();
+      return;
+    }
+    case 'axes':
+      if (value === '') fireEvent.click(screen.getByTestId('axes-none'));
+      else {
+        for (const id of decodeIds(value)) fireEvent.click(screen.getByTestId(`axis-${id}`));
+        submit();
+      }
+      return;
+    case 'multi':
+      for (const id of decodeIds(value)) fireEvent.click(screen.getByTestId(`geo4-multi-${id}`));
+      submit();
+      return;
+    case 'turn':
+      fireEvent.change(screen.getByTestId('sym-turn-slider'), { target: { value } });
+      submit();
+      return;
     case 'match':
     case 'matrix': {
       const handler = extra.get(response.type);

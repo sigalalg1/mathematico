@@ -1,0 +1,184 @@
+/*
+ * Presentation layer of the symmetry figures and boards (grade 4, G4G-05). Every colour, stroke width and size is a CSS
+ * variable with a default taken from the app theme (so the dark theme works). The maths lives in src/geometry/transform;
+ * an age-specific skin overrides the variables without touching it.
+ */
+.sf,
+.sb {
+  --sf-ink: var(--text-h, #222);
+  --sf-muted: var(--muted, #888);
+  --sf-grid: var(--border, #c8c8d4);
+  --sf-shape: var(--pastel-sky, #b5dcff);
+  --sf-alt: var(--pastel-peach, #ffd9b8);
+  --sf-given: var(--pastel-mint, #bff0d4);
+  --sf-added: var(--pastel-sky, #b5dcff);
+  --sf-cut: var(--surface, #fff);
+  --sf-ghost: var(--muted, #888);
+  --sf-flap: var(--pastel-lavender, #dccbff);
+  --sf-axis: var(--pastel-coral, #e8573d);
+  --sf-candidate: var(--pastel-lavender, #8a6bd8);
+  --sf-diagonal: var(--pastel-coral, #e8573d);
+  --sf-center: var(--pastel-coral, #e8573d);
+  --sf-picked: var(--pastel-sky, #3a86ff);
+  --sf-good: var(--success, #2e9e5b);
+  --sf-bad: var(--danger, #d64545);
+  --sf-stroke: 2.5;
+  --sf-thin: 1.2;
+  --sf-fill-opacity: 0.85;
+  --sf-font: var(--font-sans, inherit);
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  margin-inline: auto;
+  direction: ltr;
+  touch-action: manipulation;
+}
+.sf-thumb {
+  max-width: 130px;
+}
+.sf-poly {
+  stroke: var(--sf-ink);
+  stroke-width: var(--sf-stroke);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  fill-opacity: var(--sf-fill-opacity);
+}
+.sf-shape { fill: var(--sf-shape); }
+.sf-alt { fill: var(--sf-alt); }
+.sf-given { fill: var(--sf-given); }
+.sf-cut { fill: var(--sf-cut); stroke-dasharray: 5 3; }
+.sf-ghost {
+  fill: none;
+  stroke: var(--sf-ghost);
+  stroke-dasharray: 6 4;
+  stroke-width: var(--sf-stroke);
+  fill-opacity: 0;
+}
+.sf-flap {
+  fill: var(--sf-flap);
+  fill-opacity: 0.6;
+  stroke: var(--sf-axis);
+}
+.sf-circle {
+  stroke: var(--sf-ink);
+  stroke-width: var(--sf-stroke);
+  vector-effect: non-scaling-stroke;
+}
+.sf-circle.sf-shape { fill: var(--sf-shape); fill-opacity: var(--sf-fill-opacity); }
+.sf-circle.sf-ghost { fill: none; stroke: var(--sf-ghost); stroke-dasharray: 6 4; }
+.sf-grid line {
+  stroke: var(--sf-grid);
+  stroke-width: var(--sf-thin);
+  vector-effect: non-scaling-stroke;
+  opacity: 0.7;
+}
+.sf-line {
+  stroke-width: var(--sf-stroke);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.sf-axis { stroke: var(--sf-axis); stroke-dasharray: 8 5; }
+.sf-candidate { stroke: var(--sf-candidate); stroke-dasharray: 8 5; }
+.sf-hint { stroke: var(--sf-muted); stroke-dasharray: 3 4; }
+.sf-diagonal { stroke: var(--sf-diagonal); stroke-dasharray: 2 5; }
+.sf-line.is-picked { stroke: var(--sf-picked); stroke-dasharray: none; stroke-width: 4; }
+.sf-line.is-correct { stroke: var(--sf-good); stroke-dasharray: none; }
+.sf-line.is-wrong { stroke: var(--sf-bad); stroke-dasharray: 3 6; }
+.sf-line.is-missing { stroke: var(--sf-good); stroke-dasharray: 2 7; }
+.sf-hit {
+  stroke: transparent;
+  stroke-width: 26;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  pointer-events: stroke;
+}
+.sf-hit:hover { stroke: color-mix(in srgb, var(--sf-picked) 22%, transparent); }
+.sf-hit:focus-visible { stroke: color-mix(in srgb, var(--sf-picked) 45%, transparent); outline: none; }
+.sf-tag circle { fill: var(--surface, #fff); stroke: var(--sf-ink); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.sf-tag text,
+.sf-pt text {
+  fill: var(--sf-ink);
+  font-family: var(--sf-font);
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+.sf-pt text { text-anchor: start; }
+.sf-tag.is-picked circle { fill: var(--sf-picked); }
+.sf-tag.is-correct circle { stroke: var(--sf-good); stroke-width: 2.5; }
+.sf-tag.is-wrong circle { stroke: var(--sf-bad); stroke-width: 2.5; }
+.sf-glyph {
+  font-family: var(--sf-font);
+  font-weight: 900;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+.sf-glyph.is-correct, .sf-glyph.is-missing { fill: var(--sf-good); }
+.sf-glyph.is-wrong { fill: var(--sf-bad); }
+.sf-pt circle { fill: var(--sf-ink); }
+.sf-pt.sf-center circle { fill: var(--sf-center); }
+.sf-pt .sf-ring { fill: none; stroke: var(--sf-center); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+
+/* square / triangular board (pattern completion) */
+.sb-cell {
+  stroke: var(--sf-grid);
+  stroke-width: var(--sf-thin);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  fill: transparent;
+  cursor: pointer;
+}
+.sb-cell:hover { fill: color-mix(in srgb, var(--sf-picked) 18%, transparent); }
+.sb-cell:focus-visible { outline: none; stroke: var(--sf-picked); stroke-width: 3; }
+.sb-given { fill: var(--sf-given); fill-opacity: var(--sf-fill-opacity); stroke: var(--sf-ink); cursor: default; }
+.sb-filled { fill: var(--sf-added); fill-opacity: var(--sf-fill-opacity); stroke: var(--sf-ink); }
+.sb-cell.is-wrong { stroke: var(--sf-bad); stroke-width: 3; stroke-dasharray: 4 3; }
+.sb-cell.is-missing { stroke: var(--sf-good); stroke-width: 3; stroke-dasharray: 2 4; }
+.sb[aria-disabled='true'] .sb-cell { cursor: default; }
+
+/* tools: fold buttons, turn slider */
+.sym-tool { display: grid; gap: 10px; justify-items: center; }
+.sym-tool-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+.sym-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px 14px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: color-mix(in srgb, var(--pastel-lavender) 10%, var(--surface, transparent));
+  color: var(--text-h);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sym-btn[aria-pressed='true'] { border-color: var(--pastel-sky); background: color-mix(in srgb, var(--pastel-sky) 28%, var(--surface, transparent)); }
+.sym-btn:focus-visible { outline: 3px solid var(--pastel-sky); outline-offset: 2px; }
+.sym-btn:disabled { opacity: 0.5; cursor: default; }
+.sym-angle { font-weight: 800; color: var(--text-h); min-width: 4.5ch; text-align: center; direction: ltr; unicode-bidi: isolate; }
+.sym-slider { width: min(300px, 80vw); min-height: 44px; direction: ltr; accent-color: var(--pastel-sky); }
+.sym-fit { font-weight: 800; min-height: 1.5em; text-align: center; }
+.sym-fit.is-yes { color: var(--success, #2e9e5b); }
+.sym-fit.is-no { color: var(--muted); }
+.sym-multi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.sym-multi[data-columns='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sym-multi[data-columns='3'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sym-multi .sym-btn { direction: ltr; }
+.sym-multi .sym-btn.is-correct { border-color: var(--success, #2e9e5b); }
+.sym-multi .sym-btn.is-wrong { border-color: var(--danger, #d64545); border-style: dashed; }
+.sym-multi .sym-btn.is-missing { border-color: var(--success, #2e9e5b); border-style: dotted; }
+.sym-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.sym-table th, .sym-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: center; }
+.sym-table button { min-height: 44px; min-width: 44px; font: inherit; color: inherit; background: transparent; border: none; cursor: pointer; }
+.sym-table tr.is-picked td { font-weight: 800; color: var(--text-h); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sf *, .sb * { transition: none !important; animation: none !important; }
+}
+
+@media (max-width: 420px) {
+  .sym-multi { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
