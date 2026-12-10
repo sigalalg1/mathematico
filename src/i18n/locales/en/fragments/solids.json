@@ -1,0 +1,32 @@
+{
+  "solids": {
+    "viewer": {
+      "summary": "A cuboid drawn in 3D. Turn it with the buttons.",
+      "controls": "Turn the solid",
+      "turnLeft": "Turn left",
+      "turnRight": "Turn right",
+      "fromAbove": "Look from above",
+      "fromBelow": "Look from below",
+      "resetView": "Reset view",
+      "modes": "How the solid is drawn",
+      "mode": {
+        "solid": "Solid",
+        "transparent": "See-through",
+        "wireframe": "Edges only"
+      },
+      "faces": "Faces",
+      "edges": "Edges",
+      "vertices": "Vertices"
+    },
+    "pick": {
+      "face": "Tap faces on the solid, or use the buttons below it. Tap a face again to unselect it.",
+      "edge": "Tap edges on the solid, or use the buttons below it. Hidden edges are in the buttons and in the see-through view.",
+      "vertex": "Tap vertices on the solid, or use the buttons below it. Hidden vertices are in the buttons and in the see-through view.",
+      "segmentFirst": "Tap a vertex, then tap another vertex to join them. Use the see-through or edges-only view to reach hidden vertices.",
+      "segmentSecond": "Vertex {{v}} is chosen. Tap a different vertex (tapping {{v}} again cancels it).",
+      "segmentsLabel": "Segments you made",
+      "segmentsEmpty": "No segment yet",
+      "removeSegment": "Remove segment {{s}}"
+    }
+  }
+}

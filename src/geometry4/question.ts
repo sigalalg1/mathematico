@@ -3,6 +3,8 @@ import { createSeededRandom } from '../utils/seededRandom';
 import type { GeoScene, SelectTarget } from './scene';
 import type { GridFigure } from '../geometry/grid/figure';
 import type { SymFig } from './symFigure';
+import type { EdgeLabel, Vec, View } from '../signedNumbers/solids/solidModel';
+import type { Panel, Placed, Room } from '../geometry/solids/cuboid';
 
 export type Geo4Difficulty = 'basic' | 'intermediate' | 'advanced';
 export const GEO4_DIFFICULTIES: Geo4Difficulty[] = ['basic', 'intermediate', 'advanced'];
@@ -29,6 +31,36 @@ export interface ChoiceOption {
   scene?: GeoScene;
   /** A small symmetry figure drawn inside the option button (G4G-05). */
   sym?: SymFig;
+  /** G4G-06: a small picture of a solid shape (cuboid, cylinder, pyramid ...) drawn inside the option. */
+  icon?: SolidIconId;
+  /** G4G-06: six rectangular panels drawn to scale inside the option. */
+  panels?: Panel[];
+}
+
+/** G4G-06: the original shape pictures of the cuboid unit. */
+export type SolidIconId = 'cuboid' | 'cube' | 'cylinder' | 'pyramid' | 'prism' | 'stepped';
+
+/** G4G-06: a 3D question figure, drawn by the shared `CuboidViewer`; mathematical dimensions and a camera, never pixels. */
+export interface SolidSpec {
+  dims: Vec;
+  view: View;
+  /** The way it is first drawn; the student can change it. Default transparent. */
+  mode?: 'solid' | 'transparent' | 'wireframe';
+  /** Labels on edges by their letters (`AB`): a length, or `?`. */
+  labels?: EdgeLabel[];
+  highlightEdges?: string[];
+  /** Segments between vertex ids drawn on the solid (a diagonal to classify). */
+  segments?: { id: string; tone?: 'main' | 'accent' | 'warn' }[];
+  unitGrid?: boolean;
+  tintFaces?: boolean;
+  letters?: boolean;
+  drawDims?: Vec;
+}
+
+/** G4G-06: a room seen from above with objects standing on the floor (all lengths are the stated ones, to scale). */
+export interface RoomFigure {
+  room: Room;
+  items: Placed[];
 }
 
 /**
@@ -82,6 +114,12 @@ export type Geo4Response =
   | { type: 'turn'; /** Snap step of the slider and the step buttons, in degrees. */ step: number }
   /** Place right isosceles triangles (half grid cells) on a board: "x,y,o;x,y,o;…" (see trianglePieces.ts). */
   | { type: 'compose'; cols: number; rows: number; pieces: number }
+  /**
+   * Pick parts of a cuboid on the interactive solid (G4G-06): the picked ids sorted and joined with ",".
+   * Faces are "x0".."z1", edges "000-100", vertices "101" (see src/geometry/solids/cuboid.ts); `segment`
+   * builds segments between two different vertices (tap both ends), encoded as their ids "000-111".
+   */
+  | { type: 'solid'; kind: 'face' | 'edge' | 'vertex' | 'segment'; /** Most parts (or segments) that may be picked. */ max?: number }
   | {
       type: 'match';
       left: ChoiceOption[];
@@ -170,6 +208,12 @@ export interface Geo4Question {
   figure?: GridFigure;
   /** A symmetry figure (G4G-05): outlines, mirror lines, a turn centre. Drawn above choice, count and multi answers; the turn and axes tasks work on it. */
   symFigure?: SymFig;
+  /** A cuboid (G4G-06): the interactive solid; selection tasks work on it, choice and count tasks show it. */
+  solid?: SolidSpec;
+  /** Six panels drawn to scale (G4G-06), shown above choice and count answers. */
+  panels?: Panel[];
+  /** A room seen from above with objects (G4G-06). */
+  room?: RoomFigure;
   response: Geo4Response;
   /** Pure function of the student's value. Must never throw for any string. */
   evaluate: (value: string) => Evaluation;

@@ -114,6 +114,8 @@ import { RotationPage as Geo4RotationPage } from './pages/geometry4/RotationPage
 import { RotationLessonPage as Geo4RotationLessonPage } from './pages/geometry4/RotationLessonPage';
 import { FamiliarShapesPage as Geo4FamiliarShapesPage } from './pages/geometry4/FamiliarShapesPage';
 import { FamiliarShapesLessonPage as Geo4FamiliarShapesLessonPage } from './pages/geometry4/FamiliarShapesLessonPage';
+import { CuboidsPage as Geo4CuboidsPage, CuboidDiagonalsPage as Geo4CuboidDiagonalsPage } from './pages/geometry4/CuboidsPage';
+import { CuboidsLessonPage as Geo4CuboidsLessonPage, CuboidDiagonalsLessonPage as Geo4CuboidDiagonalsLessonPage } from './pages/geometry4/CuboidsLessonPage';
 import { DecimalDecompositionPage } from './pages/DecimalDecompositionPage';
 import { DecimalOrderingPage } from './pages/DecimalOrderingPage';
 import { DecimalRoundingPage } from './pages/DecimalRoundingPage';
@@ -184,6 +186,10 @@ function App() {
         <Route path="/grade/4/geometry/rotation/learn" element={<Geo4RotationLessonPage />} />
         <Route path="/grade/4/geometry/symmetry-shapes" element={<Geo4FamiliarShapesPage />} />
         <Route path="/grade/4/geometry/symmetry-shapes/learn" element={<Geo4FamiliarShapesLessonPage />} />
+        <Route path="/grade/4/geometry/cuboids" element={<Geo4CuboidsPage />} />
+        <Route path="/grade/4/geometry/cuboids/learn" element={<Geo4CuboidsLessonPage />} />
+        <Route path="/grade/4/geometry/cuboid-diagonals" element={<Geo4CuboidDiagonalsPage />} />
+        <Route path="/grade/4/geometry/cuboid-diagonals/learn" element={<Geo4CuboidDiagonalsLessonPage />} />
         <Route path="/grade/4/fractions-part-1" element={<FractionsPart1Page />} />
         <Route path="/grade/4/fractions-part-1/:activityId" element={<FractionsPart1ActivityPage />} />
         <Route path="/grade/4/multiplication" element={<MultiplicationPage />} />

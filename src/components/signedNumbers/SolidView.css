@@ -255,6 +255,115 @@
   fill: var(--warning);
 }
 
+/* G4G-06: drawing modes, selection by id, segments and tinted faces. Style only; the model knows nothing of it. */
+.sv-face.is-solid {
+  fill-opacity: 0.28;
+}
+
+.sv-face.sv-axis-0 {
+  fill: var(--primary);
+}
+
+.sv-face.sv-axis-1 {
+  fill: var(--secondary);
+}
+
+.sv-face.sv-axis-2 {
+  fill: var(--warning);
+}
+
+.sv-face.is-sel {
+  fill: var(--secondary);
+  fill-opacity: 0.5;
+  stroke: var(--secondary);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.sv-face.is-correct {
+  fill: var(--success, #2f9e5a);
+  fill-opacity: 0.5;
+}
+
+.sv-face.is-wrong {
+  fill: var(--danger, #d64545);
+  fill-opacity: 0.5;
+}
+
+.sv-face.is-missing {
+  fill: none;
+  stroke: var(--secondary);
+  stroke-width: 3;
+  stroke-dasharray: 5 4;
+}
+
+.sv-edge.is-sel {
+  stroke: var(--secondary);
+  stroke-width: 4.5;
+  stroke-dasharray: none;
+}
+
+.sv-edge.is-correct {
+  stroke: var(--success, #2f9e5a);
+  stroke-width: 4.5;
+  stroke-dasharray: none;
+}
+
+.sv-edge.is-wrong {
+  stroke: var(--danger, #d64545);
+  stroke-width: 4.5;
+  stroke-dasharray: none;
+}
+
+.sv-edge.is-missing {
+  stroke: var(--secondary);
+  stroke-width: 4.5;
+  stroke-dasharray: 3 4;
+}
+
+.sv-dot.is-sel,
+.sv-dot.is-active {
+  fill: var(--secondary);
+  stroke: var(--text-h);
+  stroke-width: 1.5;
+}
+
+.sv-dot.is-correct {
+  fill: var(--success, #2f9e5a);
+}
+
+.sv-dot.is-wrong {
+  fill: var(--danger, #d64545);
+}
+
+.sv-dot.is-missing {
+  fill: none;
+  stroke: var(--secondary);
+  stroke-width: 2;
+}
+
+.sv-seg {
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+
+.sv-seg-main {
+  stroke: var(--primary);
+}
+
+.sv-seg-accent {
+  stroke: var(--secondary);
+}
+
+.sv-seg-warn {
+  stroke: var(--warning);
+}
+
+.sv-hit-line:hover,
+.sv-hit:focus-visible {
+  stroke-opacity: 0.5;
+}
+
 .sv-note {
   margin-top: var(--space-2);
   color: var(--muted);

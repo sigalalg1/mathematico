@@ -1,0 +1,106 @@
+/* The interactive cuboid (G4G-06). Style lives here and in SolidView.css, behind CSS variables, so a later age theme only restyles it. */
+.cv {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  width: 100%;
+}
+
+.cv-stage {
+  width: 100%;
+  touch-action: pan-y pinch-zoom;
+}
+
+.cv-controls,
+.cv-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 8px);
+  justify-content: center;
+}
+
+.cv-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: transparent;
+  color: var(--text-h);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cv-btn[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+  border-color: var(--primary);
+}
+
+.cv-btn:focus-visible,
+.cv-chip:focus-visible {
+  outline: 3px solid var(--pastel-sky, var(--primary));
+  outline-offset: 2px;
+}
+
+.cv-chips {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 8px);
+  width: 100%;
+}
+
+.cv-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+}
+
+.cv-chip-title {
+  flex-basis: 100%;
+  text-align: center;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.cv-chip {
+  min-height: 44px;
+  min-width: 48px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: transparent;
+  color: var(--text-h);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cv-chip.is-sel,
+.cv-chip[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--secondary) 30%, transparent);
+  border-color: var(--secondary);
+}
+
+.cv-chip.is-correct {
+  border-color: var(--success, #2f9e5a);
+}
+
+.cv-chip.is-wrong {
+  border-color: var(--danger, #d64545);
+  text-decoration: line-through;
+}
+
+.cv-chip.is-missing {
+  border-style: dashed;
+}
+
+.cv-chip:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}

@@ -12,6 +12,8 @@ import { CellsBlock, TraceBlock } from './units/perimeter/PerimeterBlocks';
 import { AxesBlock, FigureWithTool, MultiBlock, SymGridBlock, TurnBlock } from './units/symmetry/SymBlocks';
 import { SymFigure } from './units/symmetry/SymFigure';
 import { CellGridFigure } from '../geometry/grid/CellGridFigure';
+import { PanelsFigure, ShapeIcon } from './units/cuboids/CuboidFigures';
+import { QuestionSolids, SolidPickBlock } from './units/cuboids/CuboidBlocks';
 import { MatchBlock } from './MatchBlock';
 import { MatrixBlock } from './MatrixBlock';
 import type { BlockProps } from './blockTypes';
@@ -90,6 +92,8 @@ function renderBlock(block: BlockProps) {
       return <MultiBlock {...block} />;
     case 'turn':
       return <TurnBlock {...block} />;
+    case 'solid':
+      return <SolidPickBlock {...block} />;
     default:
       return null;
   }
@@ -109,6 +113,7 @@ function ChoiceBlock({ question: q, locked, marks, submit, onEdit }: BlockProps)
       {q.scene && <GeoCanvas scene={q.scene} label={t(q.promptKey)} marks={marks} />}
       {q.figure && <CellGridFigure figure={q.figure} label={t('geometry4.area.figureLabel')} />}
       {q.symFigure && <FigureWithTool question={q} marks={marks} />}
+      <QuestionSolids question={q} />
       <div className="geo4-options" data-columns={columns}>
         {options.map((option) => (
           <button
@@ -124,6 +129,8 @@ function ChoiceBlock({ question: q, locked, marks, submit, onEdit }: BlockProps)
           >
             {option.scene && <GeoCanvas scene={option.scene} label={option.label ?? option.id} className="geo4-thumb" />}
             {option.sym && <SymFigure fig={option.sym} label={t('geometry4.symmetry.optionLabel', { name: option.label ?? option.id })} className="sf-thumb" testId={`sym-opt-${option.id}`} />}
+            {option.icon && <ShapeIcon id={option.icon} />}
+            {option.panels && <PanelsFigure panels={option.panels} label={t('geometry4.cuboids.panelsOption', { name: option.label ?? option.id })} compact />}
             {option.labelKey && <span>{t(option.labelKey)}</span>}
             {option.label && <MathText>{option.label}</MathText>}
           </button>
@@ -266,6 +273,7 @@ function CountBlock({ question: q, locked, submit, onEdit, marks }: BlockProps) 
       {q.scene && <GeoCanvas scene={q.scene} label={t(q.promptKey)} marks={marks} />}
       {q.figure && <CellGridFigure figure={q.figure} label={t('geometry4.area.figureLabel')} />}
       {q.symFigure && <FigureWithTool question={q} marks={marks} />}
+      <QuestionSolids question={q} />
       <form
         className="geo4-count"
         onSubmit={(event) => {
