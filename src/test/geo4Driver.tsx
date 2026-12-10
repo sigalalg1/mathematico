@@ -122,6 +122,22 @@ export function answerWith(question: Geo4Question, value: string): void {
       for (const id of decodeIds(value)) fireEvent.click(screen.getByTestId(`net-slot-${id}`));
       submit();
       return;
+    case 'dims': {
+      // Each stepper starts at 1: press its plus until it shows the wanted edge.
+      value.split(',').forEach((edge, axis) => {
+        for (let i = 1; i < Number(edge); i += 1) fireEvent.click(screen.getByTestId(`dims-${axis}-more`));
+      });
+      submit();
+      return;
+    }
+    case 'plan': {
+      // Each column of the plan gets its cubes one tap at a time.
+      value.split(';').forEach((row, y) => row.split(',').forEach((h, x) => {
+        for (let i = 0; i < Number(h); i += 1) fireEvent.click(screen.getByTestId(`stack-cell-${y}-${x}`));
+      }));
+      submit();
+      return;
+    }
     case 'match':
     case 'matrix': {
       const handler = extra.get(response.type);

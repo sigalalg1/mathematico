@@ -128,6 +128,7 @@ export function MultiBlock({ question: q, locked, marks, submit, onEdit }: Block
           >
             <OptionFigure option={option} />
             {option.label ?? (option.labelKey ? t(option.labelKey) : option.id)}
+            {option.unit && <span className="geo4-option-unit"> {t(option.unit)}</span>}
           </button>
         ))}
       </div>

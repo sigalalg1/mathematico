@@ -30,6 +30,8 @@ export interface CuboidViewerProps {
   selection?: ViewerSelection;
   /** The shown proportions when the drawing is not to scale. */
   drawDims?: Vec;
+  /** G4G-08: water in the box up to this fraction of its height (the figure only shows the level; numbers are in the question). */
+  water?: { fraction: number };
   testId?: string;
   /** Turn the camera controls off (a fixed picture). */
   fixed?: boolean;
@@ -46,7 +48,7 @@ const nearestYaw = (yaw: number): number => YAWS.reduce((best, y) => (Math.abs(y
  * the selection. The model, projection and hidden-part rules are the shared ones in `src/signedNumbers/solids`.
  */
 export function CuboidViewer(props: CuboidViewerProps) {
-  const { dims, initialView, modes = ALL_MODES, labels, letters = true, highlightEdges, segments, unitGrid, tintFaces, selection, drawDims, fixed, onViewChange } = props;
+  const { dims, initialView, modes = ALL_MODES, labels, letters = true, highlightEdges, segments, unitGrid, tintFaces, selection, drawDims, water, fixed, onViewChange } = props;
   const { t } = useTranslation();
   const start: View = { yaw: nearestYaw(initialView.yaw), pitch: initialView.pitch };
   const [view, setView] = useState<View>(start);
@@ -68,8 +70,9 @@ export function CuboidViewer(props: CuboidViewerProps) {
       ...(labels ? { edgeLabels: labels } : {}),
       ...(highlightEdges ? { hiEdges: highlightEdges } : {}),
       ...(drawDims ? { drawDims } : {}),
+      ...(water ? { water } : {}),
     }),
-    [dims, view, letters, labels, highlightEdges, drawDims],
+    [dims, view, letters, labels, highlightEdges, drawDims, water],
   );
   const kinds = selection?.kinds ?? [];
 

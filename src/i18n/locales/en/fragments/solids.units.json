@@ -1,0 +1,28 @@
+{
+  "solids": {
+    "unit": {
+      "cm": "cm",
+      "dm": "dm",
+      "m": "m",
+      "cm2": "cm²",
+      "dm2": "dm²",
+      "m2": "m²",
+      "cm3": "cm³",
+      "dm3": "dm³",
+      "m3": "m³",
+      "mL": "mL",
+      "L": "L",
+      "g": "g",
+      "kg": "kg"
+    },
+    "voxel": {
+      "summary": "A solid built from unit cubes.",
+      "planFixed": "The numbers under the picture belong to the original view. Turn back to read them.",
+      "layersLabel": "Layers shown",
+      "fewerLayers": "Fewer layers",
+      "moreLayers": "More layers",
+      "layersShown": "{{k}} of {{n}} layers",
+      "count": "{{n}} cubes shown"
+    }
+  }
+}

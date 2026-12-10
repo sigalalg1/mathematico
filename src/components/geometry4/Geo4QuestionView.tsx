@@ -15,6 +15,7 @@ import { CellGridFigure } from '../geometry/grid/CellGridFigure';
 import { PanelsFigure, ShapeIcon } from './units/cuboids/CuboidFigures';
 import { QuestionSolids, SolidPickBlock } from './units/cuboids/CuboidBlocks';
 import { FoldReveal, NetSlotsBlock, OptionFigure, QuestionNets } from './units/nets/NetBlocks';
+import { DimsBlock, StackBlock } from './units/volume/VolumeBlocks';
 import { MatchBlock } from './MatchBlock';
 import { MatrixBlock } from './MatrixBlock';
 import type { BlockProps } from './blockTypes';
@@ -99,6 +100,10 @@ function renderBlock(block: BlockProps) {
       return <SolidPickBlock {...block} />;
     case 'netslots':
       return <NetSlotsBlock {...block} />;
+    case 'dims':
+      return <DimsBlock {...block} />;
+    case 'plan':
+      return <StackBlock {...block} />;
     default:
       return null;
   }
@@ -139,6 +144,7 @@ function ChoiceBlock({ question: q, locked, marks, submit, onEdit }: BlockProps)
             <OptionFigure option={option} />
             {option.labelKey && <span>{t(option.labelKey)}</span>}
             {option.label && <MathText>{option.label}</MathText>}
+            {option.unit && <span className="geo4-option-unit">{t(option.unit)}</span>}
           </button>
         ))}
       </div>
@@ -299,7 +305,8 @@ function CountBlock({ question: q, locked, submit, onEdit, marks }: BlockProps) 
           disabled={locked}
           onChange={(event) => {
             onEdit();
-            setText(event.target.value.replace(/[^\d]/g, '').slice(0, 3));
+            // as many digits as the largest answer the question accepts (three, unless the question says more)
+            setText(event.target.value.replace(/[^\d]/g, '').slice(0, String(q.response.type === 'count' ? (q.response.max ?? 999) : 999).length));
           }}
         />
         {q.response.unit && (

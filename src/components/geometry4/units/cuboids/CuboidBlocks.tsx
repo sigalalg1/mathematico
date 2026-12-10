@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CuboidViewer } from '../../../solids/CuboidViewer';
+import { VoxelViewer } from '../../../solids/VoxelViewer';
 import type { PickKind, SolidSegment } from '../../../signedNumbers/SolidView';
 import { encodeIds, type Geo4Question, type SolidSpec } from '../../../../geometry4/question';
 import { segmentId, segmentName, vertexLetter } from '../../../../geometry/solids';
@@ -18,6 +19,7 @@ const viewerProps = (solid: SolidSpec) => ({
   tintFaces: solid.tintFaces,
   letters: solid.letters,
   drawDims: solid.drawDims,
+  water: solid.water,
 });
 
 /** The figures a choice or count question may carry: an interactive solid to turn and look at, six panels, a room plan. */
@@ -26,6 +28,7 @@ export function QuestionSolids({ question: q }: { question: Geo4Question }) {
   return (
     <>
       {q.solid && <CuboidViewer {...viewerProps(q.solid)} segments={q.solid.segments} testId="cuboid-viewer" />}
+      {q.voxels && <VoxelViewer cells={q.voxels.cells} initialView={q.voxels.view} plan={q.voxels.plan} accent={q.voxels.accent} testId="voxel-viewer" />}
       {q.panels && <PanelsFigure panels={q.panels} label={t('geometry4.cuboids.panelsLabel')} />}
       {q.room && <RoomPlan figure={q.room} />}
     </>

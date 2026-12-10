@@ -1,0 +1,288 @@
+{
+  "geometry4": {
+    "volume": {
+      "title": "Volume of solids and boxes",
+      "gameName": "Volume of solids and boxes",
+      "intro": "Count unit cubes, build solids cube by cube, find the volume of a box from its layers, build boxes with the same volume, find a missing edge, and see what happens to the volume when the edges are doubled.",
+      "prompt": "Solve a question about the volume of a solid.",
+      "lessonName": "Learn and understand",
+      "lessonDescription": "Build solids cube by cube, layers and length × width × height, boxes with the same volume, doubling the edges, and enough volume versus a real fit.",
+      "practiceName": "Practice",
+      "practiceDescription": "Counting cubes (hidden ones too), building solids, cuboid or not, comparing boxes, the cubic centimetre, boxes of equal volume, capacity of a net, length × width × height, a missing edge, cubes that fill a box, and doubling the edges.",
+      "difficulty": {
+        "basic": "Small solids of cubes with the heights printed, layers, the volume of small boxes and building solids.",
+        "intermediate": "Hidden cubes, cuboid or not, equal volumes, an open net, a missing edge, how much water is left, and doubling.",
+        "advanced": "Larger boxes, cubes that fill a box exactly, square-based boxes and cubes, doubling several edges, and a block that does not fit."
+      },
+      "edge": {
+        "l": "Length",
+        "w": "Width",
+        "h": "Height"
+      },
+      "note": {
+        "planUse": "The numbers under the picture show how many cubes are stacked in each place. Use them: some cubes are hidden.",
+        "notToScale": "The picture is not to scale. Use the numbers, not how long an edge looks.",
+        "thinWalls": "Assume the walls are very thin, so the inside is as big as the picture.",
+        "parallel": "The block stands with its edges parallel to the walls of the box. You may turn it by quarter-turns.",
+        "modelScale": "The pictures are not to scale. Use the numbers.",
+        "buildRule": "Cubes stand in columns on the floor: tap a place to add a cube on top. Any solid that fits the description is right."
+      },
+      "ui": {
+        "product": "{{dims}} = {{n}} cubes",
+        "stackMode": "What a tap does",
+        "addCube": "Add a cube",
+        "removeCube": "Remove a cube",
+        "floor": "The floor: tap a place to change the column",
+        "cell": "Row {{row}}, place {{col}}: {{h}} cubes high",
+        "emptyStack": "No cubes yet. Tap a place on the floor.",
+        "stackCount": "{{n}} cubes in your solid"
+      },
+      "ask": {
+        "countCubes": "How many unit cubes make this solid? Count the hidden ones too.",
+        "layers": {
+          "layer": "The box is built in layers of unit cubes. How many cubes are in one layer?",
+          "layers": "The box is built in layers of unit cubes. How many layers are there?",
+          "total": "The box is built from unit cubes. How many cubes make the whole box?"
+        },
+        "isCuboid": "Is this solid a cuboid?",
+        "compare": {
+          "most": "Which box holds the most?",
+          "least": "Which box holds the least?"
+        },
+        "cubicCm": {
+          "which": "Which one is a cubic centimetre, 1 cm³?",
+          "unit": "In which unit do we measure how much space a box fills?"
+        },
+        "sameVolume": "A box measures {{dims}} cm, so its volume is {{v}} cm³. Build a different box with the same volume. Turning the box on its side does not make a different box.",
+        "openNet": "This net folds into a box without a lid, like a tank. Each square on the grid is 1 cm by 1 cm. How much does the tank hold?",
+        "capacity": {
+          "inside": "A glass tank has outside edges of {{out}} cm. The glass is 1 cm thick, so inside it measures {{inn}} cm. How much water does the tank hold?",
+          "outside": "A glass tank measures {{out}} cm on the outside. The glass is 1 cm thick. How much water does the tank hold?"
+        },
+        "volume": {
+          "box": "What is the volume of the box?",
+          "cube": "A cube has edges of {{e}} cm. What is its volume?"
+        },
+        "buildBox": "Build a box with a volume of {{v}} cm³ and one edge of {{e}} cm. The other two edges can be any numbers that work, in any order.",
+        "missingDim": "A box has a volume of {{v}} cm³. Two of its edges are {{a}} cm and {{b}} cm. How long is the third edge?",
+        "cubeEdge": "A cube has a volume of {{v}} cm³. How long is one edge?",
+        "squareBase": "A box has a square base and a height of {{h}} cm. Its volume is {{v}} cm³. How long is one side of the base?",
+        "contrast": {
+          "volume": "What is the volume of the box {{dims}} cm, how much it holds inside?",
+          "surface": "What is the surface area of the box {{dims}} cm, how much covers the outside?"
+        },
+        "packFit": "A box measures {{box}} cm inside. A solid block measures {{item}} cm. Which statement is right?",
+        "remaining": "A tank measures {{dims}} cm inside and holds {{cap}} cm³ when it is full. It already has {{w}} cm³ of water. How many more cm³ of water fit in?",
+        "fill": {
+          "count": "A box measures {{box}} cm. It is filled exactly with cubes with edges of {{e}} cm, with no gaps. How many cubes are there?",
+          "edge": "A box measures {{box}} cm. Exactly {{c}} identical cubes fill it, with no gaps. How long is the edge of each cube?"
+        },
+        "double": {
+          "1": "One edge of a box is doubled, and the other two stay the same. The volume becomes how many times as big?",
+          "2": "Two edges of a box are doubled, and the third stays the same. The volume becomes how many times as big?",
+          "3": "All three edges of a box are doubled. The volume becomes how many times as big?"
+        },
+        "doubleVolume": {
+          "1": "A box measures {{dims}} cm. Its {{a}} is doubled and the other edges stay. What is the volume of the new box?",
+          "2": "A box measures {{dims}} cm. Its {{a}} and its {{b}} are doubled and the third edge stays. What is the volume of the new box?",
+          "3": "A box measures {{dims}} cm. All three edges are doubled. What is the volume of the new box?"
+        },
+        "model": "A model is a box of {{dims}} cm, made of {{small}} unit cubes. A bigger model has every edge doubled. How many unit cubes make the bigger model?",
+        "build": {
+          "cuboid": "Build a cuboid out of exactly {{n}} unit cubes.",
+          "notCuboid": "Build a solid out of exactly {{n}} unit cubes that is not a cuboid.",
+          "tallest": "Build a solid out of exactly {{n}} unit cubes whose tallest column is {{h}} cubes high."
+        }
+      },
+      "opt": {
+        "cubicCm": {
+          "which": {
+            "cube": "A cube with every edge 1 cm long",
+            "square": "A square with every side 1 cm long",
+            "big": "A cube with every edge 2 cm long"
+          },
+          "unit": {
+            "len": "cm (a length)",
+            "sq": "cm² (square units)",
+            "cube": "cm³ (cubic units)"
+          }
+        },
+        "pack": {
+          "fits": "It fits.",
+          "tooMuch": "It does not fit: its volume is more than the box holds.",
+          "noFit": "It does not fit, even though its volume is less than what the box holds."
+        }
+      },
+      "fb": {
+        "countCubes": {
+          "ok": "There are {{n}} cubes in all. Only {{seen}} can be seen, and {{hidden}} are hidden behind others. The numbers under the picture count every column.",
+          "seen": "{{seen}} is how many cubes you can see. {{hidden}} more are hidden behind them, so the solid has {{n}} cubes in all. Add up the numbers under the picture."
+        },
+        "layers": {
+          "layer": "One layer is a rectangle of cubes: {{dims}}, so {{layer}} cubes in each layer.",
+          "layers": "The box is {{layers}} cubes high, so it has {{layers}} layers.",
+          "total": "One layer has {{layer}} cubes and there are {{layers}} layers: {{dims}} = {{n}} cubes.",
+          "added": "{{layer}} + {{layers}} is not the number of cubes. Each of the {{layers}} layers has {{layer}} cubes, so multiply: {{dims}} = {{n}} cubes."
+        },
+        "isCuboid": {
+          "yes": "Yes. The cubes fill a box of {{dims}} with nothing missing: {{n}} cubes.",
+          "no": "No. The solid sits inside a box of {{dims}}, which would hold {{full}} cubes, but it has only {{n}}. {{missing}} are missing."
+        },
+        "compare": {
+          "most": "The volumes are: {{all}}. The largest is {{best}}, with {{n}} cubic units.",
+          "least": "The volumes are: {{all}}. The smallest is {{best}}, with {{n}} cubic units."
+        },
+        "cubicCm": {
+          "which": {
+            "ok": "Yes. A cubic centimetre is a cube 1 cm long, 1 cm wide and 1 cm high: 1 cm × 1 cm × 1 cm.",
+            "square": "A square is flat. A cubic centimetre is a cube: 1 cm long, 1 cm wide and 1 cm high.",
+            "big": "That cube is 2 cm on every edge, so it is 8 cubic centimetres. A cubic centimetre has edges of 1 cm."
+          },
+          "unit": {
+            "ok": "Yes. The space inside a box is measured in cubic units, such as cm³.",
+            "len": "cm measures a length. The space inside a box is measured in cubic units, such as cm³.",
+            "sq": "cm² measures a flat surface. The space inside a box is measured in cubic units, such as cm³."
+          }
+        },
+        "sameVolume": {
+          "ok": "Yes. {{dims}} = {{n}} cm³, the same volume as {{v}}.",
+          "same": "{{dims}} is the same box as the one in the question, turned on its side. Build a different one.",
+          "volume": "{{dims}} = {{n}} cm³, not {{v}} cm³. Multiply the three edges to check."
+        },
+        "invalidBox": "A box needs three edges, each at least 1.",
+        "openNet": "The panels fit a box of {{dims}} cm without a lid. It holds {{dims}} = {{n}} cm³.",
+        "capacity": {
+          "inside": "Water fills the inside. The inside measures {{inn}} cm, so it holds {{inn}} = {{n}} cm³. The outside, {{out}}, includes the glass.",
+          "outside": "The glass takes 1 cm on each side, so every edge inside is 2 cm shorter: {{inn}} cm. The tank holds {{inn}} = {{n}} cm³.",
+          "outer": "{{outer}} cm³ is the volume of the outside. The glass takes room. Inside it measures {{inn}} cm, so the tank holds {{n}} cm³."
+        },
+        "vol": {
+          "ok": "The volume is length × width × height: {{dims}} = {{n}} cubic units. One layer has {{layer}} cubes.",
+          "surface": "{{s}} is the surface area, how much covers the outside. The volume is how much fits inside: {{dims}} = {{n}} cubic units.",
+          "sum": "Adding the edges does not give the volume. Multiply them: {{dims}} = {{n}} cubic units."
+        },
+        "buildBox": {
+          "edge": "The box {{dims}} does not have an edge of {{e}}. Keep one edge at {{e}}.",
+          "volume": "{{dims}} = {{n}} cm³, not {{v}} cm³. With one edge of {{e}}, the other two must multiply to {{v}} ÷ {{e}}.",
+          "ok": "Yes. {{dims}} has an edge of {{e}} and a volume of {{v}} cm³. The edges can be in any order."
+        },
+        "missingDim": {
+          "ok": "The two edges multiply to {{base}}. Which number times {{base}} is {{v}}? {{n}} × {{base}} = {{v}}, so the third edge is {{n}} cm.",
+          "base": "{{base}} is the product of the two edges you know, the base. The third edge is the number that times {{base}} is {{v}}: {{n}} cm."
+        },
+        "cubeEdge": "A cube has three equal edges. Which number times itself, times itself again, is {{v}}? {{e}} × {{e}} × {{e}} = {{v}}, so the edge is {{e}} cm.",
+        "squareBase": {
+          "ok": "The base is {{v}} ÷ {{h}} = {{base}} square units. Which number times itself is {{base}}? {{e}} × {{e}} = {{base}}, so the side is {{e}} cm.",
+          "area": "{{base}} is the area of the base. Which number times itself is {{base}}? {{e}} × {{e}} = {{base}}, so the side is {{e}} cm."
+        },
+        "contrast": {
+          "volume": {
+            "ok": "The volume of {{dims}} is how much fits inside: {{v}} cm³. The surface area is {{s}} cm², how much covers the outside.",
+            "other": "{{s}} is the surface area, which covers the outside, in cm². The volume is how much fits inside: {{dims}} = {{v}} cm³."
+          },
+          "surface": {
+            "ok": "The surface area of {{dims}} covers the outside: {{s}} cm². The volume is {{v}} cm³, how much fits inside.",
+            "other": "{{v}} is the volume, how much fits inside, in cm³. The surface area covers the outside: {{s}} cm²."
+          }
+        },
+        "pack": {
+          "fits": "It fits. {{item}} fits inside {{box}}, with the edges parallel to the walls. Its volume is {{vi}} and the box holds {{vb}}.",
+          "tooMuch": "The block has a volume of {{vi}} cm³ and the box holds only {{vb}} cm³. If its volume is more than the box holds, it cannot fit.",
+          "noFit": "Its volume, {{vi}} cm³, is less than the {{vb}} cm³ the box holds. But the block is {{long}} cm long and the longest edge of the box is {{longest}} cm. Enough volume is not enough: the block must also fit."
+        },
+        "remaining": {
+          "ok": "The tank holds {{cap}} cm³ and {{w}} cm³ is already in it. {{cap}} − {{w}} = {{n}} cm³ more fit.",
+          "water": "{{w}} cm³ is the water that is already there. What is left is {{cap}} − {{w}} = {{n}} cm³."
+        },
+        "fill": {
+          "count": "Along the edges there are {{per}} cubes, because each edge is a whole number of cubes of {{e}} cm. {{per}} = {{n}} cubes, with no gaps.",
+          "edge": "The box holds {{v}} cm³. {{v}} ÷ {{c}} = {{each}} cm³ for each cube. Which number times itself, times itself again, is {{each}}? {{e}} × {{e}} × {{e}} = {{each}}, so the edge is {{e}} cm."
+        },
+        "double": {
+          "1": "Doubling one edge doubles every layer or row. The box {{dims}} is {{v}} cm³. The box {{big}} is {{w}} cm³, which is × {{t}}.",
+          "2": "Doubling two edges doubles in two directions: 2 × 2 = 4. The box {{dims}} is {{v}} cm³. The box {{big}} is {{w}} cm³, which is × {{t}}.",
+          "3": "Doubling all three edges doubles in three directions: 2 × 2 × 2 = 8. The box {{dims}} is {{v}} cm³. The box {{big}} is {{w}} cm³, which is × {{t}}."
+        },
+        "doubleVolume": {
+          "ok": "The new box is {{big}} cm. Its volume is {{n}} cm³. The old box was {{dims}} = {{v}} cm³, so the volume is × {{t}} as big.",
+          "twice": "More than one edge was doubled, so the volume is not just doubled. The new box {{big}} is {{n}} cm³, which is × {{t}} the old {{v}} cm³."
+        },
+        "model": {
+          "ok": "Doubling every edge makes the volume 2 × 2 × 2 = 8 times as big. {{small}} × 8 = {{n}}. The big model is {{big}} cm, and it needs {{n}} unit cubes.",
+          "twice": "Doubling the edges does not double the number of cubes. The volume is 2 × 2 × 2 = 8 times as big: {{small}} × 8 = {{n}} unit cubes for {{big}} cm."
+        },
+        "build": {
+          "count": "Your solid has {{got}} cubes. The question asks for exactly {{n}}.",
+          "notCuboid": "Your solid has {{n}} cubes, but it is a cuboid. Change it so that the cubes do not fill a whole box.",
+          "isCuboid": "Your solid has {{n}} cubes and it is a cuboid. Build one that is not: leave a gap or a step.",
+          "tall": "Your tallest column is {{got}} cubes high. The question asks for {{h}}.",
+          "ok": "Yes. You built a solid of {{n}} cubes that fits the description.",
+          "invalid": "Build the solid on the floor before checking."
+        }
+      },
+      "demo": {
+        "builder": {
+          "none": "There are no cubes. Tap a place on the floor to add one.",
+          "count": "{{n}} cubes in all. By layers from the floor up: {{layers}}.",
+          "cuboid": "This solid is a cuboid: {{dims}}, and {{dims}} = {{n}} cubes fill it with nothing missing.",
+          "notCuboid": "This solid is not a cuboid. The box around it, {{dims}}, would hold {{full}} cubes. It has {{n}}, so {{missing}} are missing."
+        },
+        "layers": {
+          "predict": "A box measures {{dims}}. Predict how many unit cubes fill it, then add the layers one by one.",
+          "layer": "One layer is {{a}} × {{b}} = {{n}} cubes. The box is {{h}} cubes high, so it has {{h}} layers.",
+          "reveal": "Count the cubes",
+          "total": "{{dims}} = {{n}}. Counting every cube gives {{counted}}. Volume = length × width × height.",
+          "right": "Your prediction of {{guess}} was right.",
+          "off": "Your prediction of {{guess}} was not the number."
+        },
+        "same": {
+          "volume": "Choose a volume",
+          "boxes": "Boxes with this volume",
+          "fact": "The box {{dims}} has a volume of {{n}}. There are {{k}} different boxes with this volume. This box can be turned in {{orders}} ways, and it is the same box each time.",
+          "volumeLabel": "cubic units"
+        },
+        "double": {
+          "which": "Which edges are doubled?",
+          "axis": "Double the {{name}}",
+          "predict": "{{k}} edges are doubled. By how many times will the volume grow?",
+          "none": "No edge is doubled. The volume stays the same. Choose an edge to double.",
+          "fact": "The box {{small}} has a volume of {{v}}. The box {{big}} has a volume of {{w}}. The volume grew × {{t}}.",
+          "right": "You predicted × {{t}}. Right.",
+          "off": "The volume grew × {{t}}."
+        },
+        "fit": {
+          "box": "The box measures {{dims}}. It holds {{n}}.",
+          "block": "The block measures {{dims}}. Its volume is {{n}}.",
+          "fits": "It fits: {{block}} goes inside {{box}} with edges parallel to the walls.",
+          "tooMuch": "It does not fit. The block's volume, {{vi}}, is more than the {{vb}} the box holds.",
+          "noFit": "It does not fit. Its volume, {{vi}}, is less than {{vb}}, but it is {{long}} long and the longest edge of the box is {{longest}}.",
+          "sand": "Sand or water takes the shape of the box, so only the volume matters: {{ok}}",
+          "sandYes": "this much fits.",
+          "sandNo": "this much does not fit."
+        }
+      },
+      "lesson": {
+        "builder": {
+          "title": "Build a solid cube by cube",
+          "body": "Tap a place on the floor to add a cube on top, or switch to remove. The number of cubes is the volume, counted in unit cubes. Is the solid a cuboid? It is when the cubes fill the whole box around them."
+        },
+        "layers": {
+          "title": "Layers and length × width × height",
+          "body": "Predict first. A box is built in layers. One layer is length × width cubes, and the number of layers is the height. So volume = length × width × height."
+        },
+        "same": {
+          "title": "Boxes with the same volume",
+          "body": "Different boxes can hold the same number of cubes. Turning a box on its side does not make a new box. Every box whose edges multiply to the volume is right."
+        },
+        "double": {
+          "title": "Doubling the edges",
+          "body": "Double one edge and the volume doubles. Double two edges and it grows 4 times. Double all three and it grows 8 times. Predict, then check."
+        },
+        "fit": {
+          "title": "Enough volume is not a fit",
+          "body": "If the volume is too big the block cannot fit. But a block with a small volume can still be too long. Sand and water take the shape of the box, so for them only the volume matters."
+        }
+      }
+    }
+  }
+}
