@@ -5,6 +5,7 @@ import { SymFigure } from './SymFigure';
 import { BoardCells } from './SymBoard';
 import { cellName, useBoardCells } from './symHooks';
 import { ToolFigure, TurnTool } from './SymTools';
+import { OptionFigure } from '../nets/NetBlocks';
 import { encodeKeys } from '../../../../geometry4/units/symmetry/completion';
 import './symmetry.css';
 
@@ -125,6 +126,7 @@ export function MultiBlock({ question: q, locked, marks, submit, onEdit }: Block
             data-testid={`geo4-multi-${option.id}`}
             onClick={() => toggle(option.id)}
           >
+            <OptionFigure option={option} />
             {option.label ?? (option.labelKey ? t(option.labelKey) : option.id)}
           </button>
         ))}

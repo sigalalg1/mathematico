@@ -1,0 +1,210 @@
+/* Nets, coloured cubes and the fold viewer (G4G-07). Only CSS variables and classes: a later age theme restyles them without touching the model. */
+.nf {
+  --net-red: #ef6f6c;
+  --net-blue: #6aa6f8;
+  --net-green: #62c78a;
+  --net-yellow: #f2d15a;
+  --net-orange: #f4a259;
+  --net-purple: #b48cf0;
+  --net-ink: #14181f;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  direction: ltr;
+}
+
+.nf-svg {
+  width: 100%;
+  height: auto;
+  direction: ltr;
+}
+
+.nf.is-compact .nf-svg {
+  max-width: 11rem;
+}
+
+.nf-panel {
+  fill: var(--surface, rgba(127, 127, 127, 0.18));
+  fill-opacity: 1;
+  stroke: var(--text-h);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.nf-panel.nf-c-red { fill: var(--net-red); }
+.nf-panel.nf-c-blue { fill: var(--net-blue); }
+.nf-panel.nf-c-green { fill: var(--net-green); }
+.nf-panel.nf-c-yellow { fill: var(--net-yellow); }
+.nf-panel.nf-c-orange { fill: var(--net-orange); }
+.nf-panel.nf-c-purple { fill: var(--net-purple); }
+
+.nf-panel.is-unknown {
+  fill: transparent;
+  stroke-dasharray: 6 4;
+}
+
+.nf-grid {
+  stroke: var(--text-h);
+  stroke-opacity: 0.4;
+  stroke-width: 1;
+}
+
+.nf-face-text {
+  fill: var(--text-h);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.nf-panel.nf-c-red ~ .nf-face-text,
+.nf-panel.nf-c-blue ~ .nf-face-text,
+.nf-panel.nf-c-green ~ .nf-face-text,
+.nf-panel.nf-c-yellow ~ .nf-face-text,
+.nf-panel.nf-c-orange ~ .nf-face-text,
+.nf-panel.nf-c-purple ~ .nf-face-text,
+.nf-panel.nf-c-red ~ .nf-color-name,
+.nf-panel.nf-c-blue ~ .nf-color-name,
+.nf-panel.nf-c-green ~ .nf-color-name,
+.nf-panel.nf-c-yellow ~ .nf-color-name,
+.nf-panel.nf-c-orange ~ .nf-color-name,
+.nf-panel.nf-c-purple ~ .nf-color-name {
+  fill: var(--net-ink);
+}
+
+.nf-color-name {
+  fill: var(--text-h);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.nf-side,
+.nf-caption {
+  fill: var(--text-h);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.nf-slot {
+  cursor: pointer;
+}
+
+.nf-slot-box {
+  fill: color-mix(in srgb, var(--primary) 10%, transparent);
+  stroke: var(--primary);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 5;
+}
+
+.nf-slot-text {
+  fill: var(--text-h);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.nf-slot.is-picked .nf-slot-box {
+  fill: color-mix(in srgb, var(--primary) 38%, transparent);
+  stroke-dasharray: none;
+}
+
+.nf-slot.is-correct .nf-slot-box { stroke: var(--success, #3fb27f); fill: color-mix(in srgb, var(--success, #3fb27f) 30%, transparent); stroke-dasharray: none; }
+.nf-slot.is-wrong .nf-slot-box { stroke: var(--danger, #e5484d); fill: color-mix(in srgb, var(--danger, #e5484d) 28%, transparent); stroke-dasharray: none; }
+.nf-slot.is-missing .nf-slot-box { stroke: var(--success, #3fb27f); }
+
+.nf-slot:focus-visible {
+  outline: none;
+}
+
+.nf-slot:focus-visible .nf-slot-box {
+  stroke: var(--pastel-sky, var(--primary));
+  stroke-width: 4;
+}
+
+.nf-slot.is-disabled {
+  cursor: default;
+}
+
+/* The fold viewer. */
+.nfold {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  width: 100%;
+}
+
+.nfold-stage {
+  width: 100%;
+  max-width: 22rem;
+  direction: ltr;
+}
+
+.nfold-face {
+  stroke: var(--text-h);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  fill: color-mix(in srgb, var(--primary) 30%, transparent);
+  fill-opacity: 0.9;
+}
+
+.nfold-face.nfold-x { fill: color-mix(in srgb, var(--primary) 45%, transparent); }
+.nfold-face.nfold-y { fill: color-mix(in srgb, #62c78a 50%, transparent); }
+.nfold-face.nfold-z { fill: color-mix(in srgb, #f4a259 50%, transparent); }
+.nfold-face.nf-c-red { fill: var(--net-red); }
+.nfold-face.nf-c-blue { fill: var(--net-blue); }
+.nfold-face.nf-c-green { fill: var(--net-green); }
+.nfold-face.nf-c-yellow { fill: var(--net-yellow); }
+.nfold-face.nf-c-orange { fill: var(--net-orange); }
+.nfold-face.nf-c-purple { fill: var(--net-purple); }
+
+.nfold-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 8px);
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.nfold-slider {
+  flex: 1 1 10rem;
+  min-height: 44px;
+  max-width: 18rem;
+  accent-color: var(--primary);
+}
+
+.nfold-status {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+  text-align: center;
+}
+
+/* A choice of nets: the picture above its letter. */
+.sym-btn:has(.nf) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.nets-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2, 8px);
+  width: 100%;
+}
+
+.nets-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nfold * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
