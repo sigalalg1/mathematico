@@ -2,13 +2,13 @@
 
 Reference: the owner's clickable prototype (`cheshbonix/index.html`) and the Hebrew implementation brief (`cheshbonix-prototype-implementation-prompt.md`, "סדר המימוש"). The prototype is the reference for **structure and look**. Its sample topics, sample questions, demo profiles (נועה / איתי), localStorage store and simple scoring are illustration only and are NOT copied: content, answer checking, tracking and accounts come from the real app.
 
-This file is maintained per part. Part 1 = shared components, navigation, home screen, profile page. Part 2 = practice by topic (`/topics`).
+This file is maintained per part. Part 1 = shared components, navigation, home screen, profile page. Part 2 = practice by topic (`/topics`). Part 3 = test prep (`/exam`): composer, mixed exam session, per-topic summary.
 
 ## Owner decisions (binding)
 
 1. **No child profiles and no child switcher.** The signed-in user is also the practitioner (a guest = this device). The brief's "active child" and "separate data between children" items are out of scope. Documented future gap: if child profiles are ever added, every store (`activityTracker`, `trainingTracker`, profile settings, saved exam lists) needs a learner id.
 2. **User profile page `/profile`** (primary band only) with one real field now, a nickname. Extensible through a typed field list (see below).
-3. **"האימון שלי" has no adaptive engine.** It will be presented honestly as an intro practice mode in a later part. Until its route works it is shown as a disabled "בקרוב" card/tab, never a link. Same for "מתכוננים למבחן".
+3. **"האימון שלי" has no adaptive engine.** It will be presented honestly as an intro practice mode in a later part. Until its route works it is shown as a disabled "בקרוב" card/tab, never a link. "מתכוננים למבחן" became real in Part 3 (`/exam`).
 
 ## Routing: welcome vs home
 
@@ -16,6 +16,7 @@ This file is maintained per part. Part 1 = shared components, navigation, home s
 | --- | --- | --- |
 | `/` | Welcome (`PrimaryWelcomePage`), unchanged | First screen for visitors, install start URL (manifest `start_url` stays `/`) |
 | `/home` | **New in-app home hub** (`PrimaryHomePage`): greeting, three entry cards, continue/invite strip, progress link | Everyone after "מתחילים להתאמן" |
+| `/exam` | **New in Part 3**: test prep (`PrimaryExamPage`) | "מתכוננים למבחן" card, the "הכנה למבחן" tab, the "להכנה למבחן" link on `/topics` |
 | `/topics` | **New in Part 2**: practice by topic picker (`PrimaryTopicsPage`) | "נושא מסוים" card, the "תרגול לפי נושא" tab |
 | `/start` | Grade selection (unchanged, still routable; no longer linked from the home card or the tab) | Welcome "מתחילים להתאמן" flow, deep links, e2e |
 | `/profile` | **New** profile page | User chip, greeting link |
@@ -28,14 +29,14 @@ Decision: the welcome page stays the entry for visitors (it carries the brand pi
 
 | Prototype screen | App route / component | Status |
 | --- | --- | --- |
-| Header: brand, nav (בית, תרגול לפי נושא, הכנה למבחן, האימון שלי), profile chip | `PageLayout` + `PrimaryHeaderNav` + `PrimaryUserChip` (`src/components/primary/PrimaryHeaderNav.tsx`) | Part 1 done. Exam and personal tabs are disabled "בקרוב". The chip is a user/profile link (no child switch). "ההתקדמות שלי" moved from the tab bar to the home foot link and profile page. |
-| Home (3 route cards, continue strip, "ההישגים שלי" link) | `/home`, `PrimaryHomePage` | Part 1 done. Continue strip only with a real last session (`useLastSession`); otherwise the inviting message. Link is "ההתקדמות שלי" (real data only, no invented achievements). Exam and personal cards disabled "בקרוב". |
+| Header: brand, nav (בית, תרגול לפי נושא, הכנה למבחן, האימון שלי), profile chip | `PageLayout` + `PrimaryHeaderNav` + `PrimaryUserChip` (`src/components/primary/PrimaryHeaderNav.tsx`) | Part 1 done; the exam tab is a real link since Part 3, the personal tab is a disabled "בקרוב". The chip is a user/profile link (no child switch). "ההתקדמות שלי" moved from the tab bar to the home foot link and profile page. |
+| Home (3 route cards, continue strip, "ההישגים שלי" link) | `/home`, `PrimaryHomePage` | Part 1 done. Continue strip only with a real last session (`useLastSession`); otherwise the inviting message. Link is "ההתקדמות שלי" (real data only, no invented achievements). The exam card is a link since Part 3; the personal card stays disabled "בקרוב". |
 | Profile modal "מי מתאמנים היום?" | `/profile`, `PrimaryProfilePage` | Replaced by owner decision 1/2: a profile page with a nickname, not a child switcher. |
 | Topic picker (filter bar, topic grid, side panel with sub-topics and count) | `/topics`, `PrimaryTopicsPage` (`src/pages/primary/PrimaryTopicsPage.tsx`, logic in `src/topicsPicker/`) | Part 2 done. Real catalog, real engines. See "Practice by topic (Part 2)" below. `/start` and `/grade/:id` stay as the older grade-first path. |
-| Exam composer | none | Later part (Part 3). Needs a catalog-wide selection model, per-topic question allocation, deferred feedback, saved list. |
+| Exam composer | `/exam`, `PrimaryExamPage` + `src/pages/primary/exam/*`, logic in `src/exam/` | Part 3 done. See "Test prep (Part 3)" below. |
 | "האימון שלי" intro screen | none | Later part (Part 4), honest intro mode only. No adaptive engine exists. |
-| Shared practice screen (progress bar, hint, "עוד לא למדתי", stop and return) | Existing per-activity screens | Later part. Gap: no "עוד לא למדתי" option, no common practice shell. |
-| Summary (per-topic) | Existing per-activity results | Later part. Gap: no per-topic summary across a mixed session. |
+| Shared practice screen (progress bar, hint, "עוד לא למדתי", stop and return) | Exam run (`ExamRun`) for the exam; existing per-activity screens for practice | Part 3: the exam has progress, skip ("עוד לא למדתי את זה"), stop-and-return with a confirm, deferred feedback. Gap: practice screens still have no skip or leave-confirm; no hints exist in the content (only post-answer explanations). |
+| Summary (per-topic) | `ExamSummary` | Part 3 done for the exam (per activity, skipped apart, "עוד לא בדקנו מספיק"). Practice sessions keep their own results screen. |
 | Achievements ("ההישגים שלי") | `/activity` scoreboard | Existing basic scoreboard (phase C). Gap: no achievements, mastery or "עוד לא בדקנו מספיק" model. |
 
 ## Shared components (Part 1)
@@ -97,7 +98,7 @@ Grade pills and topic cards are toggle buttons with `aria-pressed`; activities a
 
 ### Part 2 gaps
 
-- "להכנה למבחן" is a disabled "בקרוב" note (the composer is Part 3).
+- (Fixed in Part 3: "להכנה למבחן" is now a link to `/exam`.)
 - No cross-grade search (search stays inside the selected grade).
 - Activities that set their own length cannot take a count from the picker.
 - Lessons are not offered here (they stay on the grade/topic pages).
@@ -107,8 +108,60 @@ Grade pills and topic cards are toggle buttons with `aria-pressed`; activities a
 
 - Child profiles and per-child data separation (owner decision: out of scope).
 - Adaptive "האימון שלי" (no engine; intro mode only, Part 4).
-- Exam composer, saved topic lists, deferred feedback (Part 3).
-- "עוד לא למדתי" option and a shared practice shell (later part).
-- Per-topic summary after a mixed session (later part).
+- "עוד לא למדתי" and leave-confirm in the single-activity practice screens (only the exam has them).
 - Achievements, mastery confidence ("עוד לא בדקנו מספיק").
 - A guest nickname lives only on that device; on signing in, the account's own nickname is used (no merge).
+
+## Test prep (Part 3)
+
+Route **`/exam`** (primary band). Code: `src/exam/` (pure logic, tested), `src/pages/primary/PrimaryExamPage.tsx` and `src/pages/primary/exam/{ExamComposer,ExamRun,ExamSummary}.tsx`, `src/styles/primary-exam.css`, copy `primaryExam.json` (he/en, same keys).
+
+### Mixed session: the technical decision
+
+The training engine (`useTrainingSession`) runs **one activity per session**, but its question generators are independent of its screen: `activity.generateQuestions({difficultyId, count})` returns real questions, and checking is the question's own `grade()` (or the canonical answer). So the exam does not extend the engine. `buildExam` (`src/exam/examSession.ts`):
+
+1. asks every selected activity for its share of questions through its own generator, at the activity's default difficulty (the first free level when the default is locked on the plan, the same fallback the activity screen uses);
+2. interleaves them in a seeded random order (`seededRandom` + the shared `shuffle`; the exam keeps its seed);
+3. grades each answer with the question's own checker.
+
+Presentation: each activity page owns its question view, so the exam reuses the **same views** (`src/exam/examScenes.tsx`): Grade 1 scenes (`G1Scene`, `Grade1QuestionView`, `Grade1LateQuestionView`), fraction scenes (`FractionTrainingScene`), Grade 4 geometry (`Geo4QuestionView`) and the engine's plain layout (prompt + answer buttons, drawn by the exam). Only two existing exports were added (`G1Scene`, `FractionTrainingScene`: the `export` keyword, no logic change). The views are told `phase` and `lastAnswer`, which is how feedback is controlled: with **feedback at the end** they only ever get `phase: 'answering'` and no last answer, so no verdict, correct answer or explanation can render; with **instant feedback** they get `phase: 'feedback'` and the verdict exactly as on their own screen. There is no retry in an exam (first answer counts); the child moves on with a button in instant mode and automatically in deferred mode.
+
+### Split (shown to the child before the start)
+
+Equal share per selected activity: `floor(total / n)` each; the `total mod n` left-over questions go one each to activities picked by the seed. The composer says it in plain words ("N שאלות מכל פעילות... את X השאלות שנשארות מחלקים בהגרלה"). Every activity gets at least one question, so counts offered are 5 / 10 / 20 **only where total >= number of selected activities** (6 activities: 10 / 20; 11+: 20) and the composer explains the rule. At most 20 activities per exam (so a 20-question exam always fits).
+
+### Which activities are offered, and which are excluded
+
+Offered: 60 activities of the practice picker catalog that run on the training engine and have a scene: Grade 1 (A01-A03, A04-A07, A08-A10 units), Grade 2 arithmetic fluency, Grade 4 fractions part 1 (8 trainings), multiplication tables, basketball monkey, Grade 4 geometry (18 units).
+
+Excluded (23), all with reason "own practice page / own game": they have no training generator and set their own length and flow, so a question cannot be drawn without their screen. Nothing is faked for them. Grade 3: meet-the-angle, angle-types, angle-hunter, build-an-angle, find-the-angles, meet-the-triangle, triangles-by-sides, triangles-by-angles, triangle-lab, who-am-i, rotation, geometry-challenge. Grade 4: fractions-challenge (own fixed round), monkeyBalloonShooter and penaltyShootout (games), and the 8 decimal activities (decimalPlaceValue, decimalDecomposition, decimalOrdering, decimalRounding, decimalArithmetic, decimalParity, decimalConstraints, decimalWordProblems; they run on their own decimal engine). The composer says in one line that games and activities with their own screen are not listed; they stay in practice by topic. `getExcludedActivities()` is the computed list and a test keeps offered + excluded = the whole picker catalog.
+
+One presentation decision: the grade 2 fluency skills that normally play in the **balloon** scene use the plain layout in the exam, because the balloon scene animates the shot and reveals the right balloon by itself, which cannot be held back in a feedback-at-the-end exam. The questions and checking are the same.
+
+### Skip, stop, hints
+
+- "עוד לא למדתי את זה" is on every question: recorded as **skipped** (not wrong, not answered, no answer shown even in instant mode).
+- "עצירה וחזרה" opens a confirm dialog (focus on "להמשיך במבדק", Escape = stay) saying the answers will not be saved. The browser's own `beforeunload` prompt guards closing the tab. Gap: leaving through the header tabs/logo does not ask (no data router, `useBlocker` is unavailable); the exam's own page header has no back link while it runs. An exam in progress is not restored after a reload.
+- There are no hints: the content has explanations only after an answer, which instant mode shows and deferred mode never does.
+
+### Summary
+
+Per activity: "X מתוך Y נכונות" (answered only), skipped on its own chip, total line, skipped total line. An activity with fewer than **3** answered questions (`MIN_ANSWERED_FOR_SUMMARY`) shows "עוד לא בדקנו מספיק" with the threshold explained. "כדאי לתרגל עוד" only when at least 3 were answered and under 60% were right (explained on screen). No grade, no mastery claim. Buttons: another exam from the same list (new seed), edit the list, back home, and "לתרגל: <activity>" for weak activities and for activities where questions were skipped (starts the real practice with the default count; the existing lock screen applies).
+
+### What is recorded
+
+Existing per-activity API only, no schema change: when the summary opens, one session per activity with at least one **answered** question (`startGameSession` + `completeGameSession`: questions = answered, correct, wrong answers as mistakes). So `/activity` shows the answered questions truthfully per activity. Not recorded: the exam as a unit, its order, time, feedback mode, skipped questions, activities that were only skipped, abandoned exams. No training record (that store is for timed challenges). Side effect: each activity of an exam counts as one completed session in "אימונים שהשלמתי" and can mark that activity "completed" on its topic page, even with one question.
+
+### Saved list
+
+`localStorage` `mathematico-exam-list:<user id | guest>` holds activity ids, the chosen count and the feedback mode. On load every id is validated against the live exam catalog; stale ids are dropped and counted in a note, locked ones are not loaded. The page opens on the saved list when there is one. A browser that blocks storage gets "הרשימה לא נשמרה" instead of a false confirmation.
+
+### Licensing
+
+The existing rule is applied, not re-implemented: an activity the plan cannot open (`getActivityLicenseInfo` + `canOpenActivity`, the same call `useLockedActivity` makes) shows the existing `LockBadge`, its checkbox is disabled, a note explains it is part of the full version, and it cannot enter an exam or be loaded from a saved list. Difficulty locks are respected when generating (first free level). With licensing off nothing is locked.
+
+### Part 3 gaps
+
+- Pre-existing, found while testing: the Grade 1 ten-frame picture (`.g1-frame`) overflows the left edge on a 390px phone (also on its own practice page), so a phone page with such a question scrolls sideways a little.
+- Leaving through the header does not confirm; no resume after reload.
+- No per-question time, no "what to practise" beyond weak/skipped activities, no cross-session exam history.

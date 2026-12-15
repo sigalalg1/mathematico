@@ -122,7 +122,7 @@ function promptKeyOf(payload: G1Payload): string {
   return `g1a.task.${payload.task}`;
 }
 
-function G1Scene({ context }: { context: TrainingQuestionRenderProps<G1Payload> }) {
+export function G1Scene({ context }: { context: TrainingQuestionRenderProps<G1Payload> }) {
   const { t } = useTranslation();
   const { question, phase, lastAnswer, submit } = context;
   const payload = question.payload as G1Payload;
