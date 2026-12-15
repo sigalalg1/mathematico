@@ -3,6 +3,8 @@
  * do is decided here and nowhere else, so the UI only asks questions.
  */
 
+import { bandForGrade } from '../bands/bands';
+
 export const FREE_ACTIVITIES_PER_TOPIC = 3;
 export const FREE_DIFFICULTIES: readonly string[] = ['basic'];
 
@@ -23,11 +25,12 @@ export type AgeBand = '1-2' | '3-6' | '7-9' | '10-12';
 
 /** Display grouping only (graphics, copy). The unit of a licence is still the grade. */
 export function gradeToAgeBand(grade: number): AgeBand | null {
-  if (grade >= 1 && grade <= 2) return '1-2';
-  if (grade >= 3 && grade <= 6) return '3-6';
-  if (grade >= 7 && grade <= 9) return '7-9';
-  if (grade >= 10 && grade <= 12) return '10-12';
-  return null;
+  // Which app a grade belongs to comes from src/bands/bands.ts (single source of truth);
+  // this only refines the primary app into its two display groups.
+  const band = bandForGrade(grade);
+  if (band === 'middle') return '7-9';
+  if (band === 'primary') return grade <= 2 ? '1-2' : '3-6';
+  return grade >= 10 && grade <= 12 ? '10-12' : null;
 }
 
 export interface PolicyContext {

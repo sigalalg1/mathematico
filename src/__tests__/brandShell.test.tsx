@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { screen, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../App';
 import i18n from '../i18n';
-import { renderWithProviders, resetLanguage, useLanguage } from '../test/testUtils';
+import { renderWithProviders, resetLanguage, routeReady, useLanguage } from '../test/testUtils';
 import { allGames } from '../data/games';
 
 /**
@@ -62,9 +62,10 @@ describe('Mathletica shell', () => {
 
     await user.click(screen.getByRole('link', { name: /כיתה ז'/ }));
     await user.click(screen.getByRole('link', { name: new RegExp(i18n.t('topics.coordinateSystem.name')) }));
-    await user.click(screen.getByRole('link', { name: new RegExp(i18n.t('games.hitTheTarget.name')) }));
+    await user.click(await screen.findByRole('link', { name: new RegExp(i18n.t('games.hitTheTarget.name')) }));
+    await routeReady();
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(i18n.t('games.hitTheTarget.name'));
+    await waitFor(() => expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(i18n.t('games.hitTheTarget.name')));
   });
 
   it('keeps Grade 4 activities reachable, including the Monkey Balloon Shooter', async () => {
@@ -72,9 +73,10 @@ describe('Mathletica shell', () => {
     renderWithProviders(<App />, ['/grade/4']);
 
     await user.click(screen.getByRole('link', { name: new RegExp(i18n.t('topics.multiplication.name')) }));
-    await user.click(screen.getByRole('link', { name: new RegExp(i18n.t('monkeyBalloonShooter.gameName')) }));
+    await user.click(await screen.findByRole('link', { name: new RegExp(i18n.t('monkeyBalloonShooter.gameName')) }));
+    await routeReady();
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(i18n.t('monkeyBalloonShooter.gameName'));
+    await waitFor(() => expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(i18n.t('monkeyBalloonShooter.gameName')));
   });
 
   it('keeps the penalty shootout reachable from its grade page', async () => {
@@ -82,7 +84,8 @@ describe('Mathletica shell', () => {
     renderWithProviders(<App />, ['/grade/4']);
 
     await user.click(screen.getByRole('link', { name: new RegExp(i18n.t('topics.penaltyShootout.name')) }));
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(i18n.t('penaltyShootout.gameName'));
+    await routeReady();
+    await waitFor(() => expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(i18n.t('penaltyShootout.gameName')));
   });
 
   it('keeps the Grade 4 fraction activities reachable (the app has no Fraction Balloons game)', async () => {
@@ -90,12 +93,13 @@ describe('Mathletica shell', () => {
     renderWithProviders(<App />, ['/grade/4']);
 
     await user.click(screen.getByRole('link', { name: new RegExp(i18n.t('topics.fractionsPart1.name')) }));
-    expect(screen.getByRole('link', { name: /^1\./ })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: /^1\./ })).toBeInTheDocument();
     expect(allGames.some((game) => game.id === 'fractionBalloons')).toBe(false);
   });
 
-  it('shows the grade as a context pill on inner screens', () => {
+  it('shows the grade as a context pill on inner screens', async () => {
     renderWithProviders(<App />, ['/grade/7/coordinate-system']);
+    await routeReady();
     expect(screen.getByText("כיתה ז'")).toBeInTheDocument();
   });
 

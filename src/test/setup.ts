@@ -1,6 +1,9 @@
 import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/react';
+import { cleanup, configure } from '@testing-library/react';
 import { afterEach, beforeEach } from 'vitest';
+
+// Route pages are lazy chunks; the first import of a heavy page can take a few seconds under load.
+configure({ asyncUtilTimeout: 8000 });
 
 // jsdom has no layout engine, so every SVG element reports a 0x0 box. The
 // CoordinateGrid converts click coordinates using getBoundingClientRect, so

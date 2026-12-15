@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { screen } from '@testing-library/react';
 import App from '../../App';
 import i18n from '../../i18n';
-import { renderWithProviders, resetLanguage, useLanguage } from '../../test/testUtils';
+import { renderWithProviders, resetLanguage, useLanguage, routeReady } from '../../test/testUtils';
 import {
   coordinateSystemGames,
   fractionsPart1Games,
@@ -29,8 +29,9 @@ afterEach(async () => {
 });
 
 describe('grade 3–4 colourful activity tiles', () => {
-  it('renders every Fractions Part 1 activity as a linked pastel tile', () => {
+  it('renders every Fractions Part 1 activity as a linked pastel tile', async () => {
     renderWithProviders(<App />, ['/grade/4/fractions-part-1']);
+    await routeReady();
     const cards = tiles();
 
     expect(cards).toHaveLength(listedFractionGames.length);
@@ -47,8 +48,9 @@ describe('grade 3–4 colourful activity tiles', () => {
     });
   });
 
-  it('never repeats a pastel tint on two adjacent tiles', () => {
+  it('never repeats a pastel tint on two adjacent tiles', async () => {
     renderWithProviders(<App />, ['/grade/3/geometry-angles-triangles']);
+    await routeReady();
     const tones = tiles().map(
       (card) => PASTEL_TONES.find((tone) => card.classList.contains(`atile-${tone}`))!,
     );
@@ -60,8 +62,9 @@ describe('grade 3–4 colourful activity tiles', () => {
     });
   });
 
-  it('renders every Grade 3 geometry activity with translated copy, not raw keys', () => {
+  it('renders every Grade 3 geometry activity with translated copy, not raw keys', async () => {
     renderWithProviders(<App />, ['/grade/3/geometry-angles-triangles']);
+    await routeReady();
     const cards = tiles();
 
     expect(cards).toHaveLength(geometryAnglesTrianglesGames.length);
@@ -73,8 +76,9 @@ describe('grade 3–4 colourful activity tiles', () => {
     });
   });
 
-  it('gives the multiplication listing the same treatment', () => {
+  it('gives the multiplication listing the same treatment', async () => {
     renderWithProviders(<App />, ['/grade/4/multiplication']);
+    await routeReady();
     const cards = tiles();
 
     expect(cards).toHaveLength(multiplicationGames.length);
@@ -82,8 +86,9 @@ describe('grade 3–4 colourful activity tiles', () => {
     expect(screen.getByText(i18n.t('multiplicationPage.listIntro'))).toBeInTheDocument();
   });
 
-  it('shows the encouragement banner with real destinations only', () => {
+  it('shows the encouragement banner with real destinations only', async () => {
     renderWithProviders(<App />, ['/grade/4/fractions-part-1']);
+    await routeReady();
 
     expect(screen.getByText(i18n.t('activityList.bannerTitle'))).toBeInTheDocument();
     expect(screen.getByRole('link', { name: i18n.t('activityList.progressLink') })).toHaveAttribute(
@@ -100,6 +105,7 @@ describe('grade 3–4 colourful activity tiles', () => {
   it('renders the same listing in English without layout-breaking fallbacks', async () => {
     await useLanguage('en');
     renderWithProviders(<App />, ['/grade/4/fractions-part-1']);
+    await routeReady();
 
     expect(document.documentElement.dir).toBe('ltr');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Fractions – Part 1');
@@ -111,8 +117,9 @@ describe('grade 3–4 colourful activity tiles', () => {
     });
   });
 
-  it('keeps Hebrew as the default RTL rendering for the listing', () => {
+  it('keeps Hebrew as the default RTL rendering for the listing', async () => {
     renderWithProviders(<App />, ['/grade/3/geometry-angles-triangles']);
+    await routeReady();
 
     expect(document.documentElement.dir).toBe('rtl');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(i18n.t('geometry.unitName'));
@@ -122,8 +129,9 @@ describe('grade 3–4 colourful activity tiles', () => {
 });
 
 describe('regression: screens outside grades 3–4 keep the dark card', () => {
-  it('leaves the Grade 7 coordinate-system topic list on the dark row cards', () => {
+  it('leaves the Grade 7 coordinate-system topic list on the dark row cards', async () => {
     const { container } = renderWithProviders(<App />, ['/grade/7/coordinate-system']);
+    await routeReady();
 
     expect(container.querySelectorAll('.atile')).toHaveLength(0);
     const rows = container.querySelectorAll('.card.card-row');
@@ -131,22 +139,25 @@ describe('regression: screens outside grades 3–4 keep the dark card', () => {
     expect(container.querySelector('.card-chevron')).toBeInTheDocument();
   });
 
-  it('leaves a Grade 7 game page untouched', () => {
+  it('leaves a Grade 7 game page untouched', async () => {
     const { container } = renderWithProviders(<App />, ['/grade/7/coordinate-system/hit-the-target']);
+    await routeReady();
 
     expect(container.querySelectorAll('.atile')).toHaveLength(0);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(i18n.t('games.hitTheTarget.name'));
   });
 
-  it('leaves the grade selection home page untouched', () => {
+  it('leaves the grade selection home page untouched', async () => {
     const { container } = renderWithProviders(<App />, ['/']);
+    await routeReady();
 
     expect(container.querySelectorAll('.atile')).toHaveLength(0);
     expect(container.querySelectorAll('.card').length).toBeGreaterThan(0);
   });
 
-  it('keeps the Grade 4 topic treatment scoped away from activity tiles', () => {
+  it('keeps the Grade 4 topic treatment scoped away from activity tiles', async () => {
     const { container } = renderWithProviders(<App />, ['/grade/4']);
+    await routeReady();
 
     expect(container.querySelectorAll('.atile')).toHaveLength(0);
     expect(container.querySelectorAll('.g4-topic-card').length).toBeGreaterThan(0);

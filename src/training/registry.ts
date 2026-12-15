@@ -78,11 +78,33 @@ import { anglesMeasureActivity } from '../data/games/anglesMeasureData';
  * Every activity that opts into the training system. Adding a new one is a
  * single entry here plus its own definition module — no training code changes.
  */
-const TRAINING_ACTIVITIES: TrainingActivityDefinition<unknown>[] = [
+const PRIMARY_ACTIVITIES: TrainingActivityDefinition<unknown>[] = [
   multiplicationTablesActivity,
   basketballMonkeyActivity,
   ...fractionsPart1TrainingActivities,
   ...arithmeticFluencyActivities,
+  geo4ConceptsActivity,
+  geo4LinesActivity,
+  geo4PolygonsActivity,
+  geo4TrianglesActivity,
+  geo4DiagonalsActivity,
+  geo4QuadrilateralsActivity,
+  geo4AreaActivity,
+  geo4PerimeterActivity,
+  geo4ReflectionActivity,
+  geo4RotationActivity,
+  geo4FamiliarShapesActivity,
+  geo4CuboidsActivity,
+  geo4CuboidDiagonalsActivity,
+  geo4SurfaceAreaActivity,
+  geo4NetsActivity,
+  geo4VolumeActivity,
+  geo4CapacityActivity,
+  geo4DensityActivity,
+];
+
+/** Grade 7-9 activities (today: grade 7). */
+const MIDDLE_ACTIVITIES: TrainingActivityDefinition<unknown>[] = [
   algebraExpressionsActivity,
   algebraSubstitutionActivity,
   algebraLikeTermsActivity,
@@ -140,25 +162,15 @@ const TRAINING_ACTIVITIES: TrainingActivityDefinition<unknown>[] = [
   anglesNotationActivity,
   anglesCompareActivity,
   anglesConstructActivity,
-  geo4ConceptsActivity,
-  geo4LinesActivity,
-  geo4PolygonsActivity,
-  geo4TrianglesActivity,
-  geo4DiagonalsActivity,
-  geo4QuadrilateralsActivity,
-  geo4AreaActivity,
-  geo4PerimeterActivity,
-  geo4ReflectionActivity,
-  geo4RotationActivity,
-  geo4FamiliarShapesActivity,
-  geo4CuboidsActivity,
-  geo4CuboidDiagonalsActivity,
-  geo4SurfaceAreaActivity,
-  geo4NetsActivity,
-  geo4VolumeActivity,
-  geo4CapacityActivity,
-  geo4DensityActivity,
   anglesMeasureActivity,
+];
+
+// `VITE_BAND` is a build-time constant: in a band build the other band's list is
+// a dead branch, so its question generators are not bundled.
+const BUILD_BAND = import.meta.env.VITE_BAND;
+const TRAINING_ACTIVITIES: TrainingActivityDefinition<unknown>[] = [
+  ...(BUILD_BAND === 'middle' ? [] : PRIMARY_ACTIVITIES),
+  ...(BUILD_BAND === 'primary' ? [] : MIDDLE_ACTIVITIES),
 ];
 
 export function getTrainingActivity(activityId: string): TrainingActivityDefinition<unknown> | undefined {

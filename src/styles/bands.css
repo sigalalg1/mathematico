@@ -1,0 +1,17 @@
+/*
+ * Per-band theme hook. <html data-band="primary|middle"> is set by
+ * src/bands/applyBand.ts; with no band the attribute is absent and the
+ * defaults below apply. These variables are only a starting point for the
+ * later theme layer and are not consumed by components yet.
+ */
+:root {
+  --band-accent: #7c5cff;
+}
+
+:root[data-band='primary'] {
+  --band-accent: #7c5cff;
+}
+
+:root[data-band='middle'] {
+  --band-accent: #7c5cff;
+}

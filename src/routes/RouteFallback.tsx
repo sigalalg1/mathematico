@@ -1,0 +1,11 @@
+import { useTranslation } from 'react-i18next';
+
+/** Shown while a lazily loaded page chunk is fetched. Announced politely to assistive tech. */
+export function RouteFallback() {
+  const { t } = useTranslation();
+  return (
+    <div className="section" role="status" aria-live="polite" data-route-loading>
+      {t('bands.loading')}
+    </div>
+  );
+}

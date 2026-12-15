@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, screen } from '@testing-library/react';
-import { renderWithProviders, resetLanguage, useLanguage } from '../../test/testUtils';
+import { renderWithProviders, resetLanguage, useLanguage, routeReady } from '../../test/testUtils';
 import type { TrainingActivityDefinition } from '../../types/training';
 import { BasketballMonkeyPage } from '../BasketballMonkeyPage';
 import App from '../../App';
@@ -123,8 +123,9 @@ describe('Basketball Monkey training activity', () => {
     expect(screen.getByTestId('tr-streak')).toBeInTheDocument();
   });
 
-  it('renders Hebrew RTL while preserving LTR equation order', () => {
+  it('renders Hebrew RTL while preserving LTR equation order', async () => {
     const { container } = renderWithProviders(<App />, ['/grade/4/multiplication/basketball-monkey']);
+    await routeReady();
     expect(document.documentElement.dir).toBe('rtl');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('קוף הכדורסל');
     start();
@@ -134,6 +135,7 @@ describe('Basketball Monkey training activity', () => {
   it('renders translated English LTR copy', async () => {
     await useLanguage('en');
     renderWithProviders(<App />, ['/grade/4/multiplication/basketball-monkey']);
+    await routeReady();
     expect(document.documentElement.dir).toBe('ltr');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Basketball Monkey');
     expect(screen.getByText('Choose your training mode, difficulty, and number of shots.')).toBeInTheDocument();

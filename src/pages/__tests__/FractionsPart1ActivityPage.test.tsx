@@ -8,7 +8,7 @@ import {
 } from '../../data/games/fractionsPart1Training';
 import { fractionsPart1Games } from '../../data/games';
 import i18n from '../../i18n';
-import { renderWithProviders } from '../../test/testUtils';
+import { renderWithProviders, routeReady } from '../../test/testUtils';
 
 /** Longest feedback pause the training engine holds before the next question. */
 const FEEDBACK_MS = 1201;
@@ -19,11 +19,12 @@ afterEach(async () => {
 });
 
 /** Walks the shared training setup screen and starts a round. */
-function startTraining(
+async function startTraining(
   activityId: string,
   { difficulty = 'basic', count = 5 }: { difficulty?: string; count?: number } = {},
 ) {
   const rendered = renderWithProviders(<App />, [`/grade/4/fractions-part-1/${activityId}`]);
+  await routeReady();
   fireEvent.click(screen.getByTestId(`tr-difficulty-${difficulty}`));
   fireEvent.click(screen.getByTestId(`tr-count-${count}`));
   fireEvent.click(screen.getByTestId('tr-start'));
@@ -81,8 +82,9 @@ async function answerAnyhow(container: HTMLElement) {
 }
 
 describe('Fractions Part 1 activities', () => {
-  it.each(FRACTION_TRAINING_ACTIVITY_IDS)('offers practice depth and a timed personal challenge for %s', (activityId) => {
+  it.each(FRACTION_TRAINING_ACTIVITY_IDS)('offers practice depth and a timed personal challenge for %s', async (activityId) => {
     renderWithProviders(<App />, [`/grade/4/fractions-part-1/${activityId}`]);
+    await routeReady();
 
     for (const difficulty of ['basic', 'intermediate', 'hard']) {
       expect(screen.getByTestId(`tr-difficulty-${difficulty}`)).toBeInTheDocument();
@@ -101,25 +103,27 @@ describe('Fractions Part 1 activities', () => {
     expect(screen.getByTestId('tr-count-20')).toBeInTheDocument();
   });
 
-  it.each(FRACTIONS_PART1_ACTIVITY_IDS)('renders a functional visual scene for %s', (activityId) => {
+  it.each(FRACTIONS_PART1_ACTIVITY_IDS)('renders a functional visual scene for %s', async (activityId) => {
     const { container } = isFractionTrainingActivity(activityId)
-      ? startTraining(activityId)
+      ? await startTraining(activityId)
       : renderWithProviders(<App />, [`/grade/4/fractions-part-1/${activityId}`]);
+      await routeReady();
 
     expect(container.querySelector('.fp-scene')).toBeInTheDocument();
     expect(screen.getByRole('progressbar')).toBeInTheDocument();
     expect(screen.getAllByRole('button').length).toBeGreaterThan(2);
   });
 
-  it('runs a fixed round, not a configurable one, for the closing challenge', () => {
+  it('runs a fixed round, not a configurable one, for the closing challenge', async () => {
     const { container } = renderWithProviders(<App />, ['/grade/4/fractions-part-1/fractions-challenge']);
+    await routeReady();
     expect(screen.queryByTestId('tr-start')).not.toBeInTheDocument();
     expect(container.querySelector('.fp-scene')).toBeInTheDocument();
   });
 
   it('scores a wrong answer, requires a retry, and reports accuracy at the end', async () => {
     vi.useFakeTimers();
-    const { container } = startTraining('build-a-fraction', { count: 5 });
+    const { container } = await startTraining('build-a-fraction', { count: 5 });
 
     // Selecting every piece of the whole cannot be the answer: the target is a
     // proper fraction, so this first answer is deliberately wrong.
@@ -149,7 +153,7 @@ describe('Fractions Part 1 activities', () => {
 
   it.each([5, 10, 20])('runs a full %i-question session', async (count) => {
     vi.useFakeTimers();
-    const { container } = startTraining('find-the-fraction', { difficulty: 'intermediate', count });
+    const { container } = await startTraining('find-the-fraction', { difficulty: 'intermediate', count });
 
     for (let question = 1; question <= count; question++) {
       expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuemax', String(count));
@@ -161,7 +165,7 @@ describe('Fractions Part 1 activities', () => {
 
   it('renders English and keeps stacked fraction math LTR', async () => {
     await i18n.changeLanguage('en');
-    const { container } = startTraining('numerator-denominator');
+    const { container } = await startTraining('numerator-denominator');
     expect(screen.getByRole('heading', { name: 'Numerator and Denominator' })).toBeInTheDocument();
     expect(container.querySelector('.math-text.fraction')).toHaveAttribute('dir', 'ltr');
   });
@@ -170,7 +174,7 @@ describe('Fractions Part 1 activities', () => {
     'never prints the marked fraction on the number line at %s',
     async (difficulty) => {
       vi.useFakeTimers();
-      const { container } = startTraining('fraction-number-line', { difficulty, count: 20 });
+      const { container } = await startTraining('fraction-number-line', { difficulty, count: 20 });
       let readRounds = 0;
 
       for (let question = 1; question <= 20; question++) {
@@ -195,7 +199,7 @@ describe('Fractions Part 1 activities', () => {
 
   it.each(['he', 'en'])('keeps the comparison sign exactly as clicked in %s', async (language) => {
     await i18n.changeLanguage(language);
-    const { container } = startTraining('which-is-greater', { difficulty: 'hard' });
+    const { container } = await startTraining('which-is-greater', { difficulty: 'hard' });
     const comparison = container.querySelector('.fp-comparison')!;
 
     // Mathematical signs must never be bidi-mirrored the way a UI chevron is.
@@ -217,7 +221,7 @@ describe('Fractions Part 1 activities', () => {
     'never labels the two compared models at %s',
     async (difficulty) => {
       vi.useFakeTimers();
-      const { container } = startTraining('which-is-greater', { difficulty, count: 20 });
+      const { container } = await startTraining('which-is-greater', { difficulty, count: 20 });
 
       for (let question = 1; question <= 20; question++) {
         const comparison = container.querySelector('.fp-comparison')!;
@@ -231,8 +235,9 @@ describe('Fractions Part 1 activities', () => {
     },
   );
 
-  it('exposes the complete ordered unit in Hebrew', () => {
+  it('exposes the complete ordered unit in Hebrew', async () => {
     renderWithProviders(<App />, ['/grade/4/fractions-part-1']);
+    await routeReady();
     const tiles = screen.getAllByRole('link').filter((link) => link.classList.contains('atile'));
     const listed = fractionsPart1Games.filter((game) => game.enabled).map((game) => game.id);
     expect(tiles).toHaveLength(listed.length);

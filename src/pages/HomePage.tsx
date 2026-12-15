@@ -5,7 +5,7 @@ import { PageLayout } from '../components/PageLayout';
 import { Card } from '../components/Card';
 import { TrainingGlyphs } from '../components/TrainingGlyphs';
 import { LegalLinks } from '../components/LegalLinks';
-import { grades } from '../data/grades';
+import { getGrades } from '../data/grades';
 import { findGame } from '../data/games';
 import { useAuth } from '../auth/useAuth';
 import { getActivityHistory } from '../tracking/activityTracker';
@@ -44,7 +44,7 @@ export function HomePage() {
   const { t } = useTranslation();
   const lastSession = useLastSession();
   const lastGame = lastSession ? findGame(lastSession.gameId) : undefined;
-  const enabledGrades = grades.filter((grade) => grade.enabled);
+  const enabledGrades = getGrades().filter((grade) => grade.enabled);
   const startPath = lastGame?.path ?? (enabledGrades[0] ? `/grade/${enabledGrades[0].id}` : '/');
 
   return (
