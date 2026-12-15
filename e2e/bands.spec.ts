@@ -49,7 +49,9 @@ test.describe('primary app (VITE_BAND=primary)', () => {
     await page.getByTestId('path-start').click();
     await expect(page).toHaveURL(/\/home$/);
     await page.getByTestId('home-card-topic').getByRole('link').click();
-    await expect(page).toHaveURL(/\/start$/);
+    // Part 2: the card lands on the practice-by-topic picker; the older grade-first path stays at /start.
+    await expect(page).toHaveURL(/\/topics$/);
+    await page.goto('/start');
     await page.getByRole('link', { name: /כיתה ד/ }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'בחרו נושא' })).toBeVisible();
   });

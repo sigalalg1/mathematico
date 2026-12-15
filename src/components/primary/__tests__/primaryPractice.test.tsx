@@ -71,7 +71,7 @@ describe('primary results and navigation', () => {
   it('adds a "my topics" tab in the primary band only', () => {
     setActiveBandOverride('primary');
     const { unmount } = renderWithProviders(<HeaderNav />);
-    expect(screen.getByTestId('nav-topics')).toHaveAttribute('href', '/start');
+    expect(screen.getByTestId('nav-topics')).toHaveAttribute('href', '/topics');
     unmount();
     setActiveBandOverride(null);
     renderWithProviders(<HeaderNav />);

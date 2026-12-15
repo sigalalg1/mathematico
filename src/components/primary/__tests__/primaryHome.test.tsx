@@ -37,7 +37,7 @@ describe('primary home: no history', () => {
   it('shows three cards, the topic card is a link, the other two are disabled "soon" blocks', async () => {
     renderWithProviders(<PrimaryHomePage />, ['/home']);
     const topic = screen.getByTestId('home-card-topic');
-    expect(within(topic).getByRole('link')).toHaveAttribute('href', '/start');
+    expect(within(topic).getByRole('link')).toHaveAttribute('href', '/topics');
     for (const id of ['home-card-exam', 'home-card-personal']) {
       const card = screen.getByTestId(id);
       expect(card).toHaveAttribute('aria-disabled', 'true');
@@ -83,7 +83,7 @@ describe('primary navigation', () => {
     renderWithProviders(<PrimaryHeaderNav />, ['/home']);
     expect(screen.getByTestId('nav-home')).toHaveAttribute('href', '/home');
     expect(screen.getByTestId('nav-home')).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByTestId('nav-topics')).toHaveAttribute('href', '/start');
+    expect(screen.getByTestId('nav-topics')).toHaveAttribute('href', '/topics');
     for (const id of ['nav-exam', 'nav-personal']) {
       const tab = screen.getByTestId(id);
       expect(tab).toHaveAttribute('aria-disabled', 'true');

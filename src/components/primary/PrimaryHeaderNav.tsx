@@ -27,7 +27,7 @@ function SoonTab({ label, soonLabel, testId, children }: { label: string; soonLa
 export function PrimaryHeaderNav() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
-  const topicsActive = pathname.startsWith('/start') || pathname.startsWith('/grade');
+  const topicsActive = pathname.startsWith('/topics') || pathname.startsWith('/start') || pathname.startsWith('/grade');
   const homeActive = pathname === '/home';
   const soon = t('primary.tabs.soon');
 
@@ -45,7 +45,7 @@ export function PrimaryHeaderNav() {
       </Link>
       <Link
         className={`header-nav-link${topicsActive ? ' is-active' : ''}`}
-        to="/start"
+        to="/topics"
         aria-current={topicsActive ? 'page' : undefined}
         data-testid="nav-topics"
       >

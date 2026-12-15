@@ -50,7 +50,7 @@ export function PrimaryHomePage() {
             title={t('primary.home.topic.title')}
             description={t('primary.home.topic.body')}
             actionLabel={t('primary.home.topic.action')}
-            to="/start"
+            to="/topics"
             primary
           />
           <RouteCard

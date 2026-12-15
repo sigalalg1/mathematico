@@ -7,6 +7,7 @@ import { grade1LateRoutes } from '../grade1Late/routes';
 export function primaryRoutes() {
   const PrimaryStartPage = lazy(() => import('../pages/primary/PrimaryStartPage').then((m) => ({ default: m.PrimaryStartPage })));
   const PrimaryHomePage = lazy(() => import('../pages/primary/PrimaryHomePage').then((m) => ({ default: m.PrimaryHomePage })));
+  const PrimaryTopicsPage = lazy(() => import('../pages/primary/PrimaryTopicsPage').then((m) => ({ default: m.PrimaryTopicsPage })));
   const PrimaryProfilePage = lazy(() => import('../pages/primary/PrimaryProfilePage').then((m) => ({ default: m.PrimaryProfilePage })));
   const ArithmeticFluencyPage = lazy(() => import('../pages/ArithmeticFluencyPage').then((m) => ({ default: m.ArithmeticFluencyPage })));
   const ArithmeticFluencyActivityPage = lazy(() => import('../pages/ArithmeticFluencyActivityPage').then((m) => ({ default: m.ArithmeticFluencyActivityPage })));
@@ -76,6 +77,7 @@ export function primaryRoutes() {
   return [
     <Route key="/home" path="/home" element={<PrimaryHomePage />} />,
     <Route key="/profile" path="/profile" element={<PrimaryProfilePage />} />,
+    <Route key="/topics" path="/topics" element={<PrimaryTopicsPage />} />,
     <Route key="/start" path="/start" element={<PrimaryStartPage />} />,
     <Route key="/grade/2/arithmetic-fluency" path="/grade/2/arithmetic-fluency" element={<ArithmeticFluencyPage />} />,
     <Route key="/grade/2/arithmetic-fluency/:activityId" path="/grade/2/arithmetic-fluency/:activityId" element={<ArithmeticFluencyActivityPage />} />,
