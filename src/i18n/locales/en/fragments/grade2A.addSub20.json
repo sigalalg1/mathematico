@@ -1,0 +1,74 @@
+{
+  "topics": {
+    "grade2AddSub20": {
+      "name": "Missing numbers and doubles to 20",
+      "description": "Add and subtract to 20: missing numbers, doubles and a short lesson"
+    }
+  },
+  "grade2A": {
+    "addSub20": {
+      "title": "Missing numbers and doubles to 20",
+      "listIntro": "Find the missing number and get to know doubles. You can start with a short lesson.",
+      "skills": {
+        "g2MissingTo20": {
+          "gameName": "Which number is missing?",
+          "intro": "Find the missing number in the exercise, up to 20.",
+          "gameDescription": "7 + ? = 15",
+          "prompt": "Which number is missing?",
+          "difficulty": {
+            "basic": "To 20, without crossing ten.",
+            "intermediate": "To 20, crossing ten, and the missing number can be anywhere.",
+            "hard": "Like intermediate, and you type the answer."
+          }
+        },
+        "g2Doubles20": {
+          "gameName": "Doubles",
+          "intro": "A double is a number plus itself. A near double is close to a double.",
+          "gameDescription": "6 + 6 = ?",
+          "prompt": "What is the answer?",
+          "difficulty": {
+            "basic": "Doubles up to 10 + 10, with a picture.",
+            "intermediate": "Doubles, and also finding half of a number.",
+            "hard": "Doubles, halves and near doubles, and you type the answer."
+          }
+        }
+      },
+      "prompt": {
+        "missing": "Which number goes in place of ?",
+        "double": "A double is a number plus itself. What is the answer?",
+        "half": "Which number added to itself gives the total?",
+        "near": "A near double: the two numbers are close. What is the answer?"
+      },
+      "explain": {
+        "missingAdd": "Think how much is missing to reach {{c}}.",
+        "missingSub": "Subtraction and addition are opposites. Check with addition.",
+        "double": "The double of {{n}} is {{n}} + {{n}}.",
+        "half": "Look for a number that twice makes {{sum}}.",
+        "near": "First the double of {{n}}, then one more."
+      }
+    },
+    "lessons": {
+      "make-ten": {
+        "tileTitle": "Lesson: get to ten",
+        "steps": {
+          "makeTen": {
+            "title": "Get to ten, then keep going",
+            "body": "8 + 5: first 2 to reach 10, then the 3 that are left. That makes 13."
+          },
+          "missing": {
+            "title": "What is missing?",
+            "body": "7 + ? = 15: hop from 7 to 15. The hop is the missing number."
+          },
+          "doubles": {
+            "title": "Doubles",
+            "body": "6 + 6 is two equal groups. That makes 12."
+          },
+          "near": {
+            "title": "Near doubles",
+            "body": "6 + 7 is 6 + 6 and one more. That makes 13."
+          }
+        }
+      }
+    }
+  }
+}

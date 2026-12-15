@@ -1,0 +1,134 @@
+{
+  "topics": {
+    "grade2Time": {
+      "name": "Clock and time",
+      "description": "Read clocks, work out time, days and months"
+    }
+  },
+  "grade2Time": {
+    "title": "Clock and time",
+    "listIntro": "Read clocks, work out how much time passed, and know the days and months.",
+    "skills": {
+      "grade2ClockRead": {
+        "gameName": "Read the clock",
+        "gameDescription": "What time does the clock show?",
+        "intro": "The short hand shows hours and the long hand shows minutes.",
+        "prompt": "What time is it?",
+        "difficulty": {
+          "basic": "O'clock and half past, like 3:00 and 3:30.",
+          "intermediate": "Also quarter past and quarter to, like 3:15 and 3:45.",
+          "hard": "Also every 5 minutes, like 3:20 or 3:55."
+        }
+      },
+      "grade2ClockMatch": {
+        "gameName": "Written time and clock",
+        "gameDescription": "Which clock shows the time?",
+        "intro": "You see a written time and choose the clock with the matching hands.",
+        "prompt": "Which clock?",
+        "difficulty": {
+          "basic": "O'clock and half past.",
+          "intermediate": "Also quarter past and quarter to.",
+          "hard": "Also every 5 minutes."
+        }
+      },
+      "grade2Elapsed": {
+        "gameName": "How much time passed?",
+        "gameDescription": "When does it end? How much time passed?",
+        "intro": "Find when something ends, or how much time passed.",
+        "prompt": "What time is it?",
+        "difficulty": {
+          "basic": "Whole hours: when does it end?",
+          "intermediate": "Also between two clocks: how many hours passed?",
+          "hard": "Minutes inside one hour, like 3:10 to 3:25."
+        }
+      },
+      "grade2Calendar": {
+        "gameName": "Days and months",
+        "gameDescription": "What is the order? What comes next?",
+        "intro": "The days of the week and the months of the year repeat in the same order.",
+        "prompt": "What is the order?",
+        "difficulty": {
+          "basic": "Which day of the week is missing?",
+          "intermediate": "The months of the year, and what comes after or before.",
+          "hard": "A calendar: which day of the week? And days or months after."
+        }
+      }
+    },
+    "days": {
+      "sun": "Sunday",
+      "mon": "Monday",
+      "tue": "Tuesday",
+      "wed": "Wednesday",
+      "thu": "Thursday",
+      "fri": "Friday",
+      "sat": "Saturday"
+    },
+    "dayShort": {
+      "sun": "Sun",
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat"
+    },
+    "months": {
+      "jan": "January",
+      "feb": "February",
+      "mar": "March",
+      "apr": "April",
+      "may": "May",
+      "jun": "June",
+      "jul": "July",
+      "aug": "August",
+      "sep": "September",
+      "oct": "October",
+      "nov": "November",
+      "dec": "December"
+    },
+    "clock": {
+      "readPrompt": "What time does the clock show?",
+      "matchPrompt": "Which clock shows this time?",
+      "alt": "A clock with hands",
+      "explainHour": "When the long hand points to 12, it is o'clock. The short hand shows which hour.",
+      "explainHalf": "When the long hand points to 6, it is half past. The short hand is half way between two numbers.",
+      "explainQuarter": "The long hand on 3 is 15 minutes. On 9 it is 45 minutes.",
+      "explainFive": "Each number on the clock is 5 minutes. Count in fives up to the long hand."
+    },
+    "elapsed": {
+      "startLabel": "Start",
+      "endLabel": "End",
+      "endHoursPrompt": "The clock shows when we started. {{n}} hours go by. What time does it end?",
+      "endMinutesPrompt": "The clock shows when we started. {{n}} minutes go by. What time does it end?",
+      "hoursPrompt": "The first clock shows when we started and the second when we finished. How many hours passed?",
+      "minutesPrompt": "The first clock shows when we started and the second when we finished. How many minutes passed?",
+      "explain": {
+        "end": "Start at the time on the clock and count on the time that goes by.",
+        "hours": "Count the hours from the first clock to the second.",
+        "minutes": "Each number on the clock is 5 minutes. Count in fives from the first long hand to the second."
+      }
+    },
+    "calendar": {
+      "daysMissingPrompt": "Which day is missing?",
+      "monthsMissingPrompt": "Which month is missing?",
+      "daysCountPrompt": "How many days are in a week?",
+      "monthsCountPrompt": "How many months are in a year?",
+      "daysNextAfterPrompt": "Which day comes after {{from}}?",
+      "daysNextBeforePrompt": "Which day comes before {{from}}?",
+      "monthsNextAfterPrompt": "Which month comes after {{from}}?",
+      "monthsNextBeforePrompt": "Which month comes before {{from}}?",
+      "daysStepAfterPrompt": "Which day is {{n}} days after {{from}}?",
+      "daysStepBeforePrompt": "Which day was {{n}} days before {{from}}?",
+      "monthsStepAfterPrompt": "Which month is {{n}} months after {{from}}?",
+      "monthsStepBeforePrompt": "Which month was {{n}} months before {{from}}?",
+      "gridPrompt": "Which day of the week is day {{date}} of the month?",
+      "explain": {
+        "daysOrder": "The days of the week repeat in a fixed order. After Saturday comes Sunday again.",
+        "monthsOrder": "The months repeat in a fixed order. After December comes January again.",
+        "daysCount": "Count the squares in the row.",
+        "monthsCount": "Count the squares in the row.",
+        "grid": "Find the date on the calendar and read the day above its column."
+      }
+    }
+  }
+}

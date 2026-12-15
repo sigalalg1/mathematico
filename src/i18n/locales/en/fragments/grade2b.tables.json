@@ -1,0 +1,94 @@
+{
+  "grade2b": {
+    "lesson": {
+      "tables": {
+        "title": "The 2, 4, 5 and 10 times tables",
+        "intro": "Skip counting, 0 and 1, and division from the table",
+        "tileTitle": "Short lesson: the tables",
+        "tileDescription": "2, 4, 5, 10, and 0 and 1",
+        "steps": {
+          "twos": {
+            "title": "The 2 table",
+            "body": "Jump 2 each time: 2, 4, 6, 8, 10. So 5 × 2 = 10."
+          },
+          "fives": {
+            "title": "The 5 table",
+            "body": "5, 10, 15, 20, 25. The numbers end in 5 or 0."
+          },
+          "tens": {
+            "title": "The 10 table",
+            "body": "5 × 10 = 50. Write the 5 and add a 0 at the end."
+          },
+          "fours": {
+            "title": "The 4 table",
+            "body": "4 is 2 and 2. So a jump of 4 is two jumps of 2."
+          },
+          "zeroOne": {
+            "title": "0 and 1",
+            "body": "A number times 1 stays the same. A number times 0 is 0."
+          },
+          "division": {
+            "title": "Division from the table",
+            "body": "20 ÷ 5: what times 5 is 20? 4 × 5 = 20, so 20 ÷ 5 = 4."
+          }
+        }
+      }
+    },
+    "tables": {
+      "title": "Times tables",
+      "listIntro": "Learn the tables and practice multiplication, division and skip counting.",
+      "skills": {
+        "g2TablesMultiply": {
+          "gameName": "Multiplication facts",
+          "gameDescription": "2, 4, 5 and 10",
+          "intro": "Practice the multiplication facts of 2, 4, 5 and 10.",
+          "prompt": "What is the answer?",
+          "difficulty": {
+            "basic": "The 2, 5 and 10 tables up to 5 times, with a picture.",
+            "intermediate": "The 2, 4, 5 and 10 tables, including 0 and 1.",
+            "hard": "Like intermediate, and you type the answer."
+          }
+        },
+        "g2TablesDivide": {
+          "gameName": "Division from the table",
+          "gameDescription": "20 ÷ 5",
+          "intro": "Division with the same tables: 20 ÷ 5.",
+          "prompt": "What is the answer?",
+          "difficulty": {
+            "basic": "Divide by 2, 5 or 10, with a picture.",
+            "intermediate": "Divide by 2, 4, 5 or 10.",
+            "hard": "Like intermediate, also 0 ÷ 5, and you type the answer."
+          }
+        },
+        "g2TablesSkip": {
+          "gameName": "Skip counting",
+          "gameDescription": "5, 10, ?, 20",
+          "intro": "Fill in a missing number when counting in jumps.",
+          "prompt": "Which number is missing?",
+          "difficulty": {
+            "basic": "Tables 2, 5 and 10, starting at the table number itself.",
+            "intermediate": "Tables 2, 4, 5 and 10, can start anywhere.",
+            "hard": "Like intermediate, and you type the answer."
+          }
+        }
+      },
+      "multiply": {
+        "prompt": "What is the answer?",
+        "explain": {
+          "zero": "Think: how many are there in all when there are no groups, or when the groups are empty?",
+          "one": "Think: only one group, how many are in it?",
+          "plain": "This is the {{table}} table. Jump in steps of {{table}}."
+        }
+      },
+      "divide": {
+        "prompt": "What is the answer?",
+        "explain": "Think of the times table: {{divisor}} times which number gives {{dividend}}?",
+        "explainZero": "Think: how many are in each group when there is nothing in all?"
+      },
+      "skip": {
+        "prompt": "Fill in the missing number. Count in jumps of {{table}}.",
+        "explain": "Each number is {{table}} more than the one before it."
+      }
+    }
+  }
+}

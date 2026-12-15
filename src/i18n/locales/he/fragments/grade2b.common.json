@@ -1,0 +1,57 @@
+{
+  "topics": {
+    "grade2MultMeaning": {
+      "name": "כפל: משמעות",
+      "description": "קבוצות שוות, מערכים, חיבור חוזר וקפיצות"
+    },
+    "grade2DivMeaning": {
+      "name": "חילוק וקשר לכפל",
+      "description": "חלוקה שווה, משפחות תרגילים ומספר חסר"
+    },
+    "grade2Tables": {
+      "name": "לוחות הכפל",
+      "description": "הלוחות של 2, 4, 5 ו-10: כפל, חילוק, 0 ו-1"
+    }
+  },
+  "grade2b": {
+    "common": {
+      "backToTopics": "נושאי כיתה ב'",
+      "completed": "הושלם",
+      "correct": "נכון! כל הכבוד",
+      "wrong": "כמעט!",
+      "tryAgain": "נסו שוב.",
+      "check": "בדיקה",
+      "entryLabel": "כתבו את התשובה",
+      "entryInvalid": "כתבו מספר שלם, למשל 12.",
+      "sentenceLabel": "כתבו את התרגיל",
+      "sentenceInvalid": "כתבו תרגיל עם מספרים וסימן, למשל 3 × 4.",
+      "choices": "אפשרויות תשובה"
+    },
+    "items": {
+      "apple": "תפוחים",
+      "star": "כוכבים",
+      "ball": "כדורים",
+      "cookie": "עוגיות",
+      "sticker": "מדבקות",
+      "flower": "פרחים"
+    },
+    "visual": {
+      "groups": "{{groups}} קבוצות, בכל קבוצה {{size}}",
+      "array": "{{rows}} שורות, בכל שורה {{cols}}",
+      "jumps": "ישר מספרים עם {{count}} קפיצות של {{size}}",
+      "pile": "{{total}} פריטים",
+      "dealt": "{{parts}} צלחות, בכל צלחת {{per}}",
+      "option": {
+        "groups": "{{count}} קבוצות, בכל קבוצה {{size}}",
+        "array": "{{count}} שורות, בכל שורה {{size}}",
+        "jumps": "{{count}} קפיצות של {{size}}"
+      }
+    },
+    "lesson": {
+      "progress": "שלב {{current}} מתוך {{total}}",
+      "previous": "הקודם",
+      "next": "הבא",
+      "toPractice": "לתרגול"
+    }
+  }
+}
