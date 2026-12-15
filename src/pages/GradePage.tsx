@@ -32,6 +32,9 @@ const TOPIC_MOTIF: Record<string, ReactNode> = {
   decimalPlaceValue: '#',
   ...grade1A01A03TopicMotifs,
   ...grade1A04A07TopicMotifs,
+  grade1NumbersTo100: '100',
+  grade1WholeTens: '10',
+  grade1DataTime: '◔',
 };
 
 export function GradePage() {

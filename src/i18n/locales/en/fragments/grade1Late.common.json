@@ -1,0 +1,15 @@
+{
+  "grade1Late": {
+    "common": {
+      "backToTopics": "Grade 1 topics",
+      "completed": "Done",
+      "correct": "Right! Well done",
+      "wrong": "Almost!",
+      "tryAgain": "Try again.",
+      "check": "Check",
+      "entryLabel": "Type your answer",
+      "entryInvalid": "Type a whole number, like 40.",
+      "choices": "Answer choices"
+    }
+  }
+}

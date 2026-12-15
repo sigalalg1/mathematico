@@ -1,0 +1,114 @@
+{
+  "topics": {
+    "grade1NumbersTo100": {
+      "name": "Numbers to 100",
+      "description": "Sequence, tens and ones, the hundred chart and comparing"
+    }
+  },
+  "grade1Late": {
+    "numbersTo100": {
+      "title": "Numbers to 100",
+      "listIntro": "Count, group into tens, use the hundred chart and compare.",
+      "skills": {
+        "g1Seq100": {
+          "gameName": "Number sequence",
+          "gameDescription": "Fill in the missing number in the row.",
+          "intro": "Look at the row and find the missing number.",
+          "prompt": "Pick the missing number",
+          "difficulty": {
+            "basic": "Counting by ones, up to 50.",
+            "intermediate": "Forwards and backwards, and in jumps of 10.",
+            "hard": "Jumps of 2, 5 and 10, up to 100."
+          }
+        },
+        "g1Group100": {
+          "gameName": "Tens and ones",
+          "gameDescription": "Count tens rods and ones cubes.",
+          "intro": "Each rod is ten. Each cube is one.",
+          "prompt": "How many in all?",
+          "difficulty": {
+            "basic": "Up to 49, no regrouping.",
+            "intermediate": "Up to 99, and splitting a number into tens and ones.",
+            "hard": "Ten ones that can be grouped, and counting tens."
+          }
+        },
+        "g1Chart100": {
+          "gameName": "The hundred chart",
+          "gameDescription": "Find numbers on the hundred chart.",
+          "intro": "On the hundred chart every row has ten numbers.",
+          "prompt": "Look at the chart and solve",
+          "difficulty": {
+            "basic": "Full chart: one hidden number, or one more, one less, ten more, ten less.",
+            "intermediate": "Some empty squares too.",
+            "hard": "More empty squares, and jumps of 20."
+          }
+        },
+        "g1Compare100": {
+          "gameName": "Compare numbers",
+          "gameDescription": "Greater, less or equal?",
+          "intro": "Compare numbers and quantities.",
+          "prompt": "Choose the right answer",
+          "difficulty": {
+            "basic": "Numbers up to 60, and groups with different tens.",
+            "intermediate": "Same tens too, and the largest or smallest number.",
+            "hard": "Swapped digits like 47 and 74, equal numbers and regrouped quantities."
+          }
+        }
+      },
+      "seq": {
+        "prompt": "Which number is missing?",
+        "explainUp": "Each number is {{step}} more than the one before.",
+        "explainDown": "Each number is {{step}} less than the one before."
+      },
+      "group": {
+        "countPrompt": "How many in all?",
+        "partsPrompt": "How do you split {{number}} into tens and ones?",
+        "tensCountPrompt": "How many full groups of ten are here?",
+        "explainCount": "Count the tens: 10, 20, 30... then add the ones.",
+        "explainRegroup": "Ten ones make one ten. Group them first, then count.",
+        "explainParts": "The tens are the number ending in 0, and the ones are the last digit.",
+        "explainTensCount": "Count only the full rows of ten."
+      },
+      "chart": {
+        "missingPrompt": "Which number is hidden under the ?",
+        "explainMissing": "In each row the numbers go up by 1 as you go right. One row down is 10 more.",
+        "plus1Prompt": "Which number is 1 more than {{number}}?",
+        "minus1Prompt": "Which number is 1 less than {{number}}?",
+        "plus10Prompt": "Which number is 10 more than {{number}}?",
+        "minus10Prompt": "Which number is 10 less than {{number}}?",
+        "plus20Prompt": "Which number is 20 more than {{number}}?",
+        "minus20Prompt": "Which number is 20 less than {{number}}?",
+        "explainSide": "One step right is 1 more. One step left is 1 less.",
+        "explainRows": "One row down is 10 more. One row up is 10 less."
+      },
+      "compare": {
+        "numbersPrompt": "Which sign fits?",
+        "groupsMore": "Which group has more?",
+        "groupsFewer": "Which group has fewer?",
+        "largestPrompt": "Which number is the largest?",
+        "smallestPrompt": "Which number is the smallest?",
+        "groupA": "Group A",
+        "groupB": "Group B",
+        "option": {
+          "A": "Group A",
+          "B": "Group B",
+          "same": "Equal"
+        },
+        "sign": {
+          "less": "less than",
+          "equal": "equal to",
+          "greater": "greater than"
+        },
+        "explainTens": "Compare the tens first. More tens means a bigger number.",
+        "explainOnes": "The tens are the same, so compare the ones.",
+        "explainGroups": "Count the tens and ones in each group, then compare."
+      },
+      "visual": {
+        "blocks": "{{tens}} tens rods and {{ones}} ones cubes",
+        "dots": "{{total}} dots",
+        "chart": "Part of the hundred chart",
+        "chartFocus": "The number {{number}}"
+      }
+    }
+  }
+}
