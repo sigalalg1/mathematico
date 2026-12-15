@@ -59,6 +59,31 @@ test.describe('primary test prep (/exam)', () => {
     await expect(page.getByTestId('exam-selected-g1Match')).toBeVisible();
   });
 
+  test('grade 3 is selectable: pick an activity, start an exam and answer it', async ({ page }) => {
+    await page.goto('/exam');
+    const pill = page.getByRole('button', { name: "כיתה ג'" });
+    await expect(pill).toBeEnabled();
+    await pill.click();
+    await page.getByRole('button', { name: "כיתה א'" }).click();
+    const group = page.locator('[data-testid^="exam-group-3-"]').first();
+    await expect(group).toBeVisible();
+    await group.locator('input[type="checkbox"]:not([disabled])').first().check();
+    await page.getByRole('group', { name: 'מספר שאלות' }).getByRole('button', { name: '5', exact: true }).click();
+    await page.getByTestId('exam-start').click();
+    for (let i = 0; i < 5; i += 1) {
+      await expect(page.getByTestId('exam-progress')).toHaveText(`${i + 1}/5`);
+      const entry = page.locator('#g3-entry-input');
+      if (await entry.count()) {
+        await entry.fill('1');
+        await page.getByTestId('g3-entry-submit').click();
+      } else {
+        await page.locator('[data-testid="exam-question"] button:not(.cxe-skip)').first().click();
+      }
+    }
+    await expect(page.getByTestId('exam-summary')).toBeVisible();
+    await expect(page.getByTestId('exam-total')).toContainText('ענית על 5 שאלות');
+  });
+
   test('leaving mid-exam asks first and explains the progress is lost', async ({ page }) => {
     await page.goto('/exam');
     await page.getByTestId('exam-pick-g1Match').check();
