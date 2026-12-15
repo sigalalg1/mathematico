@@ -1,0 +1,77 @@
+{
+  "topics": {
+    "grade2AddSubPlain": {
+      "name": "Add and subtract to 100, no regrouping",
+      "description": "Tens with tens, ones with ones"
+    }
+  },
+  "grade2A": {
+    "addSubPlain": {
+      "title": "Add and subtract to 100, no regrouping",
+      "listIntro": "Add and subtract two-digit numbers: tens with tens and ones with ones.",
+      "skills": {
+        "g2PlainAdd": {
+          "gameName": "Adding to 100",
+          "intro": "Add tens to tens and ones to ones.",
+          "gameDescription": "34 + 25 = ?",
+          "prompt": "What is the answer?",
+          "difficulty": {
+            "basic": "A two-digit number plus whole tens or one digit, with a picture.",
+            "intermediate": "Two two-digit numbers, no regrouping.",
+            "hard": "Up to 100 included, and you type the answer."
+          }
+        },
+        "g2PlainSub": {
+          "gameName": "Subtracting to 100",
+          "intro": "Subtract tens from tens and ones from ones.",
+          "gameDescription": "68 − 25 = ?",
+          "prompt": "What is the answer?",
+          "difficulty": {
+            "basic": "A two-digit number minus whole tens or one digit, with a picture.",
+            "intermediate": "Two two-digit numbers, no regrouping.",
+            "hard": "Also 100 minus whole tens, and you type the answer."
+          }
+        },
+        "g2PlainMissing": {
+          "gameName": "Which number is missing?",
+          "intro": "Find the missing number in an addition or subtraction exercise.",
+          "gameDescription": "34 + ? = 59",
+          "prompt": "Which number is missing?",
+          "difficulty": {
+            "basic": "Find the second number.",
+            "intermediate": "The missing number can be the first or the second.",
+            "hard": "Like intermediate, and you type the answer."
+          }
+        }
+      },
+      "prompt": {
+        "result": "What is the answer?",
+        "missing": "Which number goes in place of ?"
+      },
+      "explain": {
+        "add": "Add tens to tens and ones to ones.",
+        "sub": "Subtract tens from tens and ones from ones.",
+        "missing": "Think how much is missing, tens and ones separately."
+      }
+    },
+    "lessons": {
+      "tens-and-ones-apart": {
+        "tileTitle": "Lesson: no regrouping",
+        "steps": {
+          "add": {
+            "title": "Tens with tens, ones with ones",
+            "body": "23 + 14: 2 tens and 1 ten are 3 tens, and 3 ones and 4 ones are 7. That makes 37."
+          },
+          "sub": {
+            "title": "Subtract the same way",
+            "body": "38 − 15: take away a ten and 5 ones. 2 tens and 3 ones are left: 23."
+          },
+          "column": {
+            "title": "The same in columns",
+            "body": "45 + 32: ones under ones and tens under tens. 5 + 2 = 7 and 4 + 3 = 7. That makes 77."
+          }
+        }
+      }
+    }
+  }
+}

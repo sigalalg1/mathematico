@@ -1,0 +1,15 @@
+{
+  "grade2Measures": {
+    "common": {
+      "backToTopics": "נושאי כיתה ב'",
+      "completed": "הושלם",
+      "correct": "נכון! כל הכבוד",
+      "wrong": "כמעט!",
+      "tryAgain": "נסו שוב.",
+      "check": "בדיקה",
+      "entryLabel": "כתבו את התשובה",
+      "entryInvalid": "כתבו מספר שלם, למשל 12.",
+      "choices": "אפשרויות תשובה"
+    }
+  }
+}

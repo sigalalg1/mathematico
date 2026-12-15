@@ -1,0 +1,117 @@
+{
+  "topics": {
+    "grade2NumbersTo1000": {
+      "name": "Numbers to 1,000",
+      "description": "Hundreds, tens and ones, sequences and comparing"
+    }
+  },
+  "grade2A": {
+    "to1000": {
+      "title": "Numbers to 1,000",
+      "listIntro": "Start with 100 to 200, then go on up to 1,000.",
+      "skills": {
+        "g2Hundreds": {
+          "gameName": "Hundreds, tens and ones",
+          "intro": "A hundred is ten tens. A three-digit number is hundreds, tens and ones.",
+          "gameDescription": "345 = 300 + 40 + 5",
+          "prompt": "Hundreds, tens and ones",
+          "difficulty": {
+            "basic": "Numbers from 100 to 200, with a picture.",
+            "intermediate": "To 999: counting, building and the value of a digit.",
+            "hard": "To 999 with zeros, and expanded form. You type the answer."
+          }
+        },
+        "g2Seq1000": {
+          "gameName": "Sequences to 1,000",
+          "intro": "Continue sequences of numbers up to 1,000.",
+          "gameDescription": "398, 399, ?, 401",
+          "prompt": "Which number is missing in the sequence?",
+          "difficulty": {
+            "basic": "From 100 to 200, count by 1 or by 10.",
+            "intermediate": "To 999, count by 1, 10 and 100.",
+            "hard": "To 1,000, also counting down, and the number before and after."
+          }
+        },
+        "g2Compare1000": {
+          "gameName": "Comparing numbers",
+          "intro": "Compare big numbers: start with the hundreds.",
+          "gameDescription": "345 ? 354",
+          "prompt": "Which sign fits?",
+          "difficulty": {
+            "basic": "Numbers from 100 to 200, with a picture.",
+            "intermediate": "To 999, and the largest or smallest of three.",
+            "hard": "To 1,000, also expanded form against a number, and numbers with zeros."
+          }
+        },
+        "g2Grouping": {
+          "gameName": "Groups of ten and a hundred",
+          "intro": "Group ones into tens and tens into hundreds.",
+          "gameDescription": "How many tens in 350?",
+          "prompt": "Grouping in tens and hundreds",
+          "difficulty": {
+            "basic": "Rods of ten, and tens in a number to 200.",
+            "intermediate": "Tens and hundreds in numbers to 999.",
+            "hard": "To 1,000, and how many whole tens a number has."
+          }
+        }
+      },
+      "prompt": {
+        "hundreds": {
+          "count": "Which number does the picture show?",
+          "compose": "{{h}} hundreds, {{t}} tens and {{o}} ones. Which number is it?",
+          "valueOf": "What is the value of the digit {{digit}} in {{n}}?",
+          "expanded": "Which number is it?",
+          "expandedMissing": "Which number is missing?"
+        },
+        "seq": "Which number is missing in the sequence?",
+        "after": "Which number comes after {{n}}?",
+        "before": "Which number comes before {{n}}?",
+        "between": "Which number is between {{n}} and {{m}}?",
+        "sign": "Which sign fits?",
+        "largest": "Which number is the largest?",
+        "smallest": "Which number is the smallest?",
+        "grouping": {
+          "rods": "Each rod is 10. Which number is shown?",
+          "tensIn": "How many tens are in {{n}}?",
+          "fullTens": "How many whole tens are in {{n}}?",
+          "hundredsIn": "How many hundreds are in {{n}}?",
+          "tensInHundreds": "How many tens are in {{h}} hundreds?"
+        }
+      },
+      "explain": {
+        "places": "Hundreds are on the left, then tens, then ones.",
+        "value": "A digit is worth what its place says: hundreds, tens or ones.",
+        "expandedMissing": "Take the parts that are already written away from the number.",
+        "seqUp": "The sequence goes up by {{step}} each time.",
+        "seqDown": "The sequence goes down by {{step}} each time.",
+        "neighbour": "The next number is 1 more, and the one before is 1 less.",
+        "moreBlocks": "Compare the hundreds first, then the tens.",
+        "hundredsFirst": "Compare hundreds first, then tens, then ones.",
+        "grouping": "10 ones make a ten, and 10 tens make a hundred."
+      }
+    },
+    "lessons": {
+      "hundreds": {
+        "tileTitle": "Lesson: hundreds",
+        "steps": {
+          "hundred": {
+            "title": "A hundred, tens and ones",
+            "body": "A big square is a hundred. One hundred, 3 tens and 5 ones make 135."
+          },
+          "tenTens": {
+            "title": "10 tens make a hundred",
+            "body": "When there are ten tens, trade them for one hundred."
+          },
+          "threeDigits": {
+            "title": "A three-digit number",
+            "body": "3 hundreds, 4 tens and 6 ones make 346. The first digit is the hundreds."
+          },
+          "thousand": {
+            "title": "10 hundreds make a thousand",
+            "body": "Count by hundreds: 600, 700, 800, 900 and then 1,000."
+          }
+        }
+      }
+    }
+  }
+}

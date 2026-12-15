@@ -1,0 +1,137 @@
+{
+  "grade2b": {
+    "lesson": {
+      "mult": {
+        "title": "What is multiplication?",
+        "intro": "Equal groups, arrays and jumps",
+        "tileTitle": "Short lesson: what is multiplication?",
+        "tileDescription": "Groups, arrays and jumps",
+        "steps": {
+          "groups": {
+            "title": "Equal groups",
+            "body": "There are 3 groups with 4 in each. We can add: 4 + 4 + 4."
+          },
+          "sentence": {
+            "title": "Writing multiplication",
+            "body": "Instead of adding again and again we write 3 × 4 and say: 3 times 4. First how many groups, then how many in each."
+          },
+          "array": {
+            "title": "An array",
+            "body": "The same numbers in rows: 3 rows with 4 in each row. There are 12 in all."
+          },
+          "jumps": {
+            "title": "Jumps on the number line",
+            "body": "3 jumps of 4, starting at 0, land on 12."
+          }
+        }
+      }
+    },
+    "mult": {
+      "title": "Multiplication: what it means",
+      "listIntro": "Start with a short lesson, then practice.",
+      "skills": {
+        "g2MultGroups": {
+          "gameName": "How many in all?",
+          "gameDescription": "Groups and arrays",
+          "intro": "Count how many there are in equal groups and in an array.",
+          "prompt": "How many are there in all?",
+          "difficulty": {
+            "basic": "Groups of 2, 5 or 10, with a picture.",
+            "intermediate": "Arrays, with a picture.",
+            "hard": "Groups and arrays, and you type the answer."
+          }
+        },
+        "g2MultSentence": {
+          "gameName": "From the picture to the sentence",
+          "gameDescription": "Which multiplication?",
+          "intro": "Look at the picture and write a multiplication.",
+          "prompt": "Which multiplication fits the picture?",
+          "difficulty": {
+            "basic": "Groups, you choose the sentence.",
+            "intermediate": "Arrays, you choose the sentence.",
+            "hard": "Groups, arrays and jumps, and you type the sentence."
+          }
+        },
+        "g2MultRepeated": {
+          "gameName": "Repeated addition and multiplication",
+          "gameDescription": "4 + 4 + 4 = 3 × 4",
+          "intro": "Adding the same number again and again is multiplication.",
+          "prompt": "Match a repeated addition and a multiplication.",
+          "difficulty": {
+            "basic": "From repeated addition to multiplication, with a picture.",
+            "intermediate": "From a multiplication to a repeated addition.",
+            "hard": "Type the repeated addition as a multiplication."
+          }
+        },
+        "g2MultDraw": {
+          "gameName": "From the sentence to the picture",
+          "gameDescription": "Choose the picture",
+          "intro": "Read a multiplication and choose its picture.",
+          "prompt": "Choose the matching picture.",
+          "difficulty": {
+            "basic": "Pictures of groups.",
+            "intermediate": "Pictures of arrays.",
+            "hard": "Groups, arrays and jumps."
+          }
+        },
+        "g2MultJumps": {
+          "gameName": "Jumps on the number line",
+          "gameDescription": "Which number do we land on?",
+          "intro": "Make equal jumps from 0 and find where you land.",
+          "prompt": "Which number do we land on?",
+          "difficulty": {
+            "basic": "All the jumps are drawn.",
+            "intermediate": "Only some of the jumps are drawn.",
+            "hard": "No jumps drawn, and you type the answer."
+          }
+        }
+      },
+      "groups": {
+        "prompt": {
+          "groups": "How many are there in all?",
+          "array": "How many are there in all?"
+        },
+        "explain": {
+          "groups": "There are {{count}} equal groups with {{size}} in each. Count, or add {{size}} again and again.",
+          "array": "There are {{count}} rows with {{size}} in each. Count row after row."
+        }
+      },
+      "sentence": {
+        "prompt": {
+          "groups": "Which multiplication fits? First how many groups, then how many in each.",
+          "array": "Which multiplication fits? First how many rows, then how many in each row.",
+          "jumps": "Which multiplication fits? First how many jumps, then how many in each jump."
+        },
+        "promptWrite": "Write a multiplication that fits the picture.",
+        "explain": {
+          "groups": "Count the groups, then check how many are in each.",
+          "array": "Count the rows, then check how many are in each row.",
+          "jumps": "Count the jumps, then check how big each jump is."
+        }
+      },
+      "repeated": {
+        "promptToProduct": "Which multiplication equals the addition?",
+        "promptToSum": "Which repeated addition equals the multiplication?",
+        "promptWrite": "Write the addition as a multiplication.",
+        "explainToProduct": "Count how many times the same number is written, and which number it is.",
+        "explainToSum": "In a multiplication the first number says how many times we add, and the second says which number."
+      },
+      "draw": {
+        "prompt": {
+          "groups": "Find the picture: {{count}} groups with {{size}} in each.",
+          "array": "Find the picture: {{count}} rows with {{size}} in each.",
+          "jumps": "Find the picture: {{count}} jumps of {{size}} each."
+        },
+        "explain": {
+          "groups": "In each picture check how many groups there are and how many in each.",
+          "array": "In each picture check how many rows there are and how many in each row.",
+          "jumps": "In each picture check how many jumps there are and how big each is."
+        }
+      },
+      "jumps": {
+        "prompt": "We make {{count}} jumps of {{size}}, starting at 0. Which number do we land on?",
+        "explain": "Each jump adds {{size}}. Jump one after another."
+      }
+    }
+  }
+}
