@@ -1,0 +1,337 @@
+/*
+ * Grade 1 units A04-A07 (Cheshbonix primary band only): the question card, pictures and answer tiles.
+ * Uses the primary design tokens only; everything is scoped to the primary band.
+ */
+
+[data-band='primary'] .g1-q {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  padding: var(--space-5) var(--space-4);
+  background: #fff;
+  border: 2px solid var(--cx-purple-line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+[data-band='primary'] .g1-text {
+  margin: 0;
+  max-width: 34ch;
+  text-align: center;
+  font-size: var(--text-xl, 22px);
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--cx-ink);
+}
+
+[data-band='primary'] .g1-equation {
+  font-size: clamp(34px, 10vw, 52px);
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--cx-ink);
+  text-align: center;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------------ pictures */
+
+[data-band='primary'] .g1-scene {
+  max-width: 100%;
+}
+
+[data-band='primary'] .g1-frames {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+[data-band='primary'] .g1-frame {
+  width: min(150px, 42vw);
+  height: auto;
+}
+
+[data-band='primary'] .g1-line {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+}
+
+[data-band='primary'] .g1-line-label {
+  font-size: 21px;
+  font-weight: 800;
+  fill: var(--cx-ink-soft);
+}
+
+[data-band='primary'] .g1-line-hop {
+  font-size: 22px;
+  font-weight: 900;
+  fill: var(--cx-purple-dark);
+}
+
+[data-band='primary'] .g1-line-q {
+  font-size: 30px;
+  font-weight: 900;
+  fill: var(--cx-purple-dark);
+}
+
+[data-band='primary'] .g1-groups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2) var(--space-3);
+  direction: ltr;
+}
+
+[data-band='primary'] .g1-group-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+[data-band='primary'] .g1-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+  max-width: 260px;
+  padding: var(--space-2);
+  background: var(--cx-purple-soft);
+  border-radius: var(--radius-md);
+}
+
+[data-band='primary'] .g1-join {
+  font-size: var(--text-3xl);
+  font-weight: 900;
+  color: var(--cx-purple-dark);
+}
+
+[data-band='primary'] .g1-item {
+  width: 30px;
+  height: 30px;
+}
+
+[data-band='primary'] .g1-item-crossed {
+  opacity: 0.55;
+}
+
+[data-band='primary'] .g1-pw {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  direction: ltr;
+}
+
+[data-band='primary'] .g1-pw-links {
+  width: 120px;
+  height: 22px;
+}
+
+[data-band='primary'] .g1-pw-bottom {
+  display: flex;
+  gap: var(--space-5);
+}
+
+[data-band='primary'] .g1-pw-box {
+  display: grid;
+  place-items: center;
+  min-width: 64px;
+  min-height: 56px;
+  padding-inline: var(--space-3);
+  background: var(--cx-purple-soft);
+  border: 2.5px solid var(--cx-purple);
+  border-radius: var(--radius-md);
+  font-size: var(--text-2xl);
+  font-weight: 900;
+  color: var(--cx-ink);
+}
+
+[data-band='primary'] .g1-pw-unknown {
+  background: var(--cx-orange-soft);
+  border: 2.5px dashed var(--cx-orange);
+  color: #8a3d00;
+}
+
+/* ------------------------------------------------------------------ answers */
+
+[data-band='primary'] .g1-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  width: 100%;
+}
+
+[data-band='primary'] .g1-option {
+  position: relative;
+  min-height: 72px;
+  padding: var(--space-2) var(--space-3);
+  background: #fff;
+  color: var(--cx-ink);
+  border: 2px solid var(--cx-purple-line);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 0 var(--cx-purple-line);
+  font-size: var(--text-3xl);
+  font-weight: 900;
+  line-height: 1.1;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+[data-band='primary'] .g1-option:hover:not(:disabled) {
+  background: var(--cx-purple-soft);
+  border-color: var(--cx-purple);
+  box-shadow: 0 4px 0 var(--cx-purple);
+}
+
+[data-band='primary'] .g1-option:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--cx-purple);
+}
+
+[data-band='primary'] .g1-option:focus-visible {
+  outline: none;
+  box-shadow: var(--cx-focus);
+}
+
+[data-band='primary'] .g1-option:disabled:not(.g1-option-correct):not(.g1-option-wrong) {
+  opacity: 0.5;
+  cursor: default;
+}
+
+[data-band='primary'] .g1-option-correct {
+  background: var(--success-bg);
+  border-color: var(--success);
+  box-shadow: 0 4px 0 var(--success);
+  color: var(--success);
+}
+
+[data-band='primary'] .g1-option-wrong {
+  background: var(--error-bg);
+  border-color: var(--error);
+  box-shadow: 0 4px 0 var(--error);
+  color: var(--error);
+}
+
+[data-band='primary'] .g1-option-mark {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: 8px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: currentColor;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+[data-band='primary'] .g1-option-correct .g1-option-mark,
+[data-band='primary'] .g1-option-wrong .g1-option-mark {
+  /* The glyph is drawn in white over the tile's own outcome colour. */
+  color: #fff;
+  background: var(--success);
+}
+
+[data-band='primary'] .g1-option-wrong .g1-option-mark {
+  background: var(--error);
+}
+
+[data-band='primary'] .g1-feedback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 52px;
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-md);
+  font-weight: 800;
+  color: var(--cx-ink-soft);
+}
+
+[data-band='primary'] .g1-feedback[data-outcome='correct'] {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+[data-band='primary'] .g1-feedback[data-outcome='wrong'] {
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+[data-band='primary'] .g1-feedback-icon {
+  font-weight: 900;
+}
+
+@media (min-width: 560px) {
+  [data-band='primary'] .g1-options {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-band='primary'] .g1-option:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------ lesson (A05) */
+
+[data-band='primary'] .g1-lesson {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+[data-band='primary'] .g1-lesson-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-5) var(--space-4);
+  background: #fff;
+  border: 2px solid var(--cx-purple-line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+[data-band='primary'] .g1-lesson-title {
+  margin: 0;
+  font-size: var(--text-xl, 22px);
+  font-weight: 900;
+  color: var(--cx-purple-dark);
+  text-align: center;
+}
+
+[data-band='primary'] .g1-lesson-body {
+  margin: 0;
+  max-width: 36ch;
+  text-align: center;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--cx-ink);
+}
+
+[data-band='primary'] .g1-lesson-mascot {
+  width: 96px;
+  height: 96px;
+}
+
+[data-band='primary'] .g1-lesson-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
