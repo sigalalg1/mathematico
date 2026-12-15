@@ -19,6 +19,7 @@ export function buildManifest(base: ManifestFile, band: BandId): ManifestFile {
   return {
     ...base,
     name: manifest.name,
+    description: manifest.description,
     short_name: manifest.shortName,
     start_url: manifest.startUrl,
     scope: manifest.scope,
@@ -43,14 +44,14 @@ export function transformServiceWorker(source: string, band: BandId): string {
 }
 
 export function transformIndexHtml(html: string, band: BandId): string {
-  const { manifest, names } = BANDS[band];
+  const { manifest } = BANDS[band];
   return html
     .replace(/<title>[^<]*<\/title>/, `<title>${manifest.name}</title>`)
     .replace(/(<meta name="theme-color" content=")[^"]*(")/, `$1${manifest.themeColor}$2`)
     .replace(/(<meta name="application-name" content=")[^"]*(")/, `$1${manifest.shortName}$2`)
     .replace(/(<meta name="apple-mobile-web-app-title" content=")[^"]*(")/, `$1${manifest.shortName}$2`)
     .replace(/(href=")\/brand\/(mathletica-icon-192\.png|apple-touch-icon\.png)(")/g, `$1/brand/${band}/$2$3`)
-    .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${names.en} — math made lighter.$2`);
+    .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${manifest.description}$2`);
 }
 
 export function bandPwa(band: BandId | null): Plugin {
