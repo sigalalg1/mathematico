@@ -14,9 +14,9 @@ describe('grade visibility is derived from actual content, not a hardcoded list'
     expect(grades.map((g) => g.id)).toEqual([1, 2, 3, 4, 5, 6, 7]);
   });
 
-  it('hides a grade with no enabled topics at all (Grade 5 has none yet) and shows one that has real content (Grade 1)', () => {
-    expect(topics.some((topic) => topic.gradeId === 5)).toBe(false);
-    expect(gradeHasContent(5)).toBe(false);
+  it('hides a grade with no enabled topics at all (Grade 6 has none yet) and shows one that has real content (Grade 1)', () => {
+    expect(topics.some((topic) => topic.gradeId === 6)).toBe(false);
+    expect(gradeHasContent(6)).toBe(false);
     expect(topics.some((topic) => topic.gradeId === 1)).toBe(true);
     expect(gradeHasContent(1)).toBe(true);
   });

@@ -1,0 +1,174 @@
+{
+  "grade5Dec": {
+    "numbers": {
+      "title": "Decimal numbers",
+      "listIntro": "Tenths, hundredths and thousandths: read, write, compare and mark on the number line.",
+      "skills": {
+        "g5DecRead": {
+          "gameName": "Tenths, hundredths, thousandths",
+          "intro": "A fraction with a denominator of 10, 100 or 1,000, a mixed number and a decimal are three names for one number.",
+          "gameDescription": "Pictures and decimal numbers",
+          "prompt": "Read a decimal",
+          "difficulty": {
+            "basic": "Tenths: a picture or a fraction, choose the decimal.",
+            "intermediate": "Hundredths: mixed numbers too, choose a decimal or a fraction.",
+            "hard": "Thousandths: picture, fraction and mixed number. Type the answer."
+          }
+        },
+        "g5DecPlace": {
+          "gameName": "The decimal place-value table",
+          "intro": "Every digit sits in a place: tens, ones, tenths, hundredths and thousandths. The place gives the value.",
+          "gameDescription": "Digit value, expanded form, times 10",
+          "prompt": "Place value",
+          "difficulty": {
+            "basic": "Tenths and hundredths with a table: digit value, expanded form, reading the table.",
+            "intermediate": "Hundredths: also how many tenths or hundredths a number holds.",
+            "hard": "Thousandths, and times and divide by 10, 100, 1,000. Type the answer."
+          }
+        },
+        "g5DecLine": {
+          "gameName": "Decimals on the number line",
+          "intro": "The number line is split into ten equal parts. Each part is a tenth, a hundredth or a thousandth.",
+          "gameDescription": "Read and mark points",
+          "prompt": "The number line",
+          "difficulty": {
+            "basic": "Between two whole numbers: jump in tenths.",
+            "intermediate": "Between two tenths: jump in hundredths.",
+            "hard": "Between two hundredths: jump in thousandths. Type the answer."
+          }
+        },
+        "g5DecCompare": {
+          "gameName": "Compare and order",
+          "intro": "Compare digit by digit from the biggest place. A longer number is not always bigger.",
+          "gameDescription": "0.5 or 0.45? Which is bigger",
+          "prompt": "Compare",
+          "difficulty": {
+            "basic": "Numbers with one digit after the point.",
+            "intermediate": "Numbers with different numbers of digits after the point, and equal numbers.",
+            "hard": "Thousandths, equal numbers and very close numbers."
+          }
+        },
+        "g5DecSeq": {
+          "gameName": "Decimal jumps",
+          "intro": "Jump the same size each time, also across a whole number.",
+          "gameDescription": "Continue a run of 0.1, 0.01, 0.001",
+          "prompt": "Continue the run",
+          "difficulty": {
+            "basic": "Jump up by a tenth.",
+            "intermediate": "Jump by a tenth or a hundredth, up and down.",
+            "hard": "Also by a thousandth, and find the size of the jump. Type the answer."
+          }
+        }
+      }
+    },
+    "read": {
+      "prompt": {
+        "gridToDec": "Which decimal shows the shaded part?",
+        "fracToDec": "Write it as a decimal.",
+        "decToFrac": "Which fraction (or mixed number) equals the decimal?"
+      },
+      "explain": {
+        "tenths": "Each shaded column is one tenth. Count the columns.",
+        "hundredths": "Each shaded square is one hundredth. Count the squares.",
+        "thousandths": "A tiny part is a thousandth. Ten thousandths make one hundredth, a whole square.",
+        "decToFrac": "The digits after the point are the numerator. How many digits there are gives the denominator: 10, 100 or 1,000."
+      }
+    },
+    "place": {
+      "prompt": {
+        "digitValue": "What is the value of the digit {{digit}} in the number?",
+        "expanded": "Which number does the expanded form make?",
+        "readTable": "Which number is in the table?",
+        "howMany": {
+          "1": "How many tenths are in the number?",
+          "2": "How many hundredths are in the number?",
+          "3": "How many thousandths are in the number?"
+        },
+        "shift": "Work it out. The digits move across the point."
+      },
+      "explain": {
+        "digitValue": "Look at which place the digit sits in: tenths, hundredths or thousandths.",
+        "expanded": "Add the parts: each one in its own place.",
+        "readTable": "Read the digits from left to right. The point comes before the tenths.",
+        "howMany": "Count each tenth, hundredth or thousandth. Ten hundredths make one tenth.",
+        "shiftMul": "Times 10, 100 or 1,000 moves the digits to the left, as many places as there are zeros.",
+        "shiftDiv": "Dividing by 10, 100 or 1,000 moves the digits to the right, as many places as there are zeros."
+      }
+    },
+    "line": {
+      "prompt": {
+        "read": "Which number is marked on the number line?",
+        "between": "Which decimal is exactly halfway between the two numbers?",
+        "locate": "Which point marks the number?"
+      },
+      "explain": {
+        "read": "The line is split into ten parts. Each part is {{step}}. Count the jumps from the start.",
+        "locate": "Each part of the line is {{step}}. Count the jumps from the start to the number."
+      }
+    },
+    "compare": {
+      "prompt": {
+        "sign": "Which sign fits?",
+        "largest": "Which number is the biggest?",
+        "smallest": "Which number is the smallest?",
+        "order": "Which order from the smallest to the biggest is right?"
+      },
+      "explain": {
+        "sign": "Compare the whole parts first, then tenths, hundredths and thousandths. A zero at the end does not change the value.",
+        "largest": "Compare place by place, from the biggest. A longer number is not always bigger.",
+        "order": "First find the smallest, then the next one."
+      }
+    },
+    "seq": {
+      "prompt": {
+        "up": "Jumping up by {{step}}. What is the missing number?",
+        "down": "Jumping down by {{step}}. What is the missing number?",
+        "step": "How big is each jump?"
+      },
+      "explain": {
+        "step": "Each step moves {{step}}. Check the number before and after.",
+        "findStep": "Work out the difference between two neighbouring numbers."
+      }
+    },
+    "lessons": {
+      "tenths-hundredths": {
+        "tileTitle": "Lesson: tenths and hundredths",
+        "steps": {
+          "tenths": {
+            "title": "Tenths",
+            "body": "Split a square into 10 columns. Three shaded columns are three tenths, written 0.3."
+          },
+          "hundredths": {
+            "title": "Hundredths",
+            "body": "Split into 100 squares. 27 squares are 27 hundredths, written 0.27."
+          },
+          "mixed": {
+            "title": "Mixed number",
+            "body": "One whole square plus 75 hundredths: one whole and 75 hundredths, written 1.75."
+          },
+          "table": {
+            "title": "The place-value table",
+            "body": "Every digit in its place. The point comes after the ones: 2 ones, 4 tenths, 0 hundredths and 7 thousandths."
+          }
+        }
+      },
+      "on-the-line": {
+        "tileTitle": "Lesson: decimals on the line",
+        "steps": {
+          "line": {
+            "title": "Half on the line",
+            "body": "There are ten parts between 0 and 1. 0.5 is in the middle."
+          },
+          "zoom": {
+            "title": "Zooming in",
+            "body": "There are ten smaller parts between 0.4 and 0.5. 0.45 is in the middle, between 0.4 and 0.5."
+          },
+          "compare": {
+            "title": "Equal numbers",
+            "body": "A zero at the end of a decimal does not change its value: 0.3 and 0.30 are the same point."
+          }
+        }
+      }
+    }
+  }
+}
