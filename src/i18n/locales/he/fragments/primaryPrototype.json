@@ -1,0 +1,69 @@
+{
+  "primary": {
+    "tabs": {
+      "label": "ניווט ראשי",
+      "home": "בית",
+      "topics": "תרגול לפי נושא",
+      "exam": "הכנה למבחן",
+      "personal": "האימון שלי",
+      "soon": "בקרוב"
+    },
+    "chip": {
+      "profileLabel": "הפרופיל שלי",
+      "profileLabelNamed": "הפרופיל שלי: {{name}}",
+      "guestName": "הפרופיל שלי"
+    },
+    "home": {
+      "pageTitle": "איך מתאמנים היום?",
+      "greetingNamedReturning": "היי {{name}}, טוב שחזרת",
+      "greetingNamedNew": "היי {{name}}, טוב שבאת",
+      "greetingReturning": "היי, טוב שחזרת",
+      "greetingNew": "היי, טוב שבאת",
+      "addNickname": "אפשר להוסיף כינוי",
+      "changeNickname": "שינוי הכינוי",
+      "routesLabel": "דרכים להתאמן",
+      "topic": {
+        "title": "נושא מסוים",
+        "body": "בוחרים נושא אחד ומתמקדים בו",
+        "action": "בוחרים נושא"
+      },
+      "exam": {
+        "title": "מתכוננים למבחן",
+        "body": "מרכיבים מבדק מהנושאים למבחן",
+        "action": "מרכיבים מבדק"
+      },
+      "personal": {
+        "title": "האימון שלי",
+        "body": "מתחילים לתרגל ומכירים את היכולות",
+        "action": "מתחילים אימון"
+      },
+      "continueTitle": "עוד אימון באותו נושא?",
+      "continueAction": "מתרגלים שוב",
+      "inviteTitle": "גם כמה דקות הן התחלה טובה",
+      "inviteBody": "אפשר להתחיל בנושא שמרגיש מוכר, ולהתקדם בקצב שלך.",
+      "footLine": "כל אימון הוא צעד קדימה",
+      "progressLink": "ההתקדמות שלי"
+    },
+    "profile": {
+      "pageTitle": "הפרופיל שלי",
+      "pageSubtitle": "כמה דברים קטנים שהופכים את האפליקציה לשלך.",
+      "cardTitle": "הפרופיל שלי",
+      "save": "שמירה",
+      "saved": "נשמר",
+      "saveFailed": "לא הצלחנו לשמור. אפשר לנסות שוב.",
+      "storedGuest": "נשמר במכשיר הזה בלבד.",
+      "storedAccount": "נשמר בחשבון שלך.",
+      "countLabel": "{{current}}/{{max}}",
+      "accountLink": "פרטי החשבון והסיסמה",
+      "progressLink": "ההתקדמות שלי",
+      "fields": {
+        "nickname": {
+          "label": "איך קוראים לך? אפשר גם כינוי",
+          "hint": "עד {{max}} תווים. אפשר להשאיר ריק.",
+          "placeholder": "למשל: נועה",
+          "privacy": "הכינוי משמש רק כדי לברך אותך על המסך."
+        }
+      }
+    }
+  }
+}

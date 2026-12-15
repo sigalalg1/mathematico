@@ -18,7 +18,7 @@ export function PrimaryStartPage() {
     <PageLayout
       title={t('primary.start.title')}
       subtitle={t('primary.start.subtitle')}
-      backTo="/"
+      backTo="/home"
       backLabel={t('primary.nav.home')}
       titleAccent={<Mascot pose="happy" className="cx-title-mascot" />}
     >

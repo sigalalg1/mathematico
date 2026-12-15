@@ -6,6 +6,8 @@ import { grade1LateRoutes } from '../grade1Late/routes';
 /** Grade 1-6 routes. Every page is lazy so the middle build never downloads (or, with VITE_BAND=middle, bundles) them. */
 export function primaryRoutes() {
   const PrimaryStartPage = lazy(() => import('../pages/primary/PrimaryStartPage').then((m) => ({ default: m.PrimaryStartPage })));
+  const PrimaryHomePage = lazy(() => import('../pages/primary/PrimaryHomePage').then((m) => ({ default: m.PrimaryHomePage })));
+  const PrimaryProfilePage = lazy(() => import('../pages/primary/PrimaryProfilePage').then((m) => ({ default: m.PrimaryProfilePage })));
   const ArithmeticFluencyPage = lazy(() => import('../pages/ArithmeticFluencyPage').then((m) => ({ default: m.ArithmeticFluencyPage })));
   const ArithmeticFluencyActivityPage = lazy(() => import('../pages/ArithmeticFluencyActivityPage').then((m) => ({ default: m.ArithmeticFluencyActivityPage })));
   const DivisionWithRemainderPage = lazy(() => import('../pages/DivisionWithRemainderPage').then((m) => ({ default: m.DivisionWithRemainderPage })));
@@ -72,6 +74,8 @@ export function primaryRoutes() {
   const G1ActivityPage = lazy(() => import('../grade1/Grade1Pages').then((m) => ({ default: m.G1ActivityPage })));
   const G1LessonPage = lazy(() => import('../grade1/Grade1Pages').then((m) => ({ default: m.G1LessonPage })));
   return [
+    <Route key="/home" path="/home" element={<PrimaryHomePage />} />,
+    <Route key="/profile" path="/profile" element={<PrimaryProfilePage />} />,
     <Route key="/start" path="/start" element={<PrimaryStartPage />} />,
     <Route key="/grade/2/arithmetic-fluency" path="/grade/2/arithmetic-fluency" element={<ArithmeticFluencyPage />} />,
     <Route key="/grade/2/arithmetic-fluency/:activityId" path="/grade/2/arithmetic-fluency/:activityId" element={<ArithmeticFluencyActivityPage />} />,

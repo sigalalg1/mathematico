@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { BrandHomeLink } from './BrandHomeLink';
 import { HeaderNav } from './HeaderNav';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { PrimaryUserChip } from './primary/PrimaryHeaderNav';
+import { getActiveBand } from '../bands/bands';
 import './PageLayout.css';
 
 interface PageLayoutProps {
@@ -17,6 +19,10 @@ interface PageLayoutProps {
   /** Optional decorative mark rendered beside the title. Purely ornamental. */
   titleAccent?: ReactNode;
   brandTitle?: boolean;
+  /** Primary band: a short line above the title (greeting). */
+  eyebrow?: ReactNode;
+  /** Primary band: lime underline under the title. */
+  titleUnderline?: boolean;
   children: ReactNode;
 }
 
@@ -29,6 +35,8 @@ export function PageLayout({
   variant = 'default',
   titleAccent,
   brandTitle = false,
+  eyebrow,
+  titleUnderline = false,
   children,
 }: PageLayoutProps) {
   return (
@@ -50,10 +58,12 @@ export function PageLayout({
           </div>
           <div className="page-header-actions">
             <HeaderNav />
+            {getActiveBand() === 'primary' && <PrimaryUserChip />}
             <LanguageSwitcher />
           </div>
         </div>
         <div className="page-header-titles">
+          {eyebrow && <p className="page-eyebrow">{eyebrow}</p>}
           {context && <span className="context-pill">{context}</span>}
           {brandTitle ? (
             <h1 className="page-brand-title" aria-label={title}>
@@ -65,7 +75,7 @@ export function PageLayout({
               {titleAccent}
             </div>
           ) : (
-            <h1 className="page-title">{title}</h1>
+            <h1 className={`page-title${titleUnderline ? ' is-underlined' : ''}`}>{title}</h1>
           )}
           {subtitle && <p className="page-subtitle">{subtitle}</p>}
         </div>
