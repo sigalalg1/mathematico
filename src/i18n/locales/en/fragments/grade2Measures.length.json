@@ -1,0 +1,133 @@
+{
+  "topics": {
+    "grade2Length": {
+      "name": "Length",
+      "description": "Compare, measure with a ruler, work with cm and metres"
+    }
+  },
+  "grade2Length": {
+    "title": "Length",
+    "listIntro": "Compare lengths, measure with a ruler and work with centimetres and metres.",
+    "skills": {
+      "grade2LengthCompare": {
+        "gameName": "Compare lengths",
+        "gameDescription": "What is longer? By how much?",
+        "intro": "Look at the bars and compare the lengths.",
+        "prompt": "What is the length?",
+        "difficulty": {
+          "basic": "Two bars, a clear difference.",
+          "intermediate": "Three bars: the longest and the shortest.",
+          "hard": "Bars with squares: how many cm longer is one than the other?"
+        }
+      },
+      "grade2LengthRuler": {
+        "gameName": "Measure with a ruler",
+        "gameDescription": "How many cm long is it?",
+        "intro": "The object starts at 0 on the ruler. Read where it ends.",
+        "prompt": "What is the length?",
+        "difficulty": {
+          "basic": "A ruler up to 10 cm.",
+          "intermediate": "A ruler up to 15 cm.",
+          "hard": "A ruler up to 25 cm, and you type the answer."
+        }
+      },
+      "grade2LengthUnit": {
+        "gameName": "cm or metre?",
+        "gameDescription": "Which unit fits?",
+        "intro": "We measure small things in centimetres and big things in metres. One metre is 100 cm.",
+        "prompt": "Which unit?",
+        "difficulty": {
+          "basic": "cm or metre: which fits?",
+          "intermediate": "Also: about how long is something?",
+          "hard": "Also: how many cm are in whole metres?"
+        }
+      },
+      "grade2LengthAddSub": {
+        "gameName": "Add and subtract lengths",
+        "gameDescription": "How much together? How much is left?",
+        "intro": "Add and subtract lengths in the same unit.",
+        "prompt": "What is the length?",
+        "difficulty": {
+          "basic": "Up to 20 cm, adding and subtracting.",
+          "intermediate": "Up to 50 cm, and also: how much longer?",
+          "hard": "Up to 100 cm or 20 metres, and also: how much is missing. You type the answer."
+        }
+      }
+    },
+    "items": {
+      "ribbon": "ribbon",
+      "rope": "rope",
+      "stick": "stick",
+      "scarf": "scarf",
+      "nail": "nail",
+      "snake": "snake",
+      "string": "string",
+      "pencil": "pencil",
+      "pen": "pen",
+      "leaf": "leaf"
+    },
+    "unitItems": {
+      "pencil": "a pencil",
+      "eraser": "an eraser",
+      "key": "a key",
+      "book": "a book",
+      "shoe": "a shoe",
+      "spoon": "a spoon",
+      "door": "a door",
+      "bed": "a bed",
+      "car": "a car",
+      "tree": "a tree",
+      "classroom": "the classroom",
+      "bus": "a bus",
+      "pool": "a swimming pool"
+    },
+    "unitName": {
+      "cm": "cm",
+      "m": "metre"
+    },
+    "unitShort": {
+      "cm": "cm",
+      "m": "m"
+    },
+    "compare": {
+      "longestPrompt": "Which is the longest?",
+      "shortestPrompt": "Which is the shortest?",
+      "differencePrompt": "Every square is 1 cm. How many cm longer is the {{a}} than the {{b}}?",
+      "explain": {
+        "longest": "The longest bar reaches the furthest.",
+        "shortest": "The shortest bar stops the closest to the start.",
+        "difference": "Count the squares the longer bar has more than the shorter one."
+      }
+    },
+    "ruler": {
+      "prompt": "How long is the {{item}}?",
+      "alt": "An object on a ruler that starts at 0",
+      "explain": {
+        "zero": "The object starts at 0. Read the number where it ends.",
+        "ticks": "The object starts at 0. Count the small marks from the nearest big number."
+      }
+    },
+    "unit": {
+      "unitPrompt": "Which unit do we use to measure the length of {{item}}?",
+      "estimatePrompt": "About how long is {{item}}?",
+      "convertPrompt": "How many centimetres are in {{n}} metres?",
+      "explain": {
+        "cm": "Small things like this are measured in centimetres.",
+        "m": "Big things like this are measured in metres.",
+        "convert": "A metre is much longer than a centimetre. Think of a whole metre stick."
+      }
+    },
+    "addSub": {
+      "togetherPrompt": "One {{item}} is {{a}} {{unit}} long and a second {{item}} is {{b}} {{unit}} long. Put them together. How long are they together?",
+      "cutOffPrompt": "A {{item}} is {{a}} {{unit}} long. You cut off {{b}} {{unit}}. How much is left?",
+      "longerPrompt": "One {{item}} is {{a}} {{unit}} long and a second {{item}} is {{b}} {{unit}} long. How much longer is the first one?",
+      "missingPrompt": "A {{item}} is {{a}} {{unit}} long. You want it to be {{c}} {{unit}}. How much must you add?",
+      "explain": {
+        "together": "Add the two lengths.",
+        "cutOff": "What you cut off leaves the length, so subtract.",
+        "longer": "To find how much longer, subtract the short one from the long one.",
+        "missing": "How much is missing to get from the small one to the big one? Count on, or subtract."
+      }
+    }
+  }
+}

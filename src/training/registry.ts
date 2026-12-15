@@ -76,6 +76,7 @@ import { anglesMeasureActivity } from '../data/games/anglesMeasureData';
 import { grade1A01A03Activities } from '../grade1/activities';
 import { grade1A04A07Activities } from '../grade1/a04a07/registry';
 import { grade1LateActivities } from '../grade1Late/registry';
+import { grade2MeasuresActivities } from '../grade2/measures/registry';
 
 /**
  * Every activity that opts into the training system. Adding a new one is a
@@ -107,6 +108,7 @@ const PRIMARY_ACTIVITIES: TrainingActivityDefinition<unknown>[] = [
   geo4CapacityActivity,
   geo4DensityActivity,
   ...grade1LateActivities,
+  ...grade2MeasuresActivities,
 ];
 
 /** Grade 7-9 activities (today: grade 7). */

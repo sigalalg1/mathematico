@@ -1,0 +1,15 @@
+{
+  "grade2Measures": {
+    "common": {
+      "backToTopics": "Grade 2 topics",
+      "completed": "Done",
+      "correct": "Correct! Well done",
+      "wrong": "Almost!",
+      "tryAgain": "Try again.",
+      "check": "Check",
+      "entryLabel": "Write the answer",
+      "entryInvalid": "Write a whole number, for example 12.",
+      "choices": "Answer choices"
+    }
+  }
+}
