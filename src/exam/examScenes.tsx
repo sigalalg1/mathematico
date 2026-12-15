@@ -37,6 +37,33 @@ function ids(list: readonly { id: string }[]): Set<string> {
   return new Set(list.map((activity) => activity.id));
 }
 
+/**
+ * Grade 2 and Grade 3 modules (src/grade2/<module>/, src/grade3/<module>/) are discovered by convention, so a new
+ * module appears in the exam without editing this file. A module needs only:
+ *  - `registry.ts` exporting its training activities as an array whose export name ends in `Activities`
+ *    (each with `id` and `i18nPrefix`; the prompt is `<i18nPrefix>.prompt`), and
+ *  - `QuestionView.tsx` exporting its question view as a function whose name ends in `QuestionView`
+ *    (the same view its activity page passes to `TrainingActivityScreen`).
+ */
+const registryModules = import.meta.glob('../grade{2,3}/*/registry.ts', { eager: true }) as Record<string, Record<string, unknown>>;
+const viewModules = import.meta.glob('../grade{2,3}/*/QuestionView.tsx', { eager: true }) as Record<string, Record<string, unknown>>;
+
+const MODULE_PREFIXES = new Map<string, string>();
+const MODULE_RENDERS = new Map<string, Render>();
+for (const [registryPath, registry] of Object.entries(registryModules)) {
+  const view = viewModules[registryPath.replace(/registry\.ts$/, 'QuestionView.tsx')];
+  const viewName = view ? Object.keys(view).find((name) => name.endsWith('QuestionView')) : undefined;
+  if (!view || !viewName) continue;
+  const render = view[viewName] as Render;
+  for (const [name, value] of Object.entries(registry)) {
+    if (!name.endsWith('Activities') || !Array.isArray(value)) continue;
+    for (const activity of value as { id: string; i18nPrefix: string }[]) {
+      MODULE_PREFIXES.set(activity.id, activity.i18nPrefix);
+      MODULE_RENDERS.set(activity.id, render);
+    }
+  }
+}
+
 const FRACTION_IDS = ids(fractionsPart1TrainingActivities);
 const G1A01_IDS = ids(grade1A01A03Activities);
 const G1A04_IDS = ids(grade1A04A07Activities);
@@ -70,6 +97,8 @@ export function getExamScene(activityId: string): ExamScene | undefined {
   if (G1A01_IDS.has(activityId)) return { kind: 'custom', promptKey: `g1a.activities.${activityId}.prompt`, render: renderG1A01 };
   if (G1A04_IDS.has(activityId)) return { kind: 'custom', promptKey: `${activityPrefix(activityId)}.prompt`, render: renderG1A04 };
   if (G1LATE_IDS.has(activityId)) return { kind: 'custom', promptKey: `${activityPrefix(activityId)}.prompt`, render: renderG1Late };
+  const moduleRender = MODULE_RENDERS.get(activityId);
+  if (moduleRender) return { kind: 'custom', promptKey: `${MODULE_PREFIXES.get(activityId)}.prompt`, render: moduleRender };
   if (activityId.startsWith('geo4')) return { kind: 'custom', promptKey: 'geometry4.common.practicePrompt', render: renderGeo4 };
   return undefined;
 }

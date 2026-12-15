@@ -17,7 +17,71 @@ import { getExamScene } from '../examScenes';
 beforeEach(() => setActiveBandOverride('primary'));
 afterEach(() => setActiveBandOverride(undefined));
 
+/**
+ * Practice-picker activities of grades 1-4 that the exam documents as not embeddable. Everything else in the picker
+ * that runs on the shared training engine must have an exam scene (see the test below). Adding an id here needs a reason.
+ */
+const DOCUMENTED_EXCLUSIONS: Record<string, string> = {
+  'meet-the-angle': 'Grade 3 geometry: own practice page, no training generator',
+  'angle-types': 'Grade 3 geometry: own practice page, no training generator',
+  'angle-hunter': 'Grade 3 geometry: own practice page, no training generator',
+  'build-an-angle': 'Grade 3 geometry: own practice page, no training generator',
+  'find-the-angles': 'Grade 3 geometry: own practice page, no training generator',
+  'meet-the-triangle': 'Grade 3 geometry: own practice page, no training generator',
+  'triangles-by-sides': 'Grade 3 geometry: own practice page, no training generator',
+  'triangles-by-angles': 'Grade 3 geometry: own practice page, no training generator',
+  'triangle-lab': 'Grade 3 geometry: own practice page, no training generator',
+  'who-am-i': 'Grade 3 geometry: own practice page, no training generator',
+  rotation: 'Grade 3 geometry: own practice page, no training generator',
+  'geometry-challenge': 'Grade 3 geometry: own fixed round on its own page',
+  'fractions-challenge': 'Grade 4: own fixed round on its own page',
+  monkeyBalloonShooter: 'Grade 4 game with its own screen and length',
+  penaltyShootout: 'Grade 4 game with its own screen and length',
+  decimalPlaceValue: 'Grade 4 decimals: own decimal engine and page',
+  decimalDecomposition: 'Grade 4 decimals: own decimal engine and page',
+  decimalOrdering: 'Grade 4 decimals: own decimal engine and page',
+  decimalRounding: 'Grade 4 decimals: own decimal engine and page',
+  decimalArithmetic: 'Grade 4 decimals: own decimal engine and page',
+  decimalParity: 'Grade 4 decimals: own decimal engine and page',
+  decimalConstraints: 'Grade 4 decimals: own decimal engine and page',
+  decimalWordProblems: 'Grade 4 decimals: own decimal engine and page',
+};
+
 describe('exam catalog', () => {
+  it('every picker activity of grades 1-4 with a training engine has an exam scene, or is a documented exclusion', () => {
+    const missing: string[] = [];
+    for (const gradeId of [1, 2, 3, 4]) {
+      for (const topic of getPickerTopics(gradeId)) {
+        for (const activity of topic.activities) {
+          if (!activity.hasSetup) continue;
+          if (!getExamScene(activity.id) && !DOCUMENTED_EXCLUSIONS[activity.id]) missing.push(`${gradeId}:${activity.id}`);
+        }
+      }
+    }
+    expect(missing).toEqual([]);
+    // The exclusion list stays honest: no entry that the exam now offers, and no stale id.
+    const picker = new Set<string>();
+    for (const gradeId of [1, 2, 3, 4]) for (const topic of getPickerTopics(gradeId)) for (const a of topic.activities) picker.add(a.id);
+    for (const id of Object.keys(DOCUMENTED_EXCLUSIONS)) {
+      expect(picker.has(id), id).toBe(true);
+      expect(getExamActivity(id), id).toBeUndefined();
+    }
+  });
+
+  it('grades 2 and 3 offer every picker activity that has a training engine', () => {
+    for (const gradeId of [2, 3]) {
+      const withEngine = getPickerTopics(gradeId).flatMap((topic) => topic.activities).filter((activity) => activity.hasSetup);
+      const offered = getExamTopics(gradeId).flatMap((topic) => topic.activities);
+      expect(offered.length).toBe(withEngine.length);
+      expect(withEngine.length).toBeGreaterThan(0);
+      for (const activity of offered) {
+        const scene = getExamScene(activity.id)!;
+        expect(scene.promptKey.endsWith('.prompt')).toBe(true);
+      }
+    }
+    expect(getExamGrades()).toEqual(expect.arrayContaining([1, 2, 3, 4]));
+  });
+
   it('offers only activities that run on the training engine and have an embeddable scene', () => {
     const activities = listExamActivities();
     expect(activities.length).toBeGreaterThan(40);
