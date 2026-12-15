@@ -1,0 +1,45 @@
+{
+  "topics": {
+    "grade3Tables": {
+      "name": "לוח הכפל והחילוק",
+      "description": "עובדות כפל וחילוק עד ⁦10×10⁩, כפל ב-0 וב-1, משפחות תרגילים"
+    },
+    "grade3Divisibility": {
+      "name": "סימני התחלקות",
+      "description": "התחלקות ב-2, ב-5 וב-10 לפי הספרה האחרונה"
+    },
+    "grade3OrderOfOperations": {
+      "name": "סדר פעולות",
+      "description": "כפל וחילוק לפני חיבור וחיסור, וסוגריים"
+    },
+    "grade3Remainder": {
+      "name": "חילוק עם שארית",
+      "description": "מנה ושארית, בדיקה בכפל, בעיות מילוליות"
+    }
+  },
+  "grade3b": {
+    "common": {
+      "backToTopics": "נושאי כיתה ג'",
+      "completed": "הושלם",
+      "correct": "נכון! כל הכבוד",
+      "wrong": "כמעט!",
+      "tryAgain": "נסו שוב.",
+      "check": "בדיקה",
+      "entryLabel": "כתבו את התשובה",
+      "entryInvalid": "כתבו מספר שלם, למשל 12.",
+      "quotientLabel": "מנה",
+      "remainderLabel": "שארית",
+      "pairInvalid": "כתבו מספר שלם בכל תיבה, למשל מנה 3 ושארית 2.",
+      "choices": "אפשרויות תשובה"
+    },
+    "visual": {
+      "remainder": "{{total}} עיגולים: {{groups}} קבוצות מלאות של {{per}}, ונשארו {{left}}"
+    },
+    "lesson": {
+      "progress": "שלב {{current}} מתוך {{total}}",
+      "previous": "הקודם",
+      "next": "הבא",
+      "toPractice": "לתרגול"
+    }
+  }
+}

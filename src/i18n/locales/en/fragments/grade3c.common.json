@@ -1,0 +1,23 @@
+{
+  "grade3c": {
+    "common": {
+      "backToTopics": "Grade 3 topics",
+      "completed": "Completed",
+      "correct": "Correct! Well done",
+      "wrong": "Almost!",
+      "tryAgain": "Try again.",
+      "check": "Check",
+      "entryLabel": "Write the answer",
+      "entryInvalid": "Write a whole number, for example 12.",
+      "boxesInvalid": "Write a number in every box.",
+      "box": "Box {{n}}",
+      "choices": "Answer choices"
+    },
+    "lesson": {
+      "progress": "Step {{current}} of {{total}}",
+      "previous": "Back",
+      "next": "Next",
+      "toPractice": "To practice"
+    }
+  }
+}

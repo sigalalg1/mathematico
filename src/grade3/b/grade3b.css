@@ -1,0 +1,40 @@
+/*
+ * Grade 3 multiplication, division and rules (C01, C02, C05, C06): additions to
+ * the shared look of the Grade 2 question screens (`g2b-*`, imported by the
+ * pages). Primary band only; existing primary tokens, no new colors.
+ */
+
+[data-band='primary'] .g3b-loose {
+  fill: transparent;
+  stroke: var(--cx-purple);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 5;
+}
+
+[data-band='primary'] .g3b-pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+[data-band='primary'] .g3b-pair-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: 800;
+  color: var(--text-h);
+}
+
+[data-band='primary'] .g3b-pair .g2b-entry-input {
+  width: 8ch;
+  min-width: 96px;
+}
+
+[data-band='primary'] .g3b-label-option {
+  text-align: center;
+  line-height: 1.3;
+  font-size: var(--text-lg);
+}

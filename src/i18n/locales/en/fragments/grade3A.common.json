@@ -1,0 +1,42 @@
+{
+  "grade3A": {
+    "common": {
+      "backToTopics": "All topics",
+      "completed": "Done",
+      "lessonDescription": "A short lesson with pictures",
+      "entryLabel": "Type the answer",
+      "check": "Check",
+      "entryInvalid": "Type a whole number, no signs.",
+      "choices": "Possible answers",
+      "correct": "Right! Well done!",
+      "wrong": "Almost.",
+      "tryAgain": "Try again.",
+      "yes": "Yes",
+      "no": "No",
+      "sign": {
+        "less": "less than",
+        "equal": "equal to",
+        "greater": "greater than"
+      },
+      "layoutOption": "Layout {{n}}",
+      "visual": {
+        "chart": "The number {{n}} in a place-value chart",
+        "line": "A number line from {{lo}} to {{hi}}",
+        "shift": "The digits of {{from}} move: {{from}} {{op}} {{factor}} = {{to}}"
+      },
+      "column": {
+        "ones": "Ones",
+        "tens": "Tens",
+        "hundreds": "Hundreds",
+        "thousands": "Thousands",
+        "tenThousands": "Ten thousands"
+      },
+      "lesson": {
+        "progress": "Step {{current}} of {{total}}",
+        "back": "Back",
+        "next": "Next",
+        "done": "Done"
+      }
+    }
+  }
+}

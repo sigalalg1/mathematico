@@ -1,0 +1,94 @@
+{
+  "grade3b": {
+    "order": {
+      "title": "Order of operations",
+      "listIntro": "Multiplication and division before addition and subtraction, brackets first, and solving step by step.",
+      "skills": {
+        "g3OrderValue": {
+          "gameName": "Work out the expression",
+          "gameDescription": "2 + 3 × 4",
+          "intro": "Work it out in the right order.",
+          "prompt": "Work out the expression.",
+          "difficulty": {
+            "basic": "Addition, subtraction and multiplication, up to 100.",
+            "intermediate": "Also division and brackets.",
+            "hard": "Three operations, you type the answer."
+          }
+        },
+        "g3OrderFirst": {
+          "gameName": "What comes first?",
+          "gameDescription": "2 + 3 × 4 − 1",
+          "intro": "Choose which operation to do first.",
+          "prompt": "Which operation comes first?",
+          "difficulty": {
+            "basic": "Three operations, no brackets.",
+            "intermediate": "Also division.",
+            "hard": "Also brackets."
+          }
+        },
+        "g3OrderStep": {
+          "gameName": "The first step",
+          "gameDescription": "2 + 3 × 4 → ?",
+          "intro": "Work out the first step of the solution.",
+          "prompt": "Do the first operation. What do you get?",
+          "difficulty": {
+            "basic": "Addition, subtraction and multiplication.",
+            "intermediate": "Also division and brackets.",
+            "hard": "Three operations, you type the answer."
+          }
+        }
+      },
+      "value": {
+        "prompt": "Work out the expression."
+      },
+      "first": {
+        "prompt": "Which operation comes first?",
+        "explainRank": "Multiplication and division come before addition and subtraction.",
+        "explainBrackets": "What is inside the brackets is done first."
+      },
+      "step": {
+        "prompt": "Do the first operation. What do you get?"
+      },
+      "explain": {
+        "rank": "Multiplication and division come before addition and subtraction. Start with {{first}}.",
+        "brackets": "Brackets first. Start with {{first}}.",
+        "stepRank": "Multiplication and division come before addition and subtraction.",
+        "stepBrackets": "What is inside the brackets is done first."
+      }
+    },
+    "lesson": {
+      "order": {
+        "title": "Order of operations",
+        "intro": "What do we do first?",
+        "tileTitle": "Short lesson: order of operations",
+        "tileDescription": "Multiplication and division first, brackets, step by step",
+        "steps": {
+          "problem": {
+            "title": "Two answers?",
+            "body": "2 + 3 × 4. Working left to right gives 20, working another way gives 14. Everybody needs one rule."
+          },
+          "rank": {
+            "title": "Multiplication and division first",
+            "body": "Multiplication and division come before addition and subtraction. First 3 × 4 = 12, then 2 + 12 = 14."
+          },
+          "minus": {
+            "title": "With subtraction and division too",
+            "body": "20 − 12 ÷ 4: first 12 ÷ 4 = 3, then 20 − 3 = 17."
+          },
+          "brackets": {
+            "title": "Brackets first",
+            "body": "What is in brackets is done first: (2 + 3) × 4. First 2 + 3 = 5, then 5 × 4 = 20."
+          },
+          "sameRank": {
+            "title": "Same rank",
+            "body": "Multiplication and division have the same rank: go left to right. 24 ÷ 4 × 3: first 24 ÷ 4 = 6, then 6 × 3 = 18."
+          },
+          "steps": {
+            "title": "Step by step",
+            "body": "Write each step on a new line. Brackets, then multiplication, then addition: 5 + 2 × (9 − 6) = 5 + 2 × 3 = 5 + 6 = 11."
+          }
+        }
+      }
+    }
+  }
+}

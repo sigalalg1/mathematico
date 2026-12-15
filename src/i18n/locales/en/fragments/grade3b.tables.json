@@ -1,0 +1,136 @@
+{
+  "grade3b": {
+    "tables": {
+      "title": "Multiplication and division facts",
+      "listIntro": "Learn the times table and division facts, times 0 and 1, fact families and the missing number.",
+      "skills": {
+        "g3TablesMultiply": {
+          "gameName": "Multiplication facts",
+          "gameDescription": "7 × 8",
+          "intro": "Practise the times table up to 10 × 10.",
+          "prompt": "What is the product?",
+          "difficulty": {
+            "basic": "Tables 2, 3, 4, 5 and 10, with a picture.",
+            "intermediate": "All tables from 2 to 10.",
+            "hard": "Like intermediate, also 0 and 1, and you type the answer."
+          }
+        },
+        "g3TablesDivide": {
+          "gameName": "Division facts",
+          "gameDescription": "56 ÷ 7",
+          "intro": "Division from the times table, no remainder.",
+          "prompt": "What is the quotient?",
+          "difficulty": {
+            "basic": "Divide by 2, 3, 4, 5 or 10, with a picture.",
+            "intermediate": "Divide by 2 to 10.",
+            "hard": "Like intermediate, also 0 ÷ 5, and you type the answer."
+          }
+        },
+        "g3ZeroOne": {
+          "gameName": "Times 0 and 1",
+          "gameDescription": "7 × 0, 9 ÷ 1",
+          "intro": "The rules of 0 and 1 in multiplication and division.",
+          "prompt": "What is the answer?",
+          "difficulty": {
+            "basic": "Times 0 and 1, numbers up to 20.",
+            "intermediate": "Also 0 ÷ 5 and 9 ÷ 1, numbers up to 100.",
+            "hard": "Also 6 ÷ 6, numbers up to 1,000, and you type the answer."
+          }
+        },
+        "g3FactFamily": {
+          "gameName": "Fact families",
+          "gameDescription": "3 × 4, 4 × 3, 12 ÷ 3",
+          "intro": "Multiplication and division with the same numbers.",
+          "prompt": "Which equation is in the same family?",
+          "difficulty": {
+            "basic": "Numbers up to 5, with a picture.",
+            "intermediate": "Numbers up to 10.",
+            "hard": "Use a multiplication to solve a division (or the other way round), and you type."
+          }
+        },
+        "g3MissingFactor": {
+          "gameName": "Missing number",
+          "gameDescription": "3 × ? = 12",
+          "intro": "Find the missing number in multiplication and division.",
+          "prompt": "Which number is missing?",
+          "difficulty": {
+            "basic": "3 × ? = 12, with a picture.",
+            "intermediate": "Also 12 ÷ ? = 3 and 12 ÷ 3 = ?.",
+            "hard": "Also ? ÷ 3 = 4, and you type the answer."
+          }
+        }
+      },
+      "multiply": {
+        "prompt": "What is the product?",
+        "explain": {
+          "zero": "Think: how many are there in all when there are no groups, or nothing in each group?",
+          "one": "Think: only one group, or only one in each group. How many?",
+          "plain": "Count in jumps of {{table}}, or think of the times table."
+        }
+      },
+      "divide": {
+        "prompt": "What is the quotient?",
+        "explain": "Think of the times table: {{divisor}} times which number makes {{dividend}}?",
+        "explainZero": "Think: how many in each group when there is nothing in all?"
+      },
+      "zeroOne": {
+        "prompt": "What is the answer?",
+        "explain": {
+          "timesZero": "Times 0: how many in all when each group is empty?",
+          "timesOne": "Times 1: a number times 1 stays the same number.",
+          "zeroDivided": "Share 0 between some children: how many does each get?",
+          "dividedByOne": "Put everything in one group: how many in it?",
+          "dividedBySelf": "Make groups of everything there is: how many groups?"
+        }
+      },
+      "family": {
+        "prompt": "Which equation is in the same family as the one shown?",
+        "useFact": "Use the first equation to solve the second.",
+        "explain": "A family uses the same three numbers.",
+        "explainUse": "The same three numbers: if you multiply this way, you divide that way."
+      },
+      "missing": {
+        "prompt": "Which number is missing?",
+        "explain": {
+          "times": "Think of the times table: times which number gives the result?",
+          "divide": "Use multiplication: what times what gives the number you divide?",
+          "dividend": "Use multiplication: the quotient times the divisor is the number you divide."
+        }
+      }
+    },
+    "lesson": {
+      "tables": {
+        "title": "Multiplication and division facts",
+        "intro": "Facts, 0 and 1, and fact families",
+        "tileTitle": "Short lesson: the times table",
+        "tileDescription": "Multiplication, division, 0 and 1, families",
+        "steps": {
+          "table": {
+            "title": "Rows and columns",
+            "body": "4 rows of 6. 4 × 6 = 24."
+          },
+          "swap": {
+            "title": "You can swap",
+            "body": "6 rows of 4 gives the same number: 6 × 4 = 24. The order of the factors does not matter."
+          },
+          "zeroOne": {
+            "title": "0 and 1",
+            "body": "A number times 1 stays the same. A number times 0 is 0. Divide by 1: nothing changes. You cannot divide by 0."
+          },
+          "division": {
+            "title": "Division from the table",
+            "body": "24 ÷ 4: look for 4 times what is 24. 4 × 6 = 24, so 24 ÷ 4 = 6."
+          },
+          "family": {
+            "title": "A fact family",
+            "body": "4 × 6 = 24, 6 × 4 = 24, 24 ÷ 4 = 6 and 24 ÷ 6 = 4. The same three numbers."
+          },
+          "missing": {
+            "title": "The missing number",
+            "body": "4 × ? = 24: think of the family. 24 ÷ 4 = 6, so the missing number is 6."
+          }
+        }
+      }
+    }
+  }
+}

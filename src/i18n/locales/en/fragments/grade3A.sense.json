@@ -1,0 +1,119 @@
+{
+  "topics": {
+    "grade3NumberSense": {
+      "name": "Calculation and number sense",
+      "description": "Relations between exercises, mental calculation, estimation and rounding"
+    }
+  },
+  "grade3A": {
+    "sense": {
+      "title": "Calculation and number sense",
+      "listIntro": "Think smart: use a known exercise, a round number and an estimate.",
+      "skills": {
+        "g3Relations": {
+          "gameName": "Relations between exercises",
+          "intro": "If you know one exercise, you can know a nearby exercise without calculating again.",
+          "gameDescription": "38 + 27 = 65, so 38 + 28 = ?",
+          "prompt": "A relation between exercises",
+          "difficulty": {
+            "basic": "One number grows by 1, swapping places, and the opposite exercise.",
+            "intermediate": "Also a change of 10, subtraction, and the times table.",
+            "hard": "Doubling, a difference that stays the same, and division. You type the answer."
+          }
+        },
+        "g3Strategy": {
+          "gameName": "Mental calculation with a round number",
+          "intro": "A nearly round number becomes round, and we fix it at the end: 398 + 47 = 400 + 47 − 2.",
+          "gameDescription": "398 + 47",
+          "prompt": "Smart mental calculation",
+          "difficulty": {
+            "basic": "Numbers near a ten, and completing to 100.",
+            "intermediate": "Numbers near a hundred, and completing to 1,000.",
+            "hard": "Also thousands, and completing to 10,000. You type the answer."
+          }
+        },
+        "g3Estimate": {
+          "gameName": "Estimating",
+          "intro": "Round each number and calculate: 387 + 212 ≈ 400 + 200.",
+          "gameDescription": "387 + 212 ≈ ?",
+          "prompt": "Estimate the result",
+          "difficulty": {
+            "basic": "Rounding to tens and calculating the estimate.",
+            "intermediate": "Rounding to hundreds, a reasonable answer, and whether the result is more than a number.",
+            "hard": "Also thousands and subtraction. You type the answer."
+          }
+        }
+      },
+      "prompt": {
+        "relation": "The first exercise is known. What is the result of the second? You do not have to calculate again.",
+        "helper": "Which exercise is equal to the given one, and easier to calculate?",
+        "strategy": "Calculate in your head. You can use a round number.",
+        "complete": "What is missing to reach the round number?",
+        "estimate": "Estimate: round each number {{unit}}, then calculate.",
+        "reasonable": "Which answer is reasonable for the exercise?",
+        "moreLess": "Is the result more than {{threshold}}? Estimate."
+      },
+      "unit": {
+        "10": "to the nearest ten",
+        "100": "to the nearest hundred",
+        "1000": "to the nearest thousand"
+      },
+      "explain": {
+        "addPlusOne": "One number changed by 1, so the result changes by 1 in the same direction.",
+        "addTenMore": "One number grew, so the sum grows by the same amount.",
+        "addSwap": "When you swap the order in addition, the result stays the same.",
+        "addInverse": "Subtraction is the opposite of addition: take one addend from the sum to get the other.",
+        "addDouble": "Both numbers were doubled, so the sum is doubled too.",
+        "subPlusOne": "When the first number changes by 1, the difference changes in the same direction. When the number you subtract changes by 1, the difference changes in the opposite direction.",
+        "subSameDiff": "Both numbers grew by the same amount, so the difference between them did not change.",
+        "subInverse": "Addition and subtraction are opposites: the difference plus the subtracted number gives the first number.",
+        "mulNext": "When the multiplier goes up by 1 there is one more group: add the first number to the result.",
+        "mulSwap": "When you swap the order in multiplication, the result stays the same.",
+        "mulDivide": "Division is the opposite of multiplication: the product divided by one factor gives the other.",
+        "mulDouble": "One factor was doubled, so the product is doubled too.",
+        "helper": "Swap the nearly round number for the round one and fix it at the end: if we took more, we go back.",
+        "compensate": "Close to {{round}}? Calculate with {{round}}, then fix the small difference.",
+        "complete": "How much to add to reach the round number? Subtract the number from the round number.",
+        "estimate": "Round each number {{unit}}, then add or subtract the round numbers.",
+        "reasonable": "Round the numbers {{unit}} and calculate. The reasonable answer is close to the estimate.",
+        "moreLess": "Round the numbers {{unit}} and calculate. The estimate shows whether the result is more or less than the number."
+      }
+    },
+    "lessons": {
+      "relations": {
+        "tileTitle": "Relations between exercises",
+        "steps": {
+          "oneMore": {
+            "title": "One number grows by 1",
+            "body": "38 + 27 = 65. If the second addend grows by 1, the sum grows by 1."
+          },
+          "inverse": {
+            "title": "The opposite exercise",
+            "body": "Take 27 from the sum 65 to get 38."
+          },
+          "times": {
+            "title": "In multiplication too",
+            "body": "6 × 7 = 42. In 6 × 8 there is one more group of 6: 42 + 6 = 48."
+          }
+        }
+      },
+      "round-numbers": {
+        "tileTitle": "Round numbers and smart calculation",
+        "steps": {
+          "compensate": {
+            "title": "Almost 400",
+            "body": "398 is close to 400. Calculate 400 + 47 = 447 and go back 2: 445."
+          },
+          "complete": {
+            "title": "Complete to a round number",
+            "body": "640 + 60 = 700. What is missing for 700? 60."
+          },
+          "estimate": {
+            "title": "Estimating",
+            "body": "Round 387 to 400 and 212 to 200. The result is about 600."
+          }
+        }
+      }
+    }
+  }
+}

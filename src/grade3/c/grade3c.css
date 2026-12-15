@@ -1,0 +1,542 @@
+/*
+ * Grade 3 part C (C10 distributive property, C11 division by one digit, C16 time): questions, pictures and lessons.
+ * Primary band only: every rule is scoped under [data-band='primary'] and uses
+ * the primary theme tokens; nothing here changes another band or another screen.
+ */
+
+[data-band='primary'] .g3c-q {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+[data-band='primary'] .g3c-prompt {
+  margin: 0;
+  text-align: center;
+  font-size: var(--text-xl);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--text-h);
+}
+
+[data-band='primary'] .g3c-math {
+  display: flex;
+  justify-content: center;
+  font-size: clamp(34px, 9vw, 52px);
+  font-weight: 900;
+  color: var(--text-h);
+  letter-spacing: 0.02em;
+  max-width: 100%;
+}
+
+[data-band='primary'] .g3c-math.is-long {
+  font-size: clamp(22px, 6vw, 34px);
+  flex-wrap: wrap;
+}
+
+[data-band='primary'] .g3c-visual {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+[data-band='primary'] .g3c-visual:empty {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ options */
+
+[data-band='primary'] .g3c-options {
+  gap: var(--space-3);
+}
+
+[data-band='primary'] .g3c-option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 76px;
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-xl);
+  font-weight: 800;
+}
+
+[data-band='primary'] .g3c-options-picture {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+[data-band='primary'] .g3c-options-picture .g3c-option {
+  min-height: 120px;
+}
+
+[data-band='primary'] .g3c-options.is-wide {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+[data-band='primary'] .g3c-options.is-wide .g3c-option {
+  white-space: nowrap;
+  font-size: clamp(20px, 5.6vw, 26px);
+}
+
+[data-band='primary'] .g3c-option-mark {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: 8px;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+/* ------------------------------------------------------------ number entry */
+
+[data-band='primary'] .g3c-entry {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+[data-band='primary'] .g3c-entry-label {
+  font-weight: 800;
+  color: var(--text-h);
+}
+
+[data-band='primary'] .g3c-entry-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+[data-band='primary'] .g3c-entry-input {
+  width: 10ch;
+  min-width: 120px;
+  max-width: 100%;
+  min-height: 56px;
+  text-align: center;
+  font-size: 30px;
+  font-weight: 900;
+}
+
+[data-band='primary'] .g3c-entry-submit {
+  min-height: 56px;
+  min-width: 120px;
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+
+[data-band='primary'] .g3c-entry-error {
+  margin: 0;
+  color: var(--error);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ----------------------------------------------------------------- feedback */
+
+[data-band='primary'] .g3c-feedback-slot {
+  min-height: 64px;
+}
+
+[data-band='primary'] .g3c-feedback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 2px solid transparent;
+  font-size: var(--text-md);
+  font-weight: 800;
+}
+
+[data-band='primary'] .g3c-feedback.is-correct {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success);
+}
+
+[data-band='primary'] .g3c-feedback.is-wrong {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+  color: var(--warning);
+}
+
+[data-band='primary'] .g3c-feedback-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 900;
+}
+
+[data-band='primary'] .g3c-feedback.is-correct .g3c-feedback-icon {
+  background: var(--success);
+}
+
+[data-band='primary'] .g3c-feedback.is-wrong .g3c-feedback-icon {
+  background: #b86f00;
+}
+
+/* ------------------------------------------------------------------- lesson */
+
+[data-band='primary'] .g3c-lesson {
+  box-sizing: border-box;
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 640px;
+  margin-inline: auto;
+  padding: var(--space-5) var(--space-4);
+  background: #fff;
+  border: 2px solid var(--cx-purple-line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+[data-band='primary'] .g3c-lesson-dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+[data-band='primary'] .g3c-lesson-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--cx-purple-soft);
+  border: 2px solid var(--cx-purple-line);
+}
+
+[data-band='primary'] .g3c-lesson-dot.is-done {
+  background: var(--cx-purple);
+  border-color: var(--cx-purple);
+}
+
+[data-band='primary'] .g3c-lesson-mascot {
+  width: 64px;
+  height: auto;
+  align-self: center;
+}
+
+[data-band='primary'] .g3c-lesson-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: stretch;
+}
+
+[data-band='primary'] .g3c-lesson-title {
+  margin: 0;
+  text-align: center;
+  font-size: var(--text-xl);
+  color: var(--text-h);
+}
+
+[data-band='primary'] .g3c-lesson-equation {
+  display: flex;
+  justify-content: center;
+  font-size: clamp(30px, 8vw, 44px);
+  font-weight: 900;
+  color: var(--cx-purple-dark);
+}
+
+[data-band='primary'] .g3c-lesson-body {
+  margin: 0;
+  text-align: center;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--cx-ink-soft);
+}
+
+[data-band='primary'] .g3c-lesson-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+[data-band='primary'] .g3c-lesson-actions .btn {
+  min-height: 52px;
+  min-width: 120px;
+}
+
+/* ------------------------------------------------------------------- clock */
+
+[data-band='primary'] .g3c-clock {
+  max-width: 100%;
+  height: auto;
+}
+
+[data-band='primary'] .g3c-clock-face {
+  fill: #fff;
+  stroke: var(--cx-purple);
+  stroke-width: 5;
+}
+
+[data-band='primary'] .g3c-clock-tick {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+[data-band='primary'] .g3c-clock-tick.is-major {
+  stroke: var(--text-h);
+  stroke-width: 3;
+}
+
+[data-band='primary'] .g3c-clock-numeral {
+  fill: var(--text-h);
+  font-weight: 800;
+  font-family: var(--sans);
+}
+
+[data-band='primary'] .g3c-clock-hand {
+  stroke-linecap: round;
+}
+
+[data-band='primary'] .g3c-clock-hand.is-hour {
+  stroke: var(--cx-orange);
+  stroke-width: 9;
+}
+
+[data-band='primary'] .g3c-clock-hand.is-minute {
+  stroke: var(--cx-purple);
+  stroke-width: 6;
+}
+
+[data-band='primary'] .g3c-clock-pin {
+  fill: var(--text-h);
+}
+
+[data-band='primary'] .g3c-clock-pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+[data-band='primary'] .g3c-clock-figure {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  margin: 0;
+  font-weight: 800;
+  color: var(--text-h);
+}
+
+/* ------------------------------------------------------------ pictures */
+
+[data-band='primary'] .g3c-svg {
+  max-width: 100%;
+  height: auto;
+}
+
+[data-band='primary'] .g3c-brace {
+  stroke: var(--text-h);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+[data-band='primary'] .g3c-brace.is-part {
+  stroke: var(--cx-purple-line);
+}
+
+[data-band='primary'] .g3c-dim {
+  fill: var(--text-h);
+  font-size: 19px;
+  font-weight: 900;
+  font-family: var(--sans);
+}
+
+[data-band='primary'] .g3c-dim.is-part {
+  font-size: 17px;
+  fill: var(--cx-purple-dark);
+}
+
+[data-band='primary'] .g3c-area-p1 {
+  fill: var(--cx-purple-soft);
+  stroke: var(--cx-purple);
+  stroke-width: 2.5;
+}
+
+[data-band='primary'] .g3c-area-p2 {
+  fill: var(--cx-orange-soft);
+  stroke: var(--cx-orange);
+  stroke-width: 2.5;
+}
+
+[data-band='primary'] .g3c-area-text {
+  fill: var(--text-h);
+  font-size: 20px;
+  font-weight: 900;
+  font-family: var(--sans);
+}
+
+[data-band='primary'] .g3c-area-text.is-unknown {
+  fill: var(--cx-purple-dark);
+  font-size: 26px;
+}
+
+[data-band='primary'] .g3c-schedule {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  max-width: 460px;
+  background: #fff;
+  border: 2px solid var(--cx-purple-line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  font-weight: 800;
+  color: var(--text-h);
+}
+
+[data-band='primary'] .g3c-schedule th,
+[data-band='primary'] .g3c-schedule td {
+  padding: var(--space-2);
+  text-align: center;
+  font-size: var(--text-md);
+}
+
+[data-band='primary'] .g3c-schedule thead th {
+  background: var(--cx-purple-soft);
+  font-size: 14px;
+}
+
+[data-band='primary'] .g3c-schedule tbody th {
+  text-align: start;
+}
+
+[data-band='primary'] .g3c-schedule .is-asked {
+  background: var(--cx-orange-soft);
+  color: var(--cx-purple-dark);
+  font-size: 22px;
+}
+
+/* ------------------------------------------------------------ steps layout */
+
+[data-band='primary'] .g3c-steps {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+[data-band='primary'] .g3c-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: center;
+  max-width: 100%;
+}
+
+[data-band='primary'] .g3c-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  font-size: clamp(22px, 6vw, 30px);
+  font-weight: 900;
+  color: var(--text-h);
+}
+
+[data-band='primary'] .g3c-cell-text.is-hebrew {
+  font-size: 40px;
+  color: var(--cx-purple-dark);
+}
+
+[data-band='primary'] .g3c-cell-text.is-label {
+  font-size: var(--text-lg);
+}
+
+[data-band='primary'] .g3c-box-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+[data-band='primary'] .g3c-box-unit {
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+
+[data-band='primary'] .g3c-box {
+  min-height: 52px;
+  min-width: 52px;
+  text-align: center;
+  font-size: 26px;
+  font-weight: 900;
+  padding: 0 var(--space-1);
+}
+
+[data-band='primary'] .g3c-box.is-d1 {
+  width: 56px;
+}
+
+[data-band='primary'] .g3c-box.is-d2 {
+  width: 72px;
+}
+
+[data-band='primary'] .g3c-box.is-d3 {
+  width: 92px;
+}
+
+/* ----------------------------------------------------------- long division */
+
+[data-band='primary'] .g3c-longdiv {
+  --g3c-ld-col: 54px;
+  display: grid;
+  justify-content: center;
+  align-items: center;
+  row-gap: 4px;
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--text-h);
+}
+
+[data-band='primary'] .g3c-ld-cell {
+  display: grid;
+  place-items: center;
+  min-height: 54px;
+}
+
+[data-band='primary'] .g3c-ld-cell.is-divisor {
+  justify-self: end;
+  padding-inline-end: 4px;
+}
+
+[data-band='primary'] .g3c-ld-cell.is-bracket {
+  font-size: 44px;
+  font-weight: 300;
+  color: var(--cx-purple);
+}
+
+[data-band='primary'] .g3c-ld-cell.is-digit {
+  border-top: 3px solid var(--cx-purple);
+}
+
+[data-band='primary'] .g3c-ld-cell.is-product {
+  border-bottom: 3px solid var(--text-h);
+}
+
+[data-band='primary'] .g3c-ld-cell.is-bring {
+  color: var(--cx-purple-dark);
+}
+
+[data-band='primary'] .g3c-box.is-ld {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+}
+
+[data-band='primary'] .g3c-ld-num {
+  color: var(--cx-purple-dark);
+}
