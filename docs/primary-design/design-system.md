@@ -1,6 +1,6 @@
 # חשבוניקס design system (primary band)
 
-Everything lives in `src/styles/primary-theme.css` (+ `primary-topics.css`, imported from it) and the components in `src/components/primary/`. All rules are scoped under `[data-band='primary']` (`<html data-band="primary">` is set only by a `VITE_BAND=primary` build). The full app and the middle band load none of it: `main.tsx` imports the theme only when `import.meta.env.VITE_BAND === 'primary'`, so it is dead code elsewhere.
+Everything lives in `src/styles/primary-theme.css` (+ `primary-topics.css`, imported from it; later QA fixes in `primary-polish.css`, loaded last) and the components in `src/components/primary/`. All rules are scoped under `[data-band='primary']` (`<html data-band="primary">` is set only by a `VITE_BAND=primary` build). The full app and the middle band load none of it: `main.tsx` imports the theme only when `import.meta.env.VITE_BAND === 'primary'`, so it is dead code elsewhere.
 
 ## Approach
 
