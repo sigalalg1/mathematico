@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './fixtures';
 import { solidUnit } from '../src/signedNumbers/units/solidFeatureQuestions';
 import { netUnit } from '../src/signedNumbers/units/solidNetQuestions';
 import { surfaceUnit } from '../src/signedNumbers/units/solidSurfaceQuestions';

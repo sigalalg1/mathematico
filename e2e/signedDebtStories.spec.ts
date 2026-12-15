@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './fixtures';
 
 // openFamily re-rolls random practice sessions (up to 60 times) until the wanted family shows up,
 // which can exceed the default 30 s budget when the machine is busy.

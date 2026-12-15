@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './fixtures';
 import he from '../src/i18n/locales/he/fragments/signedFoundation.addition.json' with { type: 'json' };
 import heSub from '../src/i18n/locales/he/fragments/signedFoundation.subtraction.json' with { type: 'json' };
 import heNotation from '../src/i18n/locales/he/fragments/signedFoundation.notation.json' with { type: 'json' };

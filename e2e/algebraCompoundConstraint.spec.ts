@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './fixtures';
 import { substitutionUnit } from '../src/signedNumbers/units/algSubstitutionQuestions';
 import { wordsUnit } from '../src/signedNumbers/units/algWordsQuestions';
 import { canonicalAnswer } from '../src/signedNumbers/answers';

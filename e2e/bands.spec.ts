@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './fixtures';
 
 // Same derivation as playwright.config.ts: each band is its own build, served on its own port.
 const PORT = Number(process.env.PW_PORT ?? 4173);

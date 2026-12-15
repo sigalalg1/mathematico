@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 export function RouteFallback() {
   const { t } = useTranslation();
   return (
-    <div className="section" role="status" aria-live="polite" data-route-loading>
+    <div className="section" role="status" aria-live="polite" data-route-loading data-testid="route-loading">
       {t('bands.loading')}
     </div>
   );

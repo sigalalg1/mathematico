@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 import { clickGrid, expectProgress, readPair, routes } from './helpers';
 import he from '../src/i18n/locales/he/translation.json' with { type: 'json' };
 import en from '../src/i18n/locales/en/translation.json' with { type: 'json' };

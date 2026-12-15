@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 const measure = '/grade/7/geometry/measure-an-angle';
 

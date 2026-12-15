@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './fixtures';
 import { readingUnit } from '../src/signedNumbers/units/coordReadingQuestions';
 import { formatRational } from '../src/signedNumbers/rational';
 import { pt, satisfiesPoint } from '../src/signedNumbers/plane/planeModel';
