@@ -1,5 +1,6 @@
 import type { Game, Topic } from '../types';
 import { isGradeInBand } from '../bands/bands';
+import { grade1A04A07Topics } from '../grade1/a04a07/registry';
 import {
   algebraGames,
   arithmeticFluencyGames,
@@ -16,6 +17,7 @@ import {
 } from './games';
 
 export const topics: Topic[] = [
+  ...grade1A04A07Topics,
   {
     id: 'arithmeticFluency',
     gradeId: 2,

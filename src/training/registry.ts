@@ -73,6 +73,7 @@ import { geo4CuboidDiagonalsActivity, geo4CuboidsActivity } from '../geometry4/u
 import { geo4NetsActivity, geo4SurfaceAreaActivity } from '../geometry4/units/surface/questions';
 import { geo4CapacityActivity, geo4DensityActivity, geo4VolumeActivity } from '../geometry4/units/volume/questions';
 import { anglesMeasureActivity } from '../data/games/anglesMeasureData';
+import { grade1A04A07Activities } from '../grade1/a04a07/registry';
 
 /**
  * Every activity that opts into the training system. Adding a new one is a
@@ -83,6 +84,7 @@ const PRIMARY_ACTIVITIES: TrainingActivityDefinition<unknown>[] = [
   basketballMonkeyActivity,
   ...fractionsPart1TrainingActivities,
   ...arithmeticFluencyActivities,
+  ...grade1A04A07Activities,
   geo4ConceptsActivity,
   geo4LinesActivity,
   geo4PolygonsActivity,

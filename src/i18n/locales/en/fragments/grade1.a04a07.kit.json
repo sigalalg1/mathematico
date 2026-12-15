@@ -1,0 +1,15 @@
+{
+  "grade1": {
+    "kit": {
+      "backToTopics": "Back to Grade 1 topics",
+      "options": "Answers",
+      "scene": {
+        "dots": "Ten-frames with dots",
+        "tenAndOnes": "A full ten-frame and a frame with more dots",
+        "numberLine": "Number line",
+        "groups": "Picture of objects",
+        "partWhole": "Whole and parts"
+      }
+    }
+  }
+}
