@@ -19,6 +19,7 @@ if (import.meta.env.VITE_BAND === 'primary') {
   void import('./styles/primary-theme.css')
   void import('./styles/primary-practice.css')
   void import('./styles/primary-auth.css')
+  void import('./styles/primary-scoreboard.css')
 }
 
 void registerServiceWorker().catch((error: unknown) => {
