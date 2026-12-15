@@ -14,8 +14,11 @@ import {
   signedNumbersGames,
   simpleFractionsGames,
 } from './games';
+import { grade1A01A03Topics, grade1A01A03TopicGames } from '../grade1/activities';
 
 export const topics: Topic[] = [
+  // Grade 1 arithmetic, KAN-10 part A01-A03 (own file: src/grade1/activities.ts).
+  ...grade1A01A03Topics,
   {
     id: 'arithmeticFluency',
     gradeId: 2,
@@ -121,6 +124,7 @@ export function getTopicsForGrade(gradeId: number): Topic[] {
  * flagged enabled.
  */
 export const TOPIC_GAMES: Partial<Record<string, Game[]>> = {
+  ...grade1A01A03TopicGames,
   arithmeticFluency: arithmeticFluencyGames,
   geometryAnglesTriangles: geometryAnglesTrianglesGames,
   divisionWithRemainder: divisionWithRemainderGames,
