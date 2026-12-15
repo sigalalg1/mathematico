@@ -17,6 +17,8 @@ applyBandToDocument()
 // The חשבוניקס theme (grades 1-6) is only part of a VITE_BAND=primary build; every rule in it is scoped to [data-band='primary'].
 if (import.meta.env.VITE_BAND === 'primary') {
   void import('./styles/primary-theme.css')
+  void import('./styles/primary-practice.css')
+  void import('./styles/primary-auth.css')
 }
 
 void registerServiceWorker().catch((error: unknown) => {

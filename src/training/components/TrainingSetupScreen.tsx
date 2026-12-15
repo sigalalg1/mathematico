@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { getActiveBand } from '../../bands/bands';
 import { useIsDifficultyLocked } from '../../licensing/access';
 import { LockBadge } from '../../licensing/LockBadge';
 import type { TrainingActivityDefinition, TrainingMode } from '../../types/training';
@@ -147,7 +148,10 @@ export function TrainingSetupScreen<TPayload = never>({
       )}
 
       <button type="button" className="btn btn-primary btn-cta tr-start" data-testid="tr-start" onClick={onStart}>
-        {t(mode === 'challenge' ? 'training.setup.startChallenge' : 'training.setup.startPractice')}
+        {t(
+          // Primary band (חשבוניקס): friendlier start copy. Copy only, behaviour is identical.
+          `${getActiveBand() === 'primary' ? 'primary.practice' : 'training.setup'}.${mode === 'challenge' ? 'startChallenge' : 'startPractice'}`,
+        )}
       </button>
     </div>
   );
