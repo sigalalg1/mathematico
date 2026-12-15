@@ -1,4 +1,6 @@
 import { useTranslation } from 'react-i18next';
+import { getActiveBand } from '../bands/bands';
+import { CheshbonixLogo } from './primary/CheshbonixLogo';
 import './BrandLogo.css';
 
 /**
@@ -55,6 +57,8 @@ const TAGLINE: Record<'he' | 'en', string> = {
  */
 export function BrandLogo({ lang = 'auto', size = 'md', tagline = false, className }: BrandLogoProps) {
   const { i18n } = useTranslation();
+  // Primary band (חשבוניקס) has its own lockup.
+  if (getActiveBand() === 'primary') return <CheshbonixLogo size={size} className={className} />;
   const resolved: 'he' | 'en' = lang === 'auto' ? (i18n.language.startsWith('he') ? 'he' : 'en') : lang;
 
   return (

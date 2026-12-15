@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { PageLayout } from '../components/PageLayout';
 import { LegalLinks } from '../components/LegalLinks';
@@ -18,7 +18,9 @@ export function AccountPage() {
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState(false);
   const [deletedNotice, setDeletedNotice] = useState(false);
-  const [mode, setMode] = useState<Mode>('signIn');
+  // `?mode=signUp` (used by the primary welcome screen's "create a family account" link) opens the sign-up tab.
+  const [searchParams] = useSearchParams();
+  const [mode, setMode] = useState<Mode>(searchParams.get('mode') === 'signUp' ? 'signUp' : 'signIn');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);

@@ -1,0 +1,39 @@
+[data-band='primary'] .cx-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1;
+}
+
+[data-band='primary'] .cx-logo-word {
+  font-family: var(--cx-display);
+  font-weight: 900;
+  font-size: 26px;
+  color: var(--cx-ink);
+  white-space: nowrap;
+}
+
+[data-band='primary'] .cx-logo-mark {
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex: none;
+}
+
+[data-band='primary'] .cx-logo-sm .cx-logo-word {
+  font-size: 22px;
+}
+
+[data-band='primary'] .cx-logo-sm .cx-logo-mark {
+  width: 30px;
+  height: 30px;
+}
+
+[data-band='primary'] .cx-logo-lg .cx-logo-word {
+  font-size: 40px;
+}
+
+[data-band='primary'] .cx-logo-lg .cx-logo-mark {
+  width: 54px;
+  height: 54px;
+}

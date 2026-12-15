@@ -1,0 +1,42 @@
+{
+  "primary": {
+    "welcome": {
+      "parentsEntry": "Parents sign in",
+      "headlineA": "A little practice,",
+      "headlineB": "a lot of",
+      "headlineEmphasis": "confidence",
+      "subtitle": "Your daily workout for math fitness",
+      "startTitle": "Start practising",
+      "startBody": "Pick a topic and practise",
+      "knowTitle": "What do I already know?",
+      "knowBody": "Check your skills and practise to match",
+      "knowSoon": "Coming soon",
+      "gradesLine": "For grades 1-6",
+      "paceLine": "At your own pace",
+      "featuresLabel": "Why Cheshbonix",
+      "featureDaily": "Short practice every day",
+      "featurePersonal": "Personal progress",
+      "featureMistakes": "Learn from mistakes",
+      "newHere": "New here?",
+      "createFamily": "Create a family account",
+      "continueFrom": "Pick up where I left off: {{name}}",
+      "mascotAlt": "The Cheshbonix character holding up a plus sign"
+    },
+    "start": {
+      "title": "Start practising",
+      "subtitle": "First pick a grade, then a topic.",
+      "chooseGrade": "Choose a grade",
+      "gradeLetters": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6"
+      }
+    },
+    "nav": {
+      "home": "Home"
+    }
+  }
+}

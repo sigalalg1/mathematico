@@ -11,7 +11,7 @@ const html = fs.readFileSync(at('index.html'), 'utf8');
 describe('bandPwa', () => {
   it('builds a per-band manifest from the band table', () => {
     const primary = buildManifest(manifest, 'primary');
-    expect(primary.name).toBe('Mathletica יסודי');
+    expect(primary.name).toBe('חשבוניקס');
     expect(primary.start_url).toBe('/');
     expect(primary.scope).toBe('/');
     expect(primary.icons.map((i) => i.src)).toEqual([

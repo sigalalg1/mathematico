@@ -5,9 +5,10 @@ import { setActiveBandOverride } from '../bands';
 import { applyBandToDocument } from '../applyBand';
 import App from '../../App';
 import { HomePage } from '../../pages/HomePage';
+import { PrimaryStartPage } from '../../pages/primary/PrimaryStartPage';
 
 function gradeHrefs(): string[] {
-  const section = screen.getByRole('heading', { level: 2, name: 'בחרו כיתה' }).closest('section') as HTMLElement;
+  const section = screen.getByRole('heading', { level: 2, name: /^בחרו כיתה$/ }).closest('section') as HTMLElement;
   return within(section)
     .getAllByRole('link')
     .map((link) => link.getAttribute('href') ?? '');
@@ -27,9 +28,9 @@ describe('band-aware home and routes', () => {
     expect(hrefs).toContain('/grade/7');
   });
 
-  it('primary lists only grades 1-6', () => {
+  it('primary lists only grades 1-6 on its grade-selection screen (/start)', () => {
     setActiveBandOverride('primary');
-    renderWithProviders(<HomePage />);
+    renderWithProviders(<PrimaryStartPage />);
     const hrefs = gradeHrefs();
     expect(hrefs.length).toBeGreaterThan(0);
     for (const href of hrefs) expect(Number(href.split('/').pop())).toBeLessThanOrEqual(6);
