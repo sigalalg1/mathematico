@@ -13,7 +13,7 @@ import { useLastSession } from '../useLastSession';
  * only when a real last session exists (otherwise an inviting message), and a
  * link to the real progress screen. Greets by the profile nickname when set.
  *
- * "Exam prep" and "My practice" have no working screen yet, so their cards are
+ * "My practice" has no working screen yet, so its card is
  * disabled with a "soon" tag (docs/primary-design/prototype-mapping.md).
  */
 export function PrimaryHomePage() {
@@ -60,8 +60,7 @@ export function PrimaryHomePage() {
             title={t('primary.home.exam.title')}
             description={t('primary.home.exam.body')}
             actionLabel={t('primary.home.exam.action')}
-            soon
-            soonLabel={soon}
+            to="/exam"
           />
           <RouteCard
             testId="home-card-personal"

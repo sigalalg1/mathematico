@@ -34,16 +34,17 @@ describe('prototype copy', () => {
 });
 
 describe('primary home: no history', () => {
-  it('shows three cards, the topic card is a link, the other two are disabled "soon" blocks', async () => {
+  it('shows three cards, topic and exam are links, "my practice" is a disabled "soon" block', async () => {
     renderWithProviders(<PrimaryHomePage />, ['/home']);
     const topic = screen.getByTestId('home-card-topic');
     expect(within(topic).getByRole('link')).toHaveAttribute('href', '/topics');
-    for (const id of ['home-card-exam', 'home-card-personal']) {
-      const card = screen.getByTestId(id);
-      expect(card).toHaveAttribute('aria-disabled', 'true');
-      expect(within(card).queryByRole('link')).not.toBeInTheDocument();
-      expect(within(card).getByText('בקרוב')).toBeInTheDocument();
-    }
+    const exam = screen.getByTestId('home-card-exam');
+    expect(within(exam).getByRole('link')).toHaveAttribute('href', '/exam');
+    expect(within(exam).queryByText('בקרוב')).not.toBeInTheDocument();
+    const personal = screen.getByTestId('home-card-personal');
+    expect(personal).toHaveAttribute('aria-disabled', 'true');
+    expect(within(personal).queryByRole('link')).not.toBeInTheDocument();
+    expect(within(personal).getByText('בקרוב')).toBeInTheDocument();
     expect(screen.getByTestId('home-invite')).toBeInTheDocument();
     expect(screen.queryByTestId('home-continue')).not.toBeInTheDocument();
     expect(screen.getByTestId('home-progress-link')).toHaveAttribute('href', '/activity');
@@ -79,17 +80,16 @@ describe('primary home: with a real last session', () => {
 });
 
 describe('primary navigation', () => {
-  it('has home and topics as links and exam / my practice as disabled soon tabs', () => {
+  it('has home, topics and exam as links and my practice as a disabled soon tab', () => {
     renderWithProviders(<PrimaryHeaderNav />, ['/home']);
     expect(screen.getByTestId('nav-home')).toHaveAttribute('href', '/home');
     expect(screen.getByTestId('nav-home')).toHaveAttribute('aria-current', 'page');
     expect(screen.getByTestId('nav-topics')).toHaveAttribute('href', '/topics');
-    for (const id of ['nav-exam', 'nav-personal']) {
-      const tab = screen.getByTestId(id);
-      expect(tab).toHaveAttribute('aria-disabled', 'true');
-      expect(tab.tagName).not.toBe('A');
-      expect(within(tab).getByText('בקרוב')).toBeInTheDocument();
-    }
+    expect(screen.getByTestId('nav-exam')).toHaveAttribute('href', '/exam');
+    const tab = screen.getByTestId('nav-personal');
+    expect(tab).toHaveAttribute('aria-disabled', 'true');
+    expect(tab.tagName).not.toBe('A');
+    expect(within(tab).getByText('בקרוב')).toBeInTheDocument();
   });
 
   it('the user chip links to /profile and names the nickname', () => {

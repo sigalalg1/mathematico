@@ -95,15 +95,14 @@ test.describe('primary practice by topic (/topics)', () => {
     await expect(page.getByTestId('topic-card-multiplication')).toHaveAttribute('aria-pressed', 'true');
   });
 
-  test('the home card and the nav tab land on the picker; the exam link is a disabled "soon" note', async ({ page }) => {
+  test('the home card and the nav tab land on the picker; the exam link opens the composer', async ({ page }) => {
     await page.goto('/home');
     await page.getByTestId('home-card-topic').getByRole('link').click();
     await expect(page).toHaveURL(/\/topics$/);
     await expect(page.getByTestId('nav-topics')).toHaveAttribute('aria-current', 'page');
-    const soon = page.getByTestId('topics-exam-soon');
-    await expect(soon).toContainText('בקרוב');
-    await expect(soon).toHaveAttribute('aria-disabled', 'true');
-    await expect(page.getByTestId('topics-exam-hint').getByRole('link')).toHaveCount(0);
+    await page.getByTestId('topics-exam-link').click();
+    await expect(page).toHaveURL(/\/exam$/);
+    await expect(page.getByTestId('exam-composer')).toBeVisible();
   });
 
   test.describe('phone', () => {
