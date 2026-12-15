@@ -58,6 +58,47 @@ test.describe('primary app (VITE_BAND=primary)', () => {
     await expect(page.getByTestId('other-app-page')).toBeVisible();
   });
 
+  test('full practice flow: topic -> setup -> answer (right and wrong) -> finish -> summary', async ({ page }) => {
+    await page.goto('/start');
+    await page.getByRole('link', { name: /כיתה ד/ }).click();
+    await page.goto('/grade/4/multiplication/multiplication-tables');
+    await page.getByTestId('tr-count-5').click();
+    await page.getByTestId('tr-start').click();
+
+    const answer = async (correct: boolean) => {
+      const fact = (await page.getByTestId('tr-question').locator('.tr-fact').innerText()).replace(/\s+/g, '');
+      const [, a, b] = fact.match(/(\d+)\D+(\d+)/) ?? [];
+      const right = String(Number(a) * Number(b));
+      if (correct) {
+        await page.getByTestId(`tr-option-${right}`).click();
+        // Feedback carries text (and a CSS icon), not just colour.
+        await expect(page.locator('.tr-feedback[data-outcome="correct"]')).toContainText('נכון');
+      } else {
+        const ids = await page.locator('[data-testid^="tr-option-"]').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid') ?? ''));
+        await page.getByTestId(ids.find((id) => id !== `tr-option-${right}`) ?? '').click();
+        await expect(page.locator('.tr-feedback[data-outcome="wrong"]')).toContainText('התשובה היא');
+        await expect(page.getByTestId('tr-question')).toBeVisible();
+      }
+    };
+
+    await answer(false);
+    // The wrong answer returns to the same question for a retry.
+    for (let i = 0; i < 5; i += 1) {
+      await answer(true);
+      if (i < 4) await expect(page.locator('.tr-progress-text')).toContainText(`${i + 2}/5`);
+    }
+    await expect(page.getByTestId('tr-results')).toBeVisible();
+    await expect(page.getByTestId('tr-step-line')).toContainText('צעד קדימה');
+    await expect(page.getByRole('button', { name: 'עוד אימון' })).toBeVisible();
+  });
+
+  test('sign-up keeps the parental-consent checkbox and the welcome card', async ({ page }) => {
+    await page.goto('/account?mode=signUp');
+    await expect(page.getByTestId('auth-hero')).toBeVisible();
+    await expect(page.getByRole('checkbox')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'יוצרים חשבון משפחתי' })).toBeVisible();
+  });
+
   test('a Grade 4 activity still opens', async ({ page }) => {
     await page.goto('/grade/4/multiplication/multiplication-tables');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

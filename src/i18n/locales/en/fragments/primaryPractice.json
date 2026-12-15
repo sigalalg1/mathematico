@@ -1,0 +1,38 @@
+{
+  "primary": {
+    "nav": {
+      "topics": "My topics",
+      "progress": "My progress"
+    },
+    "loading": "Just a moment, getting things ready...",
+    "practice": {
+      "startPractice": "Let's go",
+      "startChallenge": "Start the challenge",
+      "feedbackCorrect": "Correct! Great job",
+      "feedbackWrong": "Almost! The answer is:",
+      "feedbackRetry": "Try again, you can do it.",
+      "resultsPractice": "Great job, you finished a practice!",
+      "resultsChallenge": "You finished the challenge!",
+      "stepLine": "Every practice is a step forward.",
+      "praisePerfect": "All correct! Champions.",
+      "praiseGood": "Very nice, almost there.",
+      "praiseTry": "Every mistake teaches something. One more round and you will see the progress.",
+      "again": "Practise again",
+      "mascotAlt": "The Cheshbonix character celebrating"
+    },
+    "auth": {
+      "signInHeading": "Welcome back",
+      "signInLead": "Sign in to keep your progress across devices.",
+      "signUpHeading": "Create a family account",
+      "signUpLead": "Parents open the account, kids practise.",
+      "forgotHeading": "Forgot your password? It happens",
+      "forgotLead": "We will send a reset link to your email.",
+      "resetHeading": "Choose a new password",
+      "perkSave": "Progress is saved across devices",
+      "perkShort": "A short practice every day",
+      "perkGuest": "You can also continue as a guest, no account needed",
+      "mascotAlt": "The Cheshbonix character waving hello",
+      "parentOnly": "Opening an account is for parents."
+    }
+  }
+}

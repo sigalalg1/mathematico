@@ -4,6 +4,8 @@ import { Trans, useTranslation } from 'react-i18next';
 import { PageLayout } from '../components/PageLayout';
 import { LegalLinks } from '../components/LegalLinks';
 import { useAuth } from '../auth/useAuth';
+import { getActiveBand } from '../bands/bands';
+import { PrimaryAuthShell } from '../components/primary/PrimaryAuthHero';
 import './AccountPage.css';
 
 type Mode = 'signIn' | 'signUp' | 'forgotPassword';
@@ -115,6 +117,7 @@ export function AccountPage() {
     <PageLayout title={t('auth.title')} backTo="/" backLabel={t('app.title')}>
       {!isConfigured && <p className="account-notice">{t('auth.unavailable')}</p>}
 
+      <PrimaryAuthShell primary={getActiveBand() === 'primary' && !user} kind={mode === 'forgotPassword' ? 'forgot' : mode}>
       {user ? (
         <div className="account-panel">
           <p className="account-email">{user.email}</p>
@@ -298,6 +301,7 @@ export function AccountPage() {
           <LegalLinks />
         </div>
       )}
+      </PrimaryAuthShell>
     </PageLayout>
   );
 }

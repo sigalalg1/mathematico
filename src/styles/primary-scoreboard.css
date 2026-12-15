@@ -1,0 +1,260 @@
+/*
+ * חשבוניקס primary band: basic scoreboard on /activity (see
+ * docs/primary-design/scoreboard.md). Loaded only by a VITE_BAND=primary build
+ * (main.tsx) and scoped under [data-band='primary'].
+ */
+
+[data-band='primary'] .activity-page-primary,
+[data-band='primary'] .scb-empty {
+  max-width: 980px;
+}
+
+[data-band='primary'] .scb {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+[data-band='primary'] .scb-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+[data-band='primary'] .scb-subtitle {
+  margin: 0;
+  font-size: clamp(20px, 3.2vw, 30px);
+  font-weight: 800;
+  color: var(--cx-ink);
+}
+
+[data-band='primary'] .scb-last {
+  margin: var(--space-2) 0 0;
+  color: var(--muted);
+}
+
+[data-band='primary'] .scb-hero-mascot {
+  flex: none;
+  width: clamp(110px, 18vw, 190px);
+  height: auto;
+}
+
+/* stat cards */
+[data-band='primary'] .scb-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+[data-band='primary'] .scb-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-5);
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+[data-band='primary'] .scb-stat-value {
+  order: 2;
+  font-size: clamp(30px, 4.4vw, 46px);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--cx-ink);
+}
+
+[data-band='primary'] .scb-stat-label {
+  order: 1;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--cx-ink-soft);
+}
+
+[data-band='primary'] .scb-stat[data-testid='scoreboard-timeTotal'] .scb-stat-value,
+[data-band='primary'] .scb-stat[data-testid='scoreboard-timeWeek'] .scb-stat-value,
+[data-band='primary'] .scb-stat[data-testid='scoreboard-accuracy'] .scb-stat-value {
+  color: var(--cx-purple);
+}
+
+[data-band='primary'] .scb-note,
+[data-band='primary'] .scb-scope {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+/* columns */
+[data-band='primary'] .scb-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+[data-band='primary'] .scb-card {
+  padding: var(--space-5);
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-band='primary'] .scb-card-title {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 900;
+  color: var(--cx-ink);
+}
+
+[data-band='primary'] .scb-card-sub {
+  margin: var(--space-1) 0 var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+[data-band='primary'] .scb-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+[data-band='primary'] .scb-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'name value'
+    'bar bar'
+    'meta meta';
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--border);
+}
+
+[data-band='primary'] .scb-row:first-child {
+  border-top: 0;
+}
+
+[data-band='primary'] .scb-row-name {
+  grid-area: name;
+  font-weight: 800;
+  color: var(--cx-ink);
+  overflow-wrap: anywhere;
+}
+
+[data-band='primary'] .scb-row-value {
+  grid-area: value;
+  font-weight: 900;
+  color: var(--cx-purple-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-band='primary'] .scb-bar {
+  grid-area: bar;
+}
+
+[data-band='primary'] .scb-row-meta {
+  grid-area: meta;
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+/* next card */
+[data-band='primary'] .scb-next {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+[data-band='primary'] .scb-next-mascot {
+  align-self: center;
+  width: 150px;
+  height: auto;
+  margin: var(--space-2) 0 var(--space-3);
+}
+
+[data-band='primary'] .scb-next-cta,
+[data-band='primary'] .scb-empty .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: auto;
+  text-decoration: none;
+}
+
+[data-band='primary'] .scb-arrow {
+  width: 22px;
+  height: 22px;
+}
+
+:root[dir='ltr'][data-band='primary'] .scb-arrow {
+  transform: scaleX(-1);
+}
+
+[data-band='primary'] .scb-history-link {
+  align-self: flex-start;
+  font-weight: 800;
+  color: var(--cx-purple-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  min-height: var(--tap);
+  display: inline-flex;
+  align-items: center;
+}
+
+/* empty state */
+[data-band='primary'] .scb-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-5);
+  text-align: center;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-band='primary'] .scb-empty-mascot {
+  width: 170px;
+  height: auto;
+}
+
+[data-band='primary'] .scb-empty-title {
+  margin: 0;
+  font-size: var(--text-2xl);
+  font-weight: 900;
+  color: var(--cx-ink);
+}
+
+[data-band='primary'] .scb-empty-body {
+  margin: 0;
+  max-width: 40ch;
+  color: var(--cx-ink-soft);
+}
+
+/* existing sections below the scoreboard share the wider column */
+[data-band='primary'] .activity-page-primary .activity-section-title {
+  font-size: var(--text-xl);
+  font-weight: 900;
+  color: var(--cx-ink);
+}
+
+@media (max-width: 720px) {
+  [data-band='primary'] .scb-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  [data-band='primary'] .scb-columns {
+    grid-template-columns: 1fr;
+  }
+
+  [data-band='primary'] .scb-hero-mascot {
+    width: 96px;
+  }
+}

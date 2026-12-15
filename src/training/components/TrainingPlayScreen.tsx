@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { getActiveBand } from '../../bands/bands';
 import { MathText } from '../../components/MathText';
 import { toneForIndex } from '../../components/activityTones';
 import type { TrainingMode, TrainingQuestion } from '../../types/training';
@@ -105,6 +106,7 @@ export function TrainingPlayScreen<TPayload = never>({
 }: TrainingPlayScreenProps<TPayload>) {
   const { t } = useTranslation();
   const { question, lastAnswer, phase } = session;
+  const isPrimary = getActiveBand() === 'primary';
 
   return (
     <div className={`tr-play${renderQuestion ? ' tr-play-custom' : ''}`}>
@@ -188,17 +190,27 @@ export function TrainingPlayScreen<TPayload = never>({
         inside the Hebrew RTL line the comparison signs would be bidi-mirrored
         into their opposite — the feedback would then state the wrong answer.
       */}
-      <p className="tr-feedback" role="status" aria-live="polite">
+      <p
+        className="tr-feedback"
+        role="status"
+        aria-live="polite"
+        data-outcome={!hideBuiltinFeedback && (phase === 'feedback' || phase === 'retry') && lastAnswer ? (lastAnswer.isCorrect ? 'correct' : 'wrong') : undefined}
+      >
         {!hideBuiltinFeedback && (phase === 'feedback' || phase === 'retry') && lastAnswer ? (
           lastAnswer.isCorrect ? (
-            t('training.feedback.correct')
+            t(isPrimary ? 'primary.practice.feedbackCorrect' : 'training.feedback.correct')
+          ) : isPrimary ? (
+            <span className="tr-feedback-text">
+              {t('primary.practice.feedbackWrong')} <MathText>{lastAnswer.correctAnswer}</MathText>
+              {` — ${t('primary.practice.feedbackRetry')}`}
+            </span>
           ) : (
             <>
               {t('training.feedback.wrongLabel')} <MathText>{lastAnswer.correctAnswer}</MathText>
             </>
           )
         ) : (
-          ' '
+          ' '
         )}
       </p>
     </div>

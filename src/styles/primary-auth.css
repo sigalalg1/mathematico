@@ -1,0 +1,301 @@
+/*
+ * חשבוניקס (primary band) phase B: sign in / sign up / password reset.
+ * Loaded only by a VITE_BAND=primary build (see main.tsx); every rule is scoped
+ * under [data-band='primary']. Markup comes from PrimaryAuthShell (a welcoming
+ * side card + the unchanged form). The parental-consent checkbox and all form
+ * behaviour are untouched: this file only styles them.
+ */
+
+[data-band='primary'] .cx-auth {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--space-6);
+  align-items: start;
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+/* Side card: friendly, calm, reasons to sign in. */
+[data-band='primary'] .cx-auth-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+  background: var(--cx-purple-soft);
+  border: 1.5px solid var(--cx-purple-line);
+  border-radius: var(--radius-xl);
+}
+
+[data-band='primary'] .cx-auth-mascot {
+  width: 170px;
+  height: 170px;
+}
+
+[data-band='primary'] .cx-auth-heading {
+  margin: 0;
+  font-size: var(--text-2xl);
+  line-height: 1.2;
+  color: var(--cx-ink);
+}
+
+[data-band='primary'] .cx-auth-lead {
+  margin: 0;
+  font-size: var(--text-base);
+  color: var(--cx-ink-soft);
+}
+
+[data-band='primary'] .cx-auth-perks {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  text-align: start;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--cx-ink);
+}
+
+[data-band='primary'] .cx-auth-perks li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+[data-band='primary'] .cx-auth-perks li::before {
+  content: '\2713';
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--cx-lime);
+  color: var(--cx-ink);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+/* Form card. */
+[data-band='primary'] .cx-auth-form {
+  min-width: 0;
+  padding: var(--space-6) var(--space-5);
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+[data-band='primary'] .cx-auth-form .account-panel {
+  max-width: none;
+  gap: var(--space-5);
+}
+
+[data-band='primary'] .account-notice {
+  padding: var(--space-3) var(--space-4);
+  background: var(--warning-bg);
+  border: 1.5px solid var(--warning-border);
+  border-radius: var(--radius-md);
+  color: var(--warning);
+  font-weight: 600;
+}
+
+[data-band='primary'] .account-subtitle {
+  font-size: var(--text-lg);
+  font-weight: 800;
+  color: var(--cx-ink);
+}
+
+/* Sign in / sign up switch: purple segmented control. */
+[data-band='primary'] .account-tabs {
+  background: var(--cx-purple-soft);
+  border: 1.5px solid var(--cx-purple-line);
+  padding: 4px;
+}
+
+[data-band='primary'] .account-tab {
+  min-height: 44px;
+  font-size: var(--text-base);
+  font-weight: 800;
+  color: var(--cx-purple-dark);
+}
+
+[data-band='primary'] .account-tab:hover:not(.is-active) {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+[data-band='primary'] .account-tab.is-active {
+  background: var(--cx-purple);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--cx-purple-dark);
+}
+
+[data-band='primary'] .account-field {
+  font-size: var(--text-base);
+  font-weight: 800;
+  color: var(--cx-ink);
+}
+
+[data-band='primary'] .account-field input {
+  font-size: 17px;
+  min-height: 50px;
+}
+
+[data-band='primary'] .account-forgot-link,
+[data-band='primary'] .account-back-link {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+[data-band='primary'] .account-forgot-link {
+  min-height: 44px;
+}
+
+/* Parental consent: its own soft card so it cannot be missed. */
+[data-band='primary'] .account-consent {
+  padding: var(--space-3) var(--space-4);
+  background: var(--cx-cream);
+  border: 1.5px solid var(--cx-purple-line);
+  border-radius: var(--radius-md);
+}
+
+[data-band='primary'] .account-consent-row {
+  font-size: var(--text-sm);
+  gap: var(--space-3);
+  color: var(--cx-ink);
+}
+
+[data-band='primary'] .account-consent-row input {
+  width: 26px;
+  height: 26px;
+  min-height: 0;
+  appearance: none;
+  background: #fff;
+  border: 2.5px solid var(--cx-purple);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+[data-band='primary'] .account-consent-row input:checked {
+  background: var(--cx-purple)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 78% no-repeat;
+}
+
+[data-band='primary'] .account-consent-row input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+[data-band='primary'] .account-consent-row a,
+[data-band='primary'] .account-guest-note a {
+  color: var(--cx-purple-dark);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Messages: icon + text, never colour alone. */
+[data-band='primary'] :is(.account-error, .account-message) {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+[data-band='primary'] .account-error {
+  background: var(--error-bg);
+  border: 1.5px solid var(--error-border);
+}
+
+[data-band='primary'] .account-error::before {
+  content: '!';
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--error);
+  color: #fff;
+  font-weight: 900;
+}
+
+[data-band='primary'] .account-message {
+  background: var(--success-bg);
+  border: 1.5px solid var(--success-border);
+}
+
+[data-band='primary'] .account-message::before {
+  content: '\2713';
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--success);
+  color: #fff;
+  font-weight: 900;
+}
+
+[data-band='primary'] .account-guest-note {
+  font-size: var(--text-sm);
+}
+
+[data-band='primary'] .btn-danger {
+  background: #fff;
+  color: var(--error);
+  border: 2px solid var(--error-border);
+}
+
+[data-band='primary'] .account-delete {
+  border-block-start: 1.5px solid var(--border);
+}
+
+@media (max-width: 760px) {
+  [data-band='primary'] .cx-auth {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  /* Compact welcome strip on phones: mascot beside the heading, perks hidden. */
+  [data-band='primary'] .cx-auth-hero {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    column-gap: var(--space-3);
+    row-gap: var(--space-1);
+    align-items: center;
+    padding: var(--space-3) var(--space-4);
+    text-align: start;
+  }
+
+  [data-band='primary'] .cx-auth-mascot {
+    grid-row: 1 / span 2;
+    width: 96px;
+    height: 96px;
+  }
+
+  [data-band='primary'] .cx-auth-heading {
+    font-size: var(--text-lg);
+  }
+
+  [data-band='primary'] .cx-auth-lead {
+    font-size: var(--text-sm);
+  }
+
+  [data-band='primary'] .cx-auth-perks {
+    display: none;
+  }
+
+  [data-band='primary'] .cx-auth-form {
+    padding: var(--space-5) var(--space-4);
+  }
+}

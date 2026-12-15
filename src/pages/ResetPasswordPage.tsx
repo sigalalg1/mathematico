@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { PageLayout } from '../components/PageLayout';
 import { useAuth } from '../auth/useAuth';
+import { getActiveBand } from '../bands/bands';
+import { PrimaryAuthShell } from '../components/primary/PrimaryAuthHero';
 import './AccountPage.css';
 
 export function ResetPasswordPage() {
@@ -35,6 +37,7 @@ export function ResetPasswordPage() {
 
   return (
     <PageLayout title={t('auth.setNewPasswordTitle')} backTo="/account" backLabel={t('auth.title')}>
+      <PrimaryAuthShell primary={getActiveBand() === 'primary'} kind="reset">
       <div className="account-panel">
         {done ? (
           <>
@@ -66,6 +69,7 @@ export function ResetPasswordPage() {
           </form>
         )}
       </div>
+      </PrimaryAuthShell>
     </PageLayout>
   );
 }

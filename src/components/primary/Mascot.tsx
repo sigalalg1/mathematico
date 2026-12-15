@@ -8,7 +8,7 @@ import { useId, type SVGProps } from 'react';
  * Purely decorative by default (aria-hidden); pass `title` to expose it.
  */
 
-export type MascotPose = 'cheer' | 'flag' | 'happy';
+export type MascotPose = 'cheer' | 'flag' | 'happy' | 'celebrate' | 'encourage';
 
 interface MascotProps extends Omit<SVGProps<SVGSVGElement>, 'title'> {
   pose?: MascotPose;
@@ -60,7 +60,12 @@ export function Mascot({ pose = 'cheer', title, ...rest }: MascotProps) {
 
       {/* arms */}
       <g fill="none" stroke={ORANGE} strokeWidth="10" strokeLinecap="round">
-        {pose === 'happy' ? (
+        {pose === 'celebrate' ? (
+          <>
+            <path d="M176 104 Q206 92 206 60" />
+            <path d="M70 112 Q42 98 44 66" />
+          </>
+        ) : pose === 'happy' || pose === 'encourage' ? (
           <>
             <path d="M176 104 Q202 104 208 84" />
             <path d="M70 112 Q48 112 42 92" />
@@ -73,7 +78,12 @@ export function Mascot({ pose = 'cheer', title, ...rest }: MascotProps) {
         )}
       </g>
       <g fill={ORANGE}>
-        {pose === 'happy' ? (
+        {pose === 'celebrate' ? (
+          <>
+            <circle cx="206" cy="55" r="10" />
+            <circle cx="44" cy="60" r="10" />
+          </>
+        ) : pose === 'happy' || pose === 'encourage' ? (
           <>
             <circle cx="208" cy="80" r="10" />
             <circle cx="42" cy="88" r="10" />
@@ -93,6 +103,29 @@ export function Mascot({ pose = 'cheer', title, ...rest }: MascotProps) {
           <path d="M207 48 V6" stroke={PURPLE_DARK} strokeWidth="4" strokeLinecap="round" />
           <path d="M207 8 H238 L230 20 L238 32 H207 Z" fill={PURPLE} />
           <PlusSign x={221} y={20} size={11} />
+        </g>
+      )}
+
+      {pose === 'celebrate' && (
+        <g>
+          <g fill="#a6d41c">
+            <rect x="22" y="22" width="12" height="6" rx="3" transform="rotate(-30 28 25)" />
+            <circle cx="120" cy="14" r="5" />
+            <rect x="214" y="110" width="12" height="6" rx="3" transform="rotate(35 220 113)" />
+          </g>
+          <g fill="#ffc928">
+            <circle cx="86" cy="22" r="5" />
+            <rect x="14" y="120" width="12" height="6" rx="3" transform="rotate(20 20 123)" />
+            <circle cx="170" cy="20" r="4.5" />
+          </g>
+          <g stroke="#7a5be8" strokeWidth="4" strokeLinecap="round">
+            <path d="M52 34l8 8M60 34l-8 8M196 24l7 7M203 24l-7 7" />
+          </g>
+        </g>
+      )}
+      {pose === 'encourage' && (
+        <g stroke="#a6d41c" strokeWidth="5" strokeLinecap="round">
+          <path d="M40 54l-9-6M46 40l-4-9M214 70l10-4" />
         </g>
       )}
 
