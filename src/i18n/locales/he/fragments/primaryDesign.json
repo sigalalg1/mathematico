@@ -1,0 +1,42 @@
+{
+  "primary": {
+    "welcome": {
+      "parentsEntry": "כניסה להורים",
+      "headlineA": "קצת תרגול,",
+      "headlineB": "הרבה",
+      "headlineEmphasis": "ביטחון",
+      "subtitle": "האימון היומי לכושר המתמטי שלך",
+      "startTitle": "מתחילים להתאמן",
+      "startBody": "בוחרים נושא ומתרגלים",
+      "knowTitle": "מה כבר יודעים?",
+      "knowBody": "בודקים מיומנויות ומתאמנים בהתאם",
+      "knowSoon": "בקרוב",
+      "gradesLine": "לכיתות א׳–ו׳",
+      "paceLine": "בקצב שלך",
+      "featuresLabel": "למה חשבוניקס",
+      "featureDaily": "תרגול קצר בכל יום",
+      "featurePersonal": "התקדמות אישית",
+      "featureMistakes": "לומדים מטעויות",
+      "newHere": "חדשים כאן?",
+      "createFamily": "יוצרים חשבון משפחתי",
+      "continueFrom": "להמשיך מהמקום שעצרתי: {{name}}",
+      "mascotAlt": "הדמות של חשבוניקס מניפה סימן פלוס"
+    },
+    "start": {
+      "title": "מתחילים להתאמן",
+      "subtitle": "קודם בוחרים כיתה, אחר כך נושא.",
+      "chooseGrade": "בחרו כיתה",
+      "gradeLetters": {
+        "1": "א׳",
+        "2": "ב׳",
+        "3": "ג׳",
+        "4": "ד׳",
+        "5": "ה׳",
+        "6": "ו׳"
+      }
+    },
+    "nav": {
+      "home": "דף הבית"
+    }
+  }
+}

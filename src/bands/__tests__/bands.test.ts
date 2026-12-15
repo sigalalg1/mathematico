@@ -21,7 +21,7 @@ describe('band table', () => {
   it('splits grades 1-6 and 7-9 with no overlap', () => {
     expect(BANDS.primary.grades).toEqual([1, 2, 3, 4, 5, 6]);
     expect(BANDS.middle.grades).toEqual([7, 8, 9]);
-    expect(BANDS.primary.names.he).toBe('Mathletica יסודי');
+    expect(BANDS.primary.names.he).toBe('חשבוניקס');
     expect(BANDS.middle.names.he).toBe('Mathletica חטיבה');
   });
 

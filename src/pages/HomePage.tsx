@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { PageLayout } from '../components/PageLayout';
@@ -7,40 +7,27 @@ import { TrainingGlyphs } from '../components/TrainingGlyphs';
 import { LegalLinks } from '../components/LegalLinks';
 import { getGrades } from '../data/grades';
 import { findGame } from '../data/games';
-import { useAuth } from '../auth/useAuth';
-import { getActivityHistory } from '../tracking/activityTracker';
-import type { GameSession } from '../types/activity';
+import { getActiveBand } from '../bands/bands';
+import { useLastSession } from './useLastSession';
+import { RouteFallback } from '../routes/RouteFallback';
 import './HomePage.css';
 
-/**
- * The most recent *completed* session that still maps to a live activity.
- * Nothing here is invented: if the learner has no history, the whole
- * "continue training" block is simply omitted.
- */
-function useLastSession(): GameSession | null {
-  const { user, isInitializing } = useAuth();
-  const [session, setSession] = useState<GameSession | null>(null);
-
-  useEffect(() => {
-    if (isInitializing) return;
-    let cancelled = false;
-    getActivityHistory(user?.id ?? null)
-      .then((history) => {
-        if (cancelled) return;
-        setSession(history.find((entry) => findGame(entry.gameId)?.path) ?? null);
-      })
-      .catch(() => {
-        // The home screen must render even if history is unavailable.
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [user?.id, isInitializing]);
-
-  return session;
-}
+// Lazy: the middle band never downloads the primary welcome screen.
+const PrimaryWelcomePage = lazy(() => import('./primary/PrimaryWelcomePage').then((m) => ({ default: m.PrimaryWelcomePage })));
 
 export function HomePage() {
+  // Primary band (חשבוניקס): the home is the welcome screen; grade selection lives at /start.
+  if (getActiveBand() === 'primary') {
+    return (
+      <Suspense fallback={<RouteFallback />}>
+        <PrimaryWelcomePage />
+      </Suspense>
+    );
+  }
+  return <FullHomePage />;
+}
+
+function FullHomePage() {
   const { t } = useTranslation();
   const lastSession = useLastSession();
   const lastGame = lastSession ? findGame(lastSession.gameId) : undefined;
