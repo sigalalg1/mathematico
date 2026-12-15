@@ -1,6 +1,6 @@
 # Grade 1 progress: A04-A07 (KAN-10)
 
-Branch: `feature/grade1-a04a07` (from origin/main). PR: not opened (local commit only).
+Branch: `feature/grade1-a04-a07` (from origin/main). PR: not opened (local commit only).
 Scope: A04, A05, A06, A07 of the Grade 1 arithmetic task. A01-A03 and A08-A10 are on other branches.
 
 | ID | Previous status | What was done | Evidence | Remaining gaps | Readiness |
