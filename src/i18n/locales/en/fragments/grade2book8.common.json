@@ -1,0 +1,109 @@
+{
+  "topics": {
+    "grade2Book8Mult": {
+      "name": "Multiplication and division: more practice",
+      "description": "Terms, template, times table, comparing, 0 and 1"
+    },
+    "grade2Book8Numbers": {
+      "name": "Numbers to 1,000: more practice",
+      "description": "Digit riddles, number names, number line, sequences, hundred board"
+    },
+    "grade2Book8Ops": {
+      "name": "Add and subtract to 100: more practice",
+      "description": "Expressions, missing digits, tables, puzzles and word problems"
+    }
+  },
+  "grade2book8": {
+    "common": {
+      "backToTopics": "Grade 2 topics",
+      "completed": "Done",
+      "correct": "Correct! Well done",
+      "wrong": "Almost!",
+      "tryAgain": "Try again.",
+      "check": "Check",
+      "entryLabel": "Write the answer",
+      "entryInvalid": "Write a whole number, for example 12.",
+      "sentenceLabel": "Write the equation",
+      "sentenceInvalid": "Write an equation with numbers and a sign, for example 3 × 4 = 12.",
+      "choices": "Answer choices"
+    },
+    "terms": {
+      "factor": "factor",
+      "product": "product",
+      "dividend": "dividend",
+      "divisor": "divisor",
+      "quotient": "quotient",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "items": {
+      "apple": "apples",
+      "sticker": "stickers",
+      "cookie": "cookies",
+      "ball": "balls",
+      "flower": "flowers",
+      "star": "stars"
+    },
+    "containers": {
+      "box": {
+        "one": "box",
+        "many": "boxes"
+      },
+      "bag": {
+        "one": "bag",
+        "many": "bags"
+      },
+      "basket": {
+        "one": "basket",
+        "many": "baskets"
+      },
+      "shelf": {
+        "one": "shelf",
+        "many": "shelves"
+      }
+    },
+    "rule": {
+      "up": "add {{n}}",
+      "down": "subtract {{n}}"
+    },
+    "words": {
+      "hundreds": {
+        "1": "one hundred",
+        "2": "two hundred",
+        "3": "three hundred",
+        "4": "four hundred",
+        "5": "five hundred",
+        "6": "six hundred",
+        "7": "seven hundred",
+        "8": "eight hundred",
+        "9": "nine hundred"
+      },
+      "tens": {
+        "1": "ten",
+        "2": "twenty",
+        "3": "thirty",
+        "4": "forty",
+        "5": "fifty",
+        "6": "sixty",
+        "7": "seventy",
+        "8": "eighty",
+        "9": "ninety"
+      },
+      "thousand": "one thousand",
+      "join": "{{h}} {{t}}"
+    },
+    "visual": {
+      "template": {
+        "containers": "Packs",
+        "each": "In each pack",
+        "total": "In all"
+      },
+      "table": "Table with a missing number",
+      "column": "Column sum with a missing digit",
+      "line": "Number line from {{from}} to {{to}}, steps of {{step}}",
+      "board": "Part of the hundred board",
+      "chain": "Arrow chain",
+      "pyramid": "Sum pyramid"
+    }
+  }
+}
