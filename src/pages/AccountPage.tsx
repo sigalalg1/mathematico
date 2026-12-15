@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react';
-import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
+import { Trans, useTranslation } from 'react-i18next';
 import { PageLayout } from '../components/PageLayout';
+import { LegalLinks } from '../components/LegalLinks';
 import { useAuth } from '../auth/useAuth';
 import './AccountPage.css';
 
@@ -8,7 +10,14 @@ type Mode = 'signIn' | 'signUp' | 'forgotPassword';
 
 export function AccountPage() {
   const { t } = useTranslation();
-  const { user, isConfigured, signIn, signUp, signOut, resetPassword } = useAuth();
+  const { user, isConfigured, signIn, signUp, signOut, deleteAccount, resetPassword } = useAuth();
+  const [consent, setConsent] = useState(false);
+  const [consentMissing, setConsentMissing] = useState(false);
+  const [deleteStep, setDeleteStep] = useState<'idle' | 'confirm'>('idle');
+  const [deleteWord, setDeleteWord] = useState('');
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState(false);
+  const [deletedNotice, setDeletedNotice] = useState(false);
   const [mode, setMode] = useState<Mode>('signIn');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -28,6 +37,30 @@ export function AccountPage() {
     setError(null);
     setMessage(null);
     setResetSent(false);
+    setConsentMissing(false);
+    setDeletedNotice(false);
+  }
+
+  async function handleDelete(event: FormEvent) {
+    event.preventDefault();
+    if (deleteWord.trim().toLocaleLowerCase() !== t('legal.deleteAccount.confirmWord').toLocaleLowerCase()) return;
+    setDeleteError(false);
+    setDeleting(true);
+    const result = await deleteAccount();
+    setDeleting(false);
+    if (result.error) {
+      setDeleteError(true);
+      return;
+    }
+    setDeleteStep('idle');
+    setDeleteWord('');
+    setDeletedNotice(true);
+  }
+
+  function cancelDelete() {
+    setDeleteStep('idle');
+    setDeleteWord('');
+    setDeleteError(false);
   }
 
   async function handleSubmit(event: FormEvent) {
@@ -44,6 +77,13 @@ export function AccountPage() {
         return;
       }
       setResetSent(true);
+      return;
+    }
+
+    if (mode === 'signUp' && !consent) {
+      // A parent/guardian must agree before an account is created.
+      setConsentMissing(true);
+      setSubmitting(false);
       return;
     }
 
@@ -80,6 +120,58 @@ export function AccountPage() {
           <button type="button" className="btn btn-primary" onClick={handleSignOut} disabled={submitting}>
             {t('auth.signOut')}
           </button>
+
+          <section className="account-delete" aria-labelledby="account-delete-title">
+            <h2 className="account-subtitle" id="account-delete-title">
+              {t('legal.deleteAccount.title')}
+            </h2>
+            <p className="account-guest-note">{t('legal.deleteAccount.intro')}</p>
+            {deleteStep === 'idle' ? (
+              <button
+                type="button"
+                className="btn btn-danger"
+                onClick={() => setDeleteStep('confirm')}
+                disabled={!isConfigured}
+              >
+                {t('legal.deleteAccount.start')}
+              </button>
+            ) : (
+              <form className="account-form" onSubmit={handleDelete}>
+                <label className="account-field">
+                  <span>{t('legal.deleteAccount.confirmLabel')}</span>
+                  <input
+                    type="text"
+                    value={deleteWord}
+                    onChange={(event) => setDeleteWord(event.target.value)}
+                    autoComplete="off"
+                    aria-describedby="account-delete-prompt"
+                  />
+                </label>
+                <p className="account-guest-note" id="account-delete-prompt">
+                  {t('legal.deleteAccount.confirmPrompt', { word: t('legal.deleteAccount.confirmWord') })}
+                </p>
+                {deleteError && (
+                  <p className="account-error" role="alert">
+                    {t('legal.deleteAccount.error')}
+                  </p>
+                )}
+                <button
+                  type="submit"
+                  className="btn btn-danger"
+                  disabled={
+                    deleting ||
+                    deleteWord.trim().toLocaleLowerCase() !== t('legal.deleteAccount.confirmWord').toLocaleLowerCase()
+                  }
+                >
+                  {deleting ? t('legal.deleteAccount.working') : t('legal.deleteAccount.confirmAction')}
+                </button>
+                <button type="button" className="btn btn-link" onClick={cancelDelete} disabled={deleting}>
+                  {t('legal.deleteAccount.cancel')}
+                </button>
+              </form>
+            )}
+          </section>
+          <LegalLinks />
         </div>
       ) : mode === 'forgotPassword' ? (
         <div className="account-panel">
@@ -159,6 +251,38 @@ export function AccountPage() {
               </button>
             )}
 
+            {mode === 'signUp' && (
+              <div className="account-consent">
+                <label className="account-consent-row">
+                  <input
+                    type="checkbox"
+                    checked={consent}
+                    onChange={(event) => {
+                      setConsent(event.target.checked);
+                      if (event.target.checked) setConsentMissing(false);
+                    }}
+                    aria-required="true"
+                    aria-invalid={consentMissing}
+                    aria-describedby={consentMissing ? 'account-consent-error' : undefined}
+                  />
+                  <span>
+                    <Trans
+                      i18nKey="auth.consentLabel"
+                      components={{
+                        terms: <Link to="/terms" target="_blank" />,
+                        privacy: <Link to="/privacy" target="_blank" />,
+                      }}
+                    />
+                  </span>
+                </label>
+                {consentMissing && (
+                  <p className="account-error" id="account-consent-error" role="alert">
+                    {t('auth.consentRequired')}
+                  </p>
+                )}
+              </div>
+            )}
+
             {error && <p className="account-error">{error}</p>}
             {message && <p className="account-message">{message}</p>}
 
@@ -167,7 +291,9 @@ export function AccountPage() {
             </button>
           </form>
 
+          {deletedNotice && <p className="account-message">{t('legal.deleteAccount.done')}</p>}
           <p className="account-guest-note">{t('auth.guestNote')}</p>
+          <LegalLinks />
         </div>
       )}
     </PageLayout>

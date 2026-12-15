@@ -24,6 +24,15 @@ function storageKey(userId: string | null): string {
   return `${STORAGE_KEY_PREFIX}${userId ?? 'guest'}`;
 }
 
+/** Removes the browser-kept mock-exam history of a signed-in user (used after account deletion). */
+export function clearUserMockExamHistory(userId: string): void {
+  try {
+    localStorage.removeItem(storageKey(userId));
+  } catch {
+    // Storage may be unavailable; nothing to clear then.
+  }
+}
+
 export function saveMockExamResult(userId: string | null, result: StoredMockExamResult): void {
   try {
     const existing = getMockExamHistory(userId);

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './fixtures';
 import { expectProgress } from './helpers';
 import he from '../src/i18n/locales/he/translation.json' with { type: 'json' };
 import en from '../src/i18n/locales/en/translation.json' with { type: 'json' };

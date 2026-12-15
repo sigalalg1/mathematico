@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './fixtures';
 import { generateAreaQuestions } from '../src/geometry4/units/area/questions';
 import { decodePlan, type Rect } from '../src/geometry/grid';
 import type { Geo4Difficulty, Geo4Question } from '../src/geometry4/question';

@@ -25,6 +25,12 @@ export interface AuthContextValue {
   signUp: (email: string, password: string) => Promise<AuthResult>;
   signIn: (email: string, password: string) => Promise<AuthResult>;
   signOut: () => Promise<AuthResult>;
+  /**
+   * Permanently deletes the signed-in account and all its practice records via
+   * the `delete_my_account` database function, then signs out locally. Nothing
+   * is cleared locally unless the server call succeeded.
+   */
+  deleteAccount: () => Promise<AuthResult>;
   /** Emails the student a password-reset link. */
   resetPassword: (email: string) => Promise<AuthResult>;
   /** Sets a new password; only meaningful while `isPasswordRecovery` is true. */

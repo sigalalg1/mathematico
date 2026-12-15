@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { PageLayout } from '../../components/PageLayout';
+import { useIsDifficultyLocked } from '../../licensing/access';
 import { useGameSessionTracking } from '../../hooks/useGameSessionTracking';
 import type {
   TrainingActivityDefinition,
@@ -90,11 +91,18 @@ export function TrainingActivityScreen<TPayload = never>({
   const shouldAutoStart = searchParams.get('start') === '1';
 
   const [mode, setMode] = useState<TrainingMode>(searchParams.get('mode') === 'challenge' ? 'challenge' : 'practice');
-  const [difficultyId, setDifficultyId] = useState<string | null>(
+  const [chosenDifficultyId, setDifficultyId] = useState<string | null>(
     presetDifficultyId && capabilities.difficulties.some((option) => option.id === presetDifficultyId)
       ? presetDifficultyId
       : capabilities.defaultDifficultyId,
   );
+  // Licensing: a level the plan does not include (default, URL preset or stale
+  // choice) falls back to the first free one. Derived, so it follows the plan.
+  const isDifficultyLocked = useIsDifficultyLocked();
+  const difficultyId =
+    chosenDifficultyId !== null && isDifficultyLocked(chosenDifficultyId)
+      ? (capabilities.difficulties.find((option) => !isDifficultyLocked(option.id))?.id ?? chosenDifficultyId)
+      : chosenDifficultyId;
   const [questionCount, setQuestionCount] = useState(
     capabilities.questionCounts.includes(presetQuestionCount) ? presetQuestionCount : capabilities.defaultQuestionCount,
   );

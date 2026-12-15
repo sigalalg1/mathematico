@@ -1,0 +1,14 @@
+{
+  "licensing": {
+    "badge": "Full version",
+    "lock": {
+      "title": "This is in the full version",
+      "subtitle": "The first activities of every topic are free.",
+      "body": "This activity is part of the full version of Mathletica. You can keep practising the free activities at the basic level.",
+      "upgrade": "Upgrade to the full version",
+      "upgradeSoon": "Upgrading is not available yet. It is coming soon.",
+      "back": "Back to the topic"
+    },
+    "difficultyLocked": "The intermediate and advanced levels are in the full version."
+  }
+}

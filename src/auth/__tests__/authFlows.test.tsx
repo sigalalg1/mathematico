@@ -16,7 +16,7 @@ type FakeAuth = {
   updateUser: ReturnType<typeof vi.fn>;
 };
 
-const holder: { client: { auth: FakeAuth } | null } = { client: null };
+const holder: { client: { auth: FakeAuth; rpc: ReturnType<typeof vi.fn> } | null } = { client: null };
 
 vi.mock('../../lib/supabase', () => ({
   get supabase() {
@@ -32,7 +32,7 @@ const session = { user } as Session;
 
 let authStateCallback: ((event: string, session: Session | null) => void) | null = null;
 
-function configureSupabase(overrides: Partial<FakeAuth> = {}): FakeAuth {
+function configureSupabase(overrides: Partial<FakeAuth> = {}, rpc = vi.fn().mockResolvedValue({ data: null, error: null })): FakeAuth {
   const auth: FakeAuth = {
     getSession: vi.fn().mockResolvedValue({ data: { session: null }, error: null }),
     onAuthStateChange: vi.fn((cb: (event: string, session: Session | null) => void) => {
@@ -46,7 +46,7 @@ function configureSupabase(overrides: Partial<FakeAuth> = {}): FakeAuth {
     updateUser: vi.fn().mockResolvedValue({ data: { user }, error: null }),
     ...overrides,
   };
-  holder.client = { auth };
+  holder.client = { auth, rpc };
   return auth;
 }
 
@@ -65,6 +65,12 @@ function modeTab(name: string): HTMLButtonElement {
   );
   if (!tab) throw new Error(`no account tab named ${name}`);
   return tab;
+}
+
+function consentBox(): HTMLInputElement {
+  const box = document.querySelector('input[type="checkbox"]');
+  if (!box) throw new Error('no consent checkbox is shown');
+  return box as HTMLInputElement;
 }
 
 async function renderAccountPage() {
@@ -137,10 +143,44 @@ describe('scenarios 3-5 — sign up, sign in, sign out', () => {
     fireEvent.click(modeTab(t('auth.signUp')));
     fireEvent.change(screen.getByLabelText(t('auth.email')), { target: { value: 'kid@example.com' } });
     fireEvent.change(screen.getByLabelText(t('auth.password')), { target: { value: '0000' } });
+    fireEvent.click(consentBox());
     fireEvent.click(submitButton());
 
     expect(await screen.findByText(t('auth.signUpSuccess'))).toBeInTheDocument();
-    expect(auth.signUp).toHaveBeenCalledWith({ email: 'kid@example.com', password: '0000' });
+    expect(auth.signUp).toHaveBeenCalledWith({
+      email: 'kid@example.com',
+      password: '0000',
+      options: { data: { consent_version: expect.any(String), consent_at: expect.any(String) } },
+    });
+  });
+
+  it('blocks sign-up with a clear message until the parent/guardian box is ticked', async () => {
+    const auth = configureSupabase();
+    await renderAccountPage();
+    fireEvent.click(modeTab(t('auth.signUp')));
+    fireEvent.change(screen.getByLabelText(t('auth.email')), { target: { value: 'kid@example.com' } });
+    fireEvent.change(screen.getByLabelText(t('auth.password')), { target: { value: '0000' } });
+    fireEvent.click(submitButton());
+
+    const alert = await screen.findByText(t('auth.consentRequired'));
+    expect(alert).toHaveAttribute('role', 'alert');
+    expect(consentBox()).toHaveAttribute('aria-invalid', 'true');
+    expect(consentBox()).toHaveAttribute('aria-describedby', alert.id);
+    expect(auth.signUp).not.toHaveBeenCalled();
+
+    fireEvent.click(consentBox());
+    expect(screen.queryByText(t('auth.consentRequired'))).not.toBeInTheDocument();
+  });
+
+  it('links the consent text to the terms and privacy pages and shows no consent box on sign-in', async () => {
+    configureSupabase();
+    await renderAccountPage();
+    expect(document.querySelector('input[type="checkbox"]')).toBeNull();
+    fireEvent.click(modeTab(t('auth.signUp')));
+    const label = consentBox().closest('label') as HTMLElement;
+    expect(label.querySelector('a[href="/terms"]')).not.toBeNull();
+    expect(label.querySelector('a[href="/privacy"]')).not.toBeNull();
+    expect(label.textContent).not.toMatch(/auth\.|legal\./);
   });
 
   it('asks the student to confirm their email when Supabase returns no session', async () => {
@@ -149,6 +189,7 @@ describe('scenarios 3-5 — sign up, sign in, sign out', () => {
     fireEvent.click(modeTab(t('auth.signUp')));
     fireEvent.change(screen.getByLabelText(t('auth.email')), { target: { value: 'kid@example.com' } });
     fireEvent.change(screen.getByLabelText(t('auth.password')), { target: { value: '0000' } });
+    fireEvent.click(consentBox());
     fireEvent.click(submitButton());
 
     expect(await screen.findByText(t('auth.signUpConfirmEmail'))).toBeInTheDocument();

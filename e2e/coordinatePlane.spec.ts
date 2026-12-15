@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './fixtures';
 import { segmentUnit } from '../src/signedNumbers/units/coordSegmentsQuestions';
 import { perimAreaUnit } from '../src/signedNumbers/units/coordPerimAreaQuestions';
 import { quadrantUnit } from '../src/signedNumbers/units/coordQuadrantsQuestions';

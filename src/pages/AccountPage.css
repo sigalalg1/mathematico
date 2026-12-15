@@ -107,6 +107,50 @@
   color: var(--text-h);
 }
 
+.account-consent {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.account-consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-h);
+}
+
+.account-consent-row input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+}
+
+.account-consent-row a {
+  text-decoration: underline;
+}
+
+.account-delete {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-block-start: 18px;
+  border-block-start: 1px solid var(--border);
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--error);
+  border-color: var(--error);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--bg-alt);
+}
+
 .account-forgot-link {
   align-self: flex-end;
   padding: 0;

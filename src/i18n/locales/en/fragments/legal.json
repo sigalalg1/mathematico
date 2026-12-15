@@ -1,0 +1,142 @@
+{
+  "legal": {
+    "draftNote": "Draft for review: this text has not yet been reviewed by a lawyer and may change. Items in [square brackets] are still to be completed.",
+    "backLabel": "Back",
+    "footerNavLabel": "Legal",
+    "privacyLink": "Privacy Policy",
+    "termsLink": "Terms of Use",
+    "privacy": {
+      "title": "Privacy Policy",
+      "sections": [
+        {
+          "title": "Who we are",
+          "paragraphs": [
+            "Mathletica is a math practice app for children. It is operated by [Please complete: data controller name].",
+            "For privacy questions or requests, contact: [Please complete: contact email]."
+          ]
+        },
+        {
+          "title": "What information we collect",
+          "paragraphs": ["If you create an account, we keep only what is needed to run it:"],
+          "items": [
+            "Your email address and a password (the password is handled by the sign-in service).",
+            "Your practice records: which activities were played, when, how many questions were answered, how many were correct, the mistakes made and how long it took.",
+            "The version and time of the parent or guardian agreement given when signing up.",
+            "If you use the app as a guest without an account, practice records stay only in your own browser and are not sent to us."
+          ]
+        },
+        {
+          "title": "What we do not do",
+          "items": [
+            "No advertising.",
+            "No third-party tracking tools.",
+            "We do not sell your data or share it for marketing.",
+            "We do not ask for a full name, date of birth, address or location."
+          ]
+        },
+        {
+          "title": "Where data is stored",
+          "paragraphs": [
+            "Account and practice data are stored with our hosting and database provider, Supabase. The server region is: [Please complete: server region]."
+          ]
+        },
+        {
+          "title": "Children",
+          "paragraphs": [
+            "The app is meant for children. It should be used by a parent or guardian, or by a child with their permission. When signing up, the person signing up confirms this.",
+            "A parent or guardian may ask us to show or delete the child's data at any time."
+          ]
+        },
+        {
+          "title": "Deleting your account and data",
+          "paragraphs": [
+            "Signed-in users can open the Account page and choose \"Delete my account\". This permanently deletes the account and all its practice records. It cannot be undone.",
+            "Data kept only in your own browser can be removed by clearing the site's data in the browser settings."
+          ]
+        },
+        {
+          "title": "Questions and requests",
+          "paragraphs": [
+            "To ask for access to data, a correction or a deletion you cannot do yourself, contact: [Please complete: contact email]."
+          ]
+        },
+        {
+          "title": "Changes to this policy",
+          "paragraphs": ["If this policy changes materially, we will update this page and its version."]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of Use",
+      "sections": [
+        {
+          "title": "About the service",
+          "paragraphs": [
+            "Mathletica is an educational math practice app operated by [Please complete: data controller name]. By using it you agree to these terms."
+          ]
+        },
+        {
+          "title": "Who may use it",
+          "paragraphs": [
+            "A parent or guardian may use the app, and a child may use it with their permission. The parent or guardian is responsible for the child's account and use."
+          ]
+        },
+        {
+          "title": "Your account",
+          "items": [
+            "Give a real email address that you can access.",
+            "Keep your password private.",
+            "Each account is personal. Do not use someone else's account."
+          ]
+        },
+        {
+          "title": "Acceptable use",
+          "paragraphs": [
+            "Please do not try to break, overload or misuse the service, or to access other people's data."
+          ]
+        },
+        {
+          "title": "Learning content",
+          "paragraphs": [
+            "The app is a learning aid. We try to keep the content accurate, but it may contain mistakes, and it does not replace a teacher."
+          ]
+        },
+        {
+          "title": "Deleting your account",
+          "paragraphs": [
+            "You can delete your account at any time from the Account page. Deletion permanently removes the account and its practice records."
+          ]
+        },
+        {
+          "title": "Privacy",
+          "paragraphs": ["How we handle personal data is described in the Privacy Policy."]
+        },
+        {
+          "title": "Changes and governing law",
+          "paragraphs": [
+            "We may update these terms and will update this page when we do.",
+            "Governing law and jurisdiction: [Please complete: governing law and jurisdiction].",
+            "Contact: [Please complete: contact email]."
+          ]
+        }
+      ]
+    },
+    "deleteAccount": {
+      "title": "Delete my account",
+      "intro": "This permanently deletes your account and all your practice records. It cannot be undone.",
+      "start": "Delete my account...",
+      "confirmPrompt": "To confirm, type the word {{word}} below.",
+      "confirmWord": "DELETE",
+      "confirmLabel": "Confirmation word",
+      "confirmAction": "Permanently delete my account",
+      "cancel": "Cancel",
+      "working": "Deleting...",
+      "error": "We could not delete the account. Nothing was deleted. Please try again later.",
+      "done": "Your account and all its practice records were deleted."
+    }
+  },
+  "auth": {
+    "consentLabel": "I am a parent or guardian, or I am using this with a parent or guardian's permission, and I agree to the <terms>Terms of Use</terms> and the <privacy>Privacy Policy</privacy>.",
+    "consentRequired": "Please tick the box to confirm parent or guardian permission and agreement to the terms before signing up."
+  }
+}

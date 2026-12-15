@@ -1,4 +1,5 @@
 import type { Grade } from '../types';
+import { isGradeInBand } from '../bands/bands';
 import { gradeHasContent } from './topics';
 
 /**
@@ -9,4 +10,10 @@ import { gradeHasContent } from './topics';
  */
 const KNOWN_GRADE_IDS = [1, 2, 3, 4, 5, 6, 7];
 
+/** Every known grade, regardless of the app band. UI code should use `getGrades`. */
 export const grades: Grade[] = KNOWN_GRADE_IDS.map((id) => ({ id, enabled: gradeHasContent(id) }));
+
+/** The grades the active app band serves (all of them when no band is active). */
+export function getGrades(): Grade[] {
+  return grades.filter((grade) => isGradeInBand(grade.id));
+}

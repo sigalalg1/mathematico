@@ -24,4 +24,6 @@ export interface Game {
   nameKey: string;
   descriptionKey: string;
   icon: string;
+  /** Licensing: forces this activity to stay free regardless of its position in the topic. */
+  free?: boolean;
 }

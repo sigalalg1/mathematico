@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { fireEvent, screen } from '@testing-library/react';
-import { renderWithProviders } from '../../test/testUtils';
+import { renderWithProviders, routeReady } from '../../test/testUtils';
 import i18n, { getDirection, supportedLanguages } from '../index';
 import en from '../locales/en/translation.json';
 import he from '../locales/he/translation.json';
@@ -75,6 +75,7 @@ describe('translations', () => {
   it.each(ROUTES)('renders %s in Hebrew with no untranslated keys leaking into the UI', async (route) => {
     await i18n.changeLanguage('he');
     const { container } = renderWithProviders(<App />, [route]);
+    await routeReady();
     const text = container.textContent ?? '';
     const leaked = EN_PATHS.filter((path) => path.includes('.') && text.includes(path));
     expect(leaked).toEqual([]);
@@ -83,6 +84,7 @@ describe('translations', () => {
   it.each(ROUTES)('renders %s in English with no untranslated keys leaking into the UI', async (route) => {
     await i18n.changeLanguage('en');
     const { container } = renderWithProviders(<App />, [route]);
+    await routeReady();
     const text = container.textContent ?? '';
     const leaked = EN_PATHS.filter((path) => path.includes('.') && text.includes(path));
     expect(leaked).toEqual([]);
@@ -118,6 +120,7 @@ describe('document direction and language switching', () => {
   it('keeps math notation LTR inside an RTL page', async () => {
     await i18n.changeLanguage('he');
     const { container } = renderWithProviders(<App />, ['/grade/7/coordinate-system/find-the-point']);
+    await routeReady();
     const mathNodes = container.querySelectorAll('.math-text');
     expect(mathNodes.length).toBeGreaterThan(0);
     for (const node of mathNodes) expect(node).toHaveAttribute('dir', 'ltr');
@@ -126,6 +129,7 @@ describe('document direction and language switching', () => {
   it('always renders the coordinate plane itself LTR', async () => {
     await i18n.changeLanguage('he');
     const { container } = renderWithProviders(<App />, ['/grade/7/coordinate-system/hit-the-target']);
+    await routeReady();
     expect(container.querySelector('.coordinate-grid')).toHaveAttribute('dir', 'ltr');
   });
 });

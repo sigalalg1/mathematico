@@ -1,4 +1,5 @@
 import type { Game, Topic } from '../types';
+import { isGradeInBand } from '../bands/bands';
 import {
   algebraGames,
   arithmeticFluencyGames,
@@ -102,9 +103,14 @@ export const topics: Topic[] = [
   },
 ];
 
+/** Topics of the grades the active app band serves (all topics when no band is active). */
+export function getTopics(): Topic[] {
+  return topics.filter((topic) => isGradeInBand(topic.gradeId));
+}
+
 /** Topics a student can see for a grade; hidden units stay routable but unlisted. */
 export function getTopicsForGrade(gradeId: number): Topic[] {
-  return topics.filter((topic) => topic.gradeId === gradeId && !topic.hidden);
+  return getTopics().filter((topic) => topic.gradeId === gradeId && !topic.hidden);
 }
 
 /**
@@ -114,7 +120,7 @@ export function getTopicsForGrade(gradeId: number): Topic[] {
  * the array actually contains a playable game, not just that the topic is
  * flagged enabled.
  */
-const TOPIC_GAMES: Partial<Record<string, Game[]>> = {
+export const TOPIC_GAMES: Partial<Record<string, Game[]>> = {
   arithmeticFluency: arithmeticFluencyGames,
   geometryAnglesTriangles: geometryAnglesTrianglesGames,
   divisionWithRemainder: divisionWithRemainderGames,

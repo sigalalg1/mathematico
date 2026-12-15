@@ -5,7 +5,9 @@ import { PageLayout } from '../components/PageLayout';
 import { Card } from '../components/Card';
 import { Grade4TopicCards } from '../components/Grade4TopicCards';
 import { GridGlyph } from '../components/icons';
-import { grades } from '../data/grades';
+import { OtherAppPage } from '../bands/OtherAppPage';
+import { bandForGrade, isGradeInBand } from '../bands/bands';
+import { getGrades } from '../data/grades';
 import { getTopicsForGrade } from '../data/topics';
 
 /**
@@ -31,7 +33,12 @@ const TOPIC_MOTIF: Record<string, ReactNode> = {
 export function GradePage() {
   const { t } = useTranslation();
   const { gradeId } = useParams<{ gradeId: string }>();
-  const grade = grades.find((g) => g.id === Number(gradeId));
+  const grade = getGrades().find((g) => g.id === Number(gradeId));
+
+  if (!isGradeInBand(Number(gradeId)) && bandForGrade(Number(gradeId)) !== null) {
+    // A real grade that the other app serves.
+    return <OtherAppPage grade={Number(gradeId)} />;
+  }
 
   if (!grade || !grade.enabled) {
     return <Navigate to="/" replace />;

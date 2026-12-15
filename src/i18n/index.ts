@@ -24,10 +24,60 @@ function mergeInto(target: Record<string, Json>, source: Record<string, Json>): 
   return target;
 }
 
-const fragmentModules = import.meta.glob('./locales/*/fragments/*.json', { eager: true, import: 'default' }) as Record<
-  string,
-  Record<string, Json>
->;
+type FragmentModules = Record<string, Record<string, Json>>;
+
+/*
+ * Fragments are split by app band so a band build does not ship the other
+ * band's copy: grade 7-9 units (middle) and grade 4 geometry (primary) are
+ * excluded from the shared glob and added back only when that band is built
+ * (`VITE_BAND` is a build-time constant, so the other band's glob is dead code).
+ * With no band every fragment is loaded, exactly as before.
+ */
+// (import.meta.glob needs literal patterns, hence the repetition.)
+const sharedFragments = import.meta.glob(
+  [
+    './locales/*/fragments/*.json',
+    '!./locales/*/fragments/algebraUnit*.json',
+    '!./locales/*/fragments/angleUnit*.json',
+    '!./locales/*/fragments/areaUnit*.json',
+    '!./locales/*/fragments/geomCost*.json',
+    '!./locales/*/fragments/geomWater*.json',
+    '!./locales/*/fragments/coordRelation*.json',
+    '!./locales/*/fragments/coordUnit*.json',
+    '!./locales/*/fragments/cuboidUnit*.json',
+    '!./locales/*/fragments/signedFoundation*.json',
+    '!./locales/*/fragments/transUnit*.json',
+    '!./locales/*/fragments/triUnit*.json',
+    '!./locales/*/fragments/geometry4*.json',
+  ],
+  { eager: true, import: 'default' },
+) as FragmentModules;
+const middleFragments = (
+  import.meta.env.VITE_BAND === 'primary'
+    ? {}
+    : import.meta.glob(
+        [
+          './locales/*/fragments/algebraUnit*.json',
+          './locales/*/fragments/angleUnit*.json',
+          './locales/*/fragments/areaUnit*.json',
+          './locales/*/fragments/geomCost*.json',
+          './locales/*/fragments/geomWater*.json',
+          './locales/*/fragments/coordRelation*.json',
+          './locales/*/fragments/coordUnit*.json',
+          './locales/*/fragments/cuboidUnit*.json',
+          './locales/*/fragments/signedFoundation*.json',
+          './locales/*/fragments/transUnit*.json',
+          './locales/*/fragments/triUnit*.json',
+        ],
+        { eager: true, import: 'default' },
+      )
+) as FragmentModules;
+const primaryFragments = (
+  import.meta.env.VITE_BAND === 'middle'
+    ? {}
+    : import.meta.glob('./locales/*/fragments/geometry4*.json', { eager: true, import: 'default' })
+) as FragmentModules;
+const fragmentModules: FragmentModules = { ...sharedFragments, ...middleFragments, ...primaryFragments };
 
 function withFragments(language: 'en' | 'he', base: Record<string, unknown>): Record<string, unknown> {
   const merged = JSON.parse(JSON.stringify(base)) as Record<string, Json>;

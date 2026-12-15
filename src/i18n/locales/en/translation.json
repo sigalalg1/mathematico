@@ -12,6 +12,12 @@
     "resume": "Resume",
     "lastResult": "Last result: {{correct}} of {{total}}"
   },
+  "bands": {
+    "otherAppTitle": "This grade is in the other app",
+    "otherAppBody": "Grade {{grade}} lives in {{appName}}. Open it to keep training.",
+    "otherAppLink": "Open {{appName}}",
+    "loading": "Loading…"
+  },
   "common": {
     "comingSoon": "Coming soon",
     "soundOn": "Sound on",
