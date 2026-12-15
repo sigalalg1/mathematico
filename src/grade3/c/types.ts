@@ -1,6 +1,6 @@
 /**
  * Shared question model for the Grade 3 topics of part C: the distributive
- * property (C10), division by one digit (C11), gematria (C13) and time (C16).
+ * property (C10), division by one digit (C11) and time (C16).
  * Every question carries everything its picture needs, so the drawing and the
  * answer are always built from the same numbers.
  */
@@ -42,11 +42,7 @@ export type G3Visual =
   | { kind: 'longdiv'; divisor: number; dividend: number; steps: LongDivStep[]; mode: 'frame' | 'input' | 'solved' }
   | { kind: 'clock'; hour: number; minute: number }
   | { kind: 'clockPair'; start: ClockTime; end: ClockTime | null }
-  | { kind: 'schedule'; rows: ScheduleRow[] }
-  /** One or several Hebrew letters shown large (a single letter, or a word). */
-  | { kind: 'letters'; text: string }
-  /** The letter-value table from letter index `from` up to (not including) `to` in the alphabet. */
-  | { kind: 'letterTable'; from: number; to: number };
+  | { kind: 'schedule'; rows: ScheduleRow[] };
 
 export type StepCell =
   | { k: 'text'; v: string; /** Hebrew text: right to left, Hebrew font. */ he?: boolean }

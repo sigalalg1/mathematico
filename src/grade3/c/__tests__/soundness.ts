@@ -5,7 +5,7 @@ import type { G3Builder } from '../common';
 import type { G3Payload } from '../types';
 
 export const LEVELS = ['basic', 'intermediate', 'hard'] as const;
-export const PREFIXES = ['grade3Distributive.', 'grade3Division.', 'grade3Gematria.', 'grade3Time.'];
+export const PREFIXES = ['grade3Distributive.', 'grade3Division.', 'grade3Time.'];
 
 /** Properties every question of every part C activity must have. */
 export function checkQuestion(question: TrainingQuestion<G3Payload>) {

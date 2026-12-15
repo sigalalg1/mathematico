@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from './fixtures';
 
 // Primary build only: same port derivation as playwright.config.ts (PW_PORT + 20).
@@ -9,19 +8,14 @@ const SHOTS = process.env.G3C_SHOTS;
 
 const DIST = '/grade/3/distributive';
 const DIV = '/grade/3/division-one-digit';
-const GEM = '/grade/3/gematria';
 const TIME = '/grade/3/time';
 
 const ACTIVITIES: Array<{ topic: string; id: string }> = [
   ...['g3DistSteps', 'g3DistMissing', 'g3DistChoose'].map((id) => ({ topic: DIST, id })),
   ...['g3DivPartial', 'g3DivLong', 'g3DivQuotient', 'g3DivStory'].map((id) => ({ topic: DIV, id })),
-  ...['g3GemLetters', 'g3GemWord', 'g3GemFind'].map((id) => ({ topic: GEM, id })),
   ...['g3ClockRead', 'g3ClockMatch', 'g3Elapsed', 'g3Convert', 'g3Schedule'].map((id) => ({ topic: TIME, id })),
 ];
-const LESSONS = [DIST, DIV, GEM, TIME];
-
-const gematria = JSON.parse(readFileSync('src/grade3/c/data/gematria.json', 'utf8')) as { letters: string[]; values: number[] };
-const letterValue = (letter: string) => gematria.values[gematria.letters.indexOf(letter)];
+const LESSONS = [DIST, DIV, TIME];
 
 /** Digits of the long-division steps, as on paper. */
 function longDivisionAnswers(dividend: number, divisor: number): number[] {
@@ -46,7 +40,7 @@ async function fillBoxes(page: Page, values: number[]) {
 }
 
 /** Works out the right typed answer from what is on screen (the picture), then submits it. */
-async function solveTyped(page: Page, id: string, level: string): Promise<void> {
+async function solveTyped(page: Page, id: string): Promise<void> {
   const question = page.getByTestId('g3c-question');
   const response = await question.getAttribute('data-response');
   if (response === 'entry' && id === 'g3DistMissing') {
@@ -99,12 +93,6 @@ async function solveTyped(page: Page, id: string, level: string): Promise<void> 
     case 'g3DivLong': {
       const grid = page.getByTestId('g3c-longdiv');
       await fillBoxes(page, longDivisionAnswers(Number(await grid.getAttribute('data-dividend')), Number(await grid.getAttribute('data-divisor'))));
-      return;
-    }
-    case 'g3GemWord': {
-      const word = (await page.getByTestId('g3c-letters').innerText()).trim();
-      const values = [...word].map(letterValue);
-      await fillBoxes(page, level === 'hard' ? [values.reduce((x, y) => x + y, 0)] : [...values, values.reduce((x, y) => x + y, 0)]);
       return;
     }
     case 'g3ClockRead': {
@@ -165,7 +153,7 @@ async function practice(page: Page, topic: string, id: string, level: string) {
     if (response === 'choice') {
       await solveByChoosing(page, question, 5);
     } else {
-      await solveTyped(page, id, level);
+      await solveTyped(page, id);
       await expect(page.getByTestId('g3c-feedback')).toHaveAttribute('data-outcome', 'correct');
       await advance(page, question, 5);
     }
@@ -173,12 +161,12 @@ async function practice(page: Page, topic: string, id: string, level: string) {
   await expect(page.getByTestId('tr-results')).toBeVisible();
 }
 
-test.describe('Grade 3 part C: distributive, division, gematria, time (primary build)', () => {
+test.describe('Grade 3 part C: distributive, division, time (primary build)', () => {
   test.use({ baseURL: PRIMARY_URL, viewport: { width: 1280, height: 800 } });
 
-  test('Grade 3 lists the four topics and each topic page lists its lesson and activities', async ({ page }) => {
+  test('Grade 3 lists the three topics and each topic page lists its lesson and activities', async ({ page }) => {
     await page.goto('/grade/3');
-    for (const topic of [DIST, DIV, GEM, TIME]) await expect(page.locator(`a[href="${topic}"]`)).toBeVisible();
+    for (const topic of [DIST, DIV, TIME]) await expect(page.locator(`a[href="${topic}"]`)).toBeVisible();
     for (const { topic, id } of ACTIVITIES) {
       await page.goto(topic);
       await expect(page.locator(`a[href="${topic}/${id}"]`)).toBeVisible();
@@ -200,8 +188,6 @@ test.describe('Grade 3 part C: distributive, division, gematria, time (primary b
     { topic: DIV, id: 'g3DivPartial', level: 'hard' },
     { topic: DIV, id: 'g3DivLong', level: 'hard' },
     { topic: DIV, id: 'g3DivQuotient', level: 'hard' },
-    { topic: GEM, id: 'g3GemWord', level: 'intermediate' },
-    { topic: GEM, id: 'g3GemWord', level: 'hard' },
     { topic: TIME, id: 'g3ClockRead', level: 'intermediate' },
   ];
   for (const { topic, id, level } of TYPED_HARD) {

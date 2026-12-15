@@ -10,7 +10,6 @@ import { TOPIC_MOTIF } from '../../../pages/topicMotifs';
 import { GRADE3C_TOPICS, grade3cActivities, grade3cTopicGames } from '../registry';
 import { DIST_BUILDERS } from '../distributive';
 import { DIV_BUILDERS, STORY_ITEMS } from '../division';
-import { GEM_BUILDERS } from '../gematria';
 import { TIME_BUILDERS, SCHEDULE_ITEMS } from '../time';
 import { G3_LESSONS } from '../lessons';
 import { resolveParams } from '../params';
@@ -24,7 +23,7 @@ function leaves(value: Json, prefix = ''): string[] {
   return [prefix];
 }
 
-const FRAGMENT_NAMES = ['common', 'distributive', 'division', 'gematria', 'time'];
+const FRAGMENT_NAMES = ['common', 'distributive', 'division', 'time'];
 const ROOT = path.resolve(__dirname, '../../..');
 
 function readFragment(language: 'he' | 'en', name: string): Json {
@@ -32,8 +31,8 @@ function readFragment(language: 'he' | 'en', name: string): Json {
 }
 
 describe('Grade 3 part C topics are registered', () => {
-  it('lists four topics under /grade/3/, each with playable activities, a lesson and a motif', () => {
-    expect(getTopicsForGrade(3).map((topic) => topic.id)).toEqual(expect.arrayContaining(['grade3Distributive', 'grade3DivOneDigit', 'grade3Gematria', 'grade3Time']));
+  it('lists three topics under /grade/3/, each with playable activities, a lesson and a motif', () => {
+    expect(getTopicsForGrade(3).map((topic) => topic.id)).toEqual(expect.arrayContaining(['grade3Distributive', 'grade3DivOneDigit', 'grade3Time']));
     for (const { topic, lessonPath } of GRADE3C_TOPICS) {
       expect(topic.gradeId).toBe(3);
       expect(topic.path!.startsWith('/grade/3/')).toBe(true);
@@ -43,11 +42,11 @@ describe('Grade 3 part C topics are registered', () => {
     }
   });
 
-  it('has 15 activities with unique ids and unique paths under their topic', () => {
-    expect(grade3cActivities).toHaveLength(15);
-    expect(new Set(grade3cActivities.map((activity) => activity.id)).size).toBe(15);
+  it('has 12 activities with unique ids and unique paths under their topic', () => {
+    expect(grade3cActivities).toHaveLength(12);
+    expect(new Set(grade3cActivities.map((activity) => activity.id)).size).toBe(12);
     const paths = Object.values(grade3cTopicGames).flatMap((games) => games.map((game) => game.path));
-    expect(new Set(paths).size).toBe(15);
+    expect(new Set(paths).size).toBe(12);
     for (const { topic } of GRADE3C_TOPICS) {
       for (const game of grade3cTopicGames[topic.id]) {
         expect(game.path!.startsWith(`${topic.path}/`)).toBe(true);
@@ -119,7 +118,7 @@ describe('Grade 3 part C copy', () => {
 
   it('translates every key a generated question, activity, topic or lesson refers to, in both languages', () => {
     const needed = new Set<string>();
-    const builders = { ...DIST_BUILDERS, ...DIV_BUILDERS, ...GEM_BUILDERS, ...TIME_BUILDERS };
+    const builders = { ...DIST_BUILDERS, ...DIV_BUILDERS, ...TIME_BUILDERS };
     const random = seededRandom(2024);
     for (const build of Object.values(builders)) {
       for (const difficultyId of ['basic', 'intermediate', 'hard']) {
@@ -172,12 +171,12 @@ describe('Grade 3 part C copy', () => {
 
   it('keeps explain hints from stating an answer: no digits at all in any generic hint', () => {
     const t = i18n.getFixedT('he');
-    for (const key of ['grade3Distributive.explain.steps', 'grade3Distributive.explain.choose', 'grade3Division.explain.partial', 'grade3Division.explain.long', 'grade3Division.explain.quotient', 'grade3Gematria.explain.word']) {
+    for (const key of ['grade3Distributive.explain.steps', 'grade3Distributive.explain.choose', 'grade3Division.explain.partial', 'grade3Division.explain.long', 'grade3Division.explain.quotient']) {
       expect(t(key), key).not.toMatch(/\d/);
     }
   });
 
-  it('has no hard-coded Hebrew in the feature code (the gematria letters live in data/gematria.json)', () => {
+  it('has no hard-coded Hebrew in the feature code', () => {
     const files: string[] = [];
     const walk = (dir: string) => {
       for (const entry of readdirSync(dir, { withFileTypes: true })) {

@@ -3,7 +3,6 @@ import { fireEvent, screen, waitFor } from '@testing-library/react';
 import App from '../../../App';
 import { renderWithProviders, resetLanguage, routeReady } from '../../../test/testUtils';
 import { layoutAnswers, longDivision } from '../division';
-import { wordLetters, letterValue, wordValue } from '../gematria';
 
 /** Real sessions through the real routes; the right answer is worked out from what is on screen. */
 
@@ -25,11 +24,11 @@ describe('Grade 3 part C flow', () => {
     await resetLanguage();
   });
 
-  it('lists the four topics on the Grade 3 page and each topic page lists its lesson and activities', async () => {
+  it('lists the three topics on the Grade 3 page and each topic page lists its lesson and activities', async () => {
     renderWithProviders(<App />, ['/grade/3']);
     await routeReady();
     const links = (await screen.findAllByRole('link')).map((link) => link.getAttribute('href'));
-    for (const path of ['/grade/3/distributive', '/grade/3/division-one-digit', '/grade/3/gematria', '/grade/3/time']) expect(links).toContain(path);
+    for (const path of ['/grade/3/distributive', '/grade/3/division-one-digit', '/grade/3/time']) expect(links).toContain(path);
     renderWithProviders(<App />, ['/grade/3/time']);
     await routeReady();
     const hrefs = (await screen.findAllByRole('link')).map((link) => link.getAttribute('href'));
@@ -89,16 +88,6 @@ describe('Grade 3 part C flow', () => {
     fireEvent.click(screen.getByTestId('g3c-entry-submit'));
     expect(screen.getByRole('alert')).toBeInTheDocument();
     fireEvent.change(screen.getByTestId('g3c-entry'), { target: { value: ` 0${quotient}` } });
-    fireEvent.click(screen.getByTestId('g3c-entry-submit'));
-    await waitFor(() => expect(screen.getByTestId('g3c-feedback')).toHaveAttribute('data-outcome', 'correct'));
-  }, 20000);
-
-  it('gematria word: a box per letter plus the total, built from the Hebrew word shown', async () => {
-    await start('/grade/3/gematria/g3GemWord');
-    const word = screen.getByTestId('g3c-letters').textContent ?? '';
-    const values = [...wordLetters(word).map(letterValue), wordValue(word)];
-    expect(screen.getByTestId('g3c-rows').querySelectorAll('input')).toHaveLength(values.length);
-    fillBoxes(values);
     fireEvent.click(screen.getByTestId('g3c-entry-submit'));
     await waitFor(() => expect(screen.getByTestId('g3c-feedback')).toHaveAttribute('data-outcome', 'correct'));
   }, 20000);

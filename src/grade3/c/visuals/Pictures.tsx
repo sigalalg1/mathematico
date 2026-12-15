@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 import { formatClockTime, type ClockTime } from '../../../grade1Late/clock';
-import { LETTERS, LETTER_VALUES } from '../gematria';
 import { TIMES } from '../common';
 import type { ScheduleRow } from '../types';
 import { ClockFace } from './ClockFace';
@@ -88,30 +87,6 @@ export function BarSplit({ total, parts }: { total: number; parts: [number, numb
         {parts[1]}
       </text>
     </svg>
-  );
-}
-
-export function Letters({ text }: { text: string }) {
-  return (
-    <div className="g3c-letters" lang="he" dir="rtl" data-testid="g3c-letters">
-      {text}
-    </div>
-  );
-}
-
-/** The letter-value table for the letters `from` up to `to`; read right to left, as the alphabet is. */
-export function LetterTable({ from, to }: { from: number; to: number }) {
-  return (
-    <ol className="g3c-lettertable" lang="he" dir="rtl" data-testid="g3c-lettertable" start={from + 1}>
-      {LETTERS.slice(from, to).map((letter, offset) => (
-        <li key={letter} className="g3c-lettertable-cell" data-letter={letter}>
-          <span className="g3c-lettertable-letter">{letter}</span>
-          <span className="g3c-lettertable-value" dir="ltr">
-            {LETTER_VALUES[from + offset]}
-          </span>
-        </li>
-      ))}
-    </ol>
   );
 }
 
