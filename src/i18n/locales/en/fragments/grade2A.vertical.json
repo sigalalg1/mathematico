@@ -1,0 +1,96 @@
+{
+  "topics": {
+    "grade2Vertical": {
+      "name": "Column calculation",
+      "description": "Digits in columns, carrying and opening a ten"
+    }
+  },
+  "grade2A": {
+    "vertical": {
+      "title": "Column calculation",
+      "listIntro": "Write the numbers in columns, ones under ones, and work column by column.",
+      "skills": {
+        "g2VerticalAdd": {
+          "gameName": "Adding in columns",
+          "intro": "Write the numbers in columns and add column by column.",
+          "gameDescription": "38 + 27 in columns",
+          "prompt": "Add in columns. What is the answer?",
+          "difficulty": {
+            "basic": "Two two-digit numbers, no regrouping, choose the answer.",
+            "intermediate": "With regrouping, the marks are shown, and you type the answer.",
+            "hard": "Three-digit numbers, and you type the answer."
+          }
+        },
+        "g2VerticalSub": {
+          "gameName": "Subtracting in columns",
+          "intro": "Write the numbers in columns and subtract column by column.",
+          "gameDescription": "52 − 27 in columns",
+          "prompt": "Subtract in columns. What is the answer?",
+          "difficulty": {
+            "basic": "Two two-digit numbers, no regrouping, choose the answer.",
+            "intermediate": "With regrouping, the marks are shown, and you type the answer.",
+            "hard": "Three-digit numbers, and you type the answer."
+          }
+        },
+        "g2VerticalColumns": {
+          "gameName": "Columns and digits",
+          "intro": "Look at the columns: where to write, which digit, and when to regroup.",
+          "gameDescription": "Which column does it go in?",
+          "prompt": "What is in this column?",
+          "difficulty": {
+            "basic": "Where each number goes, and the ones digit of the result.",
+            "intermediate": "Which digit to write, and whether to regroup.",
+            "hard": "Three-digit numbers: digits and regrouping in each column."
+          }
+        }
+      },
+      "prompt": {
+        "add": "Add in columns. What is the answer?",
+        "sub": "Subtract in columns. What is the answer?",
+        "align": "Which exercise is written correctly in columns?",
+        "digit": "Which digit goes in the {{column}} column?",
+        "regroup": "Do we need to regroup in the {{column}} column?"
+      },
+      "column": {
+        "ones": "ones",
+        "tens": "tens",
+        "hundreds": "hundreds"
+      },
+      "explain": {
+        "add": "Start with the ones. If you get 10 or more, write a 1 above the tens.",
+        "sub": "Start with the ones. If there are not enough, open a ten from the next column.",
+        "align": "Ones under ones, and tens under tens.",
+        "digit": "Work out this column, and do not forget the regrouping from the column before it.",
+        "regroupAdd": "Add the digits in the column. If you get 10 or more, regroup.",
+        "regroupSub": "If the top has less than the bottom in a column, we open a ten."
+      }
+    },
+    "lessons": {
+      "columns": {
+        "tileTitle": "Lesson: column calculation",
+        "steps": {
+          "align": {
+            "title": "Every digit in its place",
+            "body": "45 + 7: the 7 goes under the 5. Ones under ones."
+          },
+          "ones": {
+            "title": "Start with the ones",
+            "body": "6 + 8 = 14. Write 4, and carry a ten: write a 1 above the tens."
+          },
+          "tens": {
+            "title": "Go on to the tens",
+            "body": "3 + 2 + 1 = 6. The result is 64."
+          },
+          "sub": {
+            "title": "In subtraction we also start with the ones",
+            "body": "53 − 27: with 3 ones we cannot take away 7. Open a ten: 13 − 7 = 6, then 4 − 2 = 2. That makes 26."
+          },
+          "threeDigits": {
+            "title": "Also with three digits",
+            "body": "245 + 178: ones make 13, tens 4 + 7 + 1 = 12, hundreds 2 + 1 + 1 = 4. That makes 423."
+          }
+        }
+      }
+    }
+  }
+}

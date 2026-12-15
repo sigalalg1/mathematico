@@ -1,0 +1,84 @@
+{
+  "topics": {
+    "grade2AddSubRegroup": {
+      "name": "Add and subtract with regrouping",
+      "description": "When the ones pass 10 or are not enough"
+    }
+  },
+  "grade2A": {
+    "regroup": {
+      "title": "Add and subtract with regrouping",
+      "listIntro": "Trade 10 ones for a ten, or open a ten into ones.",
+      "skills": {
+        "g2RegroupAdd": {
+          "gameName": "Adding with regrouping",
+          "intro": "When the ones pass 10, trade 10 ones for a ten.",
+          "gameDescription": "38 + 7 = ?",
+          "prompt": "What is the answer?",
+          "difficulty": {
+            "basic": "A column calculation with the regrouping marks.",
+            "intermediate": "A column calculation without marks.",
+            "hard": "Up to 100 included, and you type the answer."
+          }
+        },
+        "g2RegroupSub": {
+          "gameName": "Subtracting with regrouping",
+          "intro": "When there are not enough ones, open a ten.",
+          "gameDescription": "52 − 7 = ?",
+          "prompt": "What is the answer?",
+          "difficulty": {
+            "basic": "A column calculation with the regrouping marks.",
+            "intermediate": "A column calculation without marks.",
+            "hard": "You type the answer."
+          }
+        },
+        "g2RegroupMixed": {
+          "gameName": "Mixed practice",
+          "intro": "Adding and subtracting, with and without regrouping. You decide when to regroup.",
+          "gameDescription": "Adding and subtracting, with and without regrouping",
+          "prompt": "What is the answer?",
+          "difficulty": {
+            "basic": "Mixed adding and subtracting, drawn in columns.",
+            "intermediate": "It also asks: do we need to regroup?",
+            "hard": "You type the answer, and it also asks: do we need to regroup?"
+          }
+        }
+      },
+      "prompt": {
+        "result": "What is the answer?",
+        "missing": "Which number goes in place of ?",
+        "needs": "Do we need to regroup in this exercise?"
+      },
+      "explain": {
+        "add": "If the ones make 10 or more, trade 10 ones for a ten and add it to the tens.",
+        "sub": "If there are not enough ones, open a ten into 10 ones.",
+        "missing": "Think how much is missing, and check whether to regroup.",
+        "needsAdd": "Add the ones. If you get 10 or more, we regroup.",
+        "needsSub": "Compare the ones. If the top has fewer ones than the bottom, we regroup."
+      }
+    },
+    "lessons": {
+      "regroup": {
+        "tileTitle": "Lesson: regrouping",
+        "steps": {
+          "tenOnes": {
+            "title": "10 ones make a ten",
+            "body": "27 + 8: that is 7 + 8 = 15 ones. 10 of them become one ten."
+          },
+          "carry": {
+            "title": "Write a 1 above the tens",
+            "body": "5 ones stay, and the new ten goes to the tens: 3 tens and 5 ones. That makes 35."
+          },
+          "borrow": {
+            "title": "In subtraction we open a ten",
+            "body": "42 − 17: with 2 ones we cannot take away 7. Open a ten: 12 − 7 = 5, and 3 − 1 = 2. That makes 25."
+          },
+          "check": {
+            "title": "Check: do we regroup?",
+            "body": "56 + 38: 6 + 8 = 14, which is more than 10, so we regroup. That makes 94."
+          }
+        }
+      }
+    }
+  }
+}
