@@ -1,0 +1,266 @@
+{
+  "topics": {
+    "grade3NumbersTo1000": {
+      "name": "Numbers to 1,000",
+      "description": "Place value, sequences, comparing, rounding and the number line"
+    },
+    "grade3NumbersTo10000": {
+      "name": "Numbers to 10,000",
+      "description": "Thousands, place value, sequences, comparing, rounding and the number line"
+    }
+  },
+  "grade3A": {
+    "numbers1000": {
+      "title": "Numbers to 1,000",
+      "listIntro": "Hundreds, tens and ones: read, compare and round numbers to 1,000.",
+      "skills": {
+        "g3Place1000": {
+          "gameName": "Hundreds, tens and ones",
+          "intro": "Every digit sits in a place, and the place gives its value.",
+          "gameDescription": "346 = 300 + 40 + 6",
+          "prompt": "Place value",
+          "difficulty": {
+            "basic": "Numbers with no zero, with a picture. Read a number and build it.",
+            "intermediate": "Every number up to 1,000: the value of a digit and expanded form.",
+            "hard": "Numbers with zeros, expanded form with a missing part, and how many groups a number holds. You type the answer."
+          }
+        },
+        "g3Seq1000": {
+          "gameName": "Number sequences",
+          "intro": "Count by 1, 10, 100 and continue the pattern.",
+          "gameDescription": "398, 399, ?, 401",
+          "prompt": "Which number is missing?",
+          "difficulty": {
+            "basic": "Count by 1 or 10.",
+            "intermediate": "Counting across a hundred or a thousand, and counting back.",
+            "hard": "Special steps, counting down, and the number before, after and between."
+          }
+        },
+        "g3Compare1000": {
+          "gameName": "Compare and order numbers",
+          "intro": "Compare from the left digit: hundreds, tens, ones.",
+          "gameDescription": "345 ? 354",
+          "prompt": "Which sign fits?",
+          "difficulty": {
+            "basic": "Numbers with no zero: the sign, the largest and the smallest.",
+            "intermediate": "Also ordering three numbers, and expanded form against a number.",
+            "hard": "Numbers with zeros and the same digits, up to 1,000."
+          }
+        },
+        "g3Round1000": {
+          "gameName": "Rounding numbers",
+          "intro": "Round to the nearest round number. If it is exactly in the middle, round up.",
+          "gameDescription": "347 ≈ 350",
+          "prompt": "Round the number",
+          "difficulty": {
+            "basic": "Rounding to tens, with a number line.",
+            "intermediate": "Rounding to hundreds, with a number line.",
+            "hard": "Tens, hundreds, also numbers in the middle. You type the answer."
+          }
+        },
+        "g3Line1000": {
+          "gameName": "The number line",
+          "intro": "Every step on the line is the same size. Read the marked number.",
+          "gameDescription": "Which number is marked?",
+          "prompt": "Read the number on the line",
+          "difficulty": {
+            "basic": "A short part, every step is 10.",
+            "intermediate": "The whole line, every step 100, and between which hundreds the number lies.",
+            "hard": "Steps of 50, and you type the number."
+          }
+        }
+      }
+    },
+    "numbers10000": {
+      "title": "Numbers to 10,000",
+      "listIntro": "Add the thousands place: read, compare and round numbers to 10,000.",
+      "skills": {
+        "g3Place10000": {
+          "gameName": "Thousands, hundreds, tens and ones",
+          "intro": "Every digit sits in a place, and the place gives its value.",
+          "gameDescription": "3,407 = 3,000 + 400 + 7",
+          "prompt": "Place value",
+          "difficulty": {
+            "basic": "Numbers with no zero, with a picture. Read a number and build it.",
+            "intermediate": "Every number up to 10,000: the value of a digit and expanded form.",
+            "hard": "Numbers with zeros, expanded form with a missing part, and how many groups a number holds. You type the answer."
+          }
+        },
+        "g3Seq10000": {
+          "gameName": "Number sequences",
+          "intro": "Count by 1, 10, 100, 1,000 and continue the pattern.",
+          "gameDescription": "3,400, 3,500, ?, 3,700",
+          "prompt": "Which number is missing?",
+          "difficulty": {
+            "basic": "Count by 10 and 100.",
+            "intermediate": "Counting across a hundred or a thousand, and counting back.",
+            "hard": "Special steps, counting down, and the number before, after and between."
+          }
+        },
+        "g3Compare10000": {
+          "gameName": "Compare and order numbers",
+          "intro": "Compare from the left digit: thousands, hundreds, tens, ones.",
+          "gameDescription": "3,456 ? 3,465",
+          "prompt": "Which sign fits?",
+          "difficulty": {
+            "basic": "Numbers with no zero: the sign, the largest and the smallest.",
+            "intermediate": "Also ordering three numbers, and expanded form against a number.",
+            "hard": "Numbers with zeros and the same digits, up to 10,000."
+          }
+        },
+        "g3Round10000": {
+          "gameName": "Rounding numbers",
+          "intro": "Round to the nearest round number. If it is exactly in the middle, round up.",
+          "gameDescription": "4,730 ≈ 5,000",
+          "prompt": "Round the number",
+          "difficulty": {
+            "basic": "Rounding to tens, with a number line.",
+            "intermediate": "Rounding to hundreds, with a number line.",
+            "hard": "Tens, hundreds and thousands, also numbers in the middle. You type the answer."
+          }
+        },
+        "g3Line10000": {
+          "gameName": "The number line",
+          "intro": "Every step on the line is the same size. Read the marked number.",
+          "gameDescription": "Which number is marked?",
+          "prompt": "Read the number on the line",
+          "difficulty": {
+            "basic": "A short part, every step is 100.",
+            "intermediate": "The whole line, every step 1,000, and between which thousands the number lies.",
+            "hard": "Steps of 500, and you type the number."
+          }
+        }
+      }
+    },
+    "numbers": {
+      "place": {
+        "ones": "the ones",
+        "tens": "the tens",
+        "hundreds": "the hundreds",
+        "thousands": "the thousands"
+      },
+      "unit": {
+        "10": "tens",
+        "100": "hundreds",
+        "1000": "thousands"
+      },
+      "prompt": {
+        "place": {
+          "count": "Which number is shown?",
+          "compose3": "{{h}} hundreds, {{t}} tens and {{o}} ones. What is the number?",
+          "compose4": "{{th}} thousands, {{h}} hundreds, {{t}} tens and {{o}} ones. What is the number?",
+          "valueOf": "What is the value of the digit {{digit}} in {{n}}?",
+          "digitIn": "Which digit is in {{place}} place of {{n}}?",
+          "expanded": "Write the number that matches the expanded form.",
+          "expandedMissing": "Which part is missing in the expanded form?",
+          "howMany": "How many {{unit}} are in {{n}}?"
+        },
+        "seq": "Which number is missing in the sequence?",
+        "after": "What number comes after {{n}}?",
+        "before": "What number comes before {{n}}?",
+        "between": "What number is between {{n}} and {{m}}?",
+        "sign": "Which sign fits?",
+        "largest": "Which number is the largest?",
+        "smallest": "Which number is the smallest?",
+        "order": "Which is in order from smallest to largest?",
+        "round": {
+          "10": "Round {{n}} to the nearest ten.",
+          "100": "Round {{n}} to the nearest hundred.",
+          "1000": "Round {{n}} to the nearest thousand."
+        },
+        "read": "Which number is marked on the line? Every step is {{unit}}.",
+        "betweenHundreds": "Between which two hundreds is {{n}}?",
+        "betweenThousands": "Between which two thousands is {{n}}?"
+      },
+      "explain": {
+        "places": "Every digit sits in a place: ones, tens, hundreds and thousands. A zero keeps the place.",
+        "value": "The value of a digit is the digit times the value of its place.",
+        "digitIn": "Count the places from the right: ones, tens, hundreds, thousands.",
+        "howMany": "Check how many whole groups of {{unit}} fit in the number.",
+        "expandedMissing": "Every digit times the value of its place. Look for the part that is not written.",
+        "neighbour": "The next number is 1 more, the number before is 1 less.",
+        "seqUp": "The sequence goes up, and every step is {{step}} more.",
+        "seqDown": "The sequence goes down, and every step is {{step}} less.",
+        "leftFirst": "Compare from the left digit. If the digits are equal, move to the next place.",
+        "round": "Is the number closer to {{lower}} or to {{upper}}? If the next digit is 5 or more, round up.",
+        "roundHalf": "The number is exactly in the middle of {{lower}} and {{upper}}. In the middle, we round up.",
+        "between": "Find the hundred or thousand just below the number, and the next one.",
+        "read": "Count the steps from the written number. Every step is {{unit}}."
+      }
+    },
+    "lessons": {
+      "hundreds-tens-ones": {
+        "tileTitle": "Hundreds, tens and ones",
+        "steps": {
+          "threeDigits": {
+            "title": "Three digits",
+            "body": "346 is 3 hundreds, 4 tens and 6 ones."
+          },
+          "zero": {
+            "title": "Zero keeps the place",
+            "body": "In 305 there are no tens, and the zero keeps their place."
+          },
+          "compare": {
+            "title": "Which number is larger?",
+            "body": "Start with the hundreds. They are equal, so check the tens: 4 tens is less than 6."
+          },
+          "sequence": {
+            "title": "Counting over a hundred",
+            "body": "After 299 comes 300: the hundreds digit goes up."
+          }
+        }
+      },
+      "rounding": {
+        "tileTitle": "Rounding on the number line",
+        "steps": {
+          "near": {
+            "title": "Which is 347 closer to?",
+            "body": "347 is closer to 350 than to 340, so we round to 350."
+          },
+          "half": {
+            "title": "A number in the middle",
+            "body": "345 is in the middle. When a number is in the middle, we round up."
+          },
+          "hundreds": {
+            "title": "Rounding to hundreds",
+            "body": "362 is past the middle (350), so it is closer to 400 than to 300. We round to 400."
+          }
+        }
+      },
+      "thousands": {
+        "tileTitle": "Thousands",
+        "steps": {
+          "thousand": {
+            "title": "The thousands place",
+            "body": "3,407 is 3 thousands, 4 hundreds, 0 tens and 7 ones."
+          },
+          "ten": {
+            "title": "Up to 10,000",
+            "body": "After 9,999 comes 10,000: ten thousands."
+          },
+          "compare": {
+            "title": "Comparing thousands",
+            "body": "Both 4,730 and 4,370 start with 4 thousands. Compare the hundreds: 7 hundreds is more than 3 hundreds."
+          }
+        }
+      },
+      "line-and-rounding": {
+        "tileTitle": "Number line and rounding",
+        "steps": {
+          "line": {
+            "title": "Reading the line",
+            "body": "The line from 0 to 10,000 has ten steps. Every step is 1,000."
+          },
+          "zoom": {
+            "title": "Zooming in",
+            "body": "Between 4,000 and 5,000 every step is 100. The dot is 4,300."
+          },
+          "round": {
+            "title": "Rounding to thousands",
+            "body": "4,730 is closer to 5,000 than to 4,000, so we round to 5,000."
+          }
+        }
+      }
+    }
+  }
+}
