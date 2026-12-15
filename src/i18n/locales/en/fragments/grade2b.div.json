@@ -1,0 +1,125 @@
+{
+  "grade2b": {
+    "lesson": {
+      "div": {
+        "title": "Division and how it links to multiplication",
+        "intro": "Sharing equally, and a fact family",
+        "tileTitle": "Short lesson: what is division?",
+        "tileDescription": "Sharing equally and fact families",
+        "steps": {
+          "share": {
+            "title": "Sharing equally",
+            "body": "12 stars on 3 plates: 4 on each plate. We write 12 ÷ 3 = 4."
+          },
+          "group": {
+            "title": "Making groups",
+            "body": "12 stars in groups of 4: there are 3 groups. We write 12 ÷ 4 = 3."
+          },
+          "together": {
+            "title": "Multiplication and division are friends",
+            "body": "3 rows of 4 make 12. Multiplication gives the whole, and division takes it apart again."
+          },
+          "family": {
+            "title": "A fact family",
+            "body": "From the same numbers: 3 × 4 = 12, 4 × 3 = 12, 12 ÷ 3 = 4 and 12 ÷ 4 = 3."
+          },
+          "missing": {
+            "title": "A missing number",
+            "body": "3 × ? = 12. Ask: what is 12 ÷ 3? The answer is 4."
+          }
+        }
+      }
+    },
+    "div": {
+      "title": "Division and multiplication",
+      "listIntro": "Dividing with nothing left over, and seeing how division and multiplication are linked.",
+      "skills": {
+        "g2DivShare": {
+          "gameName": "Sharing equally",
+          "gameDescription": "How many on each plate?",
+          "intro": "Share objects equally between plates.",
+          "prompt": "How many on each plate?",
+          "difficulty": {
+            "basic": "Up to 25, with a picture of plates.",
+            "intermediate": "Up to 50, everything in one pile.",
+            "hard": "Up to 50, no picture, and you type the answer."
+          }
+        },
+        "g2DivGroup": {
+          "gameName": "Making groups",
+          "gameDescription": "How many groups?",
+          "intro": "Put objects into equal groups and find how many groups there are.",
+          "prompt": "How many groups are there?",
+          "difficulty": {
+            "basic": "Up to 25, the groups are marked in the picture.",
+            "intermediate": "Up to 50, the objects are spread out in the picture.",
+            "hard": "Up to 50, no picture, and you type the answer."
+          }
+        },
+        "g2DivSentence": {
+          "gameName": "A division for a story",
+          "gameDescription": "Which division?",
+          "intro": "Read a story and write its division.",
+          "prompt": "Which division fits?",
+          "difficulty": {
+            "basic": "Up to 25, with a picture.",
+            "intermediate": "Up to 50, you choose the sentence.",
+            "hard": "Up to 50, and you type the sentence."
+          }
+        },
+        "g2FactFamily": {
+          "gameName": "Fact families",
+          "gameDescription": "Multiplication and division together",
+          "intro": "From the same three numbers you can write multiplications and divisions.",
+          "prompt": "Find the sentence in the family.",
+          "difficulty": {
+            "basic": "Complete a sentence using an array.",
+            "intermediate": "Choose the sentence from the same family.",
+            "hard": "Type a division from the same family."
+          }
+        },
+        "g2MissingFactor": {
+          "gameName": "A missing number",
+          "gameDescription": "3 × ? = 12",
+          "intro": "Find the missing number in a multiplication or a division.",
+          "prompt": "Which number is missing?",
+          "difficulty": {
+            "basic": "The 2, 5 and 10 tables, with a picture.",
+            "intermediate": "The 2, 4, 5 and 10 tables, the missing number can be anywhere.",
+            "hard": "Like intermediate, and you type the answer."
+          }
+        }
+      },
+      "share": {
+        "prompt": "There are {{total}} {{item}}. They are shared equally on {{parts}} plates. How many {{item}} are on each plate?",
+        "explain": "Deal them out one by one to each plate until none are left. Every plate has the same number."
+      },
+      "group": {
+        "prompt": "There are {{total}} {{item}}. We put {{per}} in each bag. How many bags do we need?",
+        "explain": "Take {{per}} and put them in a bag, again and again, then count the bags."
+      },
+      "sentence": {
+        "share": "There are {{total}} {{item}}. They are shared equally on {{parts}} plates. Which division fits?",
+        "group": "There are {{total}} {{item}}. We put {{per}} in each bag. Which division fits?",
+        "explain": "In a division we write the whole amount, {{total}}, first, and then the number we divide by."
+      },
+      "family": {
+        "promptFill": "Complete the sentence. The picture will help.",
+        "promptWhich": "Which sentence belongs to the same family? It has to be true.",
+        "promptWrite": "Write a division from the same family, with an = sign and the result.",
+        "explainFill": "The picture has {{a}} rows with {{b}} in each. You can count, or use multiplication and division.",
+        "explainWhich": "Check each sentence: is it true? Division is the opposite of multiplication.",
+        "explainWrite": "In a division the big number goes first, and we divide it by one of the small numbers."
+      },
+      "missing": {
+        "prompt": "Which number is missing?",
+        "explain": {
+          "factorSecond": "How many times do we take {{known}} to reach {{total}}?",
+          "factorFirst": "Multiplication can be turned around: how many {{known}} are in {{total}}?",
+          "quotient": "How many times does {{known}} fit into {{total}}? Think of the times table.",
+          "divisor": "Which number do we divide {{total}} by? Think of the times table."
+        }
+      }
+    }
+  }
+}
