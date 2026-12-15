@@ -12,6 +12,12 @@
     "resume": "להמשיך",
     "lastResult": "התוצאה האחרונה: {{correct}} מתוך {{total}}"
   },
+  "bands": {
+    "otherAppTitle": "הכיתה הזאת נמצאת באפליקציה האחרת",
+    "otherAppBody": "כיתה {{grade}} נמצאת ב-{{appName}}. פתחו אותה כדי להמשיך להתאמן.",
+    "otherAppLink": "פתחו את {{appName}}",
+    "loading": "טוען…"
+  },
   "common": {
     "comingSoon": "בקרוב",
     "soundOn": "צלילים פועלים",

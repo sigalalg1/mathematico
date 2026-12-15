@@ -14,10 +14,12 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
-    include: ['src/**/*.test.{ts,tsx}'],
+    include: ['src/**/*.test.{ts,tsx}', 'build/**/*.test.ts'],
     // Playwright specs live in e2e/ and are run by `npm run test:e2e`.
     exclude: ['e2e/**', 'node_modules/**', 'dist/**'],
     restoreMocks: true,
+    // Route pages are lazy chunks: the first import of a heavy page inside a test can be slow.
+    testTimeout: 15_000,
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],

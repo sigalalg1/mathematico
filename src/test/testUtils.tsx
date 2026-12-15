@@ -1,5 +1,6 @@
 import type { ReactElement, ReactNode } from 'react';
-import { render, type RenderResult } from '@testing-library/react';
+import { act, render, waitFor, type RenderResult } from '@testing-library/react';
+import { expect, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { I18nextProvider } from 'react-i18next';
 import { fireEvent } from '@testing-library/react';
@@ -24,6 +25,26 @@ function Providers({ children, initialEntries = ['/'] }: ProvidersProps) {
 /** Renders a component inside the same providers the real app uses. */
 export function renderWithProviders(ui: ReactElement, initialEntries?: string[]): RenderResult {
   return render(<Providers initialEntries={initialEntries}>{ui}</Providers>);
+}
+
+/**
+ * Pages are lazy chunks: after rendering `<App />` at a lazy route, await this
+ * before asserting on the page. Resolves once the loading fallback is gone.
+ */
+export async function routeReady(): Promise<void> {
+  if (vi.isFakeTimers()) {
+    // Testing Library's waitFor cannot drive vitest's fake timers; wait for the chunk in real time instead.
+    const { setTimeout: realDelay } = await import('node:timers/promises');
+    for (let i = 0; i < 800 && document.querySelector('[data-route-loading]'); i += 1) {
+      await act(async () => {
+        await realDelay(10);
+      });
+    }
+    return;
+  }
+  await waitFor(() => {
+    expect(document.querySelector('[data-route-loading]')).toBeNull();
+  });
 }
 
 /** Switches the app language for a test and restores Hebrew afterwards via resetLanguage(). */

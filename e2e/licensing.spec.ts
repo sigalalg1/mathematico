@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 // Same derivation as playwright.config.ts: the flag-on build is served on its own port.
 const PORT = Number(process.env.PW_PORT ?? 4173);

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './fixtures';
 import { generateQuadrilateralsQuestions } from '../src/geometry4/units/quadrilaterals/questions';
 import { decodeGridPoints, decodeIds, type Geo4Difficulty, type Geo4Question } from '../src/geometry4/question';
 import { parsePieces, type Piece } from '../src/geometry4/trianglePieces';

@@ -1,0 +1,100 @@
+import { expect, test, type Page } from './fixtures';
+
+// Same derivation as playwright.config.ts: each band is its own build, served on its own port.
+const PORT = Number(process.env.PW_PORT ?? 4173);
+const DEFAULT_URL = `http://127.0.0.1:${PORT}`;
+const PRIMARY_URL = `http://127.0.0.1:${Number(process.env.PW_PRIMARY_PORT ?? PORT + 20)}`;
+const MIDDLE_URL = `http://127.0.0.1:${Number(process.env.PW_MIDDLE_PORT ?? PORT + 30)}`;
+
+const GRADE_7_ACTIVITY = '/grade/7/signed-numbers/addition';
+
+/** The grade ids listed on the home screen's "choose a grade" section. */
+async function listedGrades(page: Page): Promise<number[]> {
+  await page.goto('/');
+  const section = page.locator('section[aria-labelledby="home-grades"]');
+  await expect(section.getByRole('link').first()).toBeVisible();
+  const hrefs = await section.getByRole('link').evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''));
+  return hrefs.map((href) => Number(href.replace('/grade/', '')));
+}
+
+test.describe('primary app (VITE_BAND=primary)', () => {
+  test.use({ baseURL: PRIMARY_URL });
+
+  test('lists only grades 1-6 and carries the primary name and manifest', async ({ page, request }) => {
+    const grades = await listedGrades(page);
+    expect(grades.length).toBeGreaterThan(0);
+    expect(grades.every((grade) => grade >= 1 && grade <= 6)).toBe(true);
+    expect(grades).toContain(4);
+    await expect(page).toHaveTitle('Mathletica יסודי');
+    await expect(page.locator('html')).toHaveAttribute('data-band', 'primary');
+
+    const manifest = (await (await request.get('/manifest.webmanifest')).json()) as Record<string, unknown>;
+    expect(manifest.name).toBe('Mathletica יסודי');
+    expect(manifest.start_url).toBe('/');
+    expect(manifest.scope).toBe('/');
+    const sw = await (await request.get('/sw.js')).text();
+    expect(sw).toContain('mathletica-primary-shell-');
+  });
+
+  test('a direct Grade 7 URL shows the other-app page', async ({ page }) => {
+    await page.goto(GRADE_7_ACTIVITY);
+    await expect(page.getByTestId('other-app-page')).toBeVisible();
+    await page.goto('/grade/7');
+    await expect(page.getByTestId('other-app-page')).toBeVisible();
+  });
+
+  test('a Grade 4 activity still opens', async ({ page }) => {
+    await page.goto('/grade/4/multiplication/multiplication-tables');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.getByTestId('other-app-page')).toHaveCount(0);
+  });
+});
+
+test.describe('middle app (VITE_BAND=middle)', () => {
+  test.use({ baseURL: MIDDLE_URL });
+
+  test('lists only grades 7-9 and carries the middle name and manifest', async ({ page, request }) => {
+    const grades = await listedGrades(page);
+    expect(grades).toEqual([7]);
+    await expect(page).toHaveTitle('Mathletica חטיבה');
+    await expect(page.locator('html')).toHaveAttribute('data-band', 'middle');
+
+    const manifest = (await (await request.get('/manifest.webmanifest')).json()) as Record<string, unknown>;
+    expect(manifest.name).toBe('Mathletica חטיבה');
+    const sw = await (await request.get('/sw.js')).text();
+    expect(sw).toContain('mathletica-middle-shell-');
+  });
+
+  test('a Grade 7 activity opens, a Grade 4 URL shows the other-app page', async ({ page }) => {
+    await page.goto(GRADE_7_ACTIVITY);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.getByTestId('other-app-page')).toHaveCount(0);
+    await page.goto('/grade/4/multiplication');
+    await expect(page.getByTestId('other-app-page')).toBeVisible();
+  });
+});
+
+test.describe('default build (no band)', () => {
+  test.use({ baseURL: DEFAULT_URL });
+
+  test('still lists every grade and keeps the original manifest', async ({ page, request }) => {
+    const grades = await listedGrades(page);
+    expect(grades).toContain(4);
+    expect(grades).toContain(7);
+    await expect(page).toHaveTitle('Mathletica');
+    await expect(page.locator('html')).not.toHaveAttribute('data-band', /.+/);
+
+    const manifest = (await (await request.get('/manifest.webmanifest')).json()) as Record<string, unknown>;
+    expect(manifest.name).toBe('Mathletica');
+    const sw = await (await request.get('/sw.js')).text();
+    expect(sw).toContain("'mathletica-shell-'");
+  });
+
+  test('Grade 7 and Grade 4 routes both open', async ({ page }) => {
+    await page.goto(GRADE_7_ACTIVITY);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await page.goto('/grade/4/multiplication/multiplication-tables');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.getByTestId('other-app-page')).toHaveCount(0);
+  });
+});

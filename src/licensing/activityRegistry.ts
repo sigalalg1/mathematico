@@ -1,4 +1,5 @@
-import { TOPIC_GAMES, topics } from '../data/topics';
+import { getActiveBand, type BandId } from '../bands/bands';
+import { TOPIC_GAMES, getTopics } from '../data/topics';
 
 export interface ActivityLicenseInfo {
   topicId: string;
@@ -10,10 +11,12 @@ export interface ActivityLicenseInfo {
 }
 
 let cache: Map<string, ActivityLicenseInfo> | null = null;
+let cacheBand: BandId | null = null;
 
 function build(): Map<string, ActivityLicenseInfo> {
   const map = new Map<string, ActivityLicenseInfo>();
-  for (const topic of topics) {
+  // Only the active band's topics are registered (all of them when no band is active).
+  for (const topic of getTopics()) {
     const games = TOPIC_GAMES[topic.id];
     if (!games) continue;
     let index = 0;
@@ -37,6 +40,10 @@ function build(): Map<string, ActivityLicenseInfo> {
 
 /** Looks up an activity route. Paths that are not in a topic's activity list are not licensed (undefined). */
 export function getActivityLicenseInfo(path: string): ActivityLicenseInfo | undefined {
-  cache ??= build();
+  const band = getActiveBand();
+  if (cache === null || cacheBand !== band) {
+    cache = build();
+    cacheBand = band;
+  }
   return cache.get(path.length > 1 ? path.replace(/\/+$/, '') : path);
 }

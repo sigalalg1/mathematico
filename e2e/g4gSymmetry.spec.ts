@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './fixtures';
 import { generateFamiliarShapesQuestions, generateReflectionQuestions, generateRotationQuestions } from '../src/geometry4/units/symmetry/questions';
 import type { Geo4Difficulty, Geo4Question } from '../src/geometry4/question';
 

@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:primary": "tsc -b && VITE_BAND=primary vite build",
+    "build:middle": "tsc -b && VITE_BAND=middle vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "lint": "eslint .",

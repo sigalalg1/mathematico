@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './fixtures';
 import { congruentUnit } from '../src/signedNumbers/units/transCongruentQuestions';
 import { translateUnit } from '../src/signedNumbers/units/transTranslateQuestions';
 import { reflectUnit } from '../src/signedNumbers/units/transReflectQuestions';

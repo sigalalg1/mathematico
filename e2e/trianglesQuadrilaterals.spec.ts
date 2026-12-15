@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './fixtures';
 import { eqUnit } from '../src/signedNumbers/units/triEquilateralQuestions';
 import { isoUnit } from '../src/signedNumbers/units/triIsoscelesQuestions';
 import { triSumUnit } from '../src/signedNumbers/units/triAngleSumQuestions';

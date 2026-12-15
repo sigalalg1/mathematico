@@ -97,13 +97,14 @@ describe('routing smoke tests', () => {
     expect(new Set(GAME_ROUTES).size).toBe(GAME_ROUTES.length);
   });
 
-  it.each(ALL_ROUTES)('renders %s without crashing and with a page heading', (route) => {
+  it.each(ALL_ROUTES)('renders %s without crashing and with a page heading', async (route) => {
     renderWithProviders(<App />, [route]);
-    expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument();
   });
 
-  it.each(ALL_ROUTES)('renders %s with no React warnings or errors', (route) => {
+  it.each(ALL_ROUTES)('renders %s with no React warnings or errors', async (route) => {
     renderWithProviders(<App />, [route]);
+    await screen.findByRole('heading', { level: 1 });
     expect(consoleError).not.toHaveBeenCalled();
     expect(consoleWarn).not.toHaveBeenCalled();
   });
@@ -112,7 +113,7 @@ describe('routing smoke tests', () => {
     await i18n.changeLanguage('en');
     try {
       renderWithProviders(<App />, [route]);
-      expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
+      expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument();
       expect(consoleError).not.toHaveBeenCalled();
     } finally {
       await i18n.changeLanguage('he');
@@ -125,22 +126,25 @@ describe('routing smoke tests', () => {
     expect(screen.getByRole('heading', { level: 1, name: i18n.t('app.title') })).toBeInTheDocument();
   });
 
-  it('shows the Grade 4 division game as a card on its topic page', () => {
+  it('shows the Grade 4 division game as a card on its topic page', async () => {
     renderWithProviders(<App />, ['/grade/4/division-with-remainder']);
+    await screen.findByRole('heading', { level: 1 });
     for (const game of divisionWithRemainderGames) {
       expect(screen.getByText(i18n.t(game.nameKey) as string)).toBeInTheDocument();
     }
   });
 
-  it('shows the Grade 4 fractions game as a card on its topic page', () => {
+  it('shows the Grade 4 fractions game as a card on its topic page', async () => {
     renderWithProviders(<App />, ['/grade/4/simple-fractions']);
+    await screen.findByRole('heading', { level: 1 });
     for (const game of simpleFractionsGames) {
       expect(screen.getByText(i18n.t(game.nameKey) as string)).toBeInTheDocument();
     }
   });
 
-  it('shows the listed Fractions Part 1 activities in order, without the disabled one', () => {
+  it('shows the listed Fractions Part 1 activities in order, without the disabled one', async () => {
     renderWithProviders(<App />, ['/grade/4/fractions-part-1']);
+    await screen.findByRole('heading', { level: 1 });
     const tiles = screen.getAllByRole('link').filter((link) => link.classList.contains('atile'));
     const listed = fractionsPart1Games.filter((game) => game.enabled);
     expect(listed).toHaveLength(fractionsPart1Games.length - 1);
@@ -152,8 +156,9 @@ describe('routing smoke tests', () => {
     });
   });
 
-  it('shows the Grade 4 multiplication game as a card on its topic page', () => {
+  it('shows the Grade 4 multiplication game as a card on its topic page', async () => {
     renderWithProviders(<App />, ['/grade/4/multiplication']);
+    await screen.findByRole('heading', { level: 1 });
     for (const game of multiplicationGames) {
       expect(screen.getByText(i18n.t(game.nameKey) as string)).toBeInTheDocument();
     }
@@ -166,8 +171,9 @@ describe('routing smoke tests', () => {
     }
   });
 
-  it('shows every signed numbers game as a card on the topic page', () => {
+  it('shows every signed numbers game as a card on the topic page', async () => {
     renderWithProviders(<App />, ['/grade/7/signed-numbers']);
+    await screen.findByRole('heading', { level: 1 });
     for (const game of signedNumbersGames) {
       expect(screen.getByText(i18n.t(game.nameKey) as string)).toBeInTheDocument();
     }
@@ -179,14 +185,15 @@ describe('routing smoke tests', () => {
     expect(screen.getByText(i18n.t('topics.signedNumbers.name') as string)).toBeInTheDocument();
   });
 
-  it('shows every coordinate system game as a card on the topic page', () => {
+  it('shows every coordinate system game as a card on the topic page', async () => {
     renderWithProviders(<App />, ['/grade/7/coordinate-system']);
+    await screen.findByRole('heading', { level: 1 });
     for (const game of coordinateSystemGames) {
       expect(screen.getByText(i18n.t(game.nameKey) as string)).toBeInTheDocument();
     }
   });
 
-  it('keeps the empty Grade 4 units out of the topic list while their routes survive', () => {
+  it('keeps the empty Grade 4 units out of the topic list while their routes survive', async () => {
     const { unmount } = renderWithProviders(<App />, ['/grade/4']);
     for (const topicId of ['divisionWithRemainder', 'simpleFractions']) {
       expect(screen.queryByText(i18n.t(`topics.${topicId}.name`) as string)).not.toBeInTheDocument();
@@ -197,17 +204,18 @@ describe('routing smoke tests', () => {
     // Hidden, not deleted: the pages still resolve if a stored link points there.
     for (const path of ['/grade/4/division-with-remainder', '/grade/4/simple-fractions']) {
       const view = renderWithProviders(<App />, [path]);
-      expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
+      expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument();
       view.unmount();
     }
   });
 
-  it('hides "Build the Whole" from the Fractions Part 1 list but keeps it resolvable', () => {
+  it('hides "Build the Whole" from the Fractions Part 1 list but keeps it resolvable', async () => {
     const buildTheWhole = fractionsPart1Games.find((game) => game.id === 'build-the-whole')!;
     expect(buildTheWhole.enabled).toBe(false);
     expect(findGame('build-the-whole')).toBe(buildTheWhole);
 
     renderWithProviders(<App />, ['/grade/4/fractions-part-1']);
+    await screen.findByRole('heading', { level: 1 });
     expect(screen.queryByText(i18n.t(buildTheWhole.nameKey) as string)).not.toBeInTheDocument();
   });
 });

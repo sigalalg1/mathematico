@@ -1,4 +1,6 @@
-const CACHE_NAME = 'mathletica-shell-v1';
+// Band builds (VITE_BAND) rewrite this prefix to 'mathletica-<band>-shell-' (build/bandPwa.ts).
+const CACHE_PREFIX = 'mathletica-shell-';
+const CACHE_NAME = `${CACHE_PREFIX}v1`;
 const SHELL_URLS = [
   '/',
   '/manifest.webmanifest',
@@ -22,7 +24,7 @@ self.addEventListener('activate', (event) => {
     caches.keys()
       .then((keys) => Promise.all(
         keys
-          .filter((key) => key.startsWith('mathletica-shell-') && key !== CACHE_NAME)
+          .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
           .map((key) => caches.delete(key)),
       ))
       .then(() => self.clients.claim()),

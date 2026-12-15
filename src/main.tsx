@@ -7,8 +7,12 @@ import './i18n'
 import './index.css'
 import './styles/buttons.css'
 import './styles/primitives.css'
+import './styles/bands.css'
 import App from './App.tsx'
+import { applyBandToDocument } from './bands/applyBand'
 import { registerServiceWorker } from './pwa/registerServiceWorker'
+
+applyBandToDocument()
 
 void registerServiceWorker().catch((error: unknown) => {
   console.warn('[Mathletica] Service worker registration failed.', error)

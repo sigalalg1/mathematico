@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './fixtures';
 import { sumUnit } from '../src/signedNumbers/units/angleSumQuestions';
 import { bisectorUnit } from '../src/signedNumbers/units/angleBisectorQuestions';
 import { linearUnit } from '../src/signedNumbers/units/angleLinearQuestions';

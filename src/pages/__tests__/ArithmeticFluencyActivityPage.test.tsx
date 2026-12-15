@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, screen } from '@testing-library/react';
-import { renderWithProviders, resetLanguage, useLanguage } from '../../test/testUtils';
+import { renderWithProviders, resetLanguage, useLanguage, routeReady } from '../../test/testUtils';
 import i18n from '../../i18n';
 import App from '../../App';
 import { arithmeticFluencyGames } from '../../data/games';
@@ -56,8 +56,9 @@ describe('grade 2 arithmetic fluency — the balloon scene as a training rendere
     await resetLanguage();
   });
 
-  it('offers the shared fluency setup: practice/challenge, three levels, four lengths', () => {
+  it('offers the shared fluency setup: practice/challenge, three levels, four lengths', async () => {
     renderWithProviders(<App />, [BALLOON_ROUTE]);
+    await routeReady();
 
     expect(screen.getByTestId('tr-mode-practice')).toBeInTheDocument();
     expect(screen.getByTestId('tr-mode-challenge')).toBeInTheDocument();
@@ -69,8 +70,9 @@ describe('grade 2 arithmetic fluency — the balloon scene as a training rendere
     }
   });
 
-  it('draws the arithmetic question as balloons and pops the right one', () => {
+  it('draws the arithmetic question as balloons and pops the right one', async () => {
     renderWithProviders(<App />, [BALLOON_ROUTE]);
+    await routeReady();
     start(5);
 
     const answer = expectedAnswerFrom(balloonFact());
@@ -90,8 +92,9 @@ describe('grade 2 arithmetic fluency — the balloon scene as a training rendere
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '2');
   });
 
-  it('counts a wrong balloon as incorrect, then lets a retry carry the round on — it never eliminates', () => {
+  it('counts a wrong balloon as incorrect, then lets a retry carry the round on — it never eliminates', async () => {
     renderWithProviders(<App />, [BALLOON_ROUTE]);
+    await routeReady();
     start(5);
 
     const answer = expectedAnswerFrom(balloonFact());
@@ -115,8 +118,9 @@ describe('grade 2 arithmetic fluency — the balloon scene as a training rendere
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '2');
   });
 
-  it('plays a whole five-question session through to the shared results screen', () => {
+  it('plays a whole five-question session through to the shared results screen', async () => {
     renderWithProviders(<App />, [BALLOON_ROUTE]);
+    await routeReady();
     start(5);
 
     for (let i = 0; i < 5; i += 1) {
@@ -128,8 +132,9 @@ describe('grade 2 arithmetic fluency — the balloon scene as a training rendere
     expect(screen.getByText('5/5')).toBeInTheDocument();
   });
 
-  it('only ever asks carrying questions in the regrouping skill, and they all add up', () => {
+  it('only ever asks carrying questions in the regrouping skill, and they all add up', async () => {
     renderWithProviders(<App />, [CARRY_ROUTE]);
+    await routeReady();
     start(5);
 
     for (let i = 0; i < 5; i += 1) {
@@ -144,8 +149,9 @@ describe('grade 2 arithmetic fluency — the balloon scene as a training rendere
     expect(screen.getByTestId('tr-results')).toBeInTheDocument();
   });
 
-  it('shows the challenge timer and streak, and restricts challenge lengths', () => {
+  it('shows the challenge timer and streak, and restricts challenge lengths', async () => {
     renderWithProviders(<App />, [BALLOON_ROUTE]);
+    await routeReady();
     fireEvent.click(screen.getByTestId('tr-mode-challenge'));
 
     expect(screen.queryByTestId('tr-count-5')).not.toBeInTheDocument();
@@ -172,6 +178,7 @@ describe('grade 2 arithmetic fluency — the basketball court as a training rend
 
   it('renders the arithmetic question on the court and scores the right hoop', async () => {
     const { container } = renderWithProviders(<App />, [COURT_ROUTE]);
+    await routeReady();
     start(5);
 
     expect(container.querySelector('.basketball-shell')).toBeInTheDocument();
@@ -192,6 +199,7 @@ describe('grade 2 arithmetic fluency — the basketball court as a training rend
 
   it('only ever asks borrowing questions in the regrouping skill', async () => {
     renderWithProviders(<App />, [BORROW_ROUTE]);
+    await routeReady();
     start(5);
 
     for (let i = 0; i < 5; i += 1) {
@@ -214,24 +222,28 @@ describe('grade 2 arithmetic fluency — navigation and language', () => {
     await resetLanguage();
   });
 
-  it('shows grade 2 on the home page now that it has real content', () => {
+  it('shows grade 2 on the home page now that it has real content', async () => {
     renderWithProviders(<App />, ['/']);
+    await routeReady();
     expect(screen.getByRole('link', { name: new RegExp(i18n.t('grades.2')) })).toBeInTheDocument();
   });
 
-  it('lists the unit on the grade 2 page and its four skills inside it', () => {
+  it('lists the unit on the grade 2 page and its four skills inside it', async () => {
     renderWithProviders(<App />, ['/grade/2']);
+    await routeReady();
     expect(screen.getByText(i18n.t('topics.arithmeticFluency.name'))).toBeInTheDocument();
 
     renderWithProviders(<App />, ['/grade/2/arithmetic-fluency']);
+    await routeReady();
     for (const game of arithmeticFluencyGames) {
       expect(screen.getByText(i18n.t(game.nameKey))).toBeInTheDocument();
     }
   });
 
-  it('routes every skill slug to its own activity', () => {
+  it('routes every skill slug to its own activity', async () => {
     for (const { skillId, slug } of ARITHMETIC_SKILL_PRESENTATION) {
       const { unmount } = renderWithProviders(<App />, [`/grade/2/arithmetic-fluency/${slug}`]);
+      await routeReady();
       expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
         i18n.t(`arithmeticFluency.skills.${skillId}.gameName`),
       );
@@ -239,13 +251,15 @@ describe('grade 2 arithmetic fluency — navigation and language', () => {
     }
   });
 
-  it('sends an unknown skill slug back to the unit listing', () => {
+  it('sends an unknown skill slug back to the unit listing', async () => {
     renderWithProviders(<App />, ['/grade/2/arithmetic-fluency/not-a-skill']);
+    await routeReady();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(i18n.t('arithmeticFluencyPage.title'));
   });
 
-  it('renders Hebrew RTL with the expression still left to right', () => {
+  it('renders Hebrew RTL with the expression still left to right', async () => {
     const { container } = renderWithProviders(<App />, [BALLOON_ROUTE]);
+    await routeReady();
     expect(document.documentElement.dir).toBe('rtl');
     start(5);
 
@@ -258,14 +272,16 @@ describe('grade 2 arithmetic fluency — navigation and language', () => {
   it('renders English LTR without leaking raw keys', async () => {
     await useLanguage('en');
     renderWithProviders(<App />, [COURT_ROUTE]);
+    await routeReady();
 
     expect(document.documentElement.dir).toBe('ltr');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Two Digits, No Regrouping');
     expect(screen.queryByText(/arithmeticFluency\./)).not.toBeInTheDocument();
   });
 
-  it('uses a real minus sign, not a hyphen, in subtraction prompts', () => {
+  it('uses a real minus sign, not a hyphen, in subtraction prompts', async () => {
     renderWithProviders(<App />, [BORROW_ROUTE]);
+    await routeReady();
     start(5);
     expect(screen.getByTestId('tr-question').textContent).toContain(MINUS);
   });
