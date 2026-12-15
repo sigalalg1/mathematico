@@ -1,0 +1,23 @@
+{
+  "grade3c": {
+    "common": {
+      "backToTopics": "נושאי כיתה ג'",
+      "completed": "הושלם",
+      "correct": "נכון! כל הכבוד",
+      "wrong": "כמעט!",
+      "tryAgain": "נסו שוב.",
+      "check": "בדיקה",
+      "entryLabel": "כתבו את התשובה",
+      "entryInvalid": "כתבו מספר שלם, למשל 12.",
+      "boxesInvalid": "כתבו מספר בכל משבצת.",
+      "box": "משבצת {{n}}",
+      "choices": "אפשרויות תשובה"
+    },
+    "lesson": {
+      "progress": "שלב {{current}} מתוך {{total}}",
+      "previous": "הקודם",
+      "next": "הבא",
+      "toPractice": "לתרגול"
+    }
+  }
+}
