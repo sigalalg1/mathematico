@@ -1,0 +1,157 @@
+{
+  "grade2book8": {
+    "mult": {
+      "title": "Multiplication and division: more practice",
+      "listIntro": "Terms, the multiplication and division template, the times table, comparing, and 0 and 1.",
+      "skills": {
+        "b8Terms": {
+          "gameName": "Name the numbers",
+          "gameDescription": "Factor, product, dividend, divisor, quotient",
+          "intro": "Learn what each number in a multiplication or division is called.",
+          "prompt": "What is this number called?",
+          "difficulty": {
+            "basic": "Multiplication: factor or product",
+            "intermediate": "Division: dividend, divisor or quotient",
+            "hard": "Find the number from its name"
+          }
+        },
+        "b8Template": {
+          "gameName": "Multiplication and division template",
+          "gameDescription": "Packs, in each pack, in all",
+          "intro": "From the template you write two multiplications and two divisions.",
+          "prompt": "The template and its equations",
+          "difficulty": {
+            "basic": "Which equation fits the template?",
+            "intermediate": "Fill the missing number in the template",
+            "hard": "Write a multiplication or division for the template"
+          }
+        },
+        "b8Table": {
+          "gameName": "Complete the times table",
+          "gameDescription": "Missing cells and headers",
+          "intro": "Fill a missing number in a row of the times table.",
+          "prompt": "What is the missing number?",
+          "difficulty": {
+            "basic": "Tables 2, 5, 10: a missing product",
+            "intermediate": "Also 0, 1 and 4, and a missing factor",
+            "hard": "Which table is it? Find the row number"
+          }
+        },
+        "b8CompareMD": {
+          "gameName": "Compare without computing",
+          "gameDescription": "Multiplication and division: more, less or equal",
+          "intro": "Choose the sign without computing everything.",
+          "prompt": "Which sign fits?",
+          "difficulty": {
+            "basic": "Multiplication with one equal factor, or swapped order",
+            "intermediate": "Also dividing the same number",
+            "hard": "Also multiplication against division"
+          }
+        },
+        "b8ZeroOne": {
+          "gameName": "0 and 1 in multiplication and division",
+          "gameDescription": "A number times 0, times 1, and dividing",
+          "intro": "What happens when we multiply or divide with 0 and 1.",
+          "prompt": "What is the answer?",
+          "difficulty": {
+            "basic": "Times 0 and times 1",
+            "intermediate": "Also 0 divided, divided by 1 and by itself",
+            "hard": "Bigger numbers, type the answer"
+          }
+        },
+        "b8Possible": {
+          "gameName": "Can we share equally?",
+          "gameDescription": "Equal sharing and remainder",
+          "intro": "Check if equal sharing works, and what is left.",
+          "prompt": "Equal sharing",
+          "difficulty": {
+            "basic": "Can we share equally? Yes or no",
+            "intermediate": "How many in each part?",
+            "hard": "How many are left over?"
+          }
+        },
+        "b8FactMatch": {
+          "gameName": "From division to multiplication",
+          "gameDescription": "Which multiplication fits the division",
+          "intro": "Find the multiplication that fits a division.",
+          "prompt": "Matching multiplication and division",
+          "difficulty": {
+            "basic": "Choose the matching multiplication",
+            "intermediate": "True or false",
+            "hard": "Write the matching multiplication"
+          }
+        }
+      },
+      "terms": {
+        "promptName": "What is the number {{n}} called in the equation?",
+        "promptFind": "Which number is the {{term}} in the equation?",
+        "explain": {
+          "factor": "Factors are the numbers we multiply.",
+          "product": "The product is the result of the multiplication.",
+          "dividend": "The dividend is the number that is divided.",
+          "divisor": "The divisor is the number we divide by.",
+          "quotient": "The quotient is the result of the division."
+        }
+      },
+      "template": {
+        "promptFit": "Which equation fits the template?",
+        "explainFit": "Packs times in each pack is the total. In a division the total comes first.",
+        "promptMissing": "Which number is missing in the template?",
+        "explainMissing": "Packs times in each pack equals the total. You can also divide.",
+        "promptWrite": {
+          "mult": "Write a multiplication that fits the template, with the result.",
+          "div": "Write a division that fits the template, with the result."
+        },
+        "explainWrite": {
+          "mult": "Multiply the number of packs by how many in each pack.",
+          "div": "The total comes first, and you divide by one of the other numbers."
+        }
+      },
+      "table": {
+        "prompt": {
+          "cell": "Which number is missing in the table?",
+          "header": "Which factor is missing at the top of the column?",
+          "table": "Which times table is this? What is the row number?"
+        },
+        "explain": {
+          "cell": "You can count in jumps of the table number.",
+          "header": "Think: the table number times what equals the product?",
+          "table": "Check one column: the product divided by the factor."
+        }
+      },
+      "compare": {
+        "prompt": "Choose a sign, without computing if you can.",
+        "explain": {
+          "sameFactor": "One factor is the same. Which other factor is bigger?",
+          "swap": "Swapping the factors does not change the result.",
+          "sameDividend": "The same number is divided. A bigger divisor gives a smaller quotient.",
+          "compute": "Work out each side, then compare."
+        }
+      },
+      "zeroOne": {
+        "prompt": "What is the answer?",
+        "explain": {
+          "timesOne": "A number times 1 stays the same.",
+          "timesZero": "When we multiply by zero, nothing is left.",
+          "zeroDivided": "Zero divided is zero.",
+          "dividedByOne": "A number divided by 1 stays the same.",
+          "dividedBySelf": "A number divided by itself is 1."
+        }
+      },
+      "possible": {
+        "promptYesNo": "{{total}} items are shared into {{parts}} equal parts. Is it possible?",
+        "explainYesNo": "Check if the total is in the times table of the number of parts.",
+        "promptFull": "{{total}} items are shared into {{parts}} equal parts. How many items in each part, not counting the leftovers?",
+        "explainFull": "Find the biggest multiple that does not go over the total.",
+        "promptLeft": "{{total}} items are shared into {{parts}} equal parts. How many items are left over?",
+        "explainLeft": "Subtract the biggest multiple that does not go over the total."
+      },
+      "factMatch": {
+        "promptMatch": "Which multiplication fits the division?",
+        "promptTrue": "Does the multiplication fit the division?",
+        "promptWrite": "Write a multiplication that fits the division, with the result.",
+        "explain": "The divisor times the quotient gives the dividend."
+      }
+    }
+  }
+}

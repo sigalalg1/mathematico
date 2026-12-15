@@ -1,0 +1,207 @@
+/* Grade 2 book 8 activities: drawings. Primary band only, existing primary tokens. */
+
+[data-band='primary'] .b8-math-line {
+  display: block;
+  text-align: center;
+}
+
+[data-band='primary'] .b8-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+[data-band='primary'] .b8-words {
+  font-size: var(--text-lg);
+  line-height: 1.25;
+  text-align: center;
+}
+
+[data-band='primary'] .b8-cell,
+[data-band='primary'] .b8-head,
+[data-band='primary'] .b8-corner {
+  min-width: 30px;
+  min-height: 40px;
+  padding: var(--space-1) var(--space-2);
+  border: 2px solid var(--cx-purple-line);
+  text-align: center;
+  font-weight: 900;
+  color: var(--text-h);
+  background: #fff;
+}
+
+[data-band='primary'] .b8-head,
+[data-band='primary'] .b8-corner {
+  background: var(--cx-purple-soft);
+  color: var(--cx-purple-dark);
+}
+
+[data-band='primary'] .is-unknown {
+  border-style: dashed;
+  border-color: var(--cx-purple);
+  background: var(--cx-purple-soft);
+  color: var(--cx-purple-dark);
+}
+
+[data-band='primary'] .b8-template {
+  border-collapse: separate;
+  border-spacing: 0 var(--space-2);
+  font-size: var(--text-xl);
+}
+
+[data-band='primary'] .b8-template th {
+  padding-inline-end: var(--space-4);
+  text-align: start;
+  font-weight: 800;
+  color: var(--text-h);
+}
+
+[data-band='primary'] .b8-template .b8-cell {
+  min-width: 80px;
+  font-size: 30px;
+}
+
+[data-band='primary'] .b8-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+[data-band='primary'] .b8-table {
+  border-collapse: collapse;
+  font-size: clamp(14px, 4vw, 20px);
+}
+
+[data-band='primary'] .b8-table .b8-cell,
+[data-band='primary'] .b8-table .b8-head,
+[data-band='primary'] .b8-table .b8-corner {
+  min-width: 0;
+  padding: var(--space-1);
+}
+
+[data-band='primary'] .b8-board {
+  border-collapse: collapse;
+  font-size: clamp(20px, 6vw, 28px);
+}
+
+[data-band='primary'] .b8-board .b8-cell {
+  min-width: 56px;
+  min-height: 52px;
+}
+
+[data-band='primary'] .b8-column {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 44px;
+  font-weight: 900;
+  color: var(--text-h);
+}
+
+[data-band='primary'] .b8-column-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+[data-band='primary'] .b8-column-op {
+  width: 36px;
+  text-align: center;
+  color: var(--cx-purple-dark);
+}
+
+[data-band='primary'] .b8-digit {
+  width: 44px;
+  text-align: center;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+}
+
+[data-band='primary'] .b8-column-line {
+  height: 4px;
+  background: var(--text-h);
+  border-radius: 2px;
+}
+
+[data-band='primary'] .b8-marker {
+  fill: var(--cx-orange);
+}
+
+[data-band='primary'] .b8-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(28px, 8vw, 40px);
+  font-weight: 900;
+  color: var(--text-h);
+  text-align: center;
+}
+
+[data-band='primary'] .b8-chain {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-band='primary'] .b8-chain-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+[data-band='primary'] .b8-chain-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--cx-purple-dark);
+}
+
+[data-band='primary'] .b8-chain-op {
+  font-size: 16px;
+}
+
+[data-band='primary'] .b8-chain-box {
+  display: grid;
+  place-items: center;
+  min-width: 52px;
+  min-height: 52px;
+  padding: 0 var(--space-2);
+  border: 2px solid var(--cx-purple-line);
+  border-radius: var(--radius-md);
+  background: #fff;
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--text-h);
+}
+
+[data-band='primary'] .b8-pyramid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+[data-band='primary'] .b8-pyramid-row {
+  display: flex;
+  gap: var(--space-2);
+}
+
+[data-band='primary'] .b8-pyramid-cell {
+  display: grid;
+  place-items: center;
+  min-width: 64px;
+  font-size: 26px;
+  border-radius: var(--radius-md);
+}
+
+[data-band='primary'] .b8-clues {
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  font-size: var(--text-lg);
+  font-weight: 800;
+  color: var(--text-h);
+}

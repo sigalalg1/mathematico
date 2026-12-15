@@ -1,0 +1,149 @@
+{
+  "grade2book8": {
+    "numbers": {
+      "title": "Numbers to 1,000: more practice",
+      "listIntro": "Riddles, number names, number line, sequences and the hundred board.",
+      "skills": {
+        "b8DigitPuzzle": {
+          "gameName": "Digit riddle",
+          "gameDescription": "Find a two-digit number from clues",
+          "intro": "Read the clues about the digits and find the number.",
+          "prompt": "Which number fits?",
+          "difficulty": {
+            "basic": "One clue",
+            "intermediate": "Two clues",
+            "hard": "Write a number that fits two clues"
+          }
+        },
+        "b8DigitCompare": {
+          "gameName": "Missing digit in a comparison",
+          "gameDescription": "Which digit fits",
+          "intro": "Fill in a digit so the comparison is true.",
+          "prompt": "Which digit fits?",
+          "difficulty": {
+            "basic": "Two-digit numbers",
+            "intermediate": "Three-digit numbers",
+            "hard": "The missing digit anywhere, type the answer"
+          }
+        },
+        "b8NumberWords": {
+          "gameName": "Number names",
+          "gameDescription": "Words and digits to 1,000",
+          "intro": "Match the name of a number with its digits.",
+          "prompt": "The name of the number",
+          "difficulty": {
+            "basic": "Whole hundreds and tens: words to digits",
+            "intermediate": "Numbers: digits to words",
+            "hard": "Type the number from its name"
+          }
+        },
+        "b8NumberLine": {
+          "gameName": "A number on the number line",
+          "gameDescription": "Which number does the arrow show",
+          "intro": "Read a marked number on a number line.",
+          "prompt": "Which number does the arrow point to?",
+          "difficulty": {
+            "basic": "0 to 100 and more, steps of 10",
+            "intermediate": "Longer segments, steps of 20, 50 and 100",
+            "hard": "Steps of 5, 10 and 50, type the answer"
+          }
+        },
+        "b8Sequence": {
+          "gameName": "Sequences and rules",
+          "gameDescription": "Equal jumps, up and down",
+          "intro": "Find the rule of a sequence.",
+          "prompt": "The sequence and its rule",
+          "difficulty": {
+            "basic": "What is the rule of the sequence?",
+            "intermediate": "Which sequence fits the rule?",
+            "hard": "Fill a missing number, up to 1,000"
+          }
+        },
+        "b8Board": {
+          "gameName": "The hundred board",
+          "gameDescription": "A missing number in a part of the board",
+          "intro": "Fill a number in a part of the hundred board.",
+          "prompt": "Which number is missing?",
+          "difficulty": {
+            "basic": "Regular board, 1 at the top",
+            "intermediate": "Upside-down board, 100 at the top",
+            "hard": "A small part of the board, type the answer"
+          }
+        },
+        "b8Riddle": {
+          "gameName": "Number riddle to 50",
+          "gameDescription": "Multiples, greater than and less than",
+          "intro": "Find a number between 1 and 50 from clues.",
+          "prompt": "Which number fits?",
+          "difficulty": {
+            "basic": "One clue: a multiple",
+            "intermediate": "Several clues",
+            "hard": "Write a number that fits the clues"
+          }
+        }
+      },
+      "clues": {
+        "unitsLess": "The ones digit is smaller than the tens digit.",
+        "unitsMore": "The ones digit is bigger than the tens digit.",
+        "bothOdd": "Both digits are odd.",
+        "bothEven": "Both digits are even.",
+        "same": "Both digits are the same.",
+        "sumTen": "The digits add up to 10.",
+        "multOf": "The number is a multiple of {{n}}.",
+        "gt": "The number is greater than {{n}}.",
+        "lt": "The number is less than {{n}}."
+      },
+      "digitPuzzle": {
+        "prompt": {
+          "pick": "Which two-digit number fits all the clues?",
+          "write": "Write a two-digit number that fits all the clues."
+        },
+        "explain": "Check each clue on each number."
+      },
+      "riddle": {
+        "prompt": {
+          "pick": "Which number between 1 and 50 fits all the clues?",
+          "write": "Write a number between 1 and 50 that fits all the clues."
+        },
+        "explain": "A multiple of a number is in its times table."
+      },
+      "digitCompare": {
+        "prompt": {
+          "pick": "Which digit goes in place of the question mark to make the comparison true?",
+          "write": "Write a digit that fits in place of the question mark."
+        },
+        "explain": "Compare the biggest place first."
+      },
+      "words": {
+        "prompt": {
+          "toDigits": "Which number is this: {{words}}?",
+          "toWords": "What is the name of the number {{n}}?",
+          "write": "Write in digits: {{words}}"
+        },
+        "explain": "Hundreds, tens and ones: check each place."
+      },
+      "line": {
+        "prompt": "Which number does the arrow point to?",
+        "explain": "Count the steps from the smaller number."
+      },
+      "sequence": {
+        "promptRule": "What is the rule of the sequence?",
+        "explainRule": "Check how much is added or subtracted between two numbers next to each other.",
+        "promptMatch": {
+          "up": "The sequence starts at {{start}} and each time we add {{n}}. Which sequence fits?",
+          "down": "The sequence starts at {{start}} and each time we subtract {{n}}. Which sequence fits?"
+        },
+        "explainMatch": "Check the difference between two numbers next to each other.",
+        "promptMissing": "Which number is missing in the sequence?",
+        "explainMissing": "Find the jump between two numbers next to each other."
+      },
+      "board": {
+        "prompt": {
+          "normal": "This is part of the hundred board. Which number is missing?",
+          "reversed": "This is part of an upside-down hundred board (100 at the top). Which number is missing?"
+        },
+        "explain": "In a row move by 1, between rows move by 10."
+      }
+    }
+  }
+}

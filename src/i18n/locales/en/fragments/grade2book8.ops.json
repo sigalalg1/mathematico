@@ -1,0 +1,242 @@
+{
+  "grade2book8": {
+    "ops": {
+      "title": "Add and subtract to 100: more practice",
+      "listIntro": "Comparing, expressions, missing digits, tables, puzzles and problems.",
+      "skills": {
+        "b8CompareAS": {
+          "gameName": "Compare without computing",
+          "gameDescription": "Addition and subtraction: more, less or equal",
+          "intro": "Choose the sign without computing everything.",
+          "prompt": "Which sign fits?",
+          "difficulty": {
+            "basic": "Addition: a bigger addend, or moving between addends",
+            "intermediate": "Also subtraction with one equal number",
+            "hard": "Also both numbers changing by the same amount, and addition against subtraction"
+          }
+        },
+        "b8AddSubZero": {
+          "gameName": "Adding and subtracting 0",
+          "gameDescription": "0 in addition and subtraction",
+          "intro": "What happens when we add or subtract 0.",
+          "prompt": "What is the answer?",
+          "difficulty": {
+            "basic": "Small numbers",
+            "intermediate": "Bigger numbers, and a number minus itself",
+            "hard": "Also a missing number, type the answer"
+          }
+        },
+        "b8ThreeTerms": {
+          "gameName": "Three-number expressions",
+          "gameDescription": "Work from left to right",
+          "intro": "Work out an expression with three numbers, step by step.",
+          "prompt": "What is the answer?",
+          "difficulty": {
+            "basic": "Three addends",
+            "intermediate": "Also subtraction, choose an answer",
+            "hard": "Addition and subtraction together, type the answer"
+          }
+        },
+        "b8MissingDigit": {
+          "gameName": "Missing digit in a column sum",
+          "gameDescription": "Fill in a digit",
+          "intro": "Fill a missing digit in a column addition or subtraction.",
+          "prompt": "Which digit is missing?",
+          "difficulty": {
+            "basic": "Addition without carrying",
+            "intermediate": "Addition with carrying, subtraction without regrouping",
+            "hard": "Also subtraction with regrouping, type the answer"
+          }
+        },
+        "b8AddTable": {
+          "gameName": "Addition table",
+          "gameDescription": "Fill a number in the table",
+          "intro": "Fill a missing number in an addition table.",
+          "prompt": "Which number is missing in the table?",
+          "difficulty": {
+            "basic": "A missing cell, whole tens",
+            "intermediate": "Also a missing header",
+            "hard": "Two-digit numbers, type the answer"
+          }
+        },
+        "b8Inequality": {
+          "gameName": "Inequality with an unknown",
+          "gameDescription": "Which number fits",
+          "intro": "Find a number that makes the inequality true.",
+          "prompt": "Which number fits?",
+          "difficulty": {
+            "basic": "Whole tens",
+            "intermediate": "Any number to 100",
+            "hard": "Write a number that fits"
+          }
+        },
+        "b8Shapes": {
+          "gameName": "Shape puzzles",
+          "gameDescription": "What is the shape worth",
+          "intro": "Every shape is a number. Find it.",
+          "prompt": "What is the shape worth?",
+          "difficulty": {
+            "basic": "A doubled shape, or a known shape",
+            "intermediate": "Also three equal shapes",
+            "hard": "Also the sum and difference of two shapes, type the answer"
+          }
+        },
+        "b8Chain": {
+          "gameName": "Arrow chain",
+          "gameDescription": "Which number is missing in the chain",
+          "intro": "Every arrow is an operation. Follow the chain.",
+          "prompt": "Which number is missing?",
+          "difficulty": {
+            "basic": "Two steps of adding and subtracting",
+            "intermediate": "Also times and divided by 2, 5 and 10",
+            "hard": "The missing number anywhere, type the answer"
+          }
+        },
+        "b8Story": {
+          "gameName": "Word problems",
+          "gameDescription": "Addition, subtraction, multiplication and division",
+          "intro": "Read the story and solve it.",
+          "prompt": "Read and solve",
+          "difficulty": {
+            "basic": "A small change, or equal groups",
+            "intermediate": "What changed? A difference, and equal sharing",
+            "hard": "Two-step problems, type the answer"
+          }
+        },
+        "b8Inverse": {
+          "gameName": "Opposite addition and subtraction",
+          "gameDescription": "Check subtraction with addition",
+          "intro": "Use the link between addition and subtraction.",
+          "prompt": "What is the answer?",
+          "difficulty": {
+            "basic": "From addition to subtraction",
+            "intermediate": "Checking a subtraction by addition",
+            "hard": "Both kinds, type the answer"
+          }
+        },
+        "b8Pyramid": {
+          "gameName": "Sum pyramid",
+          "gameDescription": "Each number is the sum of the two below",
+          "intro": "Fill a missing number in the pyramid.",
+          "prompt": "Which number is missing?",
+          "difficulty": {
+            "basic": "The top or a middle number",
+            "intermediate": "A missing number at the bottom",
+            "hard": "Bigger numbers, type the answer"
+          }
+        }
+      },
+      "compare": {
+        "prompt": "Choose a sign, without computing if you can.",
+        "explain": {
+          "biggerAddend": "One addend is the same. Which other addend is bigger?",
+          "shift": "What moves from one side to the other? The sum stays the same.",
+          "sameMinuend": "Taking away from the same number: the more you take, the less is left.",
+          "sameSubtrahend": "Taking away the same amount. Which started bigger?",
+          "compensate": "Both numbers grow by the same amount, so the difference does not change.",
+          "compute": "Work out each side, then compare."
+        }
+      },
+      "zero": {
+        "prompt": "What is the answer?",
+        "promptMissing": "Which number is missing?",
+        "explain": {
+          "plusZero": "Adding 0 leaves the number the same.",
+          "minusZero": "Taking away 0 leaves the number the same.",
+          "minusSelf": "Taking a number from itself leaves nothing.",
+          "missingAddend": "What do you add so the number does not change?",
+          "missingSubtrahend": "What do you subtract so the number does not change?"
+        }
+      },
+      "three": {
+        "prompt": "What is the answer? Work from left to right.",
+        "explain": "First the first two numbers, then the last number."
+      },
+      "column": {
+        "prompt": "Which digit is missing?",
+        "explain": {
+          "result": "Work out the sum or difference of the digits in the column.",
+          "part": "Use the opposite operation to find the digit."
+        }
+      },
+      "addTable": {
+        "prompt": {
+          "cell": "Which number is missing in the cell?",
+          "head": "Which number is missing in the header?"
+        },
+        "explain": {
+          "cell": "Add the row number and the column number.",
+          "head": "Subtract the other header from the sum."
+        }
+      },
+      "inequality": {
+        "promptPick": "Which number in place of the question mark makes the inequality true?",
+        "promptWrite": "Write a number in place of the question mark that makes the inequality true.",
+        "explain": {
+          "addGt": "The sum has to be bigger. Try a bigger number.",
+          "addLt": "The sum has to be smaller. Try a smaller number.",
+          "subGt": "The difference has to be bigger. Take away less.",
+          "subLt": "The difference has to be smaller. Take away more."
+        }
+      },
+      "shapes": {
+        "prompt": "What is {{shape}} worth?",
+        "explain": {
+          "pair": "Two equal shapes make the number. Divide by 2.",
+          "known": "First use the shape whose value you know.",
+          "triple": "Three equal shapes make the number. Divide by 3.",
+          "sumDiff": "The sum minus the difference is twice the smaller shape."
+        }
+      },
+      "chain": {
+        "prompt": "Which number is missing in the chain?",
+        "explain": {
+          "forward": "Go arrow by arrow and do each operation.",
+          "back": "Start from a number you see and go back with the opposite operation."
+        }
+      },
+      "story": {
+        "text": {
+          "remaining": "The basket had {{start}} {{item}}. {{n}} {{item}} were taken out. How many {{item}} are left in the basket?",
+          "added": "The basket had {{start}} {{item}}. {{n}} {{item}} were added. How many {{item}} are in the basket now?",
+          "addedUnknown": "The basket had {{start}} {{item}}. More {{item}} were added and now it has {{end}}. How many {{item}} were added?",
+          "removedUnknown": "The basket had {{start}} {{item}}. Some {{item}} were taken out and {{end}} are left. How many {{item}} were taken out?",
+          "difference": "The first box has {{a}} {{item}} and the second box has {{b}} {{item}}. How many more {{item}} are in the first box?",
+          "groupsTotal": "There are {{groups}} {{containers}}. Each {{container}} has {{size}} {{item}}. How many {{item}} are there in all?",
+          "groupsShare": "{{total}} {{item}} were shared equally into {{groups}} {{containers}}. How many {{item}} are in each {{container}}?",
+          "twoStep": "The basket had {{start}} {{item}}. {{a}} {{item}} were taken out and then {{b}} {{item}} were added. How many {{item}} are in the basket now?",
+          "groupsPlus": "There are {{groups}} {{containers}}. Each {{container}} has {{size}} {{item}}. {{extra}} more {{item}} were added. How many {{item}} are there now?"
+        },
+        "explain": {
+          "remaining": "When some are taken out, we subtract.",
+          "added": "When some are added, we add.",
+          "addedUnknown": "How much to add to reach the total? You can subtract.",
+          "removedUnknown": "How much went down? Subtract what is left from what there was.",
+          "difference": "To find how many more, subtract.",
+          "groupsTotal": "Equal groups: multiply.",
+          "groupsShare": "Equal sharing: divide.",
+          "twoStep": "Solve in two steps, one after the other.",
+          "groupsPlus": "First multiply, then add."
+        }
+      },
+      "inverse": {
+        "prompt": {
+          "sub": "Use the addition to solve the subtraction.",
+          "check": "Check the subtraction by addition. What is the answer?"
+        },
+        "explain": {
+          "sub": "If you add two numbers, taking one of them from the sum gives the other.",
+          "check": "Add the difference to what was taken away and you are back at the start."
+        }
+      },
+      "pyramid": {
+        "prompt": "Each number is the sum of the two numbers below it. Which number is missing?",
+        "explain": {
+          "top": "Add the two numbers below.",
+          "mid": "Add the two numbers below.",
+          "base": "Subtract the number you see from the number above."
+        }
+      }
+    }
+  }
+}
