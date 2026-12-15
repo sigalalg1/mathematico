@@ -4,7 +4,7 @@ Mathletica ships as two apps built from this one repository:
 
 | Band | Grades | Placeholder name | Subdomain (planned) |
 | --- | --- | --- | --- |
-| `primary` | 1-6 (יסודי) | Mathletica יסודי | `primary.<domain>` |
+| `primary` | 1-6 (יסודי) | חשבוניקס (Cheshbonix); design: docs/primary-design/ | `primary.<domain>` |
 | `middle` | 7-9 (חטיבה) | Mathletica חטיבה | `middle.<domain>` |
 
 With `VITE_BAND` unset the build is the all-grades app, identical to before (same manifest, same service worker, all grades). Nothing changes for current users or tests.

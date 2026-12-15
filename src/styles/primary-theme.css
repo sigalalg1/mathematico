@@ -1,0 +1,491 @@
+/*
+ * חשבוניקס (Cheshbonix) design system: the primary band (grades 1-6) theme.
+ *
+ * EVERY rule here is scoped under :root[data-band='primary'] (set on <html> only
+ * when the app is built with VITE_BAND=primary), so the full app and the middle
+ * band are untouched. See docs/primary-design/design-system.md.
+ *
+ * Strategy: the shell already reads its colours, radii, shadows and type from the
+ * variables in src/index.css. We redefine those variables (warm cream surface,
+ * deep indigo text, purple primary, orange + lime accents) so every existing
+ * screen inherits the new look, then restyle the shared base components
+ * (buttons, cards, tags, header) and add a few reusable `cx-*` building blocks.
+ */
+
+/* ------------------------------------------------------------------ tokens */
+
+@import './primary-topics.css';
+
+:root[data-band='primary'] {
+  /* Brand palette (named, from the reference art) */
+  --cx-cream: #fbf7f0;
+  --cx-cream-deep: #f3ecdf;
+  --cx-ink: #1b1a3d;
+  --cx-ink-soft: #3a3a63;
+  --cx-purple: #5b3fd6;
+  --cx-purple-dark: #4529b8;
+  --cx-purple-soft: #ece7ff;
+  --cx-purple-line: #cfc4f5;
+  --cx-orange: #f47b20;
+  --cx-orange-soft: #ffeddc;
+  --cx-lime: #a6d41c;
+  --cx-lime-dark: #5f7d00;
+  --cx-lime-soft: #f0f8d4;
+  --cx-yellow: #ffc928;
+
+  /* Legacy shell variables, remapped so existing screens inherit the theme.
+     "mint" was the old primary interaction colour: it is now purple. */
+  --mint: var(--cx-purple);
+  --mint-strong: #7a62e4;
+  --mint-deep: var(--cx-purple-dark);
+  --purple: #8a6be8;
+  --blue: #2f6fe0;
+  --yellow: var(--cx-yellow);
+
+  --text: var(--cx-ink-soft);
+  --text-h: var(--cx-ink);
+  --muted: #5d5b80;
+
+  --bg: var(--cx-cream);
+  --bg-alt: var(--cx-cream-deep);
+  --surface: #ffffff;
+  --surface-raised: #f7f4ff;
+  --surface-sunken: #f6f1e8;
+  --border: #e6dff2;
+  --border-strong: #cfc4f5;
+
+  --primary: var(--cx-purple);
+  --primary-dark: var(--cx-purple-dark);
+  --primary-contrast: #ffffff;
+  --primary-bg: var(--cx-purple-soft);
+  --primary-tint: var(--cx-purple-line);
+
+  --secondary: #c85a0a;
+  --secondary-bg: var(--cx-orange-soft);
+  --secondary-tint: #f6c79f;
+
+  --accent: #2f6fe0;
+  --accent-bg: #e8f0ff;
+
+  --disabled-bg: #efeaf5;
+  --disabled-text: #77748f;
+
+  --success: #17663f;
+  --success-bg: #e4f5ec;
+  --success-border: #4cb782;
+
+  --error: #a52a1f;
+  --error-bg: #fdecea;
+  --error-border: #e0685d;
+
+  --warning: #7a4e00;
+  --warning-bg: #fff3d1;
+  --warning-border: #e0a92b;
+
+  /* Shape: rounder than the full app */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+
+  /* Soft, purple-tinted shadows */
+  --shadow-sm: 0 1px 2px rgba(52, 35, 120, 0.08), 0 2px 8px rgba(52, 35, 120, 0.05);
+  --shadow-md: 0 8px 22px -8px rgba(52, 35, 120, 0.22);
+  --shadow-lg: 0 18px 40px -14px rgba(52, 35, 120, 0.3);
+  --cx-shadow-cta: 0 6px 0 var(--cx-purple-dark), 0 14px 26px -10px rgba(69, 41, 184, 0.55);
+
+  /* Type: rounded, friendly Hebrew. Rubik/Heebo are used when installed or
+     self-hosted (see design-system.md); otherwise a clean system stack. */
+  --sans: 'Rubik', 'Heebo', 'Assistant', 'Noto Sans Hebrew', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  --cx-display: 'Rubik', 'Heebo', 'Assistant', 'Noto Sans Hebrew', 'Segoe UI', system-ui, Arial, sans-serif;
+  --text-3xl: 38px;
+  --text-4xl: 52px;
+  --cx-text-hero: clamp(40px, 7.4vw, 76px);
+
+  /* Focus ring: high contrast on cream and on purple */
+  --cx-focus: 0 0 0 3px #ffffff, 0 0 0 6px var(--cx-purple);
+
+  --container: 1040px;
+
+  color-scheme: light;
+  color: var(--text);
+  background: var(--bg);
+}
+
+:root[data-band='primary'] body {
+  background: var(--bg);
+}
+
+:root[data-band='primary'] h1,
+:root[data-band='primary'] h2,
+:root[data-band='primary'] h3 {
+  font-family: var(--cx-display);
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+:root[data-band='primary'] :focus-visible {
+  outline: none;
+  box-shadow: var(--cx-focus);
+  border-radius: 10px;
+}
+
+/* --------------------------------------------------------------- buttons */
+
+[data-band='primary'] .btn {
+  border-radius: var(--radius-lg);
+  font-weight: 800;
+  min-height: 48px;
+}
+
+[data-band='primary'] .btn-primary {
+  background: var(--cx-purple);
+  color: #fff;
+  box-shadow: var(--cx-shadow-cta);
+  border-color: transparent;
+}
+
+[data-band='primary'] .btn-primary:hover:not(:disabled) {
+  background: #6a4fe0;
+}
+
+[data-band='primary'] .btn-primary:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--cx-purple-dark);
+}
+
+[data-band='primary'] .btn-secondary {
+  background: #fff;
+  color: var(--cx-purple-dark);
+  border: 2px solid var(--cx-purple);
+}
+
+[data-band='primary'] .btn-secondary:hover:not(:disabled) {
+  background: var(--cx-purple-soft);
+  border-color: var(--cx-purple);
+}
+
+[data-band='primary'] .btn-ghost {
+  background: #fff;
+  color: var(--cx-purple-dark);
+  border: 1.5px solid var(--cx-purple-line);
+  border-radius: var(--radius-pill);
+}
+
+[data-band='primary'] .btn-ghost:hover:not(:disabled) {
+  background: var(--cx-purple-soft);
+  color: var(--cx-purple-dark);
+}
+
+[data-band='primary'] .btn-link {
+  color: var(--cx-purple-dark);
+}
+
+[data-band='primary'] .btn-link:hover:not(:disabled) {
+  color: var(--cx-purple);
+}
+
+[data-band='primary'] .btn-danger {
+  background: #fff;
+  color: var(--error);
+  border: 2px solid var(--error-border);
+}
+
+[data-band='primary'] .btn-sm {
+  min-height: 40px;
+}
+
+/* ----------------------------------------------------------------- cards */
+
+[data-band='primary'] .card {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-band='primary'] .card:not(.card-disabled):hover {
+  background: #fff;
+  border-color: var(--cx-purple);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+[data-band='primary'] .card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background: var(--cx-purple-soft);
+  border: 0;
+  color: var(--cx-purple);
+  font-weight: 800;
+}
+
+[data-band='primary'] .card-accent-purple .card-icon {
+  background: var(--cx-orange-soft);
+  color: #c85a0a;
+}
+
+[data-band='primary'] .card-accent-mint .card-icon {
+  background: var(--cx-purple-soft);
+}
+
+[data-band='primary'] .card-title {
+  font-weight: 800;
+  color: var(--cx-ink);
+}
+
+[data-band='primary'] .card-disabled {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1.5px dashed var(--border-strong);
+  box-shadow: none;
+}
+
+[data-band='primary'] .card-chevron {
+  color: var(--cx-purple);
+}
+
+[data-band='primary'] .card-status-badge,
+[data-band='primary'] .card-badge {
+  color: var(--cx-purple-dark);
+  background: var(--cx-purple-soft);
+  border: 0;
+  font-weight: 700;
+}
+
+[data-band='primary'] .card-badge {
+  background: var(--cx-cream-deep);
+  color: var(--muted);
+}
+
+[data-band='primary'] .surface {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ------------------------------------------------- page chrome and header */
+
+[data-band='primary'] .page-header-bar {
+  padding-block: var(--space-2) var(--space-3);
+  border-bottom: 1.5px solid var(--border);
+}
+
+/* Logo on the start (right in RTL) edge, then the back link, then the account actions. */
+[data-band='primary'] .page-header-center {
+  order: -1;
+  justify-content: flex-start;
+}
+
+[data-band='primary'] .page-header-start {
+  justify-content: flex-start;
+}
+
+[data-band='primary'] .page-title {
+  font-family: var(--cx-display);
+  font-size: clamp(30px, 5vw, 46px);
+  font-weight: 800;
+  color: var(--cx-ink);
+  line-height: 1.12;
+}
+
+[data-band='primary'] .page-subtitle {
+  font-size: var(--text-md);
+  color: var(--cx-ink-soft);
+}
+
+[data-band='primary'] .back-link {
+  color: var(--cx-purple-dark);
+  font-weight: 700;
+  border: 1.5px solid var(--cx-purple-line);
+  background: #fff;
+}
+
+[data-band='primary'] .back-link:hover {
+  background: var(--cx-purple-soft);
+  color: var(--cx-purple-dark);
+}
+
+[data-band='primary'] .header-nav-link {
+  color: var(--cx-ink);
+  font-weight: 700;
+  font-size: var(--text-base);
+}
+
+[data-band='primary'] .header-nav-link:hover {
+  background: var(--cx-purple-soft);
+  color: var(--cx-purple-dark);
+}
+
+[data-band='primary'] .header-nav-link[aria-current='page'],
+[data-band='primary'] .header-nav-link.is-active {
+  background: var(--cx-purple);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--cx-purple-dark);
+}
+
+[data-band='primary'] .context-pill {
+  background: var(--cx-purple-soft);
+  border: 0;
+  color: var(--cx-purple-dark);
+  font-size: var(--text-sm);
+  padding-inline: var(--space-4);
+}
+
+[data-band='primary'] .eyebrow {
+  color: var(--cx-purple);
+  letter-spacing: 0.1em;
+}
+
+[data-band='primary'] .section-label {
+  color: var(--cx-ink);
+  font-size: var(--text-md);
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+[data-band='primary'] .section-label::after {
+  background: var(--border);
+}
+
+/* ---------------------------------------------------------- form fields */
+
+[data-band='primary'] input[type='text'],
+[data-band='primary'] input[type='email'],
+[data-band='primary'] input[type='password'],
+[data-band='primary'] input[type='number'],
+[data-band='primary'] input:not([type]),
+[data-band='primary'] select,
+[data-band='primary'] textarea {
+  font-family: inherit;
+  background: #fff;
+  color: var(--cx-ink);
+  border: 2px solid var(--cx-purple-line);
+  border-radius: var(--radius-md);
+  min-height: var(--tap);
+}
+
+[data-band='primary'] input:focus,
+[data-band='primary'] select:focus,
+[data-band='primary'] textarea:focus {
+  border-color: var(--cx-purple);
+  outline: none;
+  box-shadow: var(--cx-focus);
+}
+
+/* ------------------------------------------------ progress ring and bars */
+
+[data-band='primary'] .progress-ring-track {
+  stroke: var(--cx-purple-soft);
+}
+
+[data-band='primary'] .progress-ring-fill {
+  stroke: var(--cx-purple);
+}
+
+/* ---------------------------------------------------- reusable cx blocks */
+
+[data-band='primary'] .cx-card {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-5);
+}
+
+[data-band='primary'] .cx-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px 12px;
+  min-height: 28px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  background: var(--cx-purple-soft);
+  color: var(--cx-purple-dark);
+  white-space: nowrap;
+}
+
+[data-band='primary'] .cx-tag-lime {
+  background: var(--cx-lime-soft);
+  color: var(--cx-lime-dark);
+}
+
+[data-band='primary'] .cx-tag-orange {
+  background: var(--cx-orange-soft);
+  color: #a64a00;
+}
+
+[data-band='primary'] .cx-progress {
+  height: 14px;
+  border-radius: var(--radius-pill);
+  background: var(--cx-purple-soft);
+  overflow: hidden;
+}
+
+[data-band='primary'] .cx-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--cx-purple);
+}
+
+[data-band='primary'] .cx-progress-lime > span {
+  background: var(--cx-lime);
+}
+
+[data-band='primary'] .cx-underline {
+  background-image: linear-gradient(var(--cx-lime), var(--cx-lime));
+  background-repeat: no-repeat;
+  background-size: 100% 0.16em;
+  background-position: 0 100%;
+  padding-bottom: 0.12em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-band='primary'] .card:not(.card-disabled):hover {
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------- game scenes
+ * Self-contained night/arena game scenes were designed against the dark shell and
+ * hard-code dark backdrops. Inside them we restore the original dark variables so
+ * their text and chips stay legible; the page chrome around them stays cream. */
+
+[data-band='primary'] :is(.mb-scene, .ps-stadium, .basketball-shell .tr-play) {
+  --text: #cdd6e2;
+  --text-h: #f8fafc;
+  --muted: #9aa3b2;
+  --surface: #1e242b;
+  --surface-raised: #252c35;
+  --surface-sunken: #141920;
+  --border: #2c3440;
+  --border-strong: #3a4552;
+  --primary: #7ef0c3;
+  --primary-dark: #a4f6d8;
+  --primary-contrast: #08130f;
+  --primary-bg: #16302a;
+  --primary-tint: #2f6f5c;
+  --secondary: #b794f6;
+  --mint: #7ef0c3;
+  --purple: #b794f6;
+  color: var(--text);
+}
+
+/* ----------------------------------------------------- geometry drawing boards
+ * The Grade 4 geometry canvases draw with the pastel-on-dark tokens. On the cream
+ * theme those pastels wash out, so inside the canvas they map to saturated inks.
+ * (Pastel card BACKGROUNDS elsewhere keep the original pastels.) */
+
+[data-band='primary'] .geo4-canvas {
+  --pastel-mint: #0f8a6c;
+  --pastel-yellow: #b8530a;
+  --pastel-peach: #e8730c;
+  --pastel-sky: #2f6fe0;
+  --pastel-lavender: #6d4fe0;
+  --pastel-pink: #d6336c;
+  background: #fff;
+}

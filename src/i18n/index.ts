@@ -3,6 +3,8 @@ import { initReactI18next } from 'react-i18next';
 import en from './locales/en/translation.json';
 import he from './locales/he/translation.json';
 import { mathOpsPostProcessor } from './mathOps';
+import { rebrandForBand } from './rebrand';
+import { parseBandId } from '../bands/bandConfig';
 
 type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
 
@@ -84,7 +86,8 @@ function withFragments(language: 'en' | 'he', base: Record<string, unknown>): Re
   for (const [path, content] of Object.entries(fragmentModules)) {
     if (path.startsWith(`./locales/${language}/`)) mergeInto(merged, JSON.parse(JSON.stringify(content)));
   }
-  return merged;
+  // Build-time constant: only a VITE_BAND=primary build renames the product (see rebrand.ts).
+  return rebrandForBand(merged, language, parseBandId(import.meta.env.VITE_BAND));
 }
 
 export const supportedLanguages = ['he', 'en'] as const;

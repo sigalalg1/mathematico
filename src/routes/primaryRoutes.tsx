@@ -3,6 +3,7 @@ import { Route } from 'react-router-dom';
 
 /** Grade 1-6 routes. Every page is lazy so the middle build never downloads (or, with VITE_BAND=middle, bundles) them. */
 export function primaryRoutes() {
+  const PrimaryStartPage = lazy(() => import('../pages/primary/PrimaryStartPage').then((m) => ({ default: m.PrimaryStartPage })));
   const ArithmeticFluencyPage = lazy(() => import('../pages/ArithmeticFluencyPage').then((m) => ({ default: m.ArithmeticFluencyPage })));
   const ArithmeticFluencyActivityPage = lazy(() => import('../pages/ArithmeticFluencyActivityPage').then((m) => ({ default: m.ArithmeticFluencyActivityPage })));
   const DivisionWithRemainderPage = lazy(() => import('../pages/DivisionWithRemainderPage').then((m) => ({ default: m.DivisionWithRemainderPage })));
@@ -65,6 +66,7 @@ export function primaryRoutes() {
   const DecimalDiagnosticPage = lazy(() => import('../pages/DecimalDiagnosticPage').then((m) => ({ default: m.DecimalDiagnosticPage })));
   const DecimalMockExamPage = lazy(() => import('../pages/DecimalMockExamPage').then((m) => ({ default: m.DecimalMockExamPage })));
   return [
+    <Route key="/start" path="/start" element={<PrimaryStartPage />} />,
     <Route key="/grade/2/arithmetic-fluency" path="/grade/2/arithmetic-fluency" element={<ArithmeticFluencyPage />} />,
     <Route key="/grade/2/arithmetic-fluency/:activityId" path="/grade/2/arithmetic-fluency/:activityId" element={<ArithmeticFluencyActivityPage />} />,
     <Route key="/grade/4/division-with-remainder" path="/grade/4/division-with-remainder" element={<DivisionWithRemainderPage />} />,

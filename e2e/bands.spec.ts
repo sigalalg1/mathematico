@@ -9,8 +9,8 @@ const MIDDLE_URL = `http://127.0.0.1:${Number(process.env.PW_MIDDLE_PORT ?? PORT
 const GRADE_7_ACTIVITY = '/grade/7/signed-numbers/addition';
 
 /** The grade ids listed on the home screen's "choose a grade" section. */
-async function listedGrades(page: Page): Promise<number[]> {
-  await page.goto('/');
+async function listedGrades(page: Page, path = '/'): Promise<number[]> {
+  await page.goto(path);
   const section = page.locator('section[aria-labelledby="home-grades"]');
   await expect(section.getByRole('link').first()).toBeVisible();
   const hrefs = await section.getByRole('link').evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''));
@@ -21,19 +21,34 @@ test.describe('primary app (VITE_BAND=primary)', () => {
   test.use({ baseURL: PRIMARY_URL });
 
   test('lists only grades 1-6 and carries the primary name and manifest', async ({ page, request }) => {
-    const grades = await listedGrades(page);
+    // The primary home is the welcome screen; grades are listed on /start.
+    const grades = await listedGrades(page, '/start');
     expect(grades.length).toBeGreaterThan(0);
     expect(grades.every((grade) => grade >= 1 && grade <= 6)).toBe(true);
     expect(grades).toContain(4);
-    await expect(page).toHaveTitle('Mathletica יסודי');
+    await expect(page).toHaveTitle('חשבוניקס');
     await expect(page.locator('html')).toHaveAttribute('data-band', 'primary');
 
     const manifest = (await (await request.get('/manifest.webmanifest')).json()) as Record<string, unknown>;
-    expect(manifest.name).toBe('Mathletica יסודי');
+    expect(manifest.name).toBe('חשבוניקס');
     expect(manifest.start_url).toBe('/');
     expect(manifest.scope).toBe('/');
     const sw = await (await request.get('/sw.js')).text();
     expect(sw).toContain('mathletica-primary-shell-');
+  });
+
+  test('welcome screen: both entry paths, parents entry, and the start path leads to grade selection', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('ביטחון');
+    await expect(page.getByTestId('path-start')).toBeVisible();
+    // The skills check is not implemented: it must not be a live link.
+    await expect(page.getByTestId('path-skills')).toHaveAttribute('aria-disabled', 'true');
+    await expect(page.getByTestId('path-skills').getByRole('link')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'כניסה להורים' })).toHaveAttribute('href', '/account');
+    await page.getByTestId('path-start').click();
+    await expect(page).toHaveURL(/\/start$/);
+    await page.getByRole('link', { name: /כיתה ד/ }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'בחרו נושא' })).toBeVisible();
   });
 
   test('a direct Grade 7 URL shows the other-app page', async ({ page }) => {
