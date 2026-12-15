@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { GridGlyph } from '../components/icons';
 import { grade1A01A03TopicMotifs } from '../grade1/activities';
 import { grade1A04A07TopicMotifs } from '../grade1/a04a07/registry';
+import { grade2ATopicMotifs } from '../grade2/a/registry';
 
 /**
  * Each topic is represented by its own mathematical notation rather than a
@@ -26,4 +27,5 @@ export const TOPIC_MOTIF: Record<string, ReactNode> = {
   grade1NumbersTo100: '100',
   grade1WholeTens: '10',
   grade1DataTime: '◔',
+  ...grade2ATopicMotifs,
 };

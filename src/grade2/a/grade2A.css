@@ -1,0 +1,273 @@
+/*
+ * Grade 2 base-arithmetic topics (B01-B04, B09, B10): pictures and lesson layout.
+ * Primary band only: every rule is scoped under [data-band='primary'] and uses the primary theme tokens. The question
+ * shell (prompt, entry, options, feedback) reuses the Grade 1 classes from grade1Late.css.
+ */
+
+/* ---------------------------------------------------------------- base-ten blocks */
+
+[data-band='primary'] .g2-base10 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--space-3);
+  max-width: 100%;
+}
+
+[data-band='primary'] .g2-b10-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  max-width: 100%;
+}
+
+[data-band='primary'] .g2-b10-ones {
+  display: grid;
+  gap: 3px;
+  align-items: end;
+}
+
+[data-band='primary'] .g2-flat-body {
+  fill: var(--cx-purple-soft);
+  stroke: var(--cx-purple);
+  stroke-width: 1.5;
+}
+
+[data-band='primary'] .g2-rod2-body {
+  fill: var(--cx-purple);
+}
+
+[data-band='primary'] .g2-cube-body {
+  fill: var(--cx-orange);
+}
+
+[data-band='primary'] .g2-b10-line {
+  stroke: #fff;
+  stroke-width: 0.6;
+  opacity: 0.8;
+}
+
+[data-band='primary'] .g2-flat .g2-b10-line {
+  stroke: var(--cx-purple-line);
+  opacity: 1;
+}
+
+[data-band='primary'] .is-crossed .g2-rod2-body,
+[data-band='primary'] .is-crossed .g2-cube-body {
+  fill: var(--cx-purple-line);
+}
+
+[data-band='primary'] .g2-cross line {
+  stroke: var(--error);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+[data-band='primary'] .g2-block-sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+[data-band='primary'] .g2-op {
+  font-size: var(--text-2xl);
+  font-weight: 900;
+  color: var(--cx-purple-dark);
+}
+
+[data-band='primary'] .g2-pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+[data-band='primary'] .g2-pair-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3);
+  min-width: 0;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--cx-purple-line);
+  background: #fff;
+}
+
+[data-band='primary'] .g2-pair-group figcaption {
+  font-weight: 800;
+  color: var(--cx-purple-dark);
+}
+
+/* ---------------------------------------------------------------- dots */
+
+[data-band='primary'] .g2-dots {
+  max-width: 100%;
+  height: auto;
+}
+
+[data-band='primary'] .g2-dot {
+  fill: var(--cx-orange);
+}
+
+[data-band='primary'] .g2-dot-b {
+  fill: var(--cx-purple);
+}
+
+[data-band='primary'] .g2-pair-outline {
+  fill: var(--cx-purple-soft);
+  stroke: var(--cx-purple);
+  stroke-width: 1.5;
+}
+
+[data-band='primary'] .g2-single-ring {
+  fill: none;
+  stroke: var(--cx-purple);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 2;
+}
+
+/* ---------------------------------------------------------------- vertical calculation */
+
+[data-band='primary'] .g2-vertical {
+  --g2-vcol: 52px;
+  display: grid;
+  align-items: center;
+  justify-content: center;
+  direction: ltr;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--cx-purple-line);
+  background: #fff;
+  font-weight: 900;
+  color: var(--text-h);
+}
+
+[data-band='primary'] .g2-vertical.is-small {
+  --g2-vcol: 22px;
+  padding: var(--space-2);
+  border: 0;
+  background: transparent;
+}
+
+[data-band='primary'] .g2-vcell {
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  font-size: clamp(30px, 9vw, 42px);
+  line-height: 1;
+}
+
+[data-band='primary'] .g2-vertical.is-small .g2-vcell {
+  min-height: 26px;
+  font-size: 22px;
+}
+
+[data-band='primary'] .g2-vop {
+  color: var(--cx-purple-dark);
+  min-width: 30px;
+}
+
+[data-band='primary'] .g2-vmark-cell {
+  min-height: 28px;
+  align-content: end;
+  gap: 2px;
+}
+
+[data-band='primary'] .g2-vmark {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1.5px solid var(--cx-orange);
+  background: #fff;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--cx-ink);
+}
+
+[data-band='primary'] .g2-vline {
+  height: 0;
+  border-top: 4px solid var(--cx-ink);
+  border-radius: 2px;
+  margin: 2px 0;
+}
+
+[data-band='primary'] .g2-vresult.is-blank {
+  border-radius: var(--radius-md);
+  border: 2px dashed var(--cx-purple);
+  background: var(--cx-purple-soft);
+  color: var(--cx-purple-dark);
+}
+
+/* Numbers and expressions: two a row, never broken across lines. */
+[data-band='primary'] .g2-options-text,
+[data-band='primary'] .g2-options-parity,
+[data-band='primary'] .g2-options-yesno {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+[data-band='primary'] .g2-options .g1-option {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+[data-band='primary'] .g2-options-layout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+[data-band='primary'] .g2-options-layout .g1-option {
+  min-height: 120px;
+  padding: var(--space-2);
+}
+
+[data-band='primary'] .g2-layout-option {
+  display: inline-flex;
+  justify-content: center;
+}
+
+/* ---------------------------------------------------------------- lessons */
+
+[data-band='primary'] .g2-lesson-ask {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+[data-band='primary'] .g2-lesson-ask .g1-prompt {
+  text-align: start;
+}
+
+[data-band='primary'] .g2-lesson-picture {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+  overflow-x: auto;
+}
+
+[data-band='primary'] .g2-lesson-equation {
+  font-size: clamp(26px, 7vw, 38px);
+  font-weight: 900;
+  color: var(--text-h);
+}
+
+@media (max-width: 480px) {
+  [data-band='primary'] .g2-vertical {
+    --g2-vcol: 44px;
+  }
+
+  [data-band='primary'] .g2-vertical.is-small {
+    --g2-vcol: 20px;
+  }
+}

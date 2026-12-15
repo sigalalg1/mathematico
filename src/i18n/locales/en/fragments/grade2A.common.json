@@ -1,0 +1,44 @@
+{
+  "grade2A": {
+    "common": {
+      "backToTopics": "All topics",
+      "completed": "Done",
+      "lessonDescription": "A short lesson with pictures",
+      "entryLabel": "Type your answer",
+      "check": "Check",
+      "entryInvalid": "Type a whole number, with no signs.",
+      "choices": "Possible answers",
+      "correct": "Correct! Well done!",
+      "wrong": "Almost.",
+      "tryAgain": "Try again.",
+      "yes": "Yes",
+      "no": "No",
+      "sign": {
+        "less": "less than",
+        "equal": "equal to",
+        "greater": "greater than"
+      },
+      "parity": {
+        "even": "Even",
+        "odd": "Odd"
+      },
+      "compare": {
+        "groupA": "A",
+        "groupB": "B"
+      },
+      "layoutOption": "Layout {{n}}",
+      "visual": {
+        "blocks": "{{hundreds}} hundreds, {{tens}} tens and {{ones}} ones in blocks",
+        "pairs": "{{total}} dots in pairs",
+        "rows": "A row of {{a}} circles and a row of {{b}} squares",
+        "vertical": "Column calculation: {{top}} {{op}} {{bottom}}"
+      },
+      "lesson": {
+        "progress": "Step {{current}} of {{total}}",
+        "back": "Back",
+        "next": "Next",
+        "done": "Done"
+      }
+    }
+  }
+}

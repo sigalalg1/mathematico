@@ -1,0 +1,174 @@
+{
+  "topics": {
+    "grade2PlaceValue": {
+      "name": "Place value and even/odd",
+      "description": "Tens and ones, sequences, comparing, even and odd"
+    }
+  },
+  "grade2A": {
+    "placeValue": {
+      "title": "Place value and even/odd",
+      "listIntro": "Tens and ones to 100, sequences, comparing, and even and odd numbers.",
+      "skills": {
+        "g2TensOnes": {
+          "gameName": "Tens and ones",
+          "intro": "Every number is tens and ones: 47 is 4 tens and 7 ones.",
+          "gameDescription": "47 = 40 + 7",
+          "prompt": "Tens and ones",
+          "difficulty": {
+            "basic": "To 59, with a picture of rods and cubes.",
+            "intermediate": "To 99: counting, tens and ones, and expanded form.",
+            "hard": "The value of a digit and expanded form, and you type the answer."
+          }
+        },
+        "g2Seq100": {
+          "gameName": "Sequences to 100",
+          "intro": "Continue sequences of numbers up to 100.",
+          "gameDescription": "34, 36, ?, 40",
+          "prompt": "Which number is missing in the sequence?",
+          "difficulty": {
+            "basic": "Count by 1 or by 10.",
+            "intermediate": "Count by 2, 5 and 10.",
+            "hard": "Also counting down, and the number before and after."
+          }
+        },
+        "g2Compare100": {
+          "gameName": "Comparing numbers",
+          "intro": "Compare numbers with the signs less, equal and greater.",
+          "gameDescription": "47 ? 74",
+          "prompt": "Which sign fits?",
+          "difficulty": {
+            "basic": "Numbers with different tens, with a picture.",
+            "intermediate": "The same tens, swapped digits and equal numbers.",
+            "hard": "Expanded form against a number, and the largest or smallest of three."
+          }
+        }
+      },
+      "prompt": {
+        "count": "Which number does the picture show?",
+        "tensIn": "How many tens are in {{n}}?",
+        "onesIn": "How many ones are in {{n}}?",
+        "expanded": "Which number is it?",
+        "expandedMissing": "Which number is missing?",
+        "value": "What is the value of the digit {{digit}} in {{n}}?",
+        "seq": "Which number is missing in the sequence?",
+        "after": "Which number comes after {{n}}?",
+        "before": "Which number comes before {{n}}?",
+        "between": "Which number is between {{n}} and {{m}}?",
+        "sign": "Which sign fits?",
+        "largest": "Which number is the largest?",
+        "smallest": "Which number is the smallest?"
+      },
+      "explain": {
+        "count": "Count the rods (tens) first, then the cubes (ones).",
+        "digit": "The tens digit is on the left and the ones digit is on the right.",
+        "value": "A digit in the tens place counts tens: for example 4 tens are 40.",
+        "expanded": "Add the tens and the ones together.",
+        "seqUp": "The sequence goes up by {{step}} each time.",
+        "seqDown": "The sequence goes down by {{step}} each time.",
+        "neighbour": "The next number is 1 more, and the one before is 1 less.",
+        "moreBlocks": "More rods means a bigger number.",
+        "tensFirst": "Compare the tens first. If they are equal, compare the ones."
+      }
+    },
+    "evenOdd": {
+      "skills": {
+        "g2EvenOdd": {
+          "gameName": "Even or odd?",
+          "intro": "An even number splits into pairs. An odd number leaves one alone.",
+          "gameDescription": "7 is odd",
+          "prompt": "Even or odd?",
+          "difficulty": {
+            "basic": "Numbers to 20, with dots in pairs.",
+            "intermediate": "Numbers to 100, and finding which number is even or odd.",
+            "hard": "Also the next even or odd number."
+          }
+        },
+        "g2ParitySums": {
+          "gameName": "Even and odd in sums",
+          "intro": "What happens when we add or subtract even and odd numbers?",
+          "gameDescription": "3 + 4: even or odd?",
+          "prompt": "Is the result even or odd?",
+          "difficulty": {
+            "basic": "Adding numbers to 10, with dots in pairs.",
+            "intermediate": "Adding and subtracting to 50, and also even + odd.",
+            "hard": "Also choosing which exercise gives an even or an odd result."
+          }
+        }
+      },
+      "parity": {
+        "evenWord": "even",
+        "oddWord": "odd"
+      },
+      "prompt": {
+        "classify": "Is the number {{n}} even or odd?",
+        "which": {
+          "even": "Which number is even?",
+          "odd": "Which number is odd?"
+        },
+        "next": {
+          "even": "What is the next even number after {{n}}?",
+          "odd": "What is the next odd number after {{n}}?"
+        },
+        "rule": "When you add an {{a}} number and an {{b}} number, the result is:",
+        "sumParity": "Is the result even or odd?",
+        "diffParity": "Is the result even or odd?",
+        "whichResult": {
+          "even": "Which exercise gives an even result?",
+          "odd": "Which exercise gives an odd result?"
+        }
+      },
+      "explain": {
+        "pairs": "Group them in pairs. If every dot has a partner, the number is even.",
+        "lastDigit": "Look at the ones digit. 0, 2, 4, 6, 8 belong to an even number.",
+        "next": "Even and odd numbers take turns, every other number.",
+        "rule": "Try small numbers, for example 2 + 4, 3 + 5 and 2 + 3.",
+        "sumParity": "You can work out the result and look at its ones digit."
+      }
+    },
+    "lessons": {
+      "tens-ones": {
+        "tileTitle": "Lesson: tens and ones",
+        "steps": {
+          "tensOnes": {
+            "title": "Tens and ones",
+            "body": "4 rods are 4 tens and 7 cubes are 7 ones. Together that is 47."
+          },
+          "sequence": {
+            "title": "Counting by tens",
+            "body": "10, 20, 30, 40, 50: each time we add ten."
+          },
+          "compare": {
+            "title": "Which is bigger?",
+            "body": "74 has more tens than 47, so 74 is bigger."
+          }
+        }
+      },
+      "even-odd": {
+        "tileTitle": "Lesson: even and odd",
+        "steps": {
+          "even": {
+            "title": "Even: everyone has a partner",
+            "body": "8 dots split into pairs and none is left alone. 8 is an even number."
+          },
+          "odd": {
+            "title": "Odd: one is left alone",
+            "body": "With 7 dots, one dot has no partner. 7 is an odd number."
+          },
+          "evenDigits": {
+            "title": "The ones digit tells",
+            "body": "An even number ends in 0, 2, 4, 6 or 8. For example 24, 36, 50 and 82."
+          },
+          "oddDigits": {
+            "title": "The ones digit tells here too",
+            "body": "An odd number ends in 1, 3, 5, 7 or 9. For example 13, 27, 45 and 69."
+          },
+          "sums": {
+            "title": "Adding even and odd",
+            "body": "3 + 4 = 7. Notice: odd plus even gives odd. Try more examples."
+          }
+        }
+      }
+    }
+  }
+}
