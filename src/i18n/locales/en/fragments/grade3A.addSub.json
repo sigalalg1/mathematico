@@ -1,0 +1,206 @@
+{
+  "topics": {
+    "grade3AddSub1000": {
+      "name": "Add and subtract to 1,000",
+      "description": "Adding and subtracting in columns and in your head, with and without regrouping"
+    },
+    "grade3AddSub10000": {
+      "name": "Add and subtract to 10,000",
+      "description": "Column and mental calculation with thousands, including regrouping"
+    }
+  },
+  "grade3A": {
+    "addSub1000": {
+      "title": "Add and subtract to 1,000",
+      "listIntro": "Add and subtract three-digit numbers, in columns and in your head.",
+      "skills": {
+        "g3Add1000": {
+          "gameName": "Adding in columns",
+          "intro": "Write the numbers in columns and add column by column, from the right.",
+          "gameDescription": "478 + 256 in columns",
+          "prompt": "Add in columns. What is the sum?",
+          "difficulty": {
+            "basic": "No regrouping, choose the answer.",
+            "intermediate": "With regrouping, the marks are shown, and you type the answer.",
+            "hard": "Regrouping in several columns, no marks. You type the answer."
+          }
+        },
+        "g3Sub1000": {
+          "gameName": "Subtracting in columns",
+          "intro": "Write the numbers in columns and subtract column by column. When needed, take a ten from the column on the left.",
+          "gameDescription": "735 − 278 in columns",
+          "prompt": "Subtract in columns. What is the difference?",
+          "difficulty": {
+            "basic": "No regrouping, choose the answer.",
+            "intermediate": "With regrouping, the marks are shown, and you type the answer.",
+            "hard": "Several regroupings, also a zero in the number you subtract from. You type the answer."
+          }
+        },
+        "g3Mental1000": {
+          "gameName": "Mental calculation",
+          "intro": "Add and subtract hundreds and tens in your head, part by part.",
+          "gameDescription": "340 + 250",
+          "prompt": "Calculate in your head",
+          "difficulty": {
+            "basic": "Add whole hundreds.",
+            "intermediate": "Whole tens, you type the answer.",
+            "hard": "Crossing a hundred and a missing number. You type the answer."
+          }
+        },
+        "g3Columns1000": {
+          "gameName": "Questions about columns",
+          "intro": "Check whether the exercise is lined up, which digit goes in a place, and whether we regroup.",
+          "gameDescription": "Do we regroup in the tens?",
+          "prompt": "Questions about the column exercise",
+          "difficulty": {
+            "basic": "Which exercise is lined up, and which digit goes in a place.",
+            "intermediate": "Which digit, and do we regroup.",
+            "hard": "Regrouping in every column, adding and subtracting."
+          }
+        }
+      }
+    },
+    "addSub10000": {
+      "title": "Add and subtract to 10,000",
+      "listIntro": "Add and subtract four-digit numbers, in columns and in your head.",
+      "skills": {
+        "g3Add10000": {
+          "gameName": "Adding in columns",
+          "intro": "Write the numbers in columns and add column by column, from the right.",
+          "gameDescription": "4,578 + 2,756 in columns",
+          "prompt": "Add in columns. What is the sum?",
+          "difficulty": {
+            "basic": "No regrouping, choose the answer.",
+            "intermediate": "With regrouping, the marks are shown, and you type the answer.",
+            "hard": "Regrouping in several columns, no marks. You type the answer."
+          }
+        },
+        "g3Sub10000": {
+          "gameName": "Subtracting in columns",
+          "intro": "Write the numbers in columns and subtract column by column. When needed, take a ten from the column on the left.",
+          "gameDescription": "7,035 − 2,786 in columns",
+          "prompt": "Subtract in columns. What is the difference?",
+          "difficulty": {
+            "basic": "No regrouping, choose the answer.",
+            "intermediate": "With regrouping, the marks are shown, and you type the answer.",
+            "hard": "Several regroupings, also a zero in the number you subtract from. You type the answer."
+          }
+        },
+        "g3Mental10000": {
+          "gameName": "Mental calculation",
+          "intro": "Add and subtract thousands and hundreds in your head, part by part.",
+          "gameDescription": "3,400 + 2,500",
+          "prompt": "Calculate in your head",
+          "difficulty": {
+            "basic": "Add whole thousands.",
+            "intermediate": "Whole hundreds, you type the answer.",
+            "hard": "Crossing a thousand and a missing number. You type the answer."
+          }
+        },
+        "g3Columns10000": {
+          "gameName": "Questions about columns",
+          "intro": "Check whether the exercise is lined up, which digit goes in a place, and whether we regroup.",
+          "gameDescription": "Do we regroup in the tens?",
+          "prompt": "Questions about the column exercise",
+          "difficulty": {
+            "basic": "Which exercise is lined up, and which digit goes in a place.",
+            "intermediate": "Which digit, and do we regroup.",
+            "hard": "Regrouping in every column, adding and subtracting."
+          }
+        }
+      }
+    },
+    "addSub": {
+      "prompt": {
+        "add": "Add in columns. What is the sum?",
+        "sub": "Subtract in columns. What is the difference?",
+        "mental": "Calculate in your head. What is the result?",
+        "mentalMissing": "Calculate in your head. Which number is missing?",
+        "align": "Which column exercise is lined up correctly?",
+        "digit": "Which digit goes in the {{column}} place of the answer?",
+        "regroup": "Do we regroup in the {{column}} place?"
+      },
+      "column": {
+        "ones": "ones",
+        "tens": "tens",
+        "hundreds": "hundreds",
+        "thousands": "thousands"
+      },
+      "explain": {
+        "add": "Add from the right. When a column adds up to 10 or more, write the ones and carry 1 to the next column.",
+        "sub": "Subtract from the right. When you cannot subtract, take a ten from the column on the left, which becomes 1 less.",
+        "mental1000": "Work hundreds with hundreds and tens with tens. You can break up the second number.",
+        "mental10000": "Work thousands with thousands and hundreds with hundreds. You can break up the second number.",
+        "align": "Digit under digit: ones under ones, tens under tens.",
+        "digit": "Work out this column alone, and remember a regrouping from the column on the right.",
+        "regroupAdd": "We regroup when the column adds up to 10 or more.",
+        "regroupSub": "We regroup when the top digit is smaller than the bottom digit."
+      }
+    },
+    "lessons": {
+      "three-digits": {
+        "tileTitle": "Three-digit calculation",
+        "steps": {
+          "ones": {
+            "title": "Start with the ones",
+            "body": "7 + 6 = 13. Write 3 and carry one ten to the tens column."
+          },
+          "tens": {
+            "title": "The tens",
+            "body": "The carried 1 + 4 + 8 = 13. Write 3 and carry one hundred."
+          },
+          "hundreds": {
+            "title": "The hundreds",
+            "body": "1 + 2 + 1 = 4. The result is 433."
+          },
+          "sub": {
+            "title": "Subtracting with regrouping",
+            "body": "You cannot take 7 from 2, so take a ten from the tens. 452 − 237 is 215."
+          }
+        }
+      },
+      "borrow-zero": {
+        "tileTitle": "Subtracting with a zero",
+        "steps": {
+          "problem": {
+            "title": "503 − 178",
+            "body": "There is a zero in the tens. We cannot take from it."
+          },
+          "ones": {
+            "title": "The ones",
+            "body": "Take one hundred, and it becomes 10 tens. Take one ten of them to the ones: 13 − 8 = 5."
+          },
+          "tens": {
+            "title": "The tens",
+            "body": "9 tens are left: 9 − 7 = 2."
+          },
+          "hundreds": {
+            "title": "The hundreds",
+            "body": "4 hundreds are left: 4 − 1 = 3. The result is 325."
+          }
+        }
+      },
+      "four-digits": {
+        "tileTitle": "Four-digit calculation",
+        "steps": {
+          "align": {
+            "title": "Write in columns",
+            "body": "Thousands under thousands, hundreds under hundreds, and so on."
+          },
+          "carry": {
+            "title": "Regrouping",
+            "body": "As with three digits: when a column reaches 10 or more, carry 1 to the column on the left."
+          },
+          "done": {
+            "title": "The sum",
+            "body": "3,758 + 2,947 = 6,705."
+          },
+          "sub": {
+            "title": "Check with subtraction",
+            "body": "6,705 − 2,947 gives 3,758 back. Subtraction is the opposite of addition."
+          }
+        }
+      }
+    }
+  }
+}

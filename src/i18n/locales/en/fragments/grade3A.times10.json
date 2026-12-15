@@ -1,0 +1,90 @@
+{
+  "topics": {
+    "grade3Times10": {
+      "name": "Multiply and divide by 10, 100 and 1,000",
+      "description": "The digits move places; multiplying by whole tens and hundreds"
+    }
+  },
+  "grade3A": {
+    "times10": {
+      "title": "Multiply and divide by 10, 100 and 1,000",
+      "listIntro": "When we multiply by 10, 100 or 1,000 the digits move left, and when we divide they move right.",
+      "skills": {
+        "g3Mul10": {
+          "gameName": "Multiplying by 10, 100 and 1,000",
+          "intro": "Multiplying by 10 moves the digits one place left, by 100 two places, by 1,000 three.",
+          "gameDescription": "34 × 100",
+          "prompt": "Multiplying by ten, a hundred, a thousand",
+          "difficulty": {
+            "basic": "Multiplying by 10, with a picture.",
+            "intermediate": "Multiplying by 10 and 100, with a picture.",
+            "hard": "Also multiplying by 1,000, and finding the number you multiply by. You type the answer."
+          }
+        },
+        "g3Div10": {
+          "gameName": "Dividing by 10, 100 and 1,000",
+          "intro": "Dividing by 10 moves the digits one place right. We divide only numbers that end in zeros.",
+          "gameDescription": "3,400 ÷ 100",
+          "prompt": "Dividing by ten, a hundred, a thousand",
+          "difficulty": {
+            "basic": "Dividing by 10, with a picture.",
+            "intermediate": "Dividing by 10 and 100, with a picture.",
+            "hard": "Also dividing by 1,000, and finding the number you divide by. You type the answer."
+          }
+        },
+        "g3WholeTens": {
+          "gameName": "Multiplying by whole tens and hundreds",
+          "intro": "3 × 20: first 3 × 2 = 6, then add a zero. It rests on the times table.",
+          "gameDescription": "4 × 300",
+          "prompt": "Multiplying by tens and hundreds",
+          "difficulty": {
+            "basic": "Multiplying by tens when the result is below 100. The times-table fact is shown.",
+            "intermediate": "Multiplying by tens and hundreds.",
+            "hard": "Also tens times tens. You type the answer."
+          }
+        }
+      },
+      "prompt": {
+        "mul": "Multiply. Notice how the digits move.",
+        "mulMissing": "What do we multiply by?",
+        "div": "Divide. Notice how the digits move.",
+        "divMissing": "What do we divide by?",
+        "whole": "Calculate with the times table."
+      },
+      "explain": {
+        "mul1": "Multiplying by 10: every digit moves one place left, and a zero goes at the end.",
+        "mul2": "Multiplying by 100: every digit moves two places left, and two zeros go at the end.",
+        "mul3": "Multiplying by 1,000: every digit moves three places left, and three zeros go at the end.",
+        "div1": "Dividing by 10: every digit moves one place right, one zero is removed.",
+        "div2": "Dividing by 100: every digit moves two places right, two zeros are removed.",
+        "div3": "Dividing by 1,000: every digit moves three places right, three zeros are removed.",
+        "mulMissing": "Count how many zeros were added: one zero is 10, two is 100, three is 1,000.",
+        "divMissing": "Count how many zeros were removed: one zero is 10, two is 100, three is 1,000.",
+        "whole": "First work out {{a}} × {{b}} = {{base}}, then add the zeros of both numbers."
+      }
+    },
+    "lessons": {
+      "shift": {
+        "tileTitle": "The digits move",
+        "steps": {
+          "times10": {
+            "title": "Multiplying by 10",
+            "body": "Every digit moves one place left: 34 × 10 = 340."
+          },
+          "times100": {
+            "title": "Multiplying by 100",
+            "body": "Every digit moves two places left: 34 × 100 = 3,400."
+          },
+          "divide": {
+            "title": "Dividing",
+            "body": "Division is the opposite: 3,400 ÷ 100 = 34. The digits move right."
+          },
+          "whole": {
+            "title": "Multiplying by tens",
+            "body": "3 × 20: first 3 × 2 = 6, then multiply by 10 to get 60."
+          }
+        }
+      }
+    }
+  }
+}

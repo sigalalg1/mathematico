@@ -1,0 +1,42 @@
+{
+  "grade3A": {
+    "common": {
+      "backToTopics": "כל הנושאים",
+      "completed": "הושלם",
+      "lessonDescription": "שיעור קצר עם תמונות",
+      "entryLabel": "כתבו את התשובה",
+      "check": "בדיקה",
+      "entryInvalid": "כתבו מספר שלם, בלי סימנים.",
+      "choices": "תשובות אפשריות",
+      "correct": "נכון! כל הכבוד!",
+      "wrong": "כמעט.",
+      "tryAgain": "נסו שוב.",
+      "yes": "כן",
+      "no": "לא",
+      "sign": {
+        "less": "קטן מ",
+        "equal": "שווה ל",
+        "greater": "גדול מ"
+      },
+      "layoutOption": "תרגיל מספר {{n}}",
+      "visual": {
+        "chart": "המספר {{n}} בטבלת מקומות",
+        "line": "ישר מספרים מ-{{lo}} עד {{hi}}",
+        "shift": "הספרות של {{from}} זזות: {{from}} {{op}} {{factor}} = {{to}}"
+      },
+      "column": {
+        "ones": "יחידות",
+        "tens": "עשרות",
+        "hundreds": "מאות",
+        "thousands": "אלפים",
+        "tenThousands": "עשרות אלפים"
+      },
+      "lesson": {
+        "progress": "שלב {{current}} מתוך {{total}}",
+        "back": "אחורה",
+        "next": "הבא",
+        "done": "סיימנו"
+      }
+    }
+  }
+}
