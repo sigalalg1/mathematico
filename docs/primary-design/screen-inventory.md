@@ -57,3 +57,7 @@ Only real data may be shown. Available today per learner: completed sessions wit
 ## Phase D (QA) status
 
 All routes in the table above were crawled (102 routes, 6 viewports 360-1920, he and en) and the child flow was walked with real clicks. Rows 1-17, 23, 24 are **D (QA) done**: the header is now a stacked two-row layout with labelled tabs up to 860px (row 5), Grade 3/4 activity tiles are calm white cards (rows 3, 12-15), touch targets, contrast and clipping findings are fixed. Rows 18-22 stay **gap** (not implemented, not faked). Details, counts and remaining gaps: `qa-report.md`. New stylesheet: `src/styles/primary-polish.css`.
+
+## Prototype adaptation, Part 1
+
+New routes `/home` (in-app hub) and `/profile` (nickname), and a prototype-aligned header (בית, תרגול לפי נושא, disabled "בקרוב" tabs for exam prep and "האימון שלי", profile chip) replace the earlier "הנושאים שלי / ההתקדמות שלי / account" tabs. See `prototype-mapping.md`.

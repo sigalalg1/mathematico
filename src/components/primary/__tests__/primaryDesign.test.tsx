@@ -50,7 +50,7 @@ describe('primary welcome screen', () => {
     setActiveBandOverride('primary');
     renderWithProviders(<HomePage />);
     const start = await screen.findByTestId('path-start');
-    expect(start).toHaveAttribute('href', '/start');
+    expect(start).toHaveAttribute('href', '/home');
     const skills = screen.getByTestId('path-skills');
     expect(skills).toHaveAttribute('aria-disabled', 'true');
     expect(within(skills).queryByRole('link')).not.toBeInTheDocument();

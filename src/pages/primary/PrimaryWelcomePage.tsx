@@ -48,7 +48,7 @@ export function PrimaryWelcomePage() {
           <p className="cx-hero-sub">{t('primary.welcome.subtitle')}</p>
 
           <nav className="cx-paths" aria-label={t('primary.start.title')}>
-            <Link className="cx-path cx-path-primary" to="/start" data-testid="path-start">
+            <Link className="cx-path cx-path-primary" to="/home" data-testid="path-start">
               <BoltIcon className="cx-path-icon" />
               <span className="cx-path-text">
                 <span className="cx-path-title">{t('primary.welcome.startTitle')}</span>

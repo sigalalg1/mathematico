@@ -6,7 +6,7 @@ const PRIMARY_URL = `http://127.0.0.1:${Number(process.env.PW_PRIMARY_PORT ?? PO
 test.describe('primary phone layout (360px)', () => {
   test.use({ baseURL: PRIMARY_URL, viewport: { width: 360, height: 740 } });
 
-  for (const path of ['/', '/start', '/activity', '/account', '/grade/3/geometry-angles-triangles']) {
+  for (const path of ['/', '/home', '/profile', '/start', '/activity', '/account', '/grade/3/geometry-angles-triangles']) {
     test(`no horizontal overflow on ${path}`, async ({ page }) => {
       await page.goto(path);
       await page.waitForSelector('h1');
