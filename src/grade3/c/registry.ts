@@ -2,14 +2,13 @@ import type { Game, Topic } from '../../types';
 import type { TrainingActivityDefinition } from '../../types/training';
 import { distributiveActivities } from './distributive';
 import { divisionActivities } from './division';
-import { gematriaActivities } from './gematria';
 import type { G3LessonId } from './lessons';
 import { timeActivities } from './time';
 import type { G3Payload } from './types';
 
 /**
  * Registry of the Grade 3 topics of part C: C10 (distributive property), C11
- * (division by one digit), C13 (gematria) and C16 (time). The shared data
+ * (division by one digit) and C16 (time). The shared data
  * files (`topics.ts`, the training registry, the route table, the topic
  * motifs) only spread what is exported here, so another Grade 3 branch can
  * add its own topics without touching these.
@@ -54,17 +53,6 @@ export const GRADE3C_TOPICS: Grade3cTopicDefinition[] = [
     activities: divisionActivities,
     icons: ['÷', '⟌', '=', '✎'],
     motif: '⟌',
-  },
-  {
-    auditIds: ['C13'],
-    topic: { id: 'grade3Gematria', gradeId: GRADE, enabled: true, path: '/grade/3/gematria' },
-    titleKey: 'grade3Gematria.title',
-    introKey: 'grade3Gematria.listIntro',
-    lesson: 'gem',
-    lessonPath: '/grade/3/gematria/lesson',
-    activities: gematriaActivities,
-    icons: ['\u05D0', '+', '?'],
-    motif: '\u05D0',
   },
   {
     auditIds: ['C16'],

@@ -1,5 +1,4 @@
 import { DIVIDE, TIMES } from './common';
-import { LESSON_WORD, letterValue, wordLetters, wordValue } from './gematria';
 import { longDivision } from './division';
 import type { G3Visual } from './types';
 
@@ -13,9 +12,7 @@ export interface G3LessonStep {
   equation: string;
 }
 
-export type G3LessonId = 'dist' | 'div' | 'gem' | 'time';
-
-const word = wordLetters(LESSON_WORD);
+export type G3LessonId = 'dist' | 'div' | 'time';
 
 export const G3_LESSONS: Record<G3LessonId, G3LessonStep[]> = {
   dist: [
@@ -29,12 +26,6 @@ export const G3_LESSONS: Record<G3LessonId, G3LessonStep[]> = {
     { key: 'partial', visual: { kind: 'bar', total: 72, parts: [60, 12] }, equation: `72 ${DIVIDE} 3 = 20 + 4 = 24` },
     { key: 'long', visual: { kind: 'longdiv', divisor: 3, dividend: 72, steps: longDivision(72, 3), mode: 'solved' }, equation: '' },
     { key: 'check', visual: { kind: 'none' }, equation: `24 ${TIMES} 3 = 72` },
-  ],
-  gem: [
-    { key: 'units', visual: { kind: 'letterTable', from: 0, to: 9 }, equation: '' },
-    { key: 'tens', visual: { kind: 'letterTable', from: 9, to: 18 }, equation: '' },
-    { key: 'hundreds', visual: { kind: 'letterTable', from: 18, to: 22 }, equation: '' },
-    { key: 'word', visual: { kind: 'letters', text: LESSON_WORD }, equation: `${word.map(letterValue).join(' + ')} = ${wordValue(LESSON_WORD)}` },
   ],
   time: [
     { key: 'clock', visual: { kind: 'clock', hour: 3, minute: 25 }, equation: '3:25' },
