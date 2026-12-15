@@ -82,10 +82,16 @@ test.describe('Grade 2 multiplication and division (primary build)', () => {
       const text = (await page.getByTestId('g2b-math').innerText()).replace(/\s+/g, ' ');
       const [, a, b] = text.match(/(\d+) × (\d+)/) ?? [];
       // Leading zeros and spaces are fine.
-      await page.getByTestId('g2b-entry').fill(` 0${Number(a) * Number(b)} `);
+      const product = Number(a) * Number(b);
+      // The field holds 4 characters: pad a zero (and spaces) only where the padded value still fits (10 × 10 = 100 does not).
+      await page.getByTestId('g2b-entry').fill(product < 100 ? ` 0${product}` : String(product));
       await page.getByTestId('g2b-entry').press('Enter');
       await expect(page.getByTestId('g2b-feedback')).toHaveAttribute('data-outcome', 'correct');
-      if (question < 5) await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(question + 1), { timeout: 3000 });
+      if (question < 5) {
+        await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(question + 1), { timeout: 3000 });
+        // The next question is only on screen once the previous feedback is gone; reading earlier returns the old question.
+        await expect(page.getByTestId('g2b-feedback')).toHaveCount(0);
+      }
     }
     await expect(page.getByTestId('tr-results')).toBeVisible();
   });
@@ -102,7 +108,11 @@ test.describe('Grade 2 multiplication and division (primary build)', () => {
       await page.getByTestId('g2b-entry').fill(question % 2 === 0 ? `${terms[0]}x${terms.length}` : `${terms.length} × ${terms[0]}`);
       await page.getByTestId('g2b-entry').press('Enter');
       await expect(page.getByTestId('g2b-feedback')).toHaveAttribute('data-outcome', 'correct');
-      if (question < 5) await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(question + 1), { timeout: 3000 });
+      if (question < 5) {
+        await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(question + 1), { timeout: 3000 });
+        // The next question is only on screen once the previous feedback is gone; reading earlier returns the old question.
+        await expect(page.getByTestId('g2b-feedback')).toHaveCount(0);
+      }
     }
     await expect(page.getByTestId('tr-results')).toBeVisible();
   });
