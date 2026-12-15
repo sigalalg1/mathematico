@@ -1,0 +1,269 @@
+{
+  "topics": {
+    "g1NumbersTo10": {
+      "name": "Numbers to 10",
+      "description": "Count, compare and get to know the numbers 0 to 10."
+    },
+    "g1AddSubTo10": {
+      "name": "Adding and subtracting to 10",
+      "description": "Whole and parts, pictures, the number line and fact families."
+    },
+    "g1BasicFacts": {
+      "name": "Basic facts",
+      "description": "Make 10, doubles, 0 and 1, and working with 5."
+    }
+  },
+  "g1a": {
+    "nav": {
+      "topics": "Grade 1 topics"
+    },
+    "completedBadge": "Done",
+    "hint": "Look:",
+    "topics": {
+      "g1NumbersTo10": {
+        "intro": "Pick a game and practise numbers up to 10."
+      },
+      "g1AddSubTo10": {
+        "intro": "Start with a short lesson, then practise."
+      },
+      "g1BasicFacts": {
+        "intro": "Little facts worth knowing by heart."
+      }
+    },
+    "a11y": {
+      "counters": "{{count}} counters",
+      "tick": "Counter {{number}}",
+      "group": "A group of {{count}} counters",
+      "line": "A number line from 0 to {{max}}",
+      "hops": "Start at {{from}} and hop {{count}} steps {{direction}}",
+      "forward": "forward",
+      "backward": "backward",
+      "pad": "Number keys",
+      "bond": "Whole {{whole}}, parts {{a}} and {{b}}"
+    },
+    "task": {
+      "count": "How many?",
+      "pickGroup": "Which group has this many?",
+      "sequence": "Which number is missing?",
+      "lineRead": "Which number is marked?",
+      "lineTap": "Tap the number on the line.",
+      "compose": "How many are missing?",
+      "compare_bigger": "Which number is bigger?",
+      "compare_smaller": "Which number is smaller?",
+      "compare_sign": "Which sign fits?",
+      "story": "Which sum fits the picture?",
+      "parts_whole": "How many in the whole?",
+      "parts_part": "How many in the missing part?",
+      "family": "Which number is missing?",
+      "familyOdd": "Which sum is not in the family?",
+      "draw": "Count in the picture. How many in the end?",
+      "lineSolve": "Which number do you land on?",
+      "fact": "What is the missing number?",
+      "makeTen": "How many more to make 10?",
+      "zeroOne": "What is the answer?",
+      "doubles_double": "Two equal numbers. What is the total?",
+      "doubles_near": "Almost a double. What is the total?",
+      "doubles_half": "Two equal numbers. Which number?",
+      "useFive_fiveAnd": "5 and some more. How many?",
+      "useFive_splitFive": "How many to add to 5?",
+      "useFive_bridge": "Think with 5. What is the total?"
+    },
+    "lesson": {
+      "tileTitle": "A short lesson",
+      "tileDescription": "Five pictures that explain adding and subtracting.",
+      "progress": "Step {{current}} of {{total}}",
+      "back": "Back",
+      "next": "Next",
+      "done": "Let's practise",
+      "steps": {
+        "join": {
+          "title": "Putting together",
+          "body": "There are 3. Put 2 more. Now there are 5."
+        },
+        "takeAway": {
+          "title": "Taking away",
+          "body": "There are 5. Take 2 away. 3 are left."
+        },
+        "parts": {
+          "title": "Whole and parts",
+          "body": "5 is the whole. 3 and 2 are the parts."
+        },
+        "family": {
+          "title": "A fact family",
+          "body": "The same three numbers make four sums."
+        },
+        "line": {
+          "title": "On the number line",
+          "body": "Start at 3 and hop 2 steps. You land on 5."
+        }
+      }
+    },
+    "activities": {
+      "g1Match": {
+        "gameName": "How many?",
+        "gameDescription": "Count things and match a number to a quantity, and back.",
+        "intro": "Choose a level and how many questions.",
+        "prompt": "Count and choose.",
+        "difficulty": {
+          "basic": "Up to 5, in a ten-frame",
+          "intermediate": "Up to 10, scattered",
+          "hard": "0 to 10, type the number"
+        }
+      },
+      "g1Sequence": {
+        "gameName": "What is missing?",
+        "gameDescription": "Fill the missing number: before, after and between.",
+        "intro": "Choose a level and how many questions.",
+        "prompt": "Which number is missing?",
+        "difficulty": {
+          "basic": "Counting up to 5",
+          "intermediate": "Forward, backward and the ends, up to 10",
+          "hard": "0 to 10, type the number"
+        }
+      },
+      "g1NumberLine": {
+        "gameName": "The number line",
+        "gameDescription": "Read and mark numbers on the number line.",
+        "intro": "Choose a level and how many questions.",
+        "prompt": "Where is the number?",
+        "difficulty": {
+          "basic": "A short line up to 5",
+          "intermediate": "A line up to 10 with every number",
+          "hard": "A line up to 10, only 0, 5 and 10 written"
+        }
+      },
+      "g1Compose": {
+        "gameName": "Make a number",
+        "gameDescription": "What parts make a number? Find the missing part.",
+        "intro": "Choose a level and how many questions.",
+        "prompt": "How many are missing?",
+        "difficulty": {
+          "basic": "Numbers up to 5",
+          "intermediate": "Numbers up to 10",
+          "hard": "Up to 10, also with 0, type it"
+        }
+      },
+      "g1Compare": {
+        "gameName": "Bigger, smaller or equal",
+        "gameDescription": "Compare quantities and numbers up to 10.",
+        "intro": "Choose a level and how many questions.",
+        "prompt": "Which is more?",
+        "difficulty": {
+          "basic": "Pick the bigger group, up to 5",
+          "intermediate": "Bigger or smaller, up to 10",
+          "hard": "Choose the sign between two numbers"
+        }
+      },
+      "g1Story": {
+        "gameName": "What happened?",
+        "gameDescription": "Putting together or taking away? Pick the sum that fits the picture.",
+        "intro": "Choose a level and how many questions.",
+        "prompt": "Which sum fits the picture?",
+        "difficulty": {
+          "basic": "Up to 5",
+          "intermediate": "Up to 10",
+          "hard": "Up to 10, also a result of 0"
+        }
+      },
+      "g1Parts": {
+        "gameName": "Whole and parts",
+        "gameDescription": "A whole splits into two parts. Find the missing one.",
+        "intro": "Choose a level and how many questions.",
+        "prompt": "What number is missing?",
+        "difficulty": {
+          "basic": "Up to 5, with a picture",
+          "intermediate": "Up to 10, type it",
+          "hard": "Up to 10, also with 0"
+        }
+      },
+      "g1Family": {
+        "gameName": "Fact families",
+        "gameDescription": "Three numbers, four sums. Fill in the gap or find the odd one out.",
+        "intro": "Choose a level and how many questions.",
+        "prompt": "What is missing in the family?",
+        "difficulty": {
+          "basic": "Up to 5",
+          "intermediate": "Up to 10, sometimes find the odd one out",
+          "hard": "Up to 10, type it"
+        }
+      },
+      "g1Draw": {
+        "gameName": "Draw and solve",
+        "gameDescription": "See the sum drawn with counters, then count.",
+        "intro": "Choose a level and how many questions.",
+        "prompt": "How many in the end?",
+        "difficulty": {
+          "basic": "Up to 5",
+          "intermediate": "Up to 10, type it",
+          "hard": "Up to 10, also a result of 0"
+        }
+      },
+      "g1LineSolve": {
+        "gameName": "Number line jumps",
+        "gameDescription": "Start on a number and hop along the line.",
+        "intro": "Choose a level and how many questions.",
+        "prompt": "Which number do you land on?",
+        "difficulty": {
+          "basic": "Up to 5",
+          "intermediate": "Up to 10, type it",
+          "hard": "Up to 10, also landing on 0"
+        }
+      },
+      "g1Facts": {
+        "gameName": "Add and subtract to 10",
+        "gameDescription": "Quick adding and subtracting up to 10.",
+        "intro": "Choose a level and how many questions.",
+        "prompt": "What is the answer?",
+        "difficulty": {
+          "basic": "Up to 5",
+          "intermediate": "Up to 10",
+          "hard": "Up to 10, with a missing number"
+        }
+      },
+      "g1MakeTen": {
+        "gameName": "Make 10",
+        "gameDescription": "How many more to reach 10?",
+        "intro": "Choose a level and how many questions.",
+        "prompt": "How many to make 10?",
+        "difficulty": {
+          "basic": "With a ten-frame",
+          "intermediate": "Sometimes no picture, also 10 minus",
+          "hard": "No picture, also 0 and 10"
+        }
+      },
+      "g1ZeroOne": {
+        "gameName": "Zero and one",
+        "gameDescription": "Add and take away 0 or 1.",
+        "intro": "Choose a level and how many questions.",
+        "prompt": "What is the answer?",
+        "difficulty": {
+          "basic": "Adding, with a picture",
+          "intermediate": "Adding and subtracting, up to 10",
+          "hard": "Also 0 first, up to 10"
+        }
+      },
+      "g1Doubles": {
+        "gameName": "Doubles",
+        "gameDescription": "Two equal numbers: 4 + 4, 6 + 6.",
+        "intro": "Choose a level and how many questions.",
+        "prompt": "What is the total?",
+        "difficulty": {
+          "basic": "Doubles up to 5",
+          "intermediate": "Doubles up to 10, and finding the equal pair",
+          "hard": "Also near doubles, like 4 + 5"
+        }
+      },
+      "g1UseFive": {
+        "gameName": "Think with 5",
+        "gameDescription": "Five is a helper number: 5 and how many more?",
+        "intro": "Choose a level and how many questions.",
+        "prompt": "How many?",
+        "difficulty": {
+          "basic": "5 and up to 5 more",
+          "intermediate": "Split a number into 5 and more",
+          "hard": "Add using 5, like 7 + 2"
+        }
+      }
+    }
+  }
+}

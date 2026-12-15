@@ -1,0 +1,89 @@
+{
+  "topics": {
+    "grade1WordProblems": {
+      "name": "Word problems",
+      "description": "Short stories and pictures: find how many."
+    }
+  },
+  "grade1": {
+    "wordProblems": {
+      "gameName": "Word problems",
+      "intro": "Read a short story or look at the picture, and think how many.",
+      "prompt": "Read and solve",
+      "level": {
+        "basic": {
+          "label": "Up to 10, with a picture",
+          "description": "Stories and pictures with numbers up to 10."
+        },
+        "up20": {
+          "label": "Up to 20",
+          "description": "Stories with numbers up to 20."
+        },
+        "missing": {
+          "label": "What is missing?",
+          "description": "Find a missing part or how many there were at the start."
+        }
+      },
+      "s": {
+        "pictureJoin": "How many in all?",
+        "pictureTake": "How many are left? The ones with ✕ are gone.",
+        "joinTotal": "There are {{a}} {{plural}} {{place}}. {{b}} more {{addVerb}}. How many {{plural}} are there now?",
+        "partsTotal": "{{a}} {{partA}} {{plural}} and {{b}} {{partB}} {{plural}}. How many {{plural}} in all?",
+        "takeAway": "There were {{a}} {{plural}} {{place}}. {{b}} {{goneVerb}}. How many {{plural}} are left?",
+        "missingPart": "There are {{w}} {{plural}} in all. {{a}} are {{partA}}, the rest are {{partB}}. How many {{plural}} are {{partB}}?",
+        "changeUnknown": "There were {{a}} {{plural}} {{place}}. Some more {{addVerb}}, and now there are {{t}}. How many {{addVerb}}?",
+        "startUnknown": "{{b}} {{plural}} {{goneVerb}}, and {{r}} are left. How many {{plural}} were there at the start?"
+      },
+      "items": {
+        "apples": {
+          "plural": "apples",
+          "place": "in the basket",
+          "addVerb": "were added",
+          "goneVerb": "were eaten",
+          "partA": "red",
+          "partB": "green"
+        },
+        "balloons": {
+          "plural": "balloons",
+          "place": "in the room",
+          "addVerb": "were added",
+          "goneVerb": "flew away",
+          "partA": "blue",
+          "partB": "yellow"
+        },
+        "cookies": {
+          "plural": "cookies",
+          "place": "on the plate",
+          "addVerb": "were added",
+          "goneVerb": "were eaten",
+          "partA": "big",
+          "partB": "small"
+        },
+        "flowers": {
+          "plural": "flowers",
+          "place": "in the garden",
+          "addVerb": "grew",
+          "goneVerb": "were picked",
+          "partA": "red",
+          "partB": "yellow"
+        },
+        "books": {
+          "plural": "books",
+          "place": "on the shelf",
+          "addVerb": "were added",
+          "goneVerb": "were taken",
+          "partA": "big",
+          "partB": "small"
+        },
+        "cars": {
+          "plural": "cars",
+          "place": "in the parking lot",
+          "addVerb": "arrived",
+          "goneVerb": "drove away",
+          "partA": "red",
+          "partB": "blue"
+        }
+      }
+    }
+  }
+}

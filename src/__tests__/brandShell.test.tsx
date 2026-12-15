@@ -52,8 +52,8 @@ describe('Mathletica shell', () => {
 
     const cta = screen.getByRole('link', { name: new RegExp(i18n.t('app.startTraining')) });
     // Without a last-played activity the call to action opens the first grade
-    // that actually has content — grade 2 since the arithmetic fluency unit.
-    expect(cta).toHaveAttribute('href', '/grade/2');
+    // that actually has content — grade 1 since the A01-A03 arithmetic topics.
+    expect(cta).toHaveAttribute('href', '/grade/1');
   });
 
   it('navigates home → grade 7 → coordinate system → an activity', async () => {

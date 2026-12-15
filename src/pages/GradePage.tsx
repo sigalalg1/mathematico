@@ -9,6 +9,8 @@ import { OtherAppPage } from '../bands/OtherAppPage';
 import { bandForGrade, isGradeInBand } from '../bands/bands';
 import { getGrades } from '../data/grades';
 import { getTopicsForGrade } from '../data/topics';
+import { grade1A01A03TopicMotifs } from '../grade1/activities';
+import { grade1A04A07TopicMotifs } from '../grade1/a04a07/registry';
 
 /**
  * Each topic is represented by its own mathematical notation rather than a
@@ -28,6 +30,11 @@ const TOPIC_MOTIF: Record<string, ReactNode> = {
   geometry: '∠',
   algebraBasics: 'x²',
   decimalPlaceValue: '#',
+  ...grade1A01A03TopicMotifs,
+  ...grade1A04A07TopicMotifs,
+  grade1NumbersTo100: '100',
+  grade1WholeTens: '10',
+  grade1DataTime: '◔',
 };
 
 export function GradePage() {

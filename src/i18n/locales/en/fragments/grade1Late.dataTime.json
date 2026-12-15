@@ -1,0 +1,77 @@
+{
+  "topics": {
+    "grade1DataTime": {
+      "name": "Clock and data",
+      "description": "Reading a clock, simple tables and graphs"
+    }
+  },
+  "grade1Late": {
+    "dataTime": {
+      "title": "Clock and data",
+      "listIntro": "Read a clock and look at data.",
+      "skills": {
+        "g1Clock": {
+          "gameName": "Read the clock",
+          "gameDescription": "What time does the clock show?",
+          "intro": "The short hand shows hours and the long hand shows minutes.",
+          "prompt": "What time is it?",
+          "difficulty": {
+            "basic": "Whole hours, like 3:00.",
+            "intermediate": "Half hours too, like 3:30, and picking the matching clock.",
+            "hard": "Quarter hours too, like 3:15 and 3:45."
+          }
+        },
+        "g1Data": {
+          "gameName": "Read the data",
+          "gameDescription": "Pictures, tallies and bars.",
+          "intro": "Look at the data and answer questions.",
+          "prompt": "What does the data show?",
+          "difficulty": {
+            "basic": "A picture with shapes, up to 6 in a row.",
+            "intermediate": "A tally table, and how many more.",
+            "hard": "A tally table or bars, how many together and how many more."
+          }
+        }
+      },
+      "clock": {
+        "readPrompt": "What time does the clock show?",
+        "showPrompt": "Which clock shows this time?",
+        "alt": "A clock with hands",
+        "explainHour": "When the long hand is on 12 it is an o'clock time. The short hand shows which hour.",
+        "explainHalf": "When the long hand is on 6 it is half past. The short hand is half way between two numbers.",
+        "explainQuarter": "The long hand on 3 is 15 minutes. On 9 it is 45 minutes."
+      },
+      "themes": {
+        "fruit": "Children's favourite fruit",
+        "pets": "Children's favourite pet",
+        "toys": "Children's favourite toy"
+      },
+      "items": {
+        "apple": "Apple",
+        "banana": "Banana",
+        "grapes": "Grapes",
+        "pear": "Pear",
+        "cat": "Cat",
+        "dog": "Dog",
+        "fish": "Fish",
+        "bird": "Bird",
+        "ball": "Ball",
+        "kite": "Kite",
+        "bike": "Bike",
+        "doll": "Doll"
+      },
+      "data": {
+        "countPrompt": "How many children chose: {{a}}?",
+        "mostPrompt": "What did the most children choose?",
+        "leastPrompt": "What did the fewest children choose?",
+        "morePrompt": "How many more children chose {{a}} than {{b}}?",
+        "totalPrompt": "How many children chose {{a}} or {{b}}, together?",
+        "explain": {
+          "icons": "Count the shapes in the row, one by one.",
+          "tally": "Every five marks are four strokes and a slanted line. Count in fives.",
+          "bars": "The bar reaches the number below it."
+        }
+      }
+    }
+  }
+}
