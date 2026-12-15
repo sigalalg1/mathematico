@@ -23,6 +23,7 @@ export interface BandConfig {
   /** Web app manifest values (emitted by the bandPwa Vite plugin). */
   manifest: {
     name: string;
+    description: string;
     shortName: string;
     themeColor: string;
     backgroundColor: string;
@@ -41,13 +42,16 @@ export const BANDS: Record<BandId, BandConfig> = {
     themeId: 'primary',
     manifest: {
       name: 'Mathletica יסודי',
+      description: 'Math made lighter — math training activities for primary school (grades 1-6).',
       shortName: 'Mathletica יסודי',
       themeColor: '#0E1116',
       backgroundColor: '#0E1116',
       startUrl: '/',
       scope: '/',
     },
-    otherAppUrl: 'https://middle.example.com/',
+    // No separate middle-school site exists yet: the full app (grades 2-7) is served at math-sigal.netlify.app.
+    // Point this at the middle-school site when it exists.
+    otherAppUrl: 'https://math-sigal.netlify.app/',
   },
   middle: {
     id: 'middle',
@@ -56,13 +60,14 @@ export const BANDS: Record<BandId, BandConfig> = {
     themeId: 'middle',
     manifest: {
       name: 'Mathletica חטיבה',
+      description: 'Math made lighter — math training activities for middle school (grades 7-9).',
       shortName: 'Mathletica חטיבה',
       themeColor: '#0E1116',
       backgroundColor: '#0E1116',
       startUrl: '/',
       scope: '/',
     },
-    otherAppUrl: 'https://primary.example.com/',
+    otherAppUrl: 'https://mathletica-primary.netlify.app/',
   },
 };
 
