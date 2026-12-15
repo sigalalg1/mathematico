@@ -18,6 +18,17 @@ applyBandToDocument()
 if (import.meta.env.VITE_BAND === 'primary') {
   // Sequential so the stylesheets are injected in cascade order (polish last).
   void (async () => {
+    // Self-hosted rounded Hebrew font (no third-party request); the theme's --cx-display stack names 'Rubik' first.
+    await import('@fontsource/rubik/hebrew-400.css')
+    await import('@fontsource/rubik/latin-400.css')
+    await import('@fontsource/rubik/hebrew-500.css')
+    await import('@fontsource/rubik/latin-500.css')
+    await import('@fontsource/rubik/hebrew-700.css')
+    await import('@fontsource/rubik/latin-700.css')
+    await import('@fontsource/rubik/hebrew-800.css')
+    await import('@fontsource/rubik/latin-800.css')
+    await import('@fontsource/rubik/hebrew-900.css')
+    await import('@fontsource/rubik/latin-900.css')
     await import('./styles/primary-theme.css')
     await import('./styles/primary-practice.css')
     await import('./styles/primary-auth.css')
