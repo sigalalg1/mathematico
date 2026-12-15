@@ -1,0 +1,34 @@
+{
+  "primary": {
+    "topicsPicker": {
+      "eyebrow": "תרגול לפי נושא",
+      "title": "במה מתמקדים היום?",
+      "subtitle": "בוחרים נושא אחד, ומתחילים בקצב שלך.",
+      "sectionLabel": "בחירת נושא",
+      "searchLabel": "חיפוש לפי נושא או תת־נושא",
+      "searchPlaceholder": "חיפוש נושא או תת־נושא",
+      "gradeFilter": "סינון לפי כיתה",
+      "activitiesOne": "פעילות אחת לתרגול",
+      "activitiesMany": "{{count}} פעילויות לתרגול",
+      "resultCount_one": "נמצא נושא אחד",
+      "resultCount_other": "נמצאו {{count}} נושאים",
+      "resultCount": "נמצאו {{count}} נושאים",
+      "empty": "לא נמצאו נושאים לחיפוש הזה.",
+      "clearSearch": "ניקוי החיפוש",
+      "panelLabel": "הגדרות התרגול",
+      "panelEmptyTitle": "מה מתרגלים?",
+      "panelEmpty": "בוחרים נושא מהרשימה, ואז אפשר לבחור פעילות ולהתחיל.",
+      "activitiesLabel": "מה מתרגלים?",
+      "countLabel": "כמה שאלות?",
+      "countFixed": "אורך התרגול נקבע בתוך הפעילות.",
+      "summary": "הבחירה: {{topic}} · {{activity}}",
+      "summaryWithCount": "הבחירה: {{topic}} · {{activity}} · {{count}} שאלות",
+      "lockedNote": "הפעילות הזו היא חלק מהגרסה המלאה. אחרי ההתחלה נראה מה כלול בה.",
+      "start": "מתחילים לתרגל",
+      "moreSettings": "הגדרות נוספות (רמת קושי ועוד)",
+      "stopNote": "אפשר לעצור ולבחור נושא אחר בכל רגע.",
+      "examHint": "רוצה לשלב כמה נושאים?",
+      "examLink": "להכנה למבחן"
+    }
+  }
+}

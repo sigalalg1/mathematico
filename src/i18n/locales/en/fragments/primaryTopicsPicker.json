@@ -1,0 +1,34 @@
+{
+  "primary": {
+    "topicsPicker": {
+      "eyebrow": "Practice by topic",
+      "title": "What are we focusing on today?",
+      "subtitle": "Pick one topic and start at your own pace.",
+      "sectionLabel": "Choose a topic",
+      "searchLabel": "Search by topic or sub-topic",
+      "searchPlaceholder": "Search a topic or sub-topic",
+      "gradeFilter": "Filter by grade",
+      "activitiesOne": "1 activity to practise",
+      "activitiesMany": "{{count}} activities to practise",
+      "resultCount_one": "1 topic found",
+      "resultCount_other": "{{count}} topics found",
+      "resultCount": "{{count}} topics found",
+      "empty": "No topics match this search.",
+      "clearSearch": "Clear the search",
+      "panelLabel": "Practice settings",
+      "panelEmptyTitle": "What to practise?",
+      "panelEmpty": "Pick a topic from the list, then choose an activity and start.",
+      "activitiesLabel": "What to practise",
+      "countLabel": "How many questions?",
+      "countFixed": "The length of this practice is set inside the activity.",
+      "summary": "Your choice: {{topic}} · {{activity}}",
+      "summaryWithCount": "Your choice: {{topic}} · {{activity}} · {{count}} questions",
+      "lockedNote": "This activity is part of the full version. You will see what is included after you start.",
+      "start": "Start practising",
+      "moreSettings": "More settings (difficulty and more)",
+      "stopNote": "You can stop and pick another topic at any time.",
+      "examHint": "Want to mix several topics?",
+      "examLink": "Exam preparation"
+    }
+  }
+}

@@ -6,13 +6,14 @@ interface SidePanelProps {
   badge?: string;
   /** Accessible name of the region. */
   label?: string;
+  id?: string;
   children: ReactNode;
 }
 
 /** White rounded card used for the settings/summary column beside a list (sticky on wide screens). */
-export function SidePanel({ title, badge, label, children }: SidePanelProps) {
+export function SidePanel({ title, badge, label, id, children }: SidePanelProps) {
   return (
-    <aside className="cx-panel cx-side" aria-label={label ?? title}>
+    <aside id={id} className="cx-panel cx-side" aria-label={label ?? title}>
       <div className="cx-side-title">
         <h2>{title}</h2>
         {badge && <span className="cx-badge">{badge}</span>}

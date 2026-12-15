@@ -1,7 +1,8 @@
 interface FilterPillsProps<T extends string | number> {
   /** Accessible name of the group. */
   label: string;
-  options: readonly { value: T; label: string }[];
+  /** `ariaLabel` gives a short visible label (a Hebrew letter) a full accessible name; `disabled` marks an option with no content. */
+  options: readonly { value: T; label: string; ariaLabel?: string; disabled?: boolean }[];
   selected: readonly T[];
   onToggle: (value: T) => void;
 }
@@ -18,6 +19,8 @@ export function FilterPills<T extends string | number>({ label, options, selecte
             type="button"
             className={`cx-pill${on ? ' is-selected' : ''}`}
             aria-pressed={on}
+            aria-label={option.ariaLabel}
+            disabled={option.disabled}
             onClick={() => onToggle(option.value)}
           >
             {option.label}
