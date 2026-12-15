@@ -1,0 +1,42 @@
+{
+  "scoreboard": {
+    "title": "My scoreboard",
+    "subtitle": "Here is what was saved from your practice",
+    "cards": {
+      "timeTotal": "Total practice time",
+      "timeWeek": "Practice time this week",
+      "accuracy": "Correct answers",
+      "days": "Days I practised this week",
+      "exercises": "Exercises solved",
+      "sessions": "Sessions completed"
+    },
+    "duration": {
+      "hoursMinutes": "{{hours}} h {{minutes}} min",
+      "minutes": "{{minutes}} min",
+      "seconds": "{{seconds}} s",
+      "none": "—"
+    },
+    "timeNote": "Time is only measured in timed challenges. Regular practice does not save time, so it is not counted here.",
+    "last": "Last session: {{name}}, {{date}}",
+    "progress": {
+      "title": "My accuracy by activity",
+      "subtitle": "The bar shows the share of correct answers among all exercises I solved in the activity.",
+      "rowMeta": "{{correct}} correct out of {{total}}",
+      "barLabel": "{{name}}: {{percent}}% correct answers",
+      "noAnswers": "No exercises yet"
+    },
+    "next": {
+      "title": "Ready to keep going?",
+      "body": "A little more practice",
+      "cta": "Keep practising",
+      "pick": "Choose a topic"
+    },
+    "history": "See recent sessions",
+    "scope": "Only completed sessions on this device or in the signed-in account are counted.",
+    "empty": {
+      "title": "No results yet",
+      "body": "After your first session you will see your time, correct answers and exercises solved here.",
+      "cta": "Start practising"
+    }
+  }
+}

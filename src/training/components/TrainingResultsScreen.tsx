@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
+import { getActiveBand } from '../../bands/bands';
+import { Mascot } from '../../components/primary/Mascot';
 import { MathText } from '../../components/MathText';
 import type {
   TrainingImprovement,
@@ -53,6 +55,9 @@ export function TrainingResultsScreen({
 }: TrainingResultsScreenProps) {
   const { t } = useTranslation();
   const isChallenge = mode === 'challenge';
+  const isPrimary = getActiveBand() === 'primary';
+  const praiseKey =
+    result.accuracy === 1 ? 'praisePerfect' : result.accuracy >= 0.7 ? 'praiseGood' : 'praiseTry';
 
   const records: string[] = [];
   if (improvement?.accuracy.isRecord) {
@@ -77,9 +82,19 @@ export function TrainingResultsScreen({
 
   return (
     <div className="tr-results" data-testid="tr-results">
+      {isPrimary && (
+        <Mascot pose="celebrate" className="tr-results-mascot" title={t('primary.practice.mascotAlt')} />
+      )}
       <h2 className="tr-results-title">
-        {t(isChallenge ? 'training.results.challengeTitle' : 'training.results.practiceTitle')}
+        {isPrimary
+          ? t(isChallenge ? 'primary.practice.resultsChallenge' : 'primary.practice.resultsPractice')
+          : t(isChallenge ? 'training.results.challengeTitle' : 'training.results.practiceTitle')}
       </h2>
+      {isPrimary && (
+        <p className="tr-step-line" data-testid="tr-step-line">
+          {t('primary.practice.stepLine')} {t(`primary.practice.${praiseKey}`)}
+        </p>
+      )}
 
       <div className="tr-stats">
         <Stat
@@ -111,7 +126,7 @@ export function TrainingResultsScreen({
         </p>
       )}
 
-      {result.accuracy === 1 && <p className="tr-perfect">{t('training.results.perfect', { total: result.totalQuestions })}</p>}
+      {result.accuracy === 1 && !isPrimary && <p className="tr-perfect">{t('training.results.perfect', { total: result.totalQuestions })}</p>}
 
       {isChallenge && improvement && (
         <section className="tr-improvement" data-testid="tr-improvement">
@@ -164,7 +179,9 @@ export function TrainingResultsScreen({
 
       <div className="tr-results-actions">
         <button type="button" className="btn btn-primary tr-again" onClick={onRetrySameConfiguration}>
-          {t(isChallenge ? 'training.actions.tryAgainSame' : 'training.actions.practiceAgain')}
+          {isPrimary && !isChallenge
+            ? t('primary.practice.again')
+            : t(isChallenge ? 'training.actions.tryAgainSame' : 'training.actions.practiceAgain')}
         </button>
         <button type="button" className="btn btn-secondary" onClick={onChangeSettings}>
           {t('training.actions.changeSettings')}

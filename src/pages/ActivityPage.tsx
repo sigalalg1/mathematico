@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { PageLayout } from '../components/PageLayout';
+import { PrimaryScoreboard } from './primary/PrimaryScoreboard';
 import { MathText } from '../components/MathText';
 import { toneForIndex } from '../components/activityTones';
 import { useAuth } from '../auth/useAuth';
@@ -57,15 +58,24 @@ export function ActivityPage() {
   const summary = useMemo(() => summarizeTrainingResults(trainingResults), [trainingResults]);
   const records = useMemo(() => buildTrainingRecords(trainingResults), [trainingResults]);
 
+  /** Build-time constant: the scoreboard layout exists only in the primary app. */
+  const isPrimary = import.meta.env.VITE_BAND === 'primary';
   const hasAnyActivity = sessions.length > 0 || trainingResults.length > 0;
 
   return (
-    <PageLayout title={t('activity.title')} backTo="/" backLabel={t('app.title')}>
-      {loaded && !hasAnyActivity && <p className="activity-empty">{t('activity.empty')}</p>}
+    <PageLayout title={isPrimary ? t('scoreboard.title') : t('activity.title')} backTo="/" backLabel={t('app.title')}>
+      {loaded && !hasAnyActivity && !isPrimary && <p className="activity-empty">{t('activity.empty')}</p>}
+      {loaded && !hasAnyActivity && isPrimary && (
+        <PrimaryScoreboard sessions={sessions} trainingResults={trainingResults} hasActivity={false} />
+      )}
 
       {loaded && hasAnyActivity && (
-        <div className="activity-page">
-          <ActivitySummary summary={summary} />
+        <div className={`activity-page${isPrimary ? ' activity-page-primary' : ''}`}>
+          {isPrimary ? (
+            <PrimaryScoreboard sessions={sessions} trainingResults={trainingResults} hasActivity />
+          ) : (
+            <ActivitySummary summary={summary} />
+          )}
           <RecordsSection records={records} />
           <RecentSection
             sessions={sessions}
@@ -212,7 +222,7 @@ function RecentSection({
   const visible = sessions.slice(0, expanded ? RECENT_EXPANDED : RECENT_VISIBLE);
 
   return (
-    <section className="activity-recent" aria-labelledby="activity-recent-title">
+    <section className="activity-recent" id="activity-recent" aria-labelledby="activity-recent-title">
       <h2 className="activity-section-title" id="activity-recent-title">
         {t('activity.recent.title')}
       </h2>
