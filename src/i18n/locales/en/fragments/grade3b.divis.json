@@ -1,0 +1,116 @@
+{
+  "grade3b": {
+    "divis": {
+      "title": "Divisibility signs",
+      "listIntro": "Recognise and explain divisibility by 2, 5 and 10 by the last digit.",
+      "skills": {
+        "g3DivisYesNo": {
+          "gameName": "Divisible or not?",
+          "gameDescription": "345 by 5?",
+          "intro": "Check whether a number is divisible by 2, 5 or 10.",
+          "prompt": "Divisible or not?",
+          "difficulty": {
+            "basic": "Two-digit numbers.",
+            "intermediate": "Three-digit numbers.",
+            "hard": "Numbers up to 9,999."
+          }
+        },
+        "g3DivisPick": {
+          "gameName": "Which number is divisible?",
+          "gameDescription": "12, 25, 31, 47",
+          "intro": "Choose from four numbers.",
+          "prompt": "Choose the number.",
+          "difficulty": {
+            "basic": "Two-digit numbers.",
+            "intermediate": "Three-digit numbers.",
+            "hard": "Numbers up to 9,999, and also \"which is not divisible\"."
+          }
+        },
+        "g3DivisDigit": {
+          "gameName": "The last digit",
+          "gameDescription": "34?",
+          "intro": "Fill in the last digit so the number is divisible.",
+          "prompt": "Which digit is missing?",
+          "difficulty": {
+            "basic": "Two-digit numbers.",
+            "intermediate": "Three-digit numbers.",
+            "hard": "Numbers up to 9,999, and you type the digit."
+          }
+        },
+        "g3DivisReason": {
+          "gameName": "Why is it divisible?",
+          "gameDescription": "Explain by the last digit",
+          "intro": "Choose the right explanation.",
+          "prompt": "Choose the explanation.",
+          "difficulty": {
+            "basic": "Two-digit numbers.",
+            "intermediate": "Three-digit numbers.",
+            "hard": "Numbers up to 9,999."
+          }
+        }
+      },
+      "answer": {
+        "yes": "Yes",
+        "no": "No"
+      },
+      "yesNo": {
+        "prompt": "Is the number divisible by {{divisor}}?",
+        "explain": {
+          "d2": "Look only at the last digit: is it even (0, 2, 4, 6, 8)?",
+          "d5": "Look only at the last digit: is it 0 or 5?",
+          "d10": "Look only at the last digit: is it 0?"
+        }
+      },
+      "pick": {
+        "is": "Which number is divisible by {{divisor}}?",
+        "not": "Which number is not divisible by {{divisor}}?"
+      },
+      "digit": {
+        "prompt": "Which digit can go in place of the question mark so that the number is divisible by {{divisor}}?"
+      },
+      "reason": {
+        "prompt": "Why is the number divisible by {{divisor}}?",
+        "explain": "The sign is about the last digit, not the first digit.",
+        "option": {
+          "last2": "The last digit is even (0, 2, 4, 6 or 8)",
+          "last5": "The last digit is 0 or 5",
+          "last10": "The last digit is 0",
+          "first2": "The first digit is even",
+          "first5": "The first digit is 5",
+          "lastOdd": "The last digit is odd",
+          "lastFive": "The last digit is 5"
+        }
+      }
+    },
+    "lesson": {
+      "divis": {
+        "title": "Divisibility signs",
+        "intro": "2, 5 and 10 by the last digit",
+        "tileTitle": "Short lesson: divisibility signs",
+        "tileDescription": "Look at the last digit",
+        "steps": {
+          "two": {
+            "title": "Divisible by 2",
+            "body": "A number is divisible by 2 when its last digit is even: 0, 2, 4, 6 or 8. For example 48 ÷ 2 = 24."
+          },
+          "five": {
+            "title": "Divisible by 5",
+            "body": "A number is divisible by 5 when its last digit is 0 or 5. For example 35 ÷ 5 = 7."
+          },
+          "ten": {
+            "title": "Divisible by 10",
+            "body": "A number is divisible by 10 when its last digit is 0. For example 50 ÷ 10 = 5."
+          },
+          "last": {
+            "title": "Only the last digit",
+            "body": "In 3,475 the last digit is 5: divisible by 5, not by 2 and not by 10. It does not matter how big the number is."
+          },
+          "both": {
+            "title": "2 and 5 together",
+            "body": "A number divisible by both 2 and 5 ends in 0, so it is divisible by 10. For example 60 ÷ 10 = 6."
+          }
+        }
+      }
+    }
+  }
+}
