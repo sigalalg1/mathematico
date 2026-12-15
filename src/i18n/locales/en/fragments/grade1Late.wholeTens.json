@@ -1,0 +1,58 @@
+{
+  "topics": {
+    "grade1WholeTens": {
+      "name": "Whole tens",
+      "description": "Adding and subtracting 10, 20, 30 and more"
+    }
+  },
+  "grade1Late": {
+    "wholeTens": {
+      "title": "Whole tens",
+      "listIntro": "Add and subtract whole tens: 30 + 20, 70 − 30.",
+      "skills": {
+        "g1TensAdd": {
+          "gameName": "Add tens",
+          "gameDescription": "30 + 20 = ?",
+          "intro": "Think in tens: 3 tens plus 2 tens.",
+          "prompt": "What is the answer?",
+          "difficulty": {
+            "basic": "Up to 50, with a picture of rods.",
+            "intermediate": "Up to 100.",
+            "hard": "Up to 100, and you type the answer."
+          }
+        },
+        "g1TensSub": {
+          "gameName": "Subtract tens",
+          "gameDescription": "70 − 30 = ?",
+          "intro": "Think in tens: 7 tens minus 3 tens.",
+          "prompt": "What is the answer?",
+          "difficulty": {
+            "basic": "Up to 50, with a picture of rods.",
+            "intermediate": "Up to 100.",
+            "hard": "Up to 100, including 0, and you type the answer."
+          }
+        },
+        "g1TensMissing": {
+          "gameName": "Which number is missing?",
+          "gameDescription": "30 + ? = 80",
+          "intro": "Find the missing number in the equation.",
+          "prompt": "Which number is missing?",
+          "difficulty": {
+            "basic": "Up to 50: find the second number.",
+            "intermediate": "Up to 100, and the missing number can be anywhere.",
+            "hard": "Up to 100, and you type the answer."
+          }
+        }
+      },
+      "prompt": {
+        "result": "What is the answer?",
+        "missing": "Which number goes in place of the ?"
+      },
+      "explain": {
+        "add": "Think in tens: {{a}} tens plus {{b}} tens.",
+        "sub": "Think in tens: take {{b}} tens away from {{a}} tens.",
+        "missing": "Think in tens: how many tens are missing to make it work?"
+      }
+    }
+  }
+}

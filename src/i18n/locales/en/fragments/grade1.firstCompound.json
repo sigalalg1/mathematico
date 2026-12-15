@@ -1,0 +1,39 @@
+{
+  "topics": {
+    "grade1FirstCompound": {
+      "name": "Several steps",
+      "description": "Chains of adding and subtracting, and comparing with a number."
+    }
+  },
+  "grade1": {
+    "firstCompound": {
+      "gameName": "Several steps",
+      "intro": "Work from left to right, one step at a time.",
+      "prompt": "Work it out",
+      "level": {
+        "basic": {
+          "label": "Up to 10",
+          "description": "Three numbers, and the results stay up to 10."
+        },
+        "chain20": {
+          "label": "Up to 20",
+          "description": "Three numbers, up to 20."
+        },
+        "longChain": {
+          "label": "Four numbers",
+          "description": "A longer chain, up to 20."
+        }
+      },
+      "q": {
+        "chain": "Work from left to right",
+        "compare": "Which sign fits?",
+        "match": "Which sum equals {{n}}?"
+      },
+      "cmp": {
+        "lt": "less than",
+        "eq": "equal to",
+        "gt": "greater than"
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "grade1Late": {
+    "common": {
+      "backToTopics": "נושאי כיתה א'",
+      "completed": "הושלם",
+      "correct": "נכון! כל הכבוד",
+      "wrong": "כמעט!",
+      "tryAgain": "נסו שוב.",
+      "check": "בדיקה",
+      "entryLabel": "כתבו את התשובה",
+      "entryInvalid": "כתבו מספר שלם, למשל 40.",
+      "choices": "אפשרויות תשובה"
+    }
+  }
+}

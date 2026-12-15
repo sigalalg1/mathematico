@@ -1,5 +1,7 @@
 import { lazy } from 'react';
 import { Route } from 'react-router-dom';
+import { grade1A04A07Routes } from './grade1A04A07Routes';
+import { grade1LateRoutes } from '../grade1Late/routes';
 
 /** Grade 1-6 routes. Every page is lazy so the middle build never downloads (or, with VITE_BAND=middle, bundles) them. */
 export function primaryRoutes() {
@@ -65,6 +67,10 @@ export function primaryRoutes() {
   const DecimalWordProblemsPage = lazy(() => import('../pages/DecimalWordProblemsPage').then((m) => ({ default: m.DecimalWordProblemsPage })));
   const DecimalDiagnosticPage = lazy(() => import('../pages/DecimalDiagnosticPage').then((m) => ({ default: m.DecimalDiagnosticPage })));
   const DecimalMockExamPage = lazy(() => import('../pages/DecimalMockExamPage').then((m) => ({ default: m.DecimalMockExamPage })));
+  // Grade 1 arithmetic A01-A03 (src/grade1): one lazy chunk for all three topics.
+  const G1TopicPage = lazy(() => import('../grade1/Grade1Pages').then((m) => ({ default: m.G1TopicPage })));
+  const G1ActivityPage = lazy(() => import('../grade1/Grade1Pages').then((m) => ({ default: m.G1ActivityPage })));
+  const G1LessonPage = lazy(() => import('../grade1/Grade1Pages').then((m) => ({ default: m.G1LessonPage })));
   return [
     <Route key="/start" path="/start" element={<PrimaryStartPage />} />,
     <Route key="/grade/2/arithmetic-fluency" path="/grade/2/arithmetic-fluency" element={<ArithmeticFluencyPage />} />,
@@ -128,5 +134,14 @@ export function primaryRoutes() {
     <Route key="/grade/4/decimal-place-value/word-problems" path="/grade/4/decimal-place-value/word-problems" element={<DecimalWordProblemsPage />} />,
     <Route key="/grade/4/decimal-place-value/diagnostic" path="/grade/4/decimal-place-value/diagnostic" element={<DecimalDiagnosticPage />} />,
     <Route key="/grade/4/decimal-place-value/mock-exam" path="/grade/4/decimal-place-value/mock-exam" element={<DecimalMockExamPage />} />,
+    <Route key="/grade/1/numbers-to-10" path="/grade/1/numbers-to-10" element={<G1TopicPage topicId="g1NumbersTo10" />} />,
+    <Route key="/grade/1/numbers-to-10/:activityId" path="/grade/1/numbers-to-10/:activityId" element={<G1ActivityPage topicId="g1NumbersTo10" />} />,
+    <Route key="/grade/1/add-subtract-10" path="/grade/1/add-subtract-10" element={<G1TopicPage topicId="g1AddSubTo10" />} />,
+    <Route key="/grade/1/add-subtract-10/lesson" path="/grade/1/add-subtract-10/lesson" element={<G1LessonPage topicId="g1AddSubTo10" />} />,
+    <Route key="/grade/1/add-subtract-10/:activityId" path="/grade/1/add-subtract-10/:activityId" element={<G1ActivityPage topicId="g1AddSubTo10" />} />,
+    <Route key="/grade/1/basic-facts" path="/grade/1/basic-facts" element={<G1TopicPage topicId="g1BasicFacts" />} />,
+    <Route key="/grade/1/basic-facts/:activityId" path="/grade/1/basic-facts/:activityId" element={<G1ActivityPage topicId="g1BasicFacts" />} />,
+    ...grade1A04A07Routes(),
+    ...grade1LateRoutes(),
   ];
 }

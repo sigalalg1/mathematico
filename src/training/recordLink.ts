@@ -3,6 +3,7 @@ import { MULTIPLICATION_TABLES_ID } from '../data/games/multiplicationTablesData
 import { BASKETBALL_MONKEY_ID } from '../data/games/basketballMonkeyData';
 import { FRACTION_TRAINING_ACTIVITY_IDS } from '../data/games/fractionsPart1Training';
 import { ARITHMETIC_SKILL_IDS } from '../data/games/arithmeticFluencyData';
+import { grade1A01A03ActivityRoutes } from '../grade1/activities';
 
 /**
  * Where each training activity's page lives, so a record card can deep-link
@@ -16,6 +17,7 @@ const ACTIVITY_ROUTES: Record<string, string> = {
   [BASKETBALL_MONKEY_ID]: '/grade/4/multiplication/basketball-monkey',
   ...Object.fromEntries(FRACTION_TRAINING_ACTIVITY_IDS.map((id) => [id, `/grade/4/fractions-part-1/${id}`])),
   ...Object.fromEntries(ARITHMETIC_SKILL_IDS.map((id) => [id, `/grade/2/arithmetic-fluency/${id}`])),
+  ...grade1A01A03ActivityRoutes,
 };
 
 /**

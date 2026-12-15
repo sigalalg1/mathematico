@@ -1,0 +1,41 @@
+{
+  "topics": {
+    "grade1NumbersTo20": {
+      "name": "Numbers to 20",
+      "description": "Count, continue the sequence and get to know 11 to 20."
+    }
+  },
+  "grade1": {
+    "numbersTo20": {
+      "gameName": "Numbers to 20",
+      "intro": "Count, complete and compare numbers up to 20.",
+      "prompt": "Pick the answer",
+      "level": {
+        "basic": {
+          "label": "Up to 10",
+          "description": "The numbers 1 to 10."
+        },
+        "teens": {
+          "label": "10 to 20",
+          "description": "A ten and some ones: the numbers 11 to 20."
+        },
+        "mixed": {
+          "label": "Everything",
+          "description": "The numbers 1 to 20, mixed."
+        }
+      },
+      "q": {
+        "count": "How many dots are there?",
+        "lineRead": "Which number is marked on the line?",
+        "after": "Which number comes after {{n}}?",
+        "before": "Which number comes before {{n}}?",
+        "between": "Which number comes between {{a}} and {{b}}?",
+        "missing": "Which number is missing in the sequence?",
+        "bigger": "Which number is bigger?",
+        "smaller": "Which number is smaller?",
+        "whichNumber": "Which number does the picture show?",
+        "complete": "Fill in"
+      }
+    }
+  }
+}

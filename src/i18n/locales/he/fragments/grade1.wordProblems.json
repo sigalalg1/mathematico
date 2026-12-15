@@ -1,0 +1,89 @@
+{
+  "topics": {
+    "grade1WordProblems": {
+      "name": "בעיות מילוליות",
+      "description": "סיפורים קצרים ותמונות: מוצאים כמה יש."
+    }
+  },
+  "grade1": {
+    "wordProblems": {
+      "gameName": "בעיות מילוליות",
+      "intro": "קוראים סיפור קצר או מסתכלים בתמונה, וחושבים כמה.",
+      "prompt": "קראו ופתרו",
+      "level": {
+        "basic": {
+          "label": "עד 10, עם תמונה",
+          "description": "סיפורים ותמונות עם מספרים עד 10."
+        },
+        "up20": {
+          "label": "עד 20",
+          "description": "סיפורים עם מספרים עד 20."
+        },
+        "missing": {
+          "label": "מה חסר?",
+          "description": "מוצאים חלק חסר או כמה היו בהתחלה."
+        }
+      },
+      "s": {
+        "pictureJoin": "כמה יש בסך הכול?",
+        "pictureTake": "כמה נשארו? מה שעם ✕ הלך.",
+        "joinTotal": "{{place}} יש {{a}} {{plural}}. עוד {{b}} {{addVerb}}. כמה {{plural}} יש עכשיו?",
+        "partsTotal": "{{a}} {{plural}} {{partA}} ו-{{b}} {{plural}} {{partB}}. כמה {{plural}} יש בסך הכול?",
+        "takeAway": "{{place}} היו {{a}} {{plural}}. {{b}} {{goneVerb}}. כמה {{plural}} נשארו?",
+        "missingPart": "יש {{w}} {{plural}} בסך הכול. {{a}} {{partA}}, והשאר {{partB}}. כמה {{plural}} {{partB}} יש?",
+        "changeUnknown": "{{place}} היו {{a}} {{plural}}. עוד כמה {{addVerb}}, ועכשיו יש {{t}}. כמה {{addVerb}}?",
+        "startUnknown": "{{b}} {{plural}} {{goneVerb}}, ונשארו {{r}}. כמה {{plural}} היו בהתחלה?"
+      },
+      "items": {
+        "apples": {
+          "plural": "תפוחים",
+          "place": "בסל",
+          "addVerb": "נוספו",
+          "goneVerb": "נאכלו",
+          "partA": "אדומים",
+          "partB": "ירוקים"
+        },
+        "balloons": {
+          "plural": "בלונים",
+          "place": "בחדר",
+          "addVerb": "נוספו",
+          "goneVerb": "עפו",
+          "partA": "כחולים",
+          "partB": "צהובים"
+        },
+        "cookies": {
+          "plural": "עוגיות",
+          "place": "בצלחת",
+          "addVerb": "נוספו",
+          "goneVerb": "נאכלו",
+          "partA": "גדולות",
+          "partB": "קטנות"
+        },
+        "flowers": {
+          "plural": "פרחים",
+          "place": "בגינה",
+          "addVerb": "צמחו",
+          "goneVerb": "נקטפו",
+          "partA": "אדומים",
+          "partB": "צהובים"
+        },
+        "books": {
+          "plural": "ספרים",
+          "place": "על המדף",
+          "addVerb": "נוספו",
+          "goneVerb": "נלקחו",
+          "partA": "גדולים",
+          "partB": "קטנים"
+        },
+        "cars": {
+          "plural": "מכוניות",
+          "place": "בחניה",
+          "addVerb": "הגיעו",
+          "goneVerb": "נסעו",
+          "partA": "אדומות",
+          "partB": "כחולות"
+        }
+      }
+    }
+  }
+}

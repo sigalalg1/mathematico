@@ -1,5 +1,6 @@
 import type { Game } from '../types';
 import { ARITHMETIC_SKILL_PRESENTATION } from './games/arithmeticFluencyData';
+import { grade1A01A03Games } from '../grade1/activities';
 
 export const ARITHMETIC_FLUENCY_PATH = '/grade/2/arithmetic-fluency';
 
@@ -851,6 +852,7 @@ export const multiplicationGames: Game[] = [
  * each screen re-assembling the same set.
  */
 export const allGames: Game[] = [
+  ...grade1A01A03Games,
   ...arithmeticFluencyGames,
   ...geometryAnglesTrianglesGames,
   ...coordinateSystemGames,

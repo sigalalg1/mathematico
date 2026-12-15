@@ -1,0 +1,65 @@
+{
+  "topics": {
+    "grade1AddSubTo20": {
+      "name": "Add and subtract to 20",
+      "description": "A short number-line lesson, then sums up to 20."
+    }
+  },
+  "grade1": {
+    "addSubTo20": {
+      "gameName": "Add and subtract to 20",
+      "intro": "Add and subtract up to 20.",
+      "prompt": "Work it out",
+      "level": {
+        "basic": {
+          "label": "Up to 10",
+          "description": "Adding and subtracting inside the first ten."
+        },
+        "noCross": {
+          "label": "No crossing ten",
+          "description": "11 to 20 without passing 10, like 12 + 5."
+        },
+        "crossTen": {
+          "label": "Crossing ten",
+          "description": "Going over 10, like 8 + 5 or 14 − 6."
+        },
+        "doubles": {
+          "label": "Doubles",
+          "description": "A number plus itself, like 6 + 6, and near doubles."
+        },
+        "mixed": {
+          "label": "Everything",
+          "description": "All kinds, mixed."
+        }
+      },
+      "q": {
+        "solve": "Work it out",
+        "missing": "Which number is missing?",
+        "lineStep": "The first hop is drawn. What is the answer?",
+        "lineEquation": "Which sum shows the hop?"
+      },
+      "lesson": {
+        "title": "Short lesson: crossing 10",
+        "intro": "Three small steps on the number line.",
+        "next": "Next",
+        "previous": "Back",
+        "toPractice": "Start practice",
+        "back": "Back to the lesson",
+        "steps": {
+          "add": {
+            "title": "Add through 10",
+            "body": "7 plus 5: hop 3 to reach 10, then 2 more. You land on 12."
+          },
+          "sub": {
+            "title": "Subtract through 10",
+            "body": "15 minus 7: hop back 5 to 10, then 2 more back. You land on 8."
+          },
+          "doubles": {
+            "title": "Doubles",
+            "body": "6 plus 6 is 12. A number plus itself is called a double."
+          }
+        }
+      }
+    }
+  }
+}
