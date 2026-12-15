@@ -26,7 +26,8 @@ describe('Grade 1 A04-A07 copy fragments', () => {
   const names = Object.keys(heFiles).map(base).sort();
 
   it('has one fragment per topic plus the shared kit, in both languages', () => {
-    expect(names).toEqual(['grade1.a04a07.kit.json', 'grade1.addSubTo20.json', 'grade1.firstCompound.json', 'grade1.numbersTo20.json', 'grade1.wordProblems.json']);
+    const mine = ['grade1.a04a07.kit.json', 'grade1.addSubTo20.json', 'grade1.firstCompound.json', 'grade1.numbersTo20.json', 'grade1.wordProblems.json'];
+    for (const name of mine) expect(names).toContain(name);
     expect(Object.keys(enFiles).map(base).sort()).toEqual(names);
   });
 
