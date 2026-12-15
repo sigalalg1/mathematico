@@ -1,0 +1,57 @@
+{
+  "topics": {
+    "grade2MultMeaning": {
+      "name": "Multiplication: what it means",
+      "description": "Equal groups, arrays, repeated addition and jumps"
+    },
+    "grade2DivMeaning": {
+      "name": "Division and multiplication",
+      "description": "Sharing equally, fact families and missing numbers"
+    },
+    "grade2Tables": {
+      "name": "Times tables",
+      "description": "The 2, 4, 5 and 10 tables: multiplication, division, 0 and 1"
+    }
+  },
+  "grade2b": {
+    "common": {
+      "backToTopics": "Grade 2 topics",
+      "completed": "Completed",
+      "correct": "Correct! Well done",
+      "wrong": "Almost!",
+      "tryAgain": "Try again.",
+      "check": "Check",
+      "entryLabel": "Type the answer",
+      "entryInvalid": "Type a whole number, for example 12.",
+      "sentenceLabel": "Type the number sentence",
+      "sentenceInvalid": "Type numbers and a sign, for example 3 × 4.",
+      "choices": "Answer choices"
+    },
+    "items": {
+      "apple": "apples",
+      "star": "stars",
+      "ball": "balls",
+      "cookie": "cookies",
+      "sticker": "stickers",
+      "flower": "flowers"
+    },
+    "visual": {
+      "groups": "{{groups}} groups with {{size}} in each",
+      "array": "{{rows}} rows with {{cols}} in each",
+      "jumps": "A number line with {{count}} jumps of {{size}}",
+      "pile": "{{total}} objects",
+      "dealt": "{{parts}} plates with {{per}} on each",
+      "option": {
+        "groups": "{{count}} groups with {{size}} in each",
+        "array": "{{count}} rows with {{size}} in each",
+        "jumps": "{{count}} jumps of {{size}}"
+      }
+    },
+    "lesson": {
+      "progress": "Step {{current}} of {{total}}",
+      "previous": "Back",
+      "next": "Next",
+      "toPractice": "To practice"
+    }
+  }
+}
