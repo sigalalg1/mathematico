@@ -73,6 +73,7 @@ import { geo4CuboidDiagonalsActivity, geo4CuboidsActivity } from '../geometry4/u
 import { geo4NetsActivity, geo4SurfaceAreaActivity } from '../geometry4/units/surface/questions';
 import { geo4CapacityActivity, geo4DensityActivity, geo4VolumeActivity } from '../geometry4/units/volume/questions';
 import { anglesMeasureActivity } from '../data/games/anglesMeasureData';
+import { grade1LateActivities } from '../grade1Late/registry';
 
 /**
  * Every activity that opts into the training system. Adding a new one is a
@@ -101,6 +102,7 @@ const PRIMARY_ACTIVITIES: TrainingActivityDefinition<unknown>[] = [
   geo4VolumeActivity,
   geo4CapacityActivity,
   geo4DensityActivity,
+  ...grade1LateActivities,
 ];
 
 /** Grade 7-9 activities (today: grade 7). */

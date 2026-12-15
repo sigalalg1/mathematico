@@ -28,6 +28,9 @@ const TOPIC_MOTIF: Record<string, ReactNode> = {
   geometry: '∠',
   algebraBasics: 'x²',
   decimalPlaceValue: '#',
+  grade1NumbersTo100: '100',
+  grade1WholeTens: '10',
+  grade1DataTime: '◔',
 };
 
 export function GradePage() {

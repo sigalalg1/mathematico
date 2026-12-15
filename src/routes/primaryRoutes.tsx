@@ -1,5 +1,6 @@
 import { lazy } from 'react';
 import { Route } from 'react-router-dom';
+import { grade1LateRoutes } from '../grade1Late/routes';
 
 /** Grade 1-6 routes. Every page is lazy so the middle build never downloads (or, with VITE_BAND=middle, bundles) them. */
 export function primaryRoutes() {
@@ -128,5 +129,6 @@ export function primaryRoutes() {
     <Route key="/grade/4/decimal-place-value/word-problems" path="/grade/4/decimal-place-value/word-problems" element={<DecimalWordProblemsPage />} />,
     <Route key="/grade/4/decimal-place-value/diagnostic" path="/grade/4/decimal-place-value/diagnostic" element={<DecimalDiagnosticPage />} />,
     <Route key="/grade/4/decimal-place-value/mock-exam" path="/grade/4/decimal-place-value/mock-exam" element={<DecimalMockExamPage />} />,
+    ...grade1LateRoutes(),
   ];
 }
