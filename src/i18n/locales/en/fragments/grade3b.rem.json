@@ -1,0 +1,115 @@
+{
+  "grade3b": {
+    "rem": {
+      "title": "Division with remainder",
+      "listIntro": "Share into equal groups and see what is left, write quotient and remainder, and check by multiplying.",
+      "skills": {
+        "g3RemMeaning": {
+          "gameName": "Groups and what is left",
+          "gameDescription": "17 dots in groups of 5",
+          "intro": "Count full groups and what is left.",
+          "prompt": "What does the picture show?",
+          "difficulty": {
+            "basic": "Groups of 2 to 5, with a remainder.",
+            "intermediate": "Groups of 2 to 9, sometimes no remainder.",
+            "hard": "Groups of 2 to 10, and you type the answer."
+          }
+        },
+        "g3RemDivide": {
+          "gameName": "Division with remainder",
+          "gameDescription": "17 ÷ 5",
+          "intro": "Find the quotient and the remainder.",
+          "prompt": "What are the quotient and the remainder?",
+          "difficulty": {
+            "basic": "Divide by 2 to 5, with a picture.",
+            "intermediate": "Divide by 2 to 9.",
+            "hard": "Divide by 2 to 10, and you type quotient and remainder."
+          }
+        },
+        "g3RemCheck": {
+          "gameName": "Check by multiplication",
+          "gameDescription": "5 × 3 + 2 = 17",
+          "intro": "Check a division with remainder using multiplication and addition.",
+          "prompt": "Which equation checks the division?",
+          "difficulty": {
+            "basic": "Choose the check equation.",
+            "intermediate": "Choose the check equation, bigger numbers.",
+            "hard": "Fill in a missing number in the check, and you type."
+          }
+        },
+        "g3RemStory": {
+          "gameName": "Word problems",
+          "gameDescription": "Bags and leftovers",
+          "intro": "Problems with division and remainder.",
+          "prompt": "Read and answer.",
+          "difficulty": {
+            "basic": "Full bags or what is left, with a picture.",
+            "intermediate": "Full bags or what is left, up to 90.",
+            "hard": "Also \"how many bags are needed\", and you type the answer."
+          }
+        }
+      },
+      "meaning": {
+        "groups": "How many full groups of {{per}} are there?",
+        "left": "How many dots are left outside the groups?",
+        "explain": "Count only full groups of {{per}}. What is not enough for a group is left over."
+      },
+      "divide": {
+        "prompt": "What are the quotient and the remainder?",
+        "typed": "Write the quotient and the remainder.",
+        "explain": "Think: how many times does {{divisor}} fit without going over? What is left? The remainder is smaller than {{divisor}}.",
+        "explainExact": "Here {{divisor}} fits exactly. How much is left?"
+      },
+      "check": {
+        "prompt": "Which equation checks the division?",
+        "fill": "Fill in the missing number in the check.",
+        "explain": "Check: divisor times quotient, plus remainder, gives the number we divided.",
+        "explainFill": {
+          "quotient": "Divisor times quotient, plus remainder, gives the number we divided. Which quotient fits?",
+          "remainder": "What must be added to the product to reach the number we divided?",
+          "dividend": "Work out the product, then add the remainder."
+        }
+      },
+      "story": {
+        "groups": "There are {{total}} {{item}}. {{per}} go in each bag. How many full bags are there?",
+        "left": "There are {{total}} {{item}}. {{per}} go in each bag. How many {{item}} are left without a bag?",
+        "need": "There are {{total}} {{item}}. A bag holds {{per}}. How many bags are needed to pack them all?",
+        "explain": {
+          "groups": "Share {{per}} at a time. Count only full bags.",
+          "left": "First find the full bags, then what is left.",
+          "need": "What is left needs a bag too. How many full bags, and one more?"
+        }
+      }
+    },
+    "lesson": {
+      "remainder": {
+        "title": "Division with remainder",
+        "intro": "Equal groups and what is left",
+        "tileTitle": "Short lesson: division with remainder",
+        "tileDescription": "Groups, quotient, remainder and checking",
+        "steps": {
+          "groups": {
+            "title": "Groups and what is left",
+            "body": "17 dots in groups of 5: 3 full groups, and 2 are left outside the groups."
+          },
+          "sentence": {
+            "title": "Quotient and remainder",
+            "body": "17 ÷ 5 = 3 remainder 2. The quotient is the number of full groups, the remainder is what is left. We write 3 R 2."
+          },
+          "smaller": {
+            "title": "The remainder is smaller than the divisor",
+            "body": "14 ÷ 4 = 3 R 2. The remainder 2 is smaller than 4. If 4 or more are left, you can make another group."
+          },
+          "check": {
+            "title": "Check by multiplying",
+            "body": "Divisor times quotient, plus remainder: 5 × 3 + 2 = 17. We get the number we divided, so the division is right."
+          },
+          "zero": {
+            "title": "When there is no remainder",
+            "body": "20 ÷ 5 = 4 R 0. When the remainder is 0 the number divides exactly, like in the times table."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,238 @@
+/*
+ * Grade 3 place-value and add/subtract topics (C03, C04, C07, C08, C09, C12): the place-value chart, the number line,
+ * the shift picture and the lesson layout. Primary band only: every rule is scoped under [data-band='primary'] and
+ * uses the primary theme tokens. The question shell reuses the Grade 1/2 classes.
+ */
+
+/* ---------------------------------------------------------------- expressions */
+
+[data-band='primary'] .g3-q .g1-math {
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  font-size: clamp(26px, 7.5vw, 44px);
+  overflow-wrap: anywhere;
+}
+
+[data-band='primary'] .g3-q .g1-math .math-text {
+  max-width: 100%;
+}
+
+[data-band='primary'] .g3-math2 {
+  display: flex;
+  justify-content: center;
+}
+
+[data-band='primary'] .g3-sequence {
+  flex-wrap: wrap;
+}
+
+[data-band='primary'] .g3-sequence .g1-seq-tile {
+  min-width: 56px;
+  font-size: clamp(18px, 5vw, 28px);
+}
+
+[data-band='primary'] .g3-q .g1-option {
+  min-width: 0;
+  font-size: clamp(20px, 5.6vw, 30px);
+}
+
+[data-band='primary'] .g3-q .g1-option .math-text {
+  font-size: inherit;
+}
+
+/* three numbers in order: one wide option per row, smaller type so a whole row fits a phone */
+[data-band='primary'] .tr-options.g2-options-order {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+[data-band='primary'] .g3-order-option {
+  display: block;
+  max-width: 100%;
+  font-size: clamp(17px, 5vw, 28px);
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- place-value chart */
+
+[data-band='primary'] .g3-chart {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  direction: ltr;
+}
+
+[data-band='primary'] .g3-chart-col {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: center;
+}
+
+[data-band='primary'] .g3-chart-head {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--cx-purple-dark);
+}
+
+[data-band='primary'] .g3-chart-cell {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--cx-purple-line);
+  background: #fff;
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--text-h);
+}
+
+[data-band='primary'] .g3-chart-cell.is-blank {
+  border-style: dashed;
+  border-color: var(--cx-purple);
+  background: var(--cx-purple-soft);
+  color: var(--cx-purple-dark);
+}
+
+[data-band='primary'] .g3-chart.is-small .g3-chart-cell {
+  width: 46px;
+  height: 52px;
+  font-size: 28px;
+}
+
+/* ---------------------------------------------------------------- shift picture */
+
+[data-band='primary'] .g3-shift {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+}
+
+[data-band='primary'] .g3-shift-arrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 900;
+  color: var(--cx-purple-dark);
+}
+
+[data-band='primary'] .g3-shift-op {
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--cx-purple-soft);
+  border: 2px solid var(--cx-purple-line);
+  font-size: 22px;
+}
+
+[data-band='primary'] .g3-shift-tip {
+  font-size: 28px;
+}
+
+/* ---------------------------------------------------------------- number line */
+
+[data-band='primary'] .g3-line {
+  width: min(100%, 440px);
+  height: auto;
+}
+
+[data-band='primary'] .g3-line-axis {
+  stroke: var(--cx-purple);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+[data-band='primary'] .g3-line-tick {
+  stroke: var(--cx-purple-dark);
+  stroke-width: 2;
+}
+
+[data-band='primary'] .g3-line-dot {
+  fill: var(--cx-purple);
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+[data-band='primary'] .g3-line-label {
+  font-size: 15px;
+  font-weight: 800;
+  fill: var(--text-h);
+}
+
+[data-band='primary'] .g3-line-label.is-marker {
+  font-size: 20px;
+  fill: var(--cx-purple-dark);
+}
+
+[data-band='primary'] .g3-line-label.is-mid {
+  fill: var(--cx-purple-dark);
+}
+
+/* ---------------------------------------------------------------- lessons */
+
+[data-band='primary'] .g3-lesson-ask {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+[data-band='primary'] .g3-lesson-ask .g1-prompt {
+  text-align: start;
+}
+
+[data-band='primary'] .g3-lesson-picture {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+  overflow-x: auto;
+}
+
+[data-band='primary'] .g3-lesson-equation {
+  font-size: clamp(22px, 6vw, 34px);
+  font-weight: 900;
+  color: var(--text-h);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  [data-band='primary'] .g3-chart {
+    gap: var(--space-1);
+  }
+
+  [data-band='primary'] .g3-chart-cell {
+    width: 46px;
+    height: 54px;
+    font-size: 28px;
+  }
+
+  [data-band='primary'] .g3-chart.is-small .g3-chart-cell {
+    width: 40px;
+    height: 46px;
+    font-size: 24px;
+  }
+}
+
+/* the "which layout is right" options hold up to four columns: keep them small enough for a phone */
+[data-band='primary'] .g3-q .g2-vertical.is-small {
+  --g2-vcol: 17px;
+  font-size: 18px;
+}
+
+[data-band='primary'] .g3-q .g2-vertical.is-small .g2-vcell {
+  padding: 2px 0;
+}
+
+@media (max-width: 480px) {
+  [data-band='primary'] .g3-q .g2-vertical.is-small {
+    --g2-vcol: 15px;
+    font-size: 16px;
+  }
+}

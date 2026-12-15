@@ -5,6 +5,9 @@ import { grade1A04A07TopicMotifs } from '../grade1/a04a07/registry';
 import { grade2MeasuresTopicMotifs } from '../grade2/measures/registry';
 import { grade2bTopicMotifs } from '../grade2/b/registry';
 import { grade2ATopicMotifs } from '../grade2/a/registry';
+import { grade3bTopicMotifs } from '../grade3/b/registry';
+import { grade3cTopicMotifs } from '../grade3/c/registry';
+import { grade3ATopicMotifs } from '../grade3/a/registry';
 
 /**
  * Each topic is represented by its own mathematical notation rather than a
@@ -32,4 +35,7 @@ export const TOPIC_MOTIF: Record<string, ReactNode> = {
   grade1DataTime: '◔',
   ...grade2MeasuresTopicMotifs,
   ...grade2ATopicMotifs,
+  ...grade3bTopicMotifs,
+  ...grade3cTopicMotifs,
+  ...grade3ATopicMotifs,
 };

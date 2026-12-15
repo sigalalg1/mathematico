@@ -1,0 +1,45 @@
+{
+  "topics": {
+    "grade3Tables": {
+      "name": "Multiplication and division facts",
+      "description": "Facts up to 10×10, times 0 and 1, fact families"
+    },
+    "grade3Divisibility": {
+      "name": "Divisibility signs",
+      "description": "Divisible by 2, 5 and 10 by the last digit"
+    },
+    "grade3OrderOfOperations": {
+      "name": "Order of operations",
+      "description": "Multiplication and division before addition and subtraction, and brackets"
+    },
+    "grade3Remainder": {
+      "name": "Division with remainder",
+      "description": "Quotient and remainder, checking by multiplication, word problems"
+    }
+  },
+  "grade3b": {
+    "common": {
+      "backToTopics": "Grade 3 topics",
+      "completed": "Completed",
+      "correct": "Right! Well done",
+      "wrong": "Almost!",
+      "tryAgain": "Try again.",
+      "check": "Check",
+      "entryLabel": "Write the answer",
+      "entryInvalid": "Write a whole number, for example 12.",
+      "quotientLabel": "Quotient",
+      "remainderLabel": "Remainder",
+      "pairInvalid": "Write a whole number in each box, for example quotient 3 and remainder 2.",
+      "choices": "Answer choices"
+    },
+    "visual": {
+      "remainder": "{{total}} dots: {{groups}} full groups of {{per}}, and {{left}} left over"
+    },
+    "lesson": {
+      "progress": "Step {{current}} of {{total}}",
+      "previous": "Back",
+      "next": "Next",
+      "toPractice": "To practice"
+    }
+  }
+}

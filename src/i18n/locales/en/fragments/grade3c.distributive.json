@@ -1,0 +1,102 @@
+{
+  "topics": {
+    "grade3Distributive": {
+      "name": "The distributive property",
+      "description": "Split a factor into two easy parts, multiply each part and add"
+    }
+  },
+  "grade3Distributive": {
+    "title": "The distributive property",
+    "listIntro": "Split a number into two easy parts, multiply each part and add. The rectangle helps you see the parts.",
+    "steps": {
+      "prompt": "Split and solve. Write each product and the total."
+    },
+    "missing": {
+      "prompt": "Which number is missing?"
+    },
+    "choose": {
+      "prompt": "Which split matches the rectangle?"
+    },
+    "field": {
+      "firstPart": "Product of the first part",
+      "secondPart": "Product of the second part",
+      "total": "The total"
+    },
+    "explain": {
+      "steps": "Multiply each part on its own, then add the two products.",
+      "choose": "Each part of the rectangle is multiplied by the height, and the parts together make the whole width.",
+      "missing": {
+        "part": "The two parts together must make the whole number.",
+        "first": "Multiply the height of the rectangle by the width of the first part.",
+        "second": "Multiply the height of the rectangle by the width of the second part.",
+        "whole": "Add the two parts to get the whole factor."
+      }
+    },
+    "visual": {
+      "area": "A rectangle {{a}} tall, cut into two parts {{b1}} and {{b2}} wide"
+    },
+    "skills": {
+      "g3DistSteps": {
+        "gameName": "Split and solve",
+        "gameDescription": "Split a factor, multiply each part and add",
+        "intro": "The rectangle shows the parts: multiply each part, then add.",
+        "prompt": "Split and solve.",
+        "difficulty": {
+          "basic": "A number from 11 to 19 splits into 10 and a small part.",
+          "intermediate": "A two-digit number up to 29, sometimes with the big factor written first.",
+          "hard": "Numbers up to 49, and 6 to 9 split as 5 plus a small part."
+        }
+      },
+      "g3DistMissing": {
+        "gameName": "The missing number",
+        "gameDescription": "Fill in the missing number in a split",
+        "intro": "One number is missing from the split. The rectangle helps you find it.",
+        "prompt": "Which number is missing?",
+        "difficulty": {
+          "basic": "The product of one part is missing.",
+          "intermediate": "A product, a part or the whole factor is missing.",
+          "hard": "Bigger numbers, and splits into 5 plus a small part."
+        }
+      },
+      "g3DistChoose": {
+        "gameName": "Which split is right?",
+        "gameDescription": "Choose the split that matches the rectangle",
+        "intro": "Look at the rectangle and choose the expression that describes it.",
+        "prompt": "Choose the right split.",
+        "difficulty": {
+          "basic": "A number from 11 to 19.",
+          "intermediate": "A two-digit number up to 29.",
+          "hard": "Numbers up to 49, and splits into 5 plus a small part."
+        }
+      }
+    }
+  },
+  "grade3c": {
+    "lesson": {
+      "dist": {
+        "title": "Splitting to multiply",
+        "intro": "Split a factor into two easy parts",
+        "tileTitle": "Short lesson: splitting",
+        "tileDescription": "The rectangle and its parts",
+        "steps": {
+          "split": {
+            "title": "Split 14",
+            "body": "14 is 10 and 4. Multiply 7 by 10 and also by 4."
+          },
+          "products": {
+            "title": "Add the products",
+            "body": "7 × 10 = 70 and 7 × 4 = 28. So 70 + 28 = 98."
+          },
+          "other": {
+            "title": "You can split another way",
+            "body": "To work out 6 × 8, you can do 6 × 5 plus 6 × 3."
+          },
+          "order": {
+            "title": "The order does not matter",
+            "body": "26 × 4 is the same as 4 × 26. Split 26 into 20 and 6."
+          }
+        }
+      }
+    }
+  }
+}

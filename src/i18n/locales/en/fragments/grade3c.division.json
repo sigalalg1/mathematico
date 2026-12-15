@@ -1,0 +1,124 @@
+{
+  "topics": {
+    "grade3DivOneDigit": {
+      "name": "Division by one digit",
+      "description": "Splitting the dividend, long division and stories, with no remainder"
+    }
+  },
+  "grade3Division": {
+    "title": "Division by one digit",
+    "listIntro": "Divide a two-digit or three-digit number by one digit: in parts, with long division, and in stories.",
+    "partial": {
+      "prompt": "Divide each part, then add."
+    },
+    "long": {
+      "prompt": "Complete the long division. In each step: a digit of the answer, a product and a difference."
+    },
+    "quotient": {
+      "prompt": "What is the answer?"
+    },
+    "story": {
+      "share": "{{total}} {{item}} were shared equally among {{n}} children. How many {{item}} did each child get?",
+      "group": "There are {{total}} {{item}}. {{n}} {{item}} go in each bag. How many bags are needed?"
+    },
+    "items": {
+      "sticker": "stickers",
+      "marble": "marbles",
+      "page": "pages",
+      "coin": "coins",
+      "cookie": "cookies"
+    },
+    "field": {
+      "firstPart": "Answer for the first part",
+      "secondPart": "Answer for the second part",
+      "total": "The whole answer",
+      "quotientDigit": "Digit of the answer, step {{n}}",
+      "product": "Product, step {{n}}",
+      "difference": "Difference, step {{n}}"
+    },
+    "explain": {
+      "partial": "Divide each part on its own, then add the two answers.",
+      "long": "In each step: how many times does the divisor fit? Multiply, then subtract.",
+      "quotient": "Check with multiplication: the answer times the divisor must give the number you divided.",
+      "story": "Think which division fits the story."
+    },
+    "visual": {
+      "bar": "A bar of {{total}} cut into two parts: {{part1}} and {{part2}}",
+      "longdiv": "Long division: {{dividend}} {{sign}} {{divisor}}"
+    },
+    "skills": {
+      "g3DivPartial": {
+        "gameName": "Divide in parts",
+        "gameDescription": "Split the number into parts that are easy to divide",
+        "intro": "Split the number into easy parts, divide each part and add.",
+        "prompt": "Divide each part, then add.",
+        "difficulty": {
+          "basic": "A two-digit number, divisor 2 to 5.",
+          "intermediate": "A two-digit number, divisor 2 to 9.",
+          "hard": "A three-digit number, divisor 2 to 9."
+        }
+      },
+      "g3DivLong": {
+        "gameName": "Long division",
+        "gameDescription": "Fill in the steps of long division",
+        "intro": "In each step write a digit of the answer, the product and the difference.",
+        "prompt": "Complete the long division.",
+        "difficulty": {
+          "basic": "A two-digit number, divisor 2 to 5, no left-overs on the way.",
+          "intermediate": "A two-digit number, divisor 2 to 9, with a difference after the first step.",
+          "hard": "A three-digit number with a two-digit answer."
+        }
+      },
+      "g3DivQuotient": {
+        "gameName": "Write the answer",
+        "gameDescription": "Divide and write the whole answer",
+        "intro": "Divide as in long division and write the whole answer.",
+        "prompt": "What is the answer?",
+        "difficulty": {
+          "basic": "A two-digit number, divisor 2 to 5.",
+          "intermediate": "A two-digit number, divisor 2 to 9.",
+          "hard": "A three-digit number, sometimes with a 0 in the answer."
+        }
+      },
+      "g3DivStory": {
+        "gameName": "Division stories",
+        "gameDescription": "Sharing equally and how many groups",
+        "intro": "Read a story and decide what to divide by what.",
+        "prompt": "Read and solve.",
+        "difficulty": {
+          "basic": "Choose an answer, a two-digit number.",
+          "intermediate": "Type the answer, a two-digit number.",
+          "hard": "Type the answer, a three-digit number."
+        }
+      }
+    }
+  },
+  "grade3c": {
+    "lesson": {
+      "div": {
+        "title": "Division by one digit",
+        "intro": "Dividing in parts and long division",
+        "tileTitle": "Short lesson: division",
+        "tileDescription": "Parts and long division",
+        "steps": {
+          "bar": {
+            "title": "Split the number",
+            "body": "84 is 80 and 4. It is easy to divide 80 by 4 and 4 by 4."
+          },
+          "partial": {
+            "title": "Divide each part",
+            "body": "72 is 60 and 12. 60 ÷ 3 = 20 and 12 ÷ 3 = 4. Add them: 24."
+          },
+          "long": {
+            "title": "Long division",
+            "body": "Write the answer on top. In each step: how many times 3 fits, multiply, subtract and bring down a digit."
+          },
+          "check": {
+            "title": "Check with multiplication",
+            "body": "If 72 ÷ 3 = 24, then 24 × 3 must be 72."
+          }
+        }
+      }
+    }
+  }
+}

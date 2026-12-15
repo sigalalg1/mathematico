@@ -1,0 +1,161 @@
+{
+  "topics": {
+    "grade3Time": {
+      "name": "Time",
+      "description": "Clock to the minute, elapsed time, hours and minutes, schedules"
+    }
+  },
+  "grade3Time": {
+    "title": "Time",
+    "listIntro": "Read a clock in minutes, work out how much time passed, convert hours and minutes and read a schedule.",
+    "clock": {
+      "alt": "A clock with hands",
+      "readPrompt": "What time is it?",
+      "typePrompt": "Write the time: hours and minutes.",
+      "matchPrompt": "Which clock shows this time?"
+    },
+    "elapsed": {
+      "endPrompt": "What time is it {{minutes}} minutes later?",
+      "minutesPrompt": "How many minutes passed from the first clock to the second?",
+      "hmPrompt": "How much time passed? Write hours and minutes.",
+      "startLabel": "Start",
+      "endLabel": "End"
+    },
+    "convert": {
+      "hToMin": "How many minutes are there in {{hours}} hours?",
+      "minToH": "How many hours are there in {{minutes}} minutes?",
+      "minToHM": "{{minutes}} minutes is how many hours and minutes?",
+      "hmToMin": "{{hours}} hours and {{minutes}} minutes is how many minutes?",
+      "daysToH": "How many hours are there in {{hours}} days?",
+      "hToDays": "How many days are there in {{hours}} hours?"
+    },
+    "schedule": {
+      "prompt": "When does this activity end: {{item}}?",
+      "activity": "Activity",
+      "start": "Start",
+      "length": "Length",
+      "end": "End",
+      "minutes": "{{count}} min",
+      "items": {
+        "math": "Math",
+        "reading": "Reading",
+        "break": "Break",
+        "art": "Art",
+        "sport": "Sport",
+        "lunch": "Lunch",
+        "music": "Music"
+      }
+    },
+    "field": {
+      "hour": "Hour",
+      "minute": "Minutes",
+      "hours": "Number of hours",
+      "minutes": "Number of minutes"
+    },
+    "unit": {
+      "hours": "hours",
+      "minutes": "minutes",
+      "days": "days"
+    },
+    "explain": {
+      "clockFive": "The long hand on 1 is 5 minutes, on 2 it is 10 minutes, and so on.",
+      "clockMinute": "Count the small marks the long hand has passed after the number.",
+      "match": "Find the hour with the short hand and the minutes with the long hand.",
+      "elapsed": {
+        "end": "Add the minutes to the start time. One hour is 60 minutes.",
+        "minutes": "Count jumps of minutes from the start to the end.",
+        "hm": "Every 60 minutes is an hour. How many whole hours are there, and how many minutes are left?"
+      },
+      "convert": {
+        "hToMin": "One hour is 60 minutes.",
+        "minToH": "60 minutes make one hour.",
+        "minToHM": "How many times does 60 fit? What is left over is the minutes.",
+        "hmToMin": "Change the hours to minutes, then add the minutes.",
+        "daysToH": "One day is 24 hours.",
+        "hToDays": "One day is 24 hours."
+      },
+      "schedule": "Add the length of the activity to the start time. After 12 comes 1."
+    },
+    "skills": {
+      "g3ClockRead": {
+        "gameName": "Read the clock",
+        "gameDescription": "What time does the clock show?",
+        "intro": "The long hand shows minutes: each number is 5 minutes. The short hand shows hours.",
+        "prompt": "What time is it?",
+        "difficulty": {
+          "basic": "Every 5 minutes, choose an answer.",
+          "intermediate": "Every 5 minutes, write the time.",
+          "hard": "To the minute, write the time."
+        }
+      },
+      "g3ClockMatch": {
+        "gameName": "Written time and clock",
+        "gameDescription": "Which clock shows the time?",
+        "intro": "See a written time and choose the clock with the matching hands.",
+        "prompt": "Which clock?",
+        "difficulty": {
+          "basic": "Quarters of an hour.",
+          "intermediate": "Every 5 minutes.",
+          "hard": "To the minute."
+        }
+      },
+      "g3Elapsed": {
+        "gameName": "How much time passed?",
+        "gameDescription": "Start time, end time and the time between",
+        "intro": "Look at the clocks and work out how much time passed, or when it ends.",
+        "prompt": "Work out the time.",
+        "difficulty": {
+          "basic": "Quarters of an hour, choose an answer.",
+          "intermediate": "Every 5 minutes, and also hours and minutes. Type the answer.",
+          "hard": "Any minutes, also across the hour. Type the answer."
+        }
+      },
+      "g3Convert": {
+        "gameName": "Hours and minutes",
+        "gameDescription": "Convert between hours, minutes and days",
+        "intro": "One hour is 60 minutes, and one day is 24 hours.",
+        "prompt": "Convert.",
+        "difficulty": {
+          "basic": "Whole hours to minutes and minutes to hours.",
+          "intermediate": "Hours and minutes together.",
+          "hard": "Any minutes, and also days and hours."
+        }
+      },
+      "g3Schedule": {
+        "gameName": "Schedule",
+        "gameDescription": "When does the activity end?",
+        "intro": "In a schedule you add the length of the activity to the start time.",
+        "prompt": "When does the activity end?",
+        "difficulty": {
+          "basic": "One activity, choose an answer.",
+          "intermediate": "Two activities in a row, type the time.",
+          "hard": "Three activities in a row, type the time."
+        }
+      }
+    }
+  },
+  "grade3c": {
+    "lesson": {
+      "time": {
+        "title": "Time: clock and hours",
+        "intro": "Read the clock, work out time and convert",
+        "tileTitle": "Short lesson: time",
+        "tileDescription": "Minutes, hours and schedules",
+        "steps": {
+          "clock": {
+            "title": "Reading minutes",
+            "body": "The short hand has passed 3 and the long hand is on 5: that is 25 minutes. The time is 3:25."
+          },
+          "elapsed": {
+            "title": "How much time passed",
+            "body": "From 2:10 to 2:55: from 10 to 55 is 45 minutes."
+          },
+          "convert": {
+            "title": "Hours and minutes",
+            "body": "An hour is 60 minutes. 135 minutes is 2 hours and 15 minutes."
+          }
+        }
+      }
+    }
+  }
+}

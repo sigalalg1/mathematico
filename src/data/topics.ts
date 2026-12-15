@@ -20,6 +20,9 @@ import { grade1LateTopicGames, grade1LateTopics } from '../grade1Late/registry';
 import { grade2MeasuresTopicGames, grade2MeasuresTopics } from '../grade2/measures/registry';
 import { grade2bTopicGames, grade2bTopics } from '../grade2/b/registry';
 import { grade2ATopicGames, grade2ATopics } from '../grade2/a/registry';
+import { grade3bTopicGames, grade3bTopics } from '../grade3/b/registry';
+import { grade3cTopicGames, grade3cTopics } from '../grade3/c/registry';
+import { grade3ATopicGames, grade3ATopics } from '../grade3/a/registry';
 
 export const topics: Topic[] = [
   // Grade 1 arithmetic, KAN-10 part A01-A03 (own file: src/grade1/activities.ts).
@@ -116,6 +119,10 @@ export const topics: Topic[] = [
   ...grade2bTopics,
   // Grade 2 base arithmetic B01-B04, B09, B10 (see src/grade2/a).
   ...grade2ATopics,
+  ...grade3bTopics,
+  // Grade 3 part C: C10 distributive, C11 division by one digit, C13 gematria, C16 time (see src/grade3/c).
+  ...grade3cTopics,
+  ...grade3ATopics,
 ];
 
 /** Topics of the grades the active app band serves (all topics when no band is active). */
@@ -153,6 +160,9 @@ export const TOPIC_GAMES: Partial<Record<string, Game[]>> = {
   ...grade2MeasuresTopicGames,
   ...grade2bTopicGames,
   ...grade2ATopicGames,
+  ...grade3bTopicGames,
+  ...grade3cTopicGames,
+  ...grade3ATopicGames,
 };
 
 function topicHasActivity(topic: Topic): boolean {
