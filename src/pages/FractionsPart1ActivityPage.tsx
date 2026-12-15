@@ -64,7 +64,7 @@ function FractionTrainingActivity({ activityId }: { activityId: FractionActivity
   );
 }
 
-function FractionTrainingScene({
+export function FractionTrainingScene({
   activityId,
   context,
 }: {

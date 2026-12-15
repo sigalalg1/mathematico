@@ -256,10 +256,9 @@ function TopicsPicker({ userId }: { userId: string | null }) {
         )}
         <div className="cxt-hint" data-testid="topics-exam-hint">
           <span>{t('primary.topicsPicker.examHint')}</span>
-          <span className="cxt-soon-link" aria-disabled="true" data-testid="topics-exam-soon">
+          <Link className="cx-inline-link" to="/exam" data-testid="topics-exam-link">
             {t('primary.topicsPicker.examLink')}
-            <span className="cxt-soon-tag">{t('primary.tabs.soon')}</span>
-          </span>
+          </Link>
         </div>
       </SidePanel>
     </div>

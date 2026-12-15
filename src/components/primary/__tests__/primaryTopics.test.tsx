@@ -53,8 +53,7 @@ describe('primary topics picker', () => {
     expect(screen.getByTestId('topic-card-g1NumbersTo10')).toBeInTheDocument();
     // Nothing is chosen yet: the start button is disabled.
     expect(screen.getByTestId('topics-start-disabled')).toBeDisabled();
-    expect(screen.getByTestId('topics-exam-soon')).toHaveAttribute('aria-disabled', 'true');
-    expect(within(screen.getByTestId('topics-exam-hint')).queryByRole('link')).not.toBeInTheDocument();
+    expect(screen.getByTestId('topics-exam-link')).toHaveAttribute('href', '/exam');
   });
 
   it('selecting a grade, topic and activity shows the summary and a start link with the real count', async () => {

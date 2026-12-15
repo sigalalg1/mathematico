@@ -1,0 +1,282 @@
+import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { FilterBar, FilterPills, SearchField, SegmentedControl, SidePanel } from '../../../components/primary/proto';
+import { useEntitlement } from '../../../licensing/useEntitlement';
+import { LockBadge } from '../../../licensing/LockBadge';
+import {
+  MAX_EXAM_ACTIVITIES,
+  questionCountOptions,
+  readSavedList,
+  removeActivity,
+  resolveExamCount,
+  restoreSavedList,
+  toggleActivity,
+  writeSavedList,
+} from '../../../exam/examComposer';
+import {
+  examActivityLabel,
+  getExamActivity,
+  getExamGrades,
+  getExamTopics,
+  isExamActivityLocked,
+  type ExamActivity,
+} from '../../../exam/examCatalog';
+import { filterTopicActivities } from '../../../topicsPicker/search';
+
+const PRIMARY_GRADES = [1, 2, 3, 4, 5, 6];
+
+export interface ExamConfig {
+  activityIds: string[];
+  /** The count the child asked for; the allowed one is derived (`resolveExamCount`). */
+  wantedCount: number | null;
+  /** True = feedback only at the end. */
+  deferred: boolean;
+}
+
+interface ExamComposerProps {
+  userId: string | null;
+  config: ExamConfig;
+  onChange: (config: ExamConfig) => void;
+  onStart: () => void;
+  /** Shown above the form, e.g. when the exam could not be built. */
+  error?: string | null;
+}
+
+/** The exam composer (/exam): grade filter, grouped checkable activities, and the "my test" side panel. */
+export function ExamComposer({ userId, config, onChange, onStart, error }: ExamComposerProps) {
+  const { t } = useTranslation();
+  const plan = useEntitlement();
+  const grades = useMemo(() => getExamGrades(), []);
+  const [gradeFilter, setGradeFilter] = useState<number[]>(() => {
+    // Open on the grades of an already chosen list, else on the first grade that has content.
+    const chosen = [...new Set(config.activityIds.map((id) => getExamActivity(id)?.gradeId).filter((g): g is number => g !== undefined))];
+    return chosen.length > 0 ? chosen.sort((a, b) => a - b) : grades.slice(0, 1);
+  });
+  const [query, setQuery] = useState('');
+  const [message, setMessage] = useState<string | null>(null);
+  const [limitHit, setLimitHit] = useState(false);
+  const [saved, setSaved] = useState(() => readSavedList(userId));
+
+  const selected = config.activityIds;
+  const count = resolveExamCount(config.wantedCount, selected.length);
+  const countOptions = questionCountOptions(Math.max(selected.length, 1));
+  const minCount = countOptions[0];
+
+  const groups = useMemo(() => {
+    const result: { gradeId: number; topicId: string; topicName: string; activities: ExamActivity[] }[] = [];
+    for (const gradeId of [...gradeFilter].sort((a, b) => a - b)) {
+      for (const topic of getExamTopics(gradeId)) {
+        const matching = filterTopicActivities(query, {
+          topicName: t(topic.nameKey),
+          activities: topic.activities.map((activity) => ({ activity, name: examActivityLabel(t, activity) })),
+        });
+        if (matching) result.push({ gradeId, topicId: topic.id, topicName: t(topic.nameKey), activities: matching });
+      }
+    }
+    return result;
+    // `t` changes with the language, which changes the names being searched.
+  }, [gradeFilter, query, t]);
+
+  const gradeOptions = PRIMARY_GRADES.map((id) => ({
+    value: id,
+    label: t(`primary.start.gradeLetters.${id}`),
+    ariaLabel: t(`grades.${id}`),
+    disabled: !grades.includes(id),
+  }));
+
+  const toggleGrade = (grade: number) => {
+    // A filter only decides what is listed: it never touches the selection. At least one grade stays on.
+    setGradeFilter((current) => {
+      if (current.includes(grade)) return current.length > 1 ? current.filter((value) => value !== grade) : current;
+      return [...current, grade].sort((a, b) => a - b);
+    });
+  };
+
+  const setConfig = (patch: Partial<ExamConfig>) => onChange({ ...config, ...patch });
+
+  const toggle = (activity: ExamActivity) => {
+    const result = toggleActivity(selected, activity.id);
+    setLimitHit(result.reason === 'limit');
+    if (result.changed) setConfig({ activityIds: result.ids });
+    setMessage(null);
+  };
+
+  const remove = (activityId: string) => {
+    setLimitHit(false);
+    setConfig({ activityIds: removeActivity(selected, activityId) });
+    setMessage(null);
+  };
+
+  const save = () => {
+    const ok = writeSavedList(userId, { activityIds: selected, count, deferred: config.deferred });
+    setSaved(readSavedList(userId));
+    setMessage(t(ok ? 'primary.exam.saved' : 'primary.exam.saveFailed'));
+  };
+
+  const load = () => {
+    if (!saved) return;
+    const restored = restoreSavedList(saved);
+    // A saved item that the current plan cannot open is not loaded (same rule as the checkboxes).
+    const usable = restored.activityIds.filter((id) => {
+      const activity = getExamActivity(id);
+      return activity !== undefined && !isExamActivityLocked(activity, plan);
+    });
+    const lockedDropped = restored.activityIds.length - usable.length;
+    onChange({ activityIds: usable, wantedCount: restored.count, deferred: restored.deferred });
+    // Show the grades of what was loaded, so the child sees it. Selections elsewhere stay listed in the panel.
+    const loadedGrades = [...new Set(usable.map((id) => getExamActivity(id)!.gradeId))].sort((a, b) => a - b);
+    if (loadedGrades.length > 0) setGradeFilter(loadedGrades);
+    setLimitHit(false);
+    if (usable.length === 0) setMessage(t('primary.exam.loadedEmpty'));
+    else if (restored.dropped > 0) setMessage(t('primary.exam.loadedStale', { count: restored.dropped }));
+    else if (lockedDropped > 0) setMessage(t('primary.exam.loadedLocked', { count: lockedDropped }));
+    else setMessage(t('primary.exam.loaded'));
+  };
+
+  const base = selected.length > 0 ? Math.floor(count / selected.length) : 0;
+  const extra = selected.length > 0 ? count - base * selected.length : 0;
+  const anyLocked = groups.some((group) => group.activities.some((activity) => isExamActivityLocked(activity, plan)));
+
+  return (
+    <div className="cx-workspace cxe-workspace" data-testid="exam-composer">
+      <section aria-label={t('primary.exam.sectionLabel')}>
+        <FilterBar>
+          <SearchField
+            id="exam-search"
+            value={query}
+            onChange={setQuery}
+            label={t('primary.exam.searchLabel')}
+            placeholder={t('primary.exam.searchPlaceholder')}
+          />
+          <FilterPills label={t('primary.exam.gradeFilter')} options={gradeOptions} selected={gradeFilter} onToggle={toggleGrade} />
+        </FilterBar>
+        <p className="cxt-note">{t('primary.exam.filterNote')}</p>
+        {anyLocked && (
+          <p className="cxt-lock-note" id="exam-lock-note" data-testid="exam-lock-note">
+            {t('primary.exam.lockedNote')}
+          </p>
+        )}
+
+        {groups.length > 0 ? (
+          groups.map((group) => (
+            <fieldset className="cxe-group" key={`${group.gradeId}:${group.topicId}`} data-testid={`exam-group-${group.gradeId}-${group.topicId}`}>
+              <legend className="cxe-group-title">{t('primary.exam.groupTitle', { grade: t(`grades.${group.gradeId}`), topic: group.topicName })}</legend>
+              {group.activities.map((activity) => {
+                const checked = selected.includes(activity.id);
+                const locked = isExamActivityLocked(activity, plan);
+                return (
+                  <label className={`cxt-option cxe-option${checked ? ' is-selected' : ''}${locked ? ' is-locked' : ''}`} key={activity.id}>
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      disabled={locked && !checked}
+                      data-testid={`exam-pick-${activity.id}`}
+                      aria-describedby={locked ? 'exam-lock-note' : undefined}
+                      onChange={() => toggle(activity)}
+                    />
+                    <span className="cxt-option-name">{examActivityLabel(t, activity)}</span>
+                    {locked && <LockBadge />}
+                  </label>
+                );
+              })}
+            </fieldset>
+          ))
+        ) : (
+          <div className="cxt-empty" data-testid="exam-empty">
+            <p>{t('primary.exam.empty')}</p>
+            {query && (
+              <button type="button" className="cx-inline-link cxt-clear" onClick={() => setQuery('')}>
+                {t('primary.exam.clearSearch')}
+              </button>
+            )}
+          </div>
+        )}
+        <p className="cxt-note">{t('primary.exam.excludedNote')}</p>
+      </section>
+
+      <SidePanel id="exam-panel" title={t('primary.exam.panelTitle')} label={t('primary.exam.panelLabel')}>
+        <p className="cxt-note" role="status" data-testid="exam-selected-count">
+          {selected.length === 0 ? t('primary.exam.selectedNone') : t('primary.exam.selectedCount', { count: selected.length })}
+        </p>
+        {selected.length > 0 && (
+          <ul className="cxe-selected" aria-label={t('primary.exam.selectedList')} data-testid="exam-selected">
+            {selected.map((id) => {
+              const activity = getExamActivity(id);
+              if (!activity) return null;
+              return (
+                <li className="cxe-selected-item" key={id} data-testid={`exam-selected-${id}`}>
+                  <span className="cxe-selected-name">{examActivityLabel(t, activity)}</span>
+                  <small>{t(`grades.${activity.gradeId}`)}</small>
+                  <button
+                    type="button"
+                    className="cxe-remove"
+                    aria-label={t('primary.exam.remove', { name: examActivityLabel(t, activity) })}
+                    data-testid={`exam-remove-${id}`}
+                    onClick={() => remove(id)}
+                  >
+                    <span aria-hidden="true">×</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        {limitHit && (
+          <p className="cxt-lock-note" role="status" data-testid="exam-limit-note">
+            {t('primary.exam.limitNote', { max: MAX_EXAM_ACTIVITIES })}
+          </p>
+        )}
+        <div className="cxt-separator" />
+        <h3 className="cxt-h3">{t('primary.exam.countLabel')}</h3>
+        <SegmentedControl
+          label={t('primary.exam.countLabel')}
+          options={countOptions.map((value) => ({ value }))}
+          value={count}
+          onChange={(value) => setConfig({ wantedCount: value })}
+        />
+        {selected.length > 5 && (
+          <p className="cxt-note" data-testid="exam-count-rule">
+            {t('primary.exam.countRule', { n: selected.length, min: minCount })}
+          </p>
+        )}
+        {selected.length > 0 && (
+          <p className="cxt-note" data-testid="exam-split">
+            {extra === 0 ? t('primary.exam.splitEven', { count: base }) : t('primary.exam.splitExtra', { count: base, extra })}
+          </p>
+        )}
+        <label className="cxe-toggle">
+          <span>{t('primary.exam.feedbackToggle')}</span>
+          <input
+            type="checkbox"
+            role="switch"
+            checked={config.deferred}
+            data-testid="exam-deferred"
+            onChange={(event) => setConfig({ deferred: event.target.checked })}
+          />
+        </label>
+        <p className="cxt-note">{t(config.deferred ? 'primary.exam.feedbackOnHelp' : 'primary.exam.feedbackOffHelp')}</p>
+
+        {error && (
+          <p className="cxt-lock-note" role="alert" data-testid="exam-error">
+            {error}
+          </p>
+        )}
+        <button type="button" className="btn btn-primary cxt-start" disabled={selected.length === 0} data-testid="exam-start" onClick={onStart}>
+          {t('primary.exam.start')}
+        </button>
+        {selected.length === 0 && <p className="cxt-note cxt-center">{t('primary.exam.startHint')}</p>}
+        <button type="button" className="btn cx-btn-outline cxe-secondary" disabled={selected.length === 0} data-testid="exam-save" onClick={save}>
+          {t('primary.exam.save')}
+        </button>
+        {saved && (
+          <button type="button" className="cx-inline-link cxt-more" data-testid="exam-load" onClick={load}>
+            {t('primary.exam.load')}
+          </button>
+        )}
+        <p className="cxt-note cxt-center" role="status" data-testid="exam-message">
+          {message ?? ' '}
+        </p>
+      </SidePanel>
+    </div>
+  );
+}

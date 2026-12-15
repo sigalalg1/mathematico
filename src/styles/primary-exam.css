@@ -1,0 +1,333 @@
+/*
+ * Test prep (/exam), primary band only: the composer, the running exam and the per-topic summary.
+ * Reuses the prototype pieces (workspace, side panel, pills, segmented control) and the practice-by-topic
+ * option rows (primary-topics-picker.css); adds only what the exam needs.
+ */
+
+[data-band='primary'] .cxe-group {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0 0 var(--space-4);
+  padding: 0 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: #fff;
+  overflow: hidden;
+}
+
+[data-band='primary'] .cxe-group-title {
+  float: inline-start;
+  width: 100%;
+  margin: 0 0 var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--cx-purple-soft);
+  color: var(--cx-ink);
+  font-size: var(--text-base);
+  font-weight: 800;
+}
+
+[data-band='primary'] .cxe-group-title + * {
+  clear: both;
+}
+
+[data-band='primary'] .cxe-option {
+  margin-inline: var(--space-3);
+}
+
+[data-band='primary'] .cxe-option.is-locked {
+  background: var(--disabled-bg);
+  border-style: dashed;
+  color: var(--disabled-text);
+  cursor: not-allowed;
+}
+
+[data-band='primary'] .cxe-selected {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+[data-band='primary'] .cxe-selected-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 2px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--text-sm);
+}
+
+[data-band='primary'] .cxe-selected-name {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+
+[data-band='primary'] .cxe-selected-item small {
+  flex: none;
+  color: var(--muted);
+}
+
+[data-band='primary'] .cxe-remove {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--cx-purple-soft);
+  color: var(--cx-purple-dark, var(--cx-purple));
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+[data-band='primary'] .cxe-remove:hover {
+  background: var(--cx-purple-line);
+}
+
+[data-band='primary'] .cxe-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 44px;
+  margin: var(--space-2) 0 var(--space-1);
+  font-weight: 700;
+}
+
+[data-band='primary'] .cxe-toggle input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--cx-purple);
+}
+
+[data-band='primary'] .cxe-secondary {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  margin-top: var(--space-2);
+  align-items: center;
+  justify-content: center;
+}
+
+[data-band='primary'] .cxe-secondary:disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-text);
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+/* ----------------------------------------------------------------- running */
+
+[data-band='primary'] .cxe-run {
+  max-width: 720px;
+}
+
+[data-band='primary'] .cxe-run-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+[data-band='primary'] .cxe-leave,
+[data-band='primary'] .cxe-skip {
+  min-height: 44px;
+  padding-inline: var(--space-2);
+}
+
+[data-band='primary'] .cxe-mode {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--cx-purple-soft);
+  color: var(--cx-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+[data-band='primary'] .cxe-context {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+[data-band='primary'] .cxe-run-actions {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+}
+
+[data-band='primary'] .cxe-run-actions .btn {
+  min-height: 52px;
+}
+
+[data-band='primary'] .cxe-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  background: rgb(33 21 65 / 0.45);
+}
+
+[data-band='primary'] .cxe-dialog {
+  width: min(440px, 100%);
+  padding: var(--space-6);
+  border-radius: 22px;
+  background: var(--cx-paper, #fff);
+  box-shadow: 0 20px 60px rgb(33 21 65 / 0.25);
+}
+
+[data-band='primary'] .cxe-dialog h2 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-xl, 1.4rem);
+}
+
+[data-band='primary'] .cxe-dialog p {
+  margin: 0 0 var(--space-4);
+}
+
+[data-band='primary'] .cxe-dialog-actions {
+  display: grid;
+  gap: var(--space-2);
+}
+
+[data-band='primary'] .cxe-dialog-actions .btn {
+  min-height: 48px;
+  justify-content: center;
+}
+
+/* ----------------------------------------------------------------- summary */
+
+[data-band='primary'] .cxe-summary {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+[data-band='primary'] .cxe-summary-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+[data-band='primary'] .cxe-summary-mascot {
+  flex: none;
+  width: 84px;
+  height: auto;
+}
+
+[data-band='primary'] .cxe-total {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-lg, 1.2rem);
+  font-weight: 800;
+}
+
+[data-band='primary'] .cxe-results {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-band='primary'] .cxe-result {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+}
+
+[data-band='primary'] .cxe-result-main {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+[data-band='primary'] .cxe-result-name {
+  overflow-wrap: anywhere;
+}
+
+[data-band='primary'] .cxe-result-main small {
+  color: var(--muted);
+}
+
+[data-band='primary'] .cxe-result-numbers {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+[data-band='primary'] .cxe-result-score {
+  font-weight: 800;
+  color: var(--cx-ink);
+}
+
+[data-band='primary'] .cxe-chip {
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--cx-purple-soft);
+  color: var(--cx-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+[data-band='primary'] .cxe-chip-soft {
+  background: var(--surface-sunken, #f1edf7);
+}
+
+[data-band='primary'] .cxe-chip-weak {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+[data-band='primary'] .cxe-result-why {
+  margin: 0;
+}
+
+[data-band='primary'] .cxe-practice-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-band='primary'] .cxe-practice-list .btn {
+  min-height: 48px;
+}
+
+[data-band='primary'] .cxe-practice-list small {
+  display: block;
+  margin: 2px 0 0;
+}
+
+[data-band='primary'] .cxe-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+[data-band='primary'] .cxe-summary-actions .btn {
+  min-height: 48px;
+}
+
+@media (max-width: 860px) {
+  [data-band='primary'] .cxe-summary-actions .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}

@@ -21,14 +21,15 @@ function SoonTab({ label, soonLabel, testId, children }: { label: string; soonLa
 
 /**
  * Primary (חשבוניקס) main navigation, aligned with the prototype: home, practise
- * by topic, test prep, my practice. The last two have no working screen yet, so
- * they are shown disabled with a "soon" tag (see docs/primary-design/prototype-mapping.md).
+ * by topic, test prep, my practice. "My practice" has no working screen yet, so
+ * it is shown disabled with a "soon" tag (see docs/primary-design/prototype-mapping.md).
  */
 export function PrimaryHeaderNav() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
   const topicsActive = pathname.startsWith('/topics') || pathname.startsWith('/start') || pathname.startsWith('/grade');
   const homeActive = pathname === '/home';
+  const examActive = pathname.startsWith('/exam');
   const soon = t('primary.tabs.soon');
 
   return (
@@ -52,9 +53,15 @@ export function PrimaryHeaderNav() {
         <GridGlyph className="header-nav-icon" />
         <span className="header-nav-link-label">{t('primary.tabs.topics')}</span>
       </Link>
-      <SoonTab label={t('primary.tabs.exam')} soonLabel={soon} testId="nav-exam">
+      <Link
+        className={`header-nav-link${examActive ? ' is-active' : ''}`}
+        to="/exam"
+        aria-current={examActive ? 'page' : undefined}
+        data-testid="nav-exam"
+      >
         <ChecklistGlyph className="header-nav-icon" />
-      </SoonTab>
+        <span className="header-nav-link-label">{t('primary.tabs.exam')}</span>
+      </Link>
       <SoonTab label={t('primary.tabs.personal')} soonLabel={soon} testId="nav-personal">
         <SparkGlyph className="header-nav-icon" />
       </SoonTab>

@@ -1,0 +1,141 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { Panel } from '../../../components/primary/proto';
+import { Mascot } from '../../../components/primary/Mascot';
+import { MIN_ANSWERED_FOR_SUMMARY } from '../../../exam/examComposer';
+import { examActivityLabel, getExamActivity } from '../../../exam/examCatalog';
+import { recordExamResults } from '../../../exam/examRecording';
+import { summarizeExam, type Exam, type ExamAnswer } from '../../../exam/examSession';
+import { buildStartPath, resolveCount } from '../../../topicsPicker/catalog';
+
+interface ExamSummaryProps {
+  exam: Exam;
+  answers: ExamAnswer[];
+  userId: string | null;
+  onAgain: () => void;
+  onEdit: () => void;
+}
+
+/**
+ * Per-topic summary of a finished exam. Plain numbers only: right out of answered, skipped on its own line
+ * (never counted as wrong), and "not enough checked yet" under `MIN_ANSWERED_FOR_SUMMARY` answers. No grade,
+ * no mastery wording. Saves the answers once, through the existing per-activity tracking.
+ */
+export function ExamSummary({ exam, answers, userId, onAgain, onEdit }: ExamSummaryProps) {
+  const { t } = useTranslation();
+  const summary = useMemo(() => summarizeExam(exam, answers), [exam, answers]);
+  const [recorded, setRecorded] = useState<number | null>(null);
+  const startedRef = useRef(false);
+
+  useEffect(() => {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    void recordExamResults(exam, answers, userId).then(setRecorded);
+  }, [exam, answers, userId]);
+
+  const practice = summary.perActivity.filter((item) => item.weak || item.skipped > 0);
+
+  return (
+    <div className="cxe-summary" data-testid="exam-summary">
+      <div className="cxe-summary-head">
+        <Mascot className="cxe-summary-mascot" pose="happy" />
+        <div>
+          <p className="cxe-total" data-testid="exam-total">
+            {summary.answered > 0 ? t('primary.exam.summary.total', { answered: summary.answered, correct: summary.correct }) : t('primary.exam.summary.totalNone')}
+          </p>
+          {summary.skipped > 0 && (
+            <p className="cxt-note" data-testid="exam-skipped-total">
+              {t('primary.exam.summary.skipped', { count: summary.skipped })}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <ul className="cxe-results" aria-label={t('primary.exam.summary.listLabel')}>
+        {summary.perActivity.map((item) => {
+          const activity = getExamActivity(item.activityId);
+          if (!activity) return null;
+          return (
+            <li className="cxe-result" key={item.activityId} data-testid={`exam-result-${item.activityId}`}>
+              <div className="cxe-result-main">
+                <strong className="cxe-result-name">{examActivityLabel(t, activity)}</strong>
+                <small>{t(`grades.${activity.gradeId}`)}</small>
+              </div>
+              <div className="cxe-result-numbers">
+                {item.answered > 0 ? (
+                  <span className="cxe-result-score" dir="auto" data-testid={`exam-score-${item.activityId}`}>
+                    {t('primary.exam.summary.topicResult', { correct: item.correct, answered: item.answered })}
+                  </span>
+                ) : null}
+                {item.skipped > 0 && (
+                  <span className="cxe-chip" data-testid={`exam-skipped-${item.activityId}`}>
+                    <span aria-hidden="true">↷ </span>
+                    {t('primary.exam.summary.skippedInTopic', { count: item.skipped })}
+                  </span>
+                )}
+                {!item.enough && (
+                  <span className="cxe-chip cxe-chip-soft" data-testid={`exam-notenough-${item.activityId}`}>
+                    <span aria-hidden="true">… </span>
+                    {t('primary.exam.summary.notEnough')}
+                  </span>
+                )}
+                {item.weak && (
+                  <span className="cxe-chip cxe-chip-weak" data-testid={`exam-weak-${item.activityId}`}>
+                    <span aria-hidden="true">↻ </span>
+                    {t('primary.exam.summary.weak')}
+                  </span>
+                )}
+              </div>
+              {!item.enough && (
+                <p className="cxt-note cxe-result-why">
+                  {t('primary.exam.summary.notEnoughWhy', { min: MIN_ANSWERED_FOR_SUMMARY, answered: item.answered })}
+                </p>
+              )}
+              {item.weak && <p className="cxt-note cxe-result-why">{t('primary.exam.summary.weakWhy', { min: MIN_ANSWERED_FOR_SUMMARY })}</p>}
+            </li>
+          );
+        })}
+      </ul>
+
+      <p className="cxt-note" role="status" data-testid="exam-recorded">
+        {recorded === null ? ' ' : recorded > 0 ? t('primary.exam.summary.recorded') : t('primary.exam.summary.notRecorded')}
+      </p>
+
+      {practice.length > 0 && (
+        <Panel className="cxe-practice">
+          <h2 className="cxt-h3">{t('primary.exam.summary.practiceTitle')}</h2>
+          <ul className="cxe-practice-list">
+            {practice.map((item) => {
+              const activity = getExamActivity(item.activityId)!;
+              return (
+                <li key={item.activityId}>
+                  <Link
+                    className="btn cx-btn-outline"
+                    data-testid={`exam-practice-${item.activityId}`}
+                    to={buildStartPath(activity, resolveCount(activity, null))}
+                  >
+                    {t('primary.exam.summary.practice', { name: examActivityLabel(t, activity) })}
+                  </Link>
+                  {!item.weak && <small className="cxt-note">{t('primary.exam.summary.skippedPractice')}</small>}
+                </li>
+              );
+            })}
+          </ul>
+        </Panel>
+      )}
+
+      <div className="cxe-summary-actions">
+        <button type="button" className="btn btn-primary" data-testid="exam-again" onClick={onAgain}>
+          {t('primary.exam.summary.again')}
+        </button>
+        <button type="button" className="btn cx-btn-outline" data-testid="exam-edit" onClick={onEdit}>
+          {t('primary.exam.summary.edit')}
+        </button>
+        <Link className="btn cx-btn-outline" to="/home" data-testid="exam-home">
+          {t('primary.exam.summary.home')}
+        </Link>
+      </div>
+    </div>
+  );
+}

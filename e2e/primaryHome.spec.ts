@@ -12,14 +12,14 @@ test.describe('primary home (/home) and profile (/profile)', () => {
     await expect(page.getByTestId('home-greeting')).toContainText('היי, טוב שבאת');
     await expect(page.getByTestId('home-invite')).toBeVisible();
     await expect(page.getByTestId('home-continue')).toHaveCount(0);
-    for (const id of ['home-card-exam', 'home-card-personal']) {
-      const card = page.getByTestId(id);
-      await expect(card).toHaveAttribute('aria-disabled', 'true');
-      await expect(card.getByRole('link')).toHaveCount(0);
-      await expect(card).toContainText('בקרוב');
-    }
-    // The nav tabs for the same two screens are disabled as well.
-    await expect(page.getByTestId('nav-exam')).toHaveAttribute('aria-disabled', 'true');
+    // Test prep is live; "my practice" is still an honest disabled "soon" card.
+    await expect(page.getByTestId('home-card-exam').getByRole('link')).toHaveAttribute('href', '/exam');
+    await expect(page.getByTestId('home-card-exam')).not.toContainText('בקרוב');
+    const personal = page.getByTestId('home-card-personal');
+    await expect(personal).toHaveAttribute('aria-disabled', 'true');
+    await expect(personal.getByRole('link')).toHaveCount(0);
+    await expect(personal).toContainText('בקרוב');
+    await expect(page.getByTestId('nav-exam')).toHaveAttribute('href', '/exam');
     await expect(page.getByTestId('nav-personal')).toHaveAttribute('aria-disabled', 'true');
     await page.getByTestId('home-card-topic').getByRole('link').click();
     await expect(page).toHaveURL(/\/topics$/);
