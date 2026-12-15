@@ -22,7 +22,7 @@ test.describe('primary home (/home) and profile (/profile)', () => {
     await expect(page.getByTestId('nav-exam')).toHaveAttribute('aria-disabled', 'true');
     await expect(page.getByTestId('nav-personal')).toHaveAttribute('aria-disabled', 'true');
     await page.getByTestId('home-card-topic').getByRole('link').click();
-    await expect(page).toHaveURL(/\/start$/);
+    await expect(page).toHaveURL(/\/topics$/);
   });
 
   test('a real last session shows the continue card', async ({ page }) => {

@@ -2,7 +2,7 @@
 
 Reference: the owner's clickable prototype (`cheshbonix/index.html`) and the Hebrew implementation brief (`cheshbonix-prototype-implementation-prompt.md`, "סדר המימוש"). The prototype is the reference for **structure and look**. Its sample topics, sample questions, demo profiles (נועה / איתי), localStorage store and simple scoring are illustration only and are NOT copied: content, answer checking, tracking and accounts come from the real app.
 
-This file is maintained per part. Part 1 = shared components, navigation, home screen, profile page.
+This file is maintained per part. Part 1 = shared components, navigation, home screen, profile page. Part 2 = practice by topic (`/topics`).
 
 ## Owner decisions (binding)
 
@@ -16,7 +16,8 @@ This file is maintained per part. Part 1 = shared components, navigation, home s
 | --- | --- | --- |
 | `/` | Welcome (`PrimaryWelcomePage`), unchanged | First screen for visitors, install start URL (manifest `start_url` stays `/`) |
 | `/home` | **New in-app home hub** (`PrimaryHomePage`): greeting, three entry cards, continue/invite strip, progress link | Everyone after "מתחילים להתאמן" |
-| `/start` | Grade selection (unchanged) | "נושא מסוים" card and the "תרגול לפי נושא" tab |
+| `/topics` | **New in Part 2**: practice by topic picker (`PrimaryTopicsPage`) | "נושא מסוים" card, the "תרגול לפי נושא" tab |
+| `/start` | Grade selection (unchanged, still routable; no longer linked from the home card or the tab) | Welcome "מתחילים להתאמן" flow, deep links, e2e |
 | `/profile` | **New** profile page | User chip, greeting link |
 | `/account` | Email, password, delete account (unchanged, separate from the profile) | "כניסה להורים", profile page link |
 | `/activity` | Scoreboard "ההתקדמות שלי" (unchanged) | Home foot link, profile page link |
@@ -30,7 +31,7 @@ Decision: the welcome page stays the entry for visitors (it carries the brand pi
 | Header: brand, nav (בית, תרגול לפי נושא, הכנה למבחן, האימון שלי), profile chip | `PageLayout` + `PrimaryHeaderNav` + `PrimaryUserChip` (`src/components/primary/PrimaryHeaderNav.tsx`) | Part 1 done. Exam and personal tabs are disabled "בקרוב". The chip is a user/profile link (no child switch). "ההתקדמות שלי" moved from the tab bar to the home foot link and profile page. |
 | Home (3 route cards, continue strip, "ההישגים שלי" link) | `/home`, `PrimaryHomePage` | Part 1 done. Continue strip only with a real last session (`useLastSession`); otherwise the inviting message. Link is "ההתקדמות שלי" (real data only, no invented achievements). Exam and personal cards disabled "בקרוב". |
 | Profile modal "מי מתאמנים היום?" | `/profile`, `PrimaryProfilePage` | Replaced by owner decision 1/2: a profile page with a nickname, not a child switcher. |
-| Topic picker (filter bar, topic grid, side panel with sub-topics and count) | `/start` (grade tiles) -> `/grade/:id` topics | Later part (Part 2). Shared pieces exist now: `FilterBar`, `FilterPills`, `SearchField`, `SidePanel`, `SegmentedControl` and `.cx-workspace`. Today the flow is grade first, then topic. |
+| Topic picker (filter bar, topic grid, side panel with sub-topics and count) | `/topics`, `PrimaryTopicsPage` (`src/pages/primary/PrimaryTopicsPage.tsx`, logic in `src/topicsPicker/`) | Part 2 done. Real catalog, real engines. See "Practice by topic (Part 2)" below. `/start` and `/grade/:id` stay as the older grade-first path. |
 | Exam composer | none | Later part (Part 3). Needs a catalog-wide selection model, per-topic question allocation, deferred feedback, saved list. |
 | "האימון שלי" intro screen | none | Later part (Part 4), honest intro mode only. No adaptive engine exists. |
 | Shared practice screen (progress bar, hint, "עוד לא למדתי", stop and return) | Existing per-activity screens | Later part. Gap: no "עוד לא למדתי" option, no common practice shell. |
@@ -59,6 +60,49 @@ Touch targets are at least 44px, focus ring comes from the existing primary them
 
 Nickname rules: trimmed, whitespace collapsed, control and bidi-control characters and `<` `>` removed, at most 20 characters; always rendered as text by React. Privacy: see `docs/privacy-todo.md` section 4.
 
+## Practice by topic (Part 2)
+
+Route: **`/topics`** (primary band only). "נושא מסוים" on `/home` and the "תרגול לפי נושא" tab link here (the tab is also active on `/start` and `/grade/*`). `/start`, `/grade/:id` and every activity route are unchanged, so existing deep links and e2e keep working.
+
+### Topic -> activity mapping (the one decision)
+
+The prototype's "sub-topic" is a real, playable **activity** inside a topic. `src/topicsPicker/catalog.ts` is the single place that builds it, from the real catalog only (`getTopicsForGrade`, `TOPIC_GAMES`, the training registry):
+
+- A topic that lists its activities (`TOPIC_GAMES[topic.id]`): every game that is enabled and has a route, **except lessons** (routes ending `/learn` or `/lesson`; a lesson is not practice and has no question count).
+- A topic with no listing (its route is itself the practice): one activity, the topic itself. Three Grade 1 units (A04-A07) have a topic page that is not the practice screen, so the catalog names their practice route (A05 -> `/grade/1/add-subtract-to-20/practice`).
+- Hidden, disabled and activity-less topics are never shown. A grade is enabled only when it has at least one picker topic (Grades 5 and 6 are shown as disabled pills: no content yet). Nothing is hard-coded per grade.
+
+### Question count and start
+
+- Count options are the activity's real `capabilities.questionCounts` (training registry). Default 10 where allowed, else the activity's own `defaultQuestionCount`. Activities that are not on the training engine (grade 3 geometry, decimals, penalty shootout, monkey balloon shooter, fractions challenge) set their own length, so the screen says so and shows no count control.
+- **Start** is a normal link. Training-engine activities: `<route>?count=N&start=1` (the same query contract that "beat this record" links already use; `TrainingActivityScreen` reads it, so the existing session, timing, tracking and results run unchanged). Others: the plain route.
+- **"הגדרות נוספות"** (training-engine activities only): `<route>?count=N`, i.e. the existing setup screen with the count preselected (difficulty, challenge mode). Difficulty is not duplicated on the picker.
+- Behaviour change: none in existing flows; `count` / `start` were already supported. The picker only builds links.
+
+### Search and filter
+
+Single-select grade pills (א׳-ו׳, disabled when the grade has no content) and a search box. Search is per selected grade, normalises whitespace, case, Hebrew points and quote marks (`src/topicsPicker/search.ts`), requires every word, and matches the topic name or any activity name (a hit on an activity name preselects that activity). It uses the translated names, so it works in the English UI too. Empty result: message plus "ניקוי החיפוש".
+
+### Last choices
+
+Grade, topic, activity and count are stored in `localStorage` under `mathematico-topic-picker:<user id | guest>` (per signed-in user, per device for a guest; no child profiles). Every field is validated against the live catalog before use, so a removed topic or an invalid count just falls back. With nothing stored, the grade of the last real session is used, else the first grade with content. No topic is preselected by default (the start button is disabled until one is chosen).
+
+### Licensing
+
+Not bypassed and not re-implemented. Activity lists show the existing `LockBadge` for activities the current plan cannot open (`useLockedActivity(path)`, the same call `Card` uses). A locked activity stays selectable, a short note says it is part of the full version, and **start** still links to its route, where the existing `LicensedRoutes` gate shows the existing lock screen. With licensing off (the default) nothing is locked. Difficulty locks stay inside the existing setup screen.
+
+### Accessibility and layout
+
+Grade pills and topic cards are toggle buttons with `aria-pressed`; activities are a native radio group in a `fieldset`/`legend`; count is a labelled button group; the result count is a polite live region. Targets are at least 44px. Under 861px the side panel becomes a section below the cards; picking a topic scrolls it into view so the start button is not lost. Styles: `src/styles/primary-topics-picker.css` (all under `[data-band='primary']`); copy: `primaryTopicsPicker.json` (he/en, same keys).
+
+### Part 2 gaps
+
+- "להכנה למבחן" is a disabled "בקרוב" note (the composer is Part 3).
+- No cross-grade search (search stays inside the selected grade).
+- Activities that set their own length cannot take a count from the picker.
+- Lessons are not offered here (they stay on the grade/topic pages).
+- No picker-level difficulty control (by decision; use "הגדרות נוספות").
+
 ## Gaps and risks (not built, not faked)
 
 - Child profiles and per-child data separation (owner decision: out of scope).
@@ -67,5 +111,4 @@ Nickname rules: trimmed, whitespace collapsed, control and bidi-control characte
 - "עוד לא למדתי" option and a shared practice shell (later part).
 - Per-topic summary after a mixed session (later part).
 - Achievements, mastery confidence ("עוד לא בדקנו מספיק").
-- Remembering the last topic choices (needs the Part 2 picker).
 - A guest nickname lives only on that device; on signing in, the account's own nickname is used (no merge).

@@ -1,0 +1,164 @@
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { renderWithProviders, resetLanguage, useLanguage } from '../../../test/testUtils';
+import { setActiveBandOverride } from '../../../bands/bands';
+import { PrimaryTopicsPage } from '../../../pages/primary/PrimaryTopicsPage';
+import { PrimaryHeaderNav } from '../PrimaryHeaderNav';
+import { EntitlementContext } from '../../../licensing/useEntitlement';
+import { FREE_PLAN } from '../../../licensing/policy';
+import { lastChoicesKey } from '../../../topicsPicker/lastChoices';
+import he from '../../../i18n/locales/he/fragments/primaryTopicsPicker.json';
+import en from '../../../i18n/locales/en/fragments/primaryTopicsPicker.json';
+
+function keys(value: unknown, prefix = ''): string[] {
+  if (value !== null && typeof value === 'object') {
+    return Object.entries(value).flatMap(([k, v]) => keys(v, prefix ? `${prefix}.${k}` : k));
+  }
+  return [prefix];
+}
+
+beforeEach(() => {
+  localStorage.clear();
+  setActiveBandOverride('primary');
+});
+
+afterEach(async () => {
+  setActiveBandOverride(undefined);
+  await resetLanguage();
+});
+
+async function renderPicker() {
+  const view = renderWithProviders(<PrimaryTopicsPage />, ['/topics']);
+  await screen.findByTestId('topics-picker');
+  return view;
+}
+
+describe('topics picker copy', () => {
+  it('has the same keys in Hebrew and English, with no empty strings', () => {
+    expect(keys(he).sort()).toEqual(keys(en).sort());
+    for (const tree of [he, en]) expect(JSON.stringify(tree)).not.toContain('":""');
+  });
+});
+
+describe('primary topics picker', () => {
+  it('opens on the first grade with content; grades without content are disabled pills', async () => {
+    await renderPicker();
+    const group = screen.getByRole('group', { name: 'סינון לפי כיתה' });
+    const pills = within(group).getAllByRole('button');
+    expect(pills.map((pill) => pill.textContent)).toEqual(['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳']);
+    expect(pills[0]).toHaveAttribute('aria-pressed', 'true');
+    expect(pills[3]).toBeEnabled();
+    expect(pills[4]).toBeDisabled();
+    expect(pills[5]).toBeDisabled();
+    expect(screen.getByTestId('topic-card-g1NumbersTo10')).toBeInTheDocument();
+    // Nothing is chosen yet: the start button is disabled.
+    expect(screen.getByTestId('topics-start-disabled')).toBeDisabled();
+    expect(screen.getByTestId('topics-exam-soon')).toHaveAttribute('aria-disabled', 'true');
+    expect(within(screen.getByTestId('topics-exam-hint')).queryByRole('link')).not.toBeInTheDocument();
+  });
+
+  it('selecting a grade, topic and activity shows the summary and a start link with the real count', async () => {
+    await renderPicker();
+    fireEvent.click(screen.getByRole('button', { name: "כיתה ד'" }));
+    const card = screen.getByTestId('topic-card-multiplication');
+    expect(card).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(card);
+    expect(card).toHaveAttribute('aria-pressed', 'true');
+
+    const radios = within(screen.getByTestId('topics-activities')).getAllByRole('radio');
+    expect(radios).toHaveLength(3);
+    expect(radios[0]).toBeChecked();
+
+    const start = screen.getByTestId('topics-start');
+    expect(start).toHaveAttribute('href', '/grade/4/multiplication/multiplication-tables?count=10&start=1');
+    fireEvent.click(screen.getByRole('button', { name: '20' }));
+    expect(screen.getByTestId('topics-start')).toHaveAttribute('href', '/grade/4/multiplication/multiplication-tables?count=20&start=1');
+    expect(screen.getByTestId('topics-summary')).toHaveTextContent('20 שאלות');
+    expect(screen.getByTestId('topics-more-settings')).toHaveAttribute('href', '/grade/4/multiplication/multiplication-tables?count=20');
+
+    // An activity that sets its own length: no count control, plain route.
+    fireEvent.click(radios[1]);
+    expect(screen.getByTestId('topics-count-fixed')).toBeInTheDocument();
+    expect(screen.getByTestId('topics-start')).toHaveAttribute('href', '/grade/4/multiplication/monkey-balloon-shooter');
+    expect(screen.queryByTestId('topics-more-settings')).not.toBeInTheDocument();
+  });
+
+  it('searches by topic and by activity name, and shows an empty state that can be cleared', async () => {
+    await renderPicker();
+    fireEvent.click(screen.getByRole('button', { name: "כיתה ד'" }));
+    const search = screen.getByRole('searchbox', { name: 'חיפוש לפי נושא או תת־נושא' });
+    fireEvent.change(search, { target: { value: '  כדורסל   ' } });
+    expect(screen.getByTestId('topic-card-multiplication')).toBeInTheDocument();
+    expect(screen.queryByTestId('topic-card-penaltyShootout')).not.toBeInTheDocument();
+    // The matching activity is preselected.
+    fireEvent.click(screen.getByTestId('topic-card-multiplication'));
+    expect(within(screen.getByTestId('topics-activities')).getByRole('radio', { name: /כדורסל/ })).toBeChecked();
+
+    fireEvent.change(search, { target: { value: 'zzzzzz' } });
+    expect(screen.getByTestId('topics-empty')).toHaveTextContent('לא נמצאו נושאים לחיפוש הזה');
+    fireEvent.click(screen.getByTestId('topics-clear-search'));
+    expect(screen.queryByTestId('topics-empty')).not.toBeInTheDocument();
+    expect(screen.getByTestId('topics-grid')).toBeInTheDocument();
+  });
+
+  it('remembers the last choices and restores them on the next visit', async () => {
+    const first = await renderPicker();
+    fireEvent.click(screen.getByRole('button', { name: "כיתה ד'" }));
+    fireEvent.click(screen.getByTestId('topic-card-multiplication'));
+    fireEvent.click(within(screen.getByTestId('topics-activities')).getAllByRole('radio')[2]);
+    fireEvent.click(screen.getByRole('button', { name: '5' }));
+    expect(JSON.parse(localStorage.getItem(lastChoicesKey(null)) ?? '{}')).toMatchObject({ gradeId: 4, topicId: 'multiplication', activityId: 'basketballMonkey', count: 5 });
+    first.unmount();
+
+    await renderPicker();
+    expect(screen.getByRole('button', { name: "כיתה ד'" })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByTestId('topic-card-multiplication')).toHaveAttribute('aria-pressed', 'true');
+    expect(within(screen.getByTestId('topics-activities')).getByRole('radio', { name: /כדורסל/ })).toBeChecked();
+    expect(screen.getByTestId('topics-start')).toHaveAttribute('href', '/grade/4/multiplication/basketball-monkey?count=5&start=1');
+  });
+
+  it('ignores a stored choice that no longer exists in the catalog', async () => {
+    localStorage.setItem(lastChoicesKey(null), JSON.stringify({ gradeId: 6, topicId: 'gone', activityId: 'gone', count: 99 }));
+    await renderPicker();
+    expect(screen.getByRole('button', { name: "כיתה א'" })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByTestId('topics-start-disabled')).toBeDisabled();
+  });
+
+  it('marks activities the plan cannot open with the existing lock badge and a note, without blocking the start link', async () => {
+    renderWithProviders(
+      <EntitlementContext.Provider value={FREE_PLAN}>
+        <PrimaryTopicsPage />
+      </EntitlementContext.Provider>,
+      ['/topics'],
+    );
+    await screen.findByTestId('topics-picker');
+    fireEvent.click(screen.getByRole('button', { name: "כיתה ד'" }));
+    fireEvent.click(screen.getByTestId('topic-card-geometry4'));
+    const radios = within(screen.getByTestId('topics-activities')).getAllByRole('radio');
+    // Free plan: the first three activities of the topic registry (lessons count) are open, later ones are locked.
+    expect(within(radios[0].closest('label') as HTMLElement).queryByTestId('lock-badge')).not.toBeInTheDocument();
+    const lockedIndex = radios.findIndex((radio) => within(radio.closest('label') as HTMLElement).queryByTestId('lock-badge'));
+    expect(lockedIndex).toBeGreaterThan(0);
+    expect(screen.queryByTestId('topics-lock-note')).not.toBeInTheDocument();
+    fireEvent.click(radios[lockedIndex]);
+    expect(screen.getByTestId('topics-lock-note')).toBeInTheDocument();
+    expect(screen.getByTestId('topics-start')).toHaveAttribute('href', expect.stringContaining('/grade/4/geometry/'));
+  });
+
+  it('works in English', async () => {
+    await useLanguage('en');
+    await renderPicker();
+    expect(screen.getByRole('heading', { level: 1, name: 'What are we focusing on today?' })).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: 'Filter by grade' })).toBeInTheDocument();
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'zzzz' } });
+    await waitFor(() => expect(screen.getByTestId('topics-empty')).toHaveTextContent('No topics match'));
+  });
+});
+
+describe('primary navigation to the picker', () => {
+  it('the topics tab is active on /topics', () => {
+    renderWithProviders(<PrimaryHeaderNav />, ['/topics']);
+    expect(screen.getByTestId('nav-topics')).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByTestId('nav-topics')).toHaveAttribute('href', '/topics');
+  });
+});

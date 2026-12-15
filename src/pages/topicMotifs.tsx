@@ -1,0 +1,29 @@
+import type { ReactNode } from 'react';
+import { GridGlyph } from '../components/icons';
+import { grade1A01A03TopicMotifs } from '../grade1/activities';
+import { grade1A04A07TopicMotifs } from '../grade1/a04a07/registry';
+
+/**
+ * Each topic is represented by its own mathematical notation rather than a
+ * generic educational icon, so the listing reads as mathematics at a glance.
+ */
+export const TOPIC_MOTIF: Record<string, ReactNode> = {
+  arithmeticFluency: '+',
+  geometryAnglesTriangles: '△',
+  divisionWithRemainder: '÷',
+  simpleFractions: '½',
+  fractionsPart1: '¾',
+  multiplication: '×',
+  penaltyShootout: '+',
+  coordinateSystem: <GridGlyph className="card-icon-svg" />,
+  signedNumbers: '±',
+  fractions: '⅓',
+  geometry: '∠',
+  algebraBasics: 'x²',
+  decimalPlaceValue: '#',
+  ...grade1A01A03TopicMotifs,
+  ...grade1A04A07TopicMotifs,
+  grade1NumbersTo100: '100',
+  grade1WholeTens: '10',
+  grade1DataTime: '◔',
+};
