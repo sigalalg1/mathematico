@@ -1,8 +1,9 @@
 import { expect, test, type Page } from './fixtures';
-
-// openFamily re-rolls random practice sessions (up to 60 times) until the wanted family shows up,
-// which can exceed the default 30 s budget when the machine is busy.
-test.setTimeout(120_000);
+import { generateAdditionQuestions } from '../src/signedNumbers/units/additionQuestions';
+import { generateSubtractionQuestions } from '../src/signedNumbers/units/subtractionQuestions';
+import { generateMultiplicationQuestions } from '../src/signedNumbers/units/multiplicationQuestions';
+import { generateDivisionQuestions } from '../src/signedNumbers/units/divisionQuestions';
+import { generatePrecedenceQuestions } from '../src/signedNumbers/units/precedenceQuestions';
 
 const BASE = '/grade/7/signed-numbers';
 
@@ -27,23 +28,44 @@ async function clean(page: Page) {
   expect(r.raw).toBe(false);
 }
 
-async function openFamily(page: Page, path: string, level: string, family: string): Promise<boolean> {
-  for (let attempt = 0; attempt < 60; attempt += 1) {
-    await page.goto(`${BASE}/${path}`);
-    await page.getByTestId(`tr-difficulty-${level}`).click();
-    await page.getByTestId('tr-count-5').click();
-    await page.getByTestId('tr-start').click();
-    await page.getByTestId('sn-scene').waitFor();
-    if ((await page.getByTestId('sn-scene').getAttribute('data-family')) === family) return true;
+type Level = 'basic' | 'intermediate' | 'advanced';
+type Generate = (input: { difficulty: Level; count: number; seed?: number }) => { payload?: { family: string } }[];
+const GENERATORS: Record<string, Generate> = {
+  addition: generateAdditionQuestions as Generate,
+  subtraction: generateSubtractionQuestions as Generate,
+  multiplication: generateMultiplicationQuestions as Generate,
+  division: generateDivisionQuestions as Generate,
+  'order-of-operations': generatePrecedenceQuestions as Generate,
+};
+
+/**
+ * The session seed is floor(Math.random() * 0x7fffffff) and the first family is a function of that seed, so a session that
+ * opens on the wanted family is found here (Node side) by trying constant Math.random values, then forced in the page.
+ */
+function randomOpeningOn(path: string, level: Level, family: string): number {
+  for (let step = 0; step < 512; step += 1) {
+    const value = (step + 0.5) / 512;
+    const first = GENERATORS[path]({ difficulty: level, count: 5, seed: Math.floor(value * 0x7fffffff) })[0].payload?.family;
+    if (first === family) return value;
   }
-  return false;
+  throw new Error(`no seed opens ${path}/${level} on ${family}`);
+}
+
+async function openFamily(page: Page, path: string, level: Level, family: string): Promise<void> {
+  const value = randomOpeningOn(path, level, family);
+  await page.addInitScript((v) => void (Math.random = () => v), value);
+  await page.goto(`${BASE}/${path}`);
+  await page.getByTestId(`tr-difficulty-${level}`).click();
+  await page.getByTestId('tr-count-5').click();
+  await page.getByTestId('tr-start').click();
+  await expect(page.getByTestId('sn-scene')).toHaveAttribute('data-family', family);
 }
 
 for (const width of [360, 1280]) {
   for (const [family, path, level, hasTable] of STORIES) {
     test(`${family} (${path}, ${level}) shows its story at ${width}px, Hebrew RTL`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
-      expect(await openFamily(page, path, level, family)).toBe(true);
+      await openFamily(page, path, level, family);
       await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
       if (!hasTable) await expect(page.getByTestId('sn-prompt')).toContainText(/ש״ח|שקלים|מעלות|נקודות|מטרים|טון/);
       if (hasTable) await expect(page.getByTestId('sn-story-table')).toBeVisible();
@@ -69,7 +91,7 @@ test('English: the story table is LTR-safe and the review opens on stories', asy
   await page.goto(`${BASE}/addition`);
   await page.getByRole('button', { name: 'שפה' }).click();
   await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-  expect(await openFamily(page, 'addition', 'intermediate', 'storyRunningBalance')).toBe(true);
+  await openFamily(page, 'addition', 'intermediate', 'storyRunningBalance');
   await expect(page.getByTestId('sn-story-table')).toBeVisible();
   await expect(page.getByTestId('sn-prompt')).toContainText(/balance/);
   await clean(page);
