@@ -45,7 +45,10 @@ test.describe('primary app (VITE_BAND=primary)', () => {
     await expect(page.getByTestId('path-skills')).toHaveAttribute('aria-disabled', 'true');
     await expect(page.getByTestId('path-skills').getByRole('link')).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'כניסה להורים' })).toHaveAttribute('href', '/account');
+    // "Start practising" opens the in-app home; its "specific topic" card leads to grade selection.
     await page.getByTestId('path-start').click();
+    await expect(page).toHaveURL(/\/home$/);
+    await page.getByTestId('home-card-topic').getByRole('link').click();
     await expect(page).toHaveURL(/\/start$/);
     await page.getByRole('link', { name: /כיתה ד/ }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'בחרו נושא' })).toBeVisible();

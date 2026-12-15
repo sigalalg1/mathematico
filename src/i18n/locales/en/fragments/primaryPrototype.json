@@ -1,0 +1,69 @@
+{
+  "primary": {
+    "tabs": {
+      "label": "Main navigation",
+      "home": "Home",
+      "topics": "Practise by topic",
+      "exam": "Test prep",
+      "personal": "My practice",
+      "soon": "Soon"
+    },
+    "chip": {
+      "profileLabel": "My profile",
+      "profileLabelNamed": "My profile: {{name}}",
+      "guestName": "My profile"
+    },
+    "home": {
+      "pageTitle": "How shall we practise today?",
+      "greetingNamedReturning": "Hi {{name}}, good to see you back",
+      "greetingNamedNew": "Hi {{name}}, good to see you",
+      "greetingReturning": "Hi, good to see you back",
+      "greetingNew": "Hi, good to see you",
+      "addNickname": "You can add a nickname",
+      "changeNickname": "Change nickname",
+      "routesLabel": "Ways to practise",
+      "topic": {
+        "title": "A specific topic",
+        "body": "Pick one topic and focus on it",
+        "action": "Pick a topic"
+      },
+      "exam": {
+        "title": "Preparing for a test",
+        "body": "Build a quiz from the topics on your test",
+        "action": "Build a quiz"
+      },
+      "personal": {
+        "title": "My practice",
+        "body": "Start practising and get to know your skills",
+        "action": "Start practising"
+      },
+      "continueTitle": "Another round on the same topic?",
+      "continueAction": "Practise again",
+      "inviteTitle": "Even a few minutes is a good start",
+      "inviteBody": "Start with a topic that feels familiar and go at your own pace.",
+      "footLine": "Every practice is a step forward",
+      "progressLink": "My progress"
+    },
+    "profile": {
+      "pageTitle": "My profile",
+      "pageSubtitle": "A few small things that make the app yours.",
+      "cardTitle": "My profile",
+      "save": "Save",
+      "saved": "Saved",
+      "saveFailed": "We could not save. Please try again.",
+      "storedGuest": "Saved on this device only.",
+      "storedAccount": "Saved in your account.",
+      "countLabel": "{{current}}/{{max}}",
+      "accountLink": "Account details and password",
+      "progressLink": "My progress",
+      "fields": {
+        "nickname": {
+          "label": "What is your name? A nickname is fine too",
+          "hint": "Up to {{max}} characters. You can leave it empty.",
+          "placeholder": "For example: Noa",
+          "privacy": "The nickname is only used to greet you on screen."
+        }
+      }
+    }
+  }
+}

@@ -26,3 +26,7 @@ If the licensing work also adds a migration numbered `0002`, rename one of them 
 ## 3. Parental consent
 
 Sign-up requires a checkbox (parent/guardian, or use with their permission, plus agreement to the Terms and Privacy Policy). The agreed version and time are saved in the user's metadata (`consent_version`, `consent_at`). `CONSENT_VERSION` is in `src/legal/consent.ts`; bump it when the legal text changes. The checkbox is a self-declaration, not verified parental consent; ask a lawyer whether that is enough for the target markets (for example COPPA applies to children under 13 in the US).
+
+## 4. Profile nickname (primary app, `/profile`)
+
+The primary app lets the learner set an optional nickname ("איך קוראים לך? אפשר גם כינוי", up to 20 characters, plain text) that is used only to greet them on screen. Signed in: stored in the Supabase auth user's metadata (`user_metadata.profile_settings.nickname`, no new table). Guest: stored in this device's localStorage (`mathematico-guest-profile`). It is personal data that may belong to a minor (a first name is likely), so it needs legal review: add it to the Privacy Policy data list (stored with the account, used only for the on-screen greeting, removed when the account is deleted), confirm the wording of the note under the field, and decide whether the nickname should be discouraged from being a full real name. The in-app note currently says only that it is used to greet the learner on screen. Deleting the account removes the auth user, and with it this metadata.
