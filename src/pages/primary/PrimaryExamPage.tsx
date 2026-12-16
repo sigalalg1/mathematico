@@ -1,4 +1,5 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { PageLayout } from '../../components/PageLayout';
 import { useAuth } from '../../auth/useAuth';
@@ -7,6 +8,7 @@ import { useEntitlement } from '../../licensing/useEntitlement';
 import { getExamActivity, isExamActivityLocked } from '../../exam/examCatalog';
 import { resolveExamCount, readSavedList, restoreSavedList } from '../../exam/examComposer';
 import { buildExam, createTrainingGenerator, type Exam, type ExamAnswer } from '../../exam/examSession';
+import { PERSONAL_QUESTION_COUNT, personalPracticeGrade, pickPersonalActivities } from '../../exam/personalPractice';
 import { ExamComposer, type ExamConfig } from './exam/ExamComposer';
 import { ExamRun } from './exam/ExamRun';
 import { ExamSummary } from './exam/ExamSummary';
@@ -38,22 +40,22 @@ function ExamFlow({ userId }: { userId: string | null }) {
   const [stage, setStage] = useState<Stage>({ kind: 'compose' });
   const [error, setError] = useState<string | null>(null);
 
-  const start = useCallback(
-    (previousKey = 0) => {
-      // Locked activities never enter a mixed exam (the composer does not let them be picked either).
-      const activityIds = config.activityIds.filter((id) => {
-        const activity = getExamActivity(id);
-        return activity !== undefined && !isExamActivityLocked(activity, plan);
-      });
-      if (activityIds.length === 0) return;
+  const [params, setParams] = useSearchParams();
+  const autoStarted = useRef(false);
+  /** What the current exam was built from, so "another one" repeats a quick start too (not only the composer list). */
+  const lastSource = useRef<{ activityIds: string[]; total: number; deferred: boolean } | null>(null);
+
+  const begin = useCallback(
+    (source: { activityIds: string[]; total: number; deferred: boolean }, previousKey = 0) => {
       try {
         const exam = buildExam({
-          activityIds,
-          total: resolveExamCount(config.wantedCount, activityIds.length),
-          deferred: config.deferred,
+          activityIds: source.activityIds,
+          total: source.total,
+          deferred: source.deferred,
           seed: newSeed(),
           generate: createTrainingGenerator(isDifficultyLocked),
         });
+        lastSource.current = source;
         setError(null);
         setStage({ kind: 'run', exam, key: previousKey + 1 });
       } catch {
@@ -61,13 +63,52 @@ function ExamFlow({ userId }: { userId: string | null }) {
         setStage({ kind: 'compose' });
       }
     },
-    [config, plan, isDifficultyLocked, t],
+    [isDifficultyLocked, t],
   );
+
+  const unlocked = useCallback(
+    (ids: string[]) =>
+      ids.filter((id) => {
+        const activity = getExamActivity(id);
+        return activity !== undefined && !isExamActivityLocked(activity, plan);
+      }),
+    [plan],
+  );
+
+  const start = useCallback(
+    (previousKey = 0) => {
+      // Locked activities never enter a mixed exam (the composer does not let them be picked either).
+      const activityIds = unlocked(config.activityIds);
+      if (activityIds.length === 0) return;
+      begin({ activityIds, total: resolveExamCount(config.wantedCount, activityIds.length), deferred: config.deferred }, previousKey);
+    },
+    [config, unlocked, begin],
+  );
+
+  // Quick starts from the home screen (a one-shot reaction to the URL, guarded by a ref): `?start=saved` (the saved list) and `?start=personal&grade=N` (my practice).
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    const mode = params.get('start');
+    if (autoStarted.current || (mode !== 'saved' && mode !== 'personal')) return;
+    autoStarted.current = true;
+    setParams({}, { replace: true });
+    if (mode === 'saved') {
+      const saved = readSavedList(userId);
+      const restored = saved ? restoreSavedList(saved) : null;
+      const ids = restored ? unlocked(restored.activityIds) : [];
+      if (restored && ids.length > 0) begin({ activityIds: ids, total: resolveExamCount(restored.count, ids.length), deferred: restored.deferred });
+      return;
+    }
+    const grade = personalPracticeGrade(Number(params.get('grade')) || null);
+    const ids = grade === null ? [] : pickPersonalActivities(grade, plan);
+    if (ids.length > 0) begin({ activityIds: ids, total: PERSONAL_QUESTION_COUNT, deferred: false });
+  }, [params, setParams, userId, plan, unlocked, begin]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   if (stage.kind === 'run') {
     // No back link while the exam runs: leaving goes through the confirmation inside the exam.
     return (
-      <PageLayout title={t('primary.exam.run.label')} eyebrow={t('primary.exam.eyebrow')} titleUnderline>
+      <PageLayout title={t('primary.exam.run.label')} eyebrow={t('primary.exam.eyebrow')} titleUnderline variant="game">
         <ExamRun
           key={stage.key}
           exam={stage.exam}
@@ -90,24 +131,13 @@ function ExamFlow({ userId }: { userId: string | null }) {
           exam={stage.exam}
           answers={stage.answers}
           userId={userId}
-          onAgain={() => start(stage.key)}
+          onAgain={() => (lastSource.current ? begin(lastSource.current, stage.key) : start(stage.key))}
           onEdit={() => setStage({ kind: 'compose' })}
         />
       </PageLayout>
     );
   }
-  return (
-    <PageLayout
-      title={t('primary.exam.title')}
-      subtitle={t('primary.exam.subtitle')}
-      eyebrow={t('primary.exam.eyebrow')}
-      titleUnderline
-      backTo="/home"
-      backLabel={t('primary.nav.home')}
-    >
-      <ExamComposer userId={userId} config={config} onChange={setConfig} onStart={() => start()} error={error} />
-    </PageLayout>
-  );
+  return <ExamComposer userId={userId} config={config} onChange={setConfig} onStart={() => start()} error={error} />;
 }
 
 export function PrimaryExamPage() {
@@ -116,7 +146,7 @@ export function PrimaryExamPage() {
   // Wait for the session so the saved list is read for the right user.
   if (isInitializing) {
     return (
-      <PageLayout title={t('primary.exam.title')} eyebrow={t('primary.exam.eyebrow')} titleUnderline backTo="/home" backLabel={t('primary.nav.home')}>
+      <PageLayout title={t('primary.notebook.exam.title')} backTo="/home" backLabel={t('primary.notebook.backHome')}>
         {null}
       </PageLayout>
     );

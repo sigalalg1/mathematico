@@ -12,15 +12,15 @@ import { useLastSession } from './useLastSession';
 import { RouteFallback } from '../routes/RouteFallback';
 import './HomePage.css';
 
-// Lazy: the middle band never downloads the primary welcome screen.
-const PrimaryWelcomePage = lazy(() => import('./primary/PrimaryWelcomePage').then((m) => ({ default: m.PrimaryWelcomePage })));
+// Lazy: the middle band never downloads the primary home screen.
+const PrimaryHomePage = lazy(() => import('./primary/PrimaryHomePage').then((m) => ({ default: m.PrimaryHomePage })));
 
 export function HomePage() {
-  // Primary band (חשבוניקס): the home is the welcome screen; grade selection lives at /start.
+  // Primary band (חשבוניקס): the landing page is the one prototype home (also served at /home); grade selection lives at /start.
   if (getActiveBand() === 'primary') {
     return (
       <Suspense fallback={<RouteFallback />}>
-        <PrimaryWelcomePage />
+        <PrimaryHomePage />
       </Suspense>
     );
   }

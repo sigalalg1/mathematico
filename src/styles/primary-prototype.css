@@ -119,16 +119,16 @@
   width: auto;
 }
 
-[data-band='primary'] .cx-route-art-purple {
-  background: linear-gradient(120deg, #f2ecff, #e7dcff);
+[data-band='primary'] .cx-route-art-teal {
+  background: linear-gradient(120deg, #eef5f1, #dcebe5);
 }
 
 [data-band='primary'] .cx-route-art-orange {
-  background: linear-gradient(120deg, #fff0de, #ffe3c3);
+  background: linear-gradient(120deg, #fff3e5, #ffe5c8);
 }
 
 [data-band='primary'] .cx-route-art-lime {
-  background: linear-gradient(120deg, #f5f9dd, #e9f3b4);
+  background: linear-gradient(120deg, #f5f8e4, #e8f0bd);
 }
 
 [data-band='primary'] .cx-route-copy {
@@ -156,7 +156,7 @@
 
 [data-band='primary'] .cx-route-desc {
   margin: 0 0 var(--space-3);
-  color: #5d5478;
+  color: var(--muted);
   font-size: var(--text-md);
   min-height: 3.2em;
 }
@@ -187,7 +187,7 @@
 }
 
 [data-band='primary'] .cx-btn-soft:hover {
-  background: #e0d8ff;
+  background: #d6e7e0;
 }
 
 [data-band='primary'] .btn.is-disabled {
@@ -335,7 +335,7 @@
   width: 20px;
   height: 20px;
   transform: translateY(-50%);
-  color: #6f6890;
+  color: var(--muted);
   pointer-events: none;
 }
 
@@ -511,18 +511,18 @@
 [data-band='primary'] .header-nav-link.is-soon {
   background: transparent;
   border: 1.5px dashed var(--cx-purple-line);
-  color: #5d5b80;
+  color: var(--muted);
   cursor: not-allowed;
   box-shadow: none;
 }
 
 [data-band='primary'] .header-nav-link.is-soon:hover {
   background: transparent;
-  color: #5d5b80;
+  color: var(--muted);
 }
 
 [data-band='primary'] .header-nav-link.is-soon .header-nav-icon {
-  color: #7c76a0;
+  color: var(--muted);
 }
 
 [data-band='primary'] .header-nav-soon-tag {
@@ -530,7 +530,7 @@
   font-size: 11px;
   font-weight: 700;
   line-height: 1.1;
-  color: #a64a00;
+  color: var(--cx-orange-ink);
 }
 
 [data-band='primary'] .header-nav-link-text {

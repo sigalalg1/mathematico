@@ -6,23 +6,25 @@ const PRIMARY_URL = `http://127.0.0.1:${Number(process.env.PW_PRIMARY_PORT ?? PO
 test.describe('primary home (/home) and profile (/profile)', () => {
   test.use({ baseURL: PRIMARY_URL });
 
-  test('no history: three entry cards, only "specific topic" is live, inviting strip', async ({ page }) => {
+  test('no history: three equal cards, all live, no greeting without a nickname', async ({ page }) => {
     await page.goto('/home');
-    await expect(page.getByRole('heading', { level: 1, name: 'איך מתאמנים היום?' })).toBeVisible();
-    await expect(page.getByTestId('home-greeting')).toContainText('היי, טוב שבאת');
-    await expect(page.getByTestId('home-invite')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('יש לך ראש למשחק');
+    await expect(page.getByTestId('home-greeting')).toHaveCount(0);
     await expect(page.getByTestId('home-continue')).toHaveCount(0);
-    // Test prep is live; "my practice" is still an honest disabled "soon" card.
-    await expect(page.getByTestId('home-card-exam').getByRole('link')).toHaveAttribute('href', '/exam');
-    await expect(page.getByTestId('home-card-exam')).not.toContainText('בקרוב');
-    const personal = page.getByTestId('home-card-personal');
-    await expect(personal).toHaveAttribute('aria-disabled', 'true');
-    await expect(personal.getByRole('link')).toHaveCount(0);
-    await expect(personal).toContainText('בקרוב');
-    await expect(page.getByTestId('nav-exam')).toHaveAttribute('href', '/exam');
-    await expect(page.getByTestId('nav-personal')).toHaveAttribute('aria-disabled', 'true');
-    await page.getByTestId('home-card-topic').getByRole('link').click();
+    await expect(page.getByTestId('home-exam-build')).toHaveAttribute('href', '/exam');
+    await expect(page.getByTestId('home-card-personal')).not.toContainText('בקרוב');
+    await expect(page.getByTestId('home-personal-start')).toHaveAttribute('href', /\/exam\?start=personal&grade=\d/);
+    await expect(page.getByTestId('nav-exam')).toBeHidden();
+    await page.getByTestId('home-topic-start').click();
     await expect(page).toHaveURL(/\/topics$/);
+    await expect(page.getByTestId('nav-exam')).toHaveAttribute('href', '/exam');
+  });
+
+  test('my practice starts a short mixed practice', async ({ page }) => {
+    await page.goto('/home');
+    await page.getByTestId('home-personal-start').click();
+    await expect(page.getByTestId('exam-run')).toBeVisible();
+    await expect(page).toHaveURL(/\/exam$/);
   });
 
   test('a real last session shows the continue card', async ({ page }) => {
@@ -71,14 +73,27 @@ test.describe('primary home (/home) and profile (/profile)', () => {
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         expect(overflow).toBeLessThanOrEqual(1);
       }
-      await page.goto('/home');
+      await page.goto('/topics');
       for (const id of ['nav-home', 'nav-topics', 'user-chip']) {
         const box = await page.getByTestId(id).boundingBox();
         expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
         expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
       }
-      const action = await page.getByTestId('home-card-topic').getByRole('link').boundingBox();
+      await page.goto('/home');
+      const action = await page.getByTestId('home-topic-start').boundingBox();
       expect(action?.height ?? 0).toBeGreaterThanOrEqual(44);
     });
   });
+
+  for (const [width, height] of [[1280, 720], [1280, 650], [1440, 800], [1024, 700], [820, 1180], [1180, 820]]) {
+    test(`the landing page fits the window without page scroll at ${width}x${height}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto('/');
+      await page.waitForSelector('h1');
+      const extra = await page.evaluate(() => (document.scrollingElement?.scrollHeight ?? 0) - window.innerHeight);
+      expect(extra).toBeLessThanOrEqual(1);
+      await expect(page.getByTestId('home-topic-start')).toBeInViewport();
+      await expect(page.getByTestId('home-parents-link')).toBeInViewport();
+    });
+  }
 });

@@ -46,9 +46,12 @@ export function transformServiceWorker(source: string, band: BandId): string {
 export function transformIndexHtml(html: string, band: BandId): string {
   const { manifest } = BANDS[band];
   // The shared page links the full app's SVG favicon first, which browsers prefer for the tab. The primary band
-  // ships its own PNG icons only, so its page must not link that SVG (the tab would keep the old logo).
+  // links its own mark instead (public/brand/primary/cheshbonix-favicon.svg), so the tab never shows the old logo.
+  const sharedSvgIcon = /<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg" \/>/;
   const withoutSharedSvgIcon =
-    band === 'primary' ? html.replace(/[ \t]*<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg" \/>\r?\n?/, '') : html;
+    band === 'primary'
+      ? html.replace(sharedSvgIcon, '<link rel="icon" type="image/svg+xml" href="/brand/primary/cheshbonix-favicon.svg" />')
+      : html;
   return withoutSharedSvgIcon
     .replace(/<title>[^<]*<\/title>/, `<title>${manifest.name}</title>`)
     .replace(/(<meta name="theme-color" content=")[^"]*(")/, `$1${manifest.themeColor}$2`)
@@ -63,10 +66,18 @@ export function bandPwa(band: BandId | null): Plugin {
   let publicDir = '';
   return {
     name: 'mathletica-band-pwa',
-    apply: 'build',
     configResolved(config) {
       outDir = path.resolve(config.root, config.build.outDir);
       publicDir = config.publicDir;
+    },
+    // Dev server: serve the band's manifest from memory (the build writes it to disk instead).
+    configureServer(server) {
+      if (band === null) return;
+      server.middlewares.use('/manifest.webmanifest', (_req, res) => {
+        const base = JSON.parse(fs.readFileSync(path.join(publicDir, 'manifest.webmanifest'), 'utf8')) as ManifestFile;
+        res.setHeader('Content-Type', 'application/manifest+json');
+        res.end(JSON.stringify(buildManifest(base, band), null, 2));
+      });
     },
     transformIndexHtml(html) {
       return band === null ? html : transformIndexHtml(html, band);

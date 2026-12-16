@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
-import { renderWithProviders, resetLanguage } from '../../../test/testUtils';
+import { render, screen } from '@testing-library/react';
+import { renderWithProviders, resetLanguage, useLanguage } from '../../../test/testUtils';
 import { setActiveBandOverride } from '../../../bands/bands';
 import { HomePage } from '../../../pages/HomePage';
 import { Mascot } from '../Mascot';
@@ -32,9 +32,10 @@ describe('primary design copy', () => {
 });
 
 describe('mascot and logo', () => {
-  it('mascot is decorative unless given a title, and is an svg (never an emoji)', () => {
+  it('mascot is the fox image, decorative unless given a title (never an emoji)', () => {
     const { container, rerender } = render(<Mascot />);
-    expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelector('img')).toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelector('img')).toHaveAttribute('src', '/brand/primary/cheshbonix-fox.png');
     rerender(<Mascot title="דמות" />);
     expect(screen.getByRole('img', { name: 'דמות' })).toBeInTheDocument();
   });
@@ -43,20 +44,42 @@ describe('mascot and logo', () => {
     renderWithProviders(<CheshbonixLogo />);
     expect(screen.getByRole('img', { name: 'חשבוניקס' })).toBeInTheDocument();
   });
+
+  it('logo is the inline SVG mark plus live text (no bitmap), in every size', () => {
+    for (const size of ['sm', 'md', 'lg'] as const) {
+      const { container, unmount } = renderWithProviders(<CheshbonixLogo size={size} />);
+      const lockup = container.querySelector('.cx-logo-lockup');
+      expect(lockup).toHaveAttribute('aria-label', 'חשבוניקס');
+      expect(lockup?.querySelector('svg.cx-logo-mark')).toHaveAttribute('aria-hidden', 'true');
+      expect(lockup?.querySelector('svg path[fill="#F4AB60"]')).not.toBeNull();
+      expect(lockup?.querySelector('svg path[fill="#8BBFB2"], svg path[stroke="#8BBFB2"]')).not.toBeNull();
+      expect(container.querySelector('.cx-logo-word')).toHaveTextContent('חשבוניקס');
+      expect(container.querySelector('img')).toBeNull();
+      expect(container.querySelector('.cx-logo')).toHaveClass(`cx-logo-${size}`);
+      unmount();
+    }
+  });
+
+  it('logo follows the UI language', async () => {
+    await useLanguage('en');
+    const { container } = renderWithProviders(<CheshbonixLogo />);
+    expect(screen.getByRole('img', { name: 'Cheshbonix' })).toBeInTheDocument();
+    expect(container.querySelector('.cx-logo-word')).toHaveAttribute('dir', 'ltr');
+    expect(container.querySelector('.cx-logo-word')).toHaveTextContent('Cheshbonix');
+  });
 });
 
-describe('primary welcome screen', () => {
-  it('shows both entry paths: start is a live link, the skills check is honestly unavailable', async () => {
+describe('primary landing page', () => {
+  it('is the prototype home: three cards, parents link and legal links, no old welcome art', async () => {
     setActiveBandOverride('primary');
     renderWithProviders(<HomePage />);
-    const start = await screen.findByTestId('path-start');
-    expect(start).toHaveAttribute('href', '/home');
-    const skills = screen.getByTestId('path-skills');
-    expect(skills).toHaveAttribute('aria-disabled', 'true');
-    expect(within(skills).queryByRole('link')).not.toBeInTheDocument();
-    expect(within(skills).getByText('בקרוב')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'כניסה להורים' })).toHaveAttribute('href', '/account');
-    expect(screen.getByRole('link', { name: 'יוצרים חשבון משפחתי' })).toHaveAttribute('href', '/account?mode=signUp');
+    expect(await screen.findByTestId('home-card-topic')).toBeInTheDocument();
+    expect(screen.getByTestId('home-card-exam')).toBeInTheDocument();
+    expect(screen.getByTestId('home-card-personal')).toBeInTheDocument();
+    expect(screen.queryByTestId('path-start')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('path-skills')).not.toBeInTheDocument();
+    expect(screen.getByTestId('home-parents-link')).toHaveAttribute('href', '/account');
+    expect(screen.getByRole('link', { name: 'מדיניות הפרטיות' })).toHaveAttribute('href', '/privacy');
   });
 
   it('the full app (no band) keeps its original home', () => {

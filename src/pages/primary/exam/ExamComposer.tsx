@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FilterBar, FilterPills, SearchField, SegmentedControl, SidePanel } from '../../../components/primary/proto';
+import { PageLayout } from '../../../components/PageLayout';
+import { FilterBar, FilterPills, SearchField, SidePanel } from '../../../components/primary/proto';
 import { useEntitlement } from '../../../licensing/useEntitlement';
 import { LockBadge } from '../../../licensing/LockBadge';
 import {
@@ -22,6 +23,7 @@ import {
   type ExamActivity,
 } from '../../../exam/examCatalog';
 import { filterTopicActivities } from '../../../topicsPicker/search';
+import { subjectToneForTopic } from '../../../topicsPicker/subjectTone';
 
 const PRIMARY_GRADES = [1, 2, 3, 4, 5, 6];
 
@@ -54,6 +56,7 @@ export function ExamComposer({ userId, config, onChange, onStart, error }: ExamC
   });
   const [query, setQuery] = useState('');
   const [message, setMessage] = useState<string | null>(null);
+  const [optionsOpen, setOptionsOpen] = useState(false);
   const [limitHit, setLimitHit] = useState(false);
   const [saved, setSaved] = useState(() => readSavedList(userId));
 
@@ -137,8 +140,82 @@ export function ExamComposer({ userId, config, onChange, onStart, error }: ExamC
   const extra = selected.length > 0 ? count - base * selected.length : 0;
   const anyLocked = groups.some((group) => group.activities.some((activity) => isExamActivityLocked(activity, plan)));
 
+  const startLabel = selected.length > 0 ? t('primary.notebook.exam.startWithCount', { count }) : t('primary.notebook.exam.start');
+  const summaryLine =
+    selected.length > 0
+      ? t('primary.notebook.exam.summary', {
+          selected: t('primary.exam.selectedCount', { count: selected.length }),
+          count,
+          feedback: t(config.deferred ? 'primary.notebook.exam.feedbackEnd' : 'primary.notebook.exam.feedbackEach'),
+        })
+      : t('primary.exam.selectedNone');
+
+  const actions = (
+    <>
+      <button
+        type="button"
+        className="btn btn-soft"
+        aria-expanded={optionsOpen}
+        aria-controls="exam-options"
+        data-testid="exam-options-toggle"
+        onClick={() => setOptionsOpen((open) => !open)}
+      >
+        {t(optionsOpen ? 'primary.notebook.optionsClose' : 'primary.notebook.optionsOpen')}
+      </button>
+      <button type="button" className="btn btn-orange" disabled={selected.length === 0} data-testid="exam-start" onClick={onStart}>
+        {startLabel}
+      </button>
+    </>
+  );
+
+  const settings = optionsOpen ? (
+    <div className="cx-settings-block" id="exam-options" data-testid="exam-options">
+      <div className="cx-settings-inline">
+        <FilterPills
+          label={t('primary.exam.countLabel')}
+          caption={t('primary.notebook.exam.countCaption')}
+          options={countOptions.map((value) => ({ value, label: String(value) }))}
+          selected={[count]}
+          onToggle={(value) => setConfig({ wantedCount: value })}
+        />
+        <label className="cx-toggle-row">
+          <input
+            type="checkbox"
+            role="switch"
+            checked={config.deferred}
+            data-testid="exam-deferred"
+            onChange={(event) => setConfig({ deferred: event.target.checked })}
+          />
+          <span>{t('primary.exam.feedbackToggle')}</span>
+        </label>
+      </div>
+      <p className="cxt-note">{t(config.deferred ? 'primary.exam.feedbackOnHelp' : 'primary.exam.feedbackOffHelp')}</p>
+      {selected.length > 5 && (
+        <p className="cxt-note" data-testid="exam-count-rule">
+          {t('primary.exam.countRule', { n: selected.length, min: minCount })}
+        </p>
+      )}
+      {selected.length > 0 && (
+        <p className="cxt-note" data-testid="exam-split">
+          {extra === 0 ? t('primary.exam.splitEven', { count: base }) : t('primary.exam.splitExtra', { count: base, extra })}
+        </p>
+      )}
+    </div>
+  ) : null;
+
   return (
-    <div className="cx-workspace cxe-workspace" data-testid="exam-composer">
+    <PageLayout
+      title={t('primary.notebook.exam.title')}
+      subtitle={<span data-testid="exam-summary-line">{summaryLine}</span>}
+      backTo="/home"
+      backLabel={t('primary.notebook.backHome')}
+      actions={actions}
+      settings={settings}
+    >
+      <p className="cx-defaults-note" data-testid="exam-defaults-note">
+        {t(selected.length > 0 ? 'primary.notebook.exam.defaultsNote' : 'primary.exam.startHint')}
+      </p>
+      <div className="cx-workspace cxe-workspace" data-testid="exam-composer">
       <section aria-label={t('primary.exam.sectionLabel')}>
         <FilterBar>
           <SearchField
@@ -148,7 +225,13 @@ export function ExamComposer({ userId, config, onChange, onStart, error }: ExamC
             label={t('primary.exam.searchLabel')}
             placeholder={t('primary.exam.searchPlaceholder')}
           />
-          <FilterPills label={t('primary.exam.gradeFilter')} options={gradeOptions} selected={gradeFilter} onToggle={toggleGrade} />
+          <FilterPills
+            label={t('primary.exam.gradeFilter')}
+            caption={t('primary.notebook.exam.gradeCaption')}
+            options={gradeOptions}
+            selected={gradeFilter}
+            onToggle={toggleGrade}
+          />
         </FilterBar>
         <p className="cxt-note">{t('primary.exam.filterNote')}</p>
         {anyLocked && (
@@ -159,7 +242,7 @@ export function ExamComposer({ userId, config, onChange, onStart, error }: ExamC
 
         {groups.length > 0 ? (
           groups.map((group) => (
-            <fieldset className="cxe-group" key={`${group.gradeId}:${group.topicId}`} data-testid={`exam-group-${group.gradeId}-${group.topicId}`}>
+            <fieldset className="cxe-group" key={`${group.gradeId}:${group.topicId}`} data-subject={subjectToneForTopic(group.topicId)} data-testid={`exam-group-${group.gradeId}-${group.topicId}`}>
               <legend className="cxe-group-title">{t('primary.exam.groupTitle', { grade: t(`grades.${group.gradeId}`), topic: group.topicName })}</legend>
               {group.activities.map((activity) => {
                 const checked = selected.includes(activity.id);
@@ -194,26 +277,28 @@ export function ExamComposer({ userId, config, onChange, onStart, error }: ExamC
         <p className="cxt-note">{t('primary.exam.excludedNote')}</p>
       </section>
 
-      <SidePanel id="exam-panel" title={t('primary.exam.panelTitle')} label={t('primary.exam.panelLabel')}>
-        {error && (
-          <p className="cxt-lock-note" role="alert" data-testid="exam-error">
-            {error}
+
+        <SidePanel
+          id="exam-panel"
+          title={t('primary.notebook.exam.panelTitle')}
+          badge={t('primary.notebook.exam.badge', { count: selected.length })}
+          label={t('primary.exam.panelLabel')}
+        >
+          {error && (
+            <p className="cxt-lock-note" role="alert" data-testid="exam-error">
+              {error}
+            </p>
+          )}
+          <p className="cxt-note" role="status" data-testid="exam-selected-count">
+            {selected.length === 0 ? t('primary.exam.selectedNone') : t('primary.exam.selectedCount', { count: selected.length })}
           </p>
-        )}
-        <button type="button" className="btn btn-primary cxt-start" disabled={selected.length === 0} data-testid="exam-start" onClick={onStart}>
-          {t('primary.exam.start')}
-        </button>
-        {selected.length === 0 && <p className="cxt-note cxt-center">{t('primary.exam.startHint')}</p>}
-        <p className="cxt-note" role="status" data-testid="exam-selected-count">
-          {selected.length === 0 ? t('primary.exam.selectedNone') : t('primary.exam.selectedCount', { count: selected.length })}
-        </p>
         {selected.length > 0 && (
           <ul className="cxe-selected" aria-label={t('primary.exam.selectedList')} data-testid="exam-selected">
             {selected.map((id) => {
               const activity = getExamActivity(id);
               if (!activity) return null;
               return (
-                <li className="cxe-selected-item" key={id} data-testid={`exam-selected-${id}`}>
+                <li className="cxe-selected-item" key={id} data-subject={subjectToneForTopic(activity.topicId)} data-testid={`exam-selected-${id}`}>
                   <span className="cxe-selected-name">{examActivityLabel(t, activity)}</span>
                   <small>{t(`grades.${activity.gradeId}`)}</small>
                   <button
@@ -235,47 +320,21 @@ export function ExamComposer({ userId, config, onChange, onStart, error }: ExamC
             {t('primary.exam.limitNote', { max: MAX_EXAM_ACTIVITIES })}
           </p>
         )}
-        <div className="cxt-separator" />
-        <h3 className="cxt-h3">{t('primary.exam.countLabel')}</h3>
-        <SegmentedControl
-          label={t('primary.exam.countLabel')}
-          options={countOptions.map((value) => ({ value }))}
-          value={count}
-          onChange={(value) => setConfig({ wantedCount: value })}
-        />
-        {selected.length > 5 && (
-          <p className="cxt-note" data-testid="exam-count-rule">
-            {t('primary.exam.countRule', { n: selected.length, min: minCount })}
-          </p>
-        )}
-        {selected.length > 0 && (
-          <p className="cxt-note" data-testid="exam-split">
-            {extra === 0 ? t('primary.exam.splitEven', { count: base }) : t('primary.exam.splitExtra', { count: base, extra })}
-          </p>
-        )}
-        <label className="cxe-toggle">
-          <span>{t('primary.exam.feedbackToggle')}</span>
-          <input
-            type="checkbox"
-            role="switch"
-            checked={config.deferred}
-            data-testid="exam-deferred"
-            onChange={(event) => setConfig({ deferred: event.target.checked })}
-          />
-        </label>
-        <p className="cxt-note">{t(config.deferred ? 'primary.exam.feedbackOnHelp' : 'primary.exam.feedbackOffHelp')}</p>
-        <button type="button" className="btn cx-btn-outline cxe-secondary" disabled={selected.length === 0} data-testid="exam-save" onClick={save}>
-          {t('primary.exam.save')}
-        </button>
-        {saved && (
-          <button type="button" className="cx-inline-link cxt-more" data-testid="exam-load" onClick={load}>
-            {t('primary.exam.load')}
+          <div className="cxt-separator" />
+          <button type="button" className="btn btn-soft cxe-secondary" disabled={selected.length === 0} data-testid="exam-save" onClick={save}>
+            {t('primary.exam.save')}
           </button>
-        )}
-        <p className="cxt-note cxt-center" role="status" data-testid="exam-message">
-          {message ?? ' '}
-        </p>
-      </SidePanel>
-    </div>
+          {saved && (
+            <button type="button" className="cx-inline-link cxt-more" data-testid="exam-load" onClick={load}>
+              {t('primary.exam.load')}
+            </button>
+          )}
+          <p className="cxt-note" role="status" data-testid="exam-message">
+            {message ?? t('primary.notebook.exam.panelNote')}
+          </p>
+          <p className="cxt-note">{t('primary.notebook.exam.filterKeeps')}</p>
+        </SidePanel>
+      </div>
+    </PageLayout>
   );
 }

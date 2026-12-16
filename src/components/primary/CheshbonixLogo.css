@@ -1,54 +1,60 @@
+/*
+ * Logo lockup: inline SVG mark + live text. `--cx-logo-h` is the lockup height (the former wordmark image
+ * heights: 44 / 34 / 84px); the text is sized from it so the three sizes stay in proportion.
+ */
 [data-band='primary'] .cx-logo {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   line-height: 1;
+  --cx-logo-h: 48px;
 }
 
-[data-band='primary'] .cx-logo-word {
-  font-family: var(--cx-display);
-  font-weight: 900;
-  font-size: 26px;
+[data-band='primary'] .cx-logo-sm {
+  --cx-logo-h: 34px;
+}
+
+[data-band='primary'] .cx-logo-lg {
+  --cx-logo-h: 84px;
+}
+
+[data-band='primary'] .cx-logo-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cx-logo-h) * 0.2);
+  height: var(--cx-logo-h);
+  max-width: 100%;
   color: var(--cx-ink);
-  white-space: nowrap;
 }
 
 [data-band='primary'] .cx-logo-mark {
   display: block;
-  width: 36px;
-  height: 36px;
   flex: none;
-}
-
-[data-band='primary'] .cx-logo-sm .cx-logo-word {
-  font-size: 22px;
-}
-
-[data-band='primary'] .cx-logo-sm .cx-logo-mark {
-  width: 30px;
-  height: 30px;
-}
-
-[data-band='primary'] .cx-logo-lg .cx-logo-word {
-  font-size: 40px;
-}
-
-[data-band='primary'] .cx-logo-lg .cx-logo-mark {
-  width: 54px;
-  height: 54px;
-}
-
-[data-band='primary'] .cx-logo-lockup {
-  display: block;
-  height: 44px;
+  height: 100%;
   width: auto;
-  max-width: 100%;
+  aspect-ratio: 1;
 }
 
-[data-band='primary'] .cx-logo-sm .cx-logo-lockup {
-  height: 34px;
+[data-band='primary'] .cx-logo-word {
+  font-family: var(--cx-display);
+  font-weight: 800;
+  font-size: calc(var(--cx-logo-h) * 0.68);
+  letter-spacing: -0.049em;
+  line-height: 1;
+  color: var(--cx-ink);
+  white-space: nowrap;
 }
 
-[data-band='primary'] .cx-logo-lg .cx-logo-lockup {
-  height: 84px;
+/* Phones: a slightly smaller default lockup (the prototype shrinks it too) so the header row never overflows. */
+@media (max-width: 560px) {
+  [data-band='primary'] .cx-logo {
+    --cx-logo-h: 36px;
+  }
+
+  [data-band='primary'] .cx-logo-sm {
+    --cx-logo-h: 30px;
+  }
+
+  [data-band='primary'] .cx-logo-lg {
+    --cx-logo-h: 64px;
+  }
 }

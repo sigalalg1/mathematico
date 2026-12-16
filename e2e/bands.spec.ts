@@ -37,19 +37,12 @@ test.describe('primary app (VITE_BAND=primary)', () => {
     expect(sw).toContain('mathletica-primary-shell-');
   });
 
-  test('welcome screen: both entry paths, parents entry, and the start path leads to grade selection', async ({ page }) => {
+  test('landing page is the prototype home; its topic card leads to the picker', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('ביטחון');
-    await expect(page.getByTestId('path-start')).toBeVisible();
-    // The skills check is not implemented: it must not be a live link.
-    await expect(page.getByTestId('path-skills')).toHaveAttribute('aria-disabled', 'true');
-    await expect(page.getByTestId('path-skills').getByRole('link')).toHaveCount(0);
-    await expect(page.getByRole('link', { name: 'כניסה להורים' })).toHaveAttribute('href', '/account');
-    // "Start practising" opens the in-app home; its "specific topic" card leads to grade selection.
-    await page.getByTestId('path-start').click();
-    await expect(page).toHaveURL(/\/home$/);
-    await page.getByTestId('home-card-topic').getByRole('link').click();
-    // Part 2: the card lands on the practice-by-topic picker; the older grade-first path stays at /start.
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('יש לך ראש למשחק');
+    await expect(page.getByTestId('path-start')).toHaveCount(0);
+    await expect(page.getByTestId('home-parents-link')).toHaveAttribute('href', '/account');
+    await page.getByTestId('home-topic-start').click();
     await expect(page).toHaveURL(/\/topics$/);
     await page.goto('/start');
     await page.getByRole('link', { name: /כיתה ד/ }).click();
