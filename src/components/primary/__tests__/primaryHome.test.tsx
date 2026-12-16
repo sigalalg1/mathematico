@@ -34,16 +34,16 @@ describe('prototype copy', () => {
 });
 
 describe('primary home: no history', () => {
-  it('gives the three cards their teal, orange and lime tones', () => {
+  it('has one main route card and two quieter secondary cards', () => {
     renderWithProviders(<PrimaryHomePage />, ['/home']);
-    expect(screen.getByTestId('home-card-topic')).toHaveClass('cx-home-card-teal');
-    expect(screen.getByTestId('home-card-exam')).toHaveClass('cx-home-card-orange');
-    expect(screen.getByTestId('home-card-personal')).toHaveClass('cx-home-card-lime');
+    expect(screen.getByTestId('home-card-topic')).toHaveClass('cx-calm-main');
+    expect(screen.getByTestId('home-card-exam')).toHaveClass('cx-calm-card');
+    expect(screen.getByTestId('home-card-personal')).toHaveClass('cx-calm-card');
   });
 
-  it('shows three equal cards: topic and exam link to their screens, my practice starts a mixed set', () => {
+  it('shows the main card and two quiet cards: topic and exam link to their screens, my practice starts a mixed set', () => {
     renderWithProviders(<PrimaryHomePage />, ['/home']);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('יש לך ראש למשחק');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('במה מתאמנים היום?');
     expect(within(screen.getByTestId('home-card-topic')).getByTestId('home-topic-start')).toHaveAttribute('href', '/topics');
     expect(within(screen.getByTestId('home-card-exam')).getByTestId('home-exam-build')).toHaveAttribute('href', '/exam');
     const personal = screen.getByTestId('home-card-personal');
@@ -81,13 +81,13 @@ describe('primary home: with a real last session', () => {
 });
 
 describe('primary navigation', () => {
-  it('has four plain tabs: home, a specific topic, exam preparation and my achievements', () => {
+  it('has three plain tabs: home, practice by topic and exam preparation', () => {
     renderWithProviders(<PrimaryHeaderNav />, ['/home']);
     expect(screen.getByTestId('nav-home')).toHaveAttribute('href', '/home');
     expect(screen.getByTestId('nav-home')).toHaveAttribute('aria-current', 'page');
     expect(screen.getByTestId('nav-topics')).toHaveAttribute('href', '/topics');
     expect(screen.getByTestId('nav-exam')).toHaveAttribute('href', '/exam');
-    expect(screen.getByTestId('nav-achievements')).toHaveAttribute('href', '/activity');
+    expect(screen.queryByTestId('nav-achievements')).not.toBeInTheDocument();
     expect(screen.queryByTestId('nav-personal')).not.toBeInTheDocument();
   });
 

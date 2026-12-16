@@ -1,10 +1,9 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { PageLayout } from '../../components/PageLayout';
 import { LegalLinks } from '../../components/LegalLinks';
-import { CourtScene } from '../../components/primary/CourtScene';
-import { NotebookIcon, type NotebookIconName } from '../../components/primary/NotebookIcon';
+import { Mascot } from '../../components/primary/Mascot';
 import { ContinueCard } from '../../components/primary/proto';
 import { useAuth } from '../../auth/useAuth';
 import { findGame } from '../../data/games';
@@ -18,33 +17,6 @@ import { PersonalChooser } from './PersonalChooser';
 import { buildStartPath, findPickerChoice, getPickerGrades, locateActivity, resolveCount } from '../../topicsPicker/catalog';
 import { readLastChoices } from '../../topicsPicker/lastChoices';
 import { useLastSession } from '../useLastSession';
-
-interface HomeCardProps {
-  testId: string;
-  icon: NotebookIconName;
-  tone: 'teal' | 'orange' | 'lime';
-  title: string;
-  body: string;
-  label: string;
-  children: ReactNode;
-}
-
-/** One of the three equal entry cards of the home screen: tinted icon tile, title, line, default label, actions. */
-function HomeCard({ testId, icon, tone, title, body, label, children }: HomeCardProps) {
-  return (
-    <article className={`cx-home-card cx-home-card-${tone}`} data-testid={testId}>
-      <div className="cx-card-symbol" aria-hidden="true">
-        <NotebookIcon name={icon} size={65} />
-      </div>
-      <h2>{title}</h2>
-      <p className="cx-home-card-body">{body}</p>
-      <p className="cx-default-label" data-testid={`${testId}-label`}>
-        {label}
-      </p>
-      {children}
-    </article>
-  );
-}
 
 /**
  * In-app home of the primary app (/home), laid out like the owner's colorful-notebook prototype: a centred
@@ -110,6 +82,17 @@ export function PrimaryHomePage() {
         .join(' · ')
     : t('primary.notebook.home.topic.labelNone');
 
+  const personalLabel =
+    personalGrade === null
+      ? t('primary.notebook.home.personal.labelNone')
+      : personalLevel
+        ? t('primary.notebook.home.personal.labelLevel', {
+            grade: t(`grades.${personalGrade}`),
+            level: t(`primary.notebook.home.personal.level.${personalLevel}`),
+            count: PERSONAL_QUESTION_COUNT,
+          })
+        : t('primary.notebook.home.personal.label', { grade: t(`grades.${personalGrade}`), count: PERSONAL_QUESTION_COUNT });
+
   return (
     <PageLayout title={t('primary.home.pageTitle')} home>
       <div className="cx-home" data-testid="primary-home">
@@ -119,88 +102,76 @@ export function PrimaryHomePage() {
               {greeting}
             </div>
           )}
-          <h1>
-            {t('primary.notebook.home.headingLine1')}
-            <br />
-            {t('primary.notebook.home.headingLine2')}
-          </h1>
+          <h1>{t('primary.notebook.home.headingLine1')}</h1>
           <p>{t('primary.notebook.home.subtitle')}</p>
         </section>
 
-        <CourtScene />
+        <section className="cx-calm-routes" aria-label={t('primary.home.routesLabel')}>
+          <article className="cx-calm-main" data-testid="home-card-topic">
+            <div className="cx-calm-copy">
+              <p className="cx-calm-eyebrow">{t('primary.notebook.home.startHere')}</p>
+              <h2>{t('primary.notebook.home.topic.title')}</h2>
+              <p className="cx-home-card-body">{t('primary.notebook.home.topic.body')}</p>
+              <div className="cx-calm-actions">
+                <Link className="btn btn-primary" to={quick?.path ?? '/topics'} data-testid="home-topic-start">
+                  {t(quick ? 'primary.notebook.home.topic.action' : 'primary.home.topic.action')}
+                </Link>
+                <Link className="cx-mini-link" to="/topics">
+                  {t('primary.notebook.home.topic.other')}
+                </Link>
+              </div>
+              <p className="cx-default-label" data-testid="home-card-topic-label">
+                {topicLabel}
+              </p>
+            </div>
+            <div className="cx-calm-art" aria-hidden="true">
+              <Mascot />
+            </div>
+          </article>
 
-        <section className="cx-home-cards" aria-label={t('primary.home.routesLabel')}>
-          <HomeCard
-            testId="home-card-topic"
-            icon="target"
-            tone="teal"
-            title={t('primary.notebook.home.topic.title')}
-            body={t('primary.notebook.home.topic.body')}
-            label={topicLabel}
-          >
-            <Link className="btn btn-primary" to={quick?.path ?? '/topics'} data-testid="home-topic-start">
-              {t(quick ? 'primary.notebook.home.topic.action' : 'primary.home.topic.action')}
-            </Link>
-            <Link className="cx-mini-link" to="/topics">
-              {t('primary.notebook.home.topic.other')}
-            </Link>
-          </HomeCard>
+          <div className="cx-calm-row">
+            <article className="cx-calm-card" data-testid="home-card-personal">
+              <h2>{t('primary.notebook.home.personal.title')}</h2>
+              <p className="cx-home-card-body">{t('primary.notebook.home.personal.body')}</p>
+              <p className="cx-default-label" data-testid="home-card-personal-label">
+                {personalLabel}
+              </p>
+              <div className="cx-calm-actions">
+                {personalGrade === null ? (
+                  <span className="btn btn-soft is-disabled" aria-disabled="true">
+                    {t('primary.notebook.home.personal.action')}
+                  </span>
+                ) : (
+                  <Link className="btn btn-soft" to={personalStartPath({ gradeId: personalGrade, level: personalLevel })} data-testid="home-personal-start">
+                    {t('primary.notebook.home.personal.action')}
+                  </Link>
+                )}
+                {personalGrade !== null && (
+                  <button type="button" className="cx-mini-link" data-testid="home-personal-choose" onClick={() => setChooserOpen(true)}>
+                    {t('primary.notebook.home.personal.choose')}
+                  </button>
+                )}
+              </div>
+            </article>
 
-          <HomeCard
-            testId="home-card-exam"
-            icon="test"
-            tone="orange"
-            title={t('primary.notebook.home.exam.title')}
-            body={t('primary.notebook.home.exam.body')}
-            label={savedCount > 0 ? t('primary.notebook.home.exam.labelSaved', { count: savedCount }) : t('primary.notebook.home.exam.labelNone')}
-          >
-            <Link className="btn" to="/exam" data-testid="home-exam-build">
-              {t('primary.notebook.home.exam.action')}
-            </Link>
-            {savedCount > 0 ? (
-              <Link className="cx-mini-link" to="/exam?start=saved" data-testid="home-exam-saved">
-                {t('primary.notebook.home.exam.quick')}
-              </Link>
-            ) : (
-              <span className="cx-mini-link cx-mini-link-spacer" aria-hidden="true">{'\u00a0'}</span>
-            )}
-          </HomeCard>
-
-          <HomeCard
-            testId="home-card-personal"
-            icon="path"
-            tone="lime"
-            title={t('primary.notebook.home.personal.title')}
-            body={t('primary.notebook.home.personal.body')}
-            label={
-              personalGrade === null
-                ? t('primary.notebook.home.personal.labelNone')
-                : personalLevel
-                  ? t('primary.notebook.home.personal.labelLevel', {
-                      grade: t(`grades.${personalGrade}`),
-                      level: t(`primary.notebook.home.personal.level.${personalLevel}`),
-                      count: PERSONAL_QUESTION_COUNT,
-                    })
-                  : t('primary.notebook.home.personal.label', { grade: t(`grades.${personalGrade}`), count: PERSONAL_QUESTION_COUNT })
-            }
-          >
-            {personalGrade === null ? (
-              <span className="btn btn-soft is-disabled" aria-disabled="true">
-                {t('primary.notebook.home.personal.action')}
-              </span>
-            ) : (
-              <Link className="btn btn-soft" to={personalStartPath({ gradeId: personalGrade, level: personalLevel })} data-testid="home-personal-start">
-                {t('primary.notebook.home.personal.action')}
-              </Link>
-            )}
-            {personalGrade === null ? (
-              <span className="cx-mini-link cx-mini-link-spacer" aria-hidden="true">{'\u00a0'}</span>
-            ) : (
-              <button type="button" className="cx-mini-link" data-testid="home-personal-choose" onClick={() => setChooserOpen(true)}>
-                {t('primary.notebook.home.personal.choose')}
-              </button>
-            )}
-          </HomeCard>
+            <article className="cx-calm-card" data-testid="home-card-exam">
+              <h2>{t('primary.notebook.home.exam.title')}</h2>
+              <p className="cx-home-card-body">{t('primary.notebook.home.exam.body')}</p>
+              <p className="cx-default-label" data-testid="home-card-exam-label">
+                {savedCount > 0 ? t('primary.notebook.home.exam.labelSaved', { count: savedCount }) : t('primary.notebook.home.exam.labelNone')}
+              </p>
+              <div className="cx-calm-actions">
+                <Link className="btn btn-soft" to="/exam" data-testid="home-exam-build">
+                  {t('primary.notebook.home.exam.action')}
+                </Link>
+                {savedCount > 0 && (
+                  <Link className="cx-mini-link" to="/exam?start=saved" data-testid="home-exam-saved">
+                    {t('primary.notebook.home.exam.quick')}
+                  </Link>
+                )}
+              </div>
+            </article>
+          </div>
         </section>
 
         {chooserOpen && personalGrade !== null && (
