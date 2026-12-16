@@ -45,7 +45,7 @@ export function PrimaryHomePage() {
         <section className="cx-route-cards" aria-label={t('primary.home.routesLabel')}>
           <RouteCard
             testId="home-card-topic"
-            tone="purple"
+            tone="teal"
             art={<TargetArt />}
             title={t('primary.home.topic.title')}
             description={t('primary.home.topic.body')}

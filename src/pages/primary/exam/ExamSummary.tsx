@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { subjectToneForTopic } from '../../../topicsPicker/subjectTone';
 import { Panel } from '../../../components/primary/proto';
 import { Mascot } from '../../../components/primary/Mascot';
 import { MIN_ANSWERED_FOR_SUMMARY } from '../../../exam/examComposer';
@@ -57,7 +58,7 @@ export function ExamSummary({ exam, answers, userId, onAgain, onEdit }: ExamSumm
           const activity = getExamActivity(item.activityId);
           if (!activity) return null;
           return (
-            <li className="cxe-result" key={item.activityId} data-testid={`exam-result-${item.activityId}`}>
+            <li className="cxe-result" key={item.activityId} data-subject={subjectToneForTopic(activity.topicId)} data-testid={`exam-result-${item.activityId}`}>
               <div className="cxe-result-main">
                 <strong className="cxe-result-name">{examActivityLabel(t, activity)}</strong>
                 <small>{t(`grades.${activity.gradeId}`)}</small>

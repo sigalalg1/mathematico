@@ -4,6 +4,29 @@ Reference: the owner's clickable prototype (`cheshbonix/index.html`) and the Heb
 
 This file is maintained per part. Part 1 = shared components, navigation, home screen, profile page. Part 2 = practice by topic (`/topics`). Part 3 = test prep (`/exam`): composer, mixed exam session, per-topic summary.
 
+## Colorful notebook v2 (visual language)
+
+The owner's second prototype ("colorful notebook") changed the look without changing structure or behaviour. What was ported, and where (details in `design-system.md`):
+
+| Prototype (`COLORFUL_NOTEBOOK_V2`) | App |
+| --- | --- |
+| teal `#39736E` action, cream `#FBF8F1` paper, ink `#233B39`, orange `#F4AB60`, lime `#B8D736`, peach / lime-soft / sky tints | redefined tokens in `primary-theme.css` (the old purple palette is gone; `--cx-purple*` names are legacy) |
+| warm glow + grid patches on `body` | `primary-colorful.css` (`body::before/::after`, fixed) |
+| `.home-card` teal / orange / lime tops, orange action on card 2 | `.cx-route-card-teal/-orange/-lime` (`RouteCard` tone `teal` replaces `purple`); illustrations recoloured to teal |
+| `data-subject` / `data-group` tones | `data-subject` (`numbers`, `fractions`, `geometry`, `multiply`, `time`, `data`) from `src/topicsPicker/subjectTone.ts`; on topic cards, picker side panel, exam groups / selected items / run / summary rows, and training practice pages |
+| `.topic-card`, `.selection-detail`, `.group`, `.selected-topic` tints | `.cxt-card`, `.cx-side`, `.cxe-group`, `.cxe-selected-item` |
+| `.chip.selected` lime, `.settings-inline .chip.selected` peach | `.cx-pill.is-selected`, `.cx-segmented button.is-selected` |
+| `.header-nav button.current` lime bar | `.header-nav-link[aria-current='page']` |
+| `.exam-summary` orange card and orange start button | `#exam-panel` (warm tone, orange `.cxt-start`) |
+| `.notebook-panel` grid patch fading into the card, tinted top border | `.tr-question` of the standard practice card (custom scenes keep their own art) |
+| `.question-tag` tinted | `.tr-prompt` |
+| gradient progress bar | `.tr-progress-fill`, `.cx-progress` |
+| `.summary-stats .stat` teal / orange / lime | `.scb-stat`, `.tr-stat` |
+| `.resume-strip` lime-soft, `.modal` orange top | `.cx-continue-card`, `.cxe-dialog` |
+| brand SVG mark + live text | `CheshbonixLogo` (see "Logo" in `design-system.md`), new `cheshbonix-mark.svg` / `cheshbonix-favicon.svg` |
+
+Not ported: the tennis-court hero scene (the app's home has none), the prototype's `.quiet-button`, `.defaults-note`, hint-pill and session-nav badge (no matching element in the app), and the embedded Notebook Hebrew font (Rubik is kept). Behaviour, routes, copy and tests are unchanged.
+
 ## Owner decisions (binding)
 
 1. **No child profiles and no child switcher.** The signed-in user is also the practitioner (a guest = this device). The brief's "active child" and "separate data between children" items are out of scope. Documented future gap: if child profiles are ever added, every store (`activityTracker`, `trainingTracker`, profile settings, saved exam lists) needs a learner id.

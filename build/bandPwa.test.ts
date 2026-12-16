@@ -41,10 +41,12 @@ describe('bandPwa', () => {
     expect(out).toContain('href="/brand/middle/apple-touch-icon.png"');
   });
 
-  it('the primary tab icon is its own PNG, not the full app SVG favicon', () => {
+  it('the primary tab icon is its own mark (SVG plus PNG), not the full app SVG favicon', () => {
     const out = transformIndexHtml(html, 'primary');
-    expect(out).not.toContain('/favicon.svg');
+    expect(out).not.toContain('href="/favicon.svg"');
+    expect(out).toContain('href="/brand/primary/cheshbonix-favicon.svg"');
     expect(out).toContain('href="/brand/primary/mathletica-icon-192.png"');
+    expect(fs.existsSync(at('public/brand/primary/cheshbonix-favicon.svg'))).toBe(true);
   });
 
   it('every band has icon files', () => {

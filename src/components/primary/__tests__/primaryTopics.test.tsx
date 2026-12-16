@@ -56,6 +56,19 @@ describe('primary topics picker', () => {
     expect(screen.getByTestId('topics-exam-link')).toHaveAttribute('href', '/exam');
   });
 
+  it('tints topic cards and the side panel with the subject tone of the topic', async () => {
+    await renderPicker();
+    fireEvent.click(screen.getByRole('button', { name: "כיתה ד'" }));
+    expect(screen.getByTestId('topic-card-multiplication')).toHaveAttribute('data-subject', 'multiply');
+    expect(screen.getByTestId('topic-card-fractionsPart1')).toHaveAttribute('data-subject', 'fractions');
+    expect(screen.getByTestId('topic-card-geometry4')).toHaveAttribute('data-subject', 'geometry');
+    // No topic chosen: the panel has no tone and falls back to the neutral teal in CSS.
+    const panel = document.getElementById('topics-panel');
+    expect(panel).not.toHaveAttribute('data-subject');
+    fireEvent.click(screen.getByTestId('topic-card-fractionsPart1'));
+    expect(panel).toHaveAttribute('data-subject', 'fractions');
+  });
+
   it('selecting a grade, topic and activity shows the summary and a start link with the real count', async () => {
     await renderPicker();
     fireEvent.click(screen.getByRole('button', { name: "כיתה ד'" }));

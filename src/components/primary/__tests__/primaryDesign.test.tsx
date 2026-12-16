@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
-import { renderWithProviders, resetLanguage } from '../../../test/testUtils';
+import { renderWithProviders, resetLanguage, useLanguage } from '../../../test/testUtils';
 import { setActiveBandOverride } from '../../../bands/bands';
 import { HomePage } from '../../../pages/HomePage';
 import { Mascot } from '../Mascot';
@@ -42,6 +42,29 @@ describe('mascot and logo', () => {
   it('logo shows the band name from the band table', () => {
     renderWithProviders(<CheshbonixLogo />);
     expect(screen.getByRole('img', { name: 'חשבוניקס' })).toBeInTheDocument();
+  });
+
+  it('logo is the inline SVG mark plus live text (no bitmap), in every size', () => {
+    for (const size of ['sm', 'md', 'lg'] as const) {
+      const { container, unmount } = renderWithProviders(<CheshbonixLogo size={size} />);
+      const lockup = container.querySelector('.cx-logo-lockup');
+      expect(lockup).toHaveAttribute('aria-label', 'חשבוניקס');
+      expect(lockup?.querySelector('svg.cx-logo-mark')).toHaveAttribute('aria-hidden', 'true');
+      expect(lockup?.querySelector('svg path[fill="#B8D736"]')).not.toBeNull();
+      expect(lockup?.querySelector('svg g[fill="#39736E"]')).not.toBeNull();
+      expect(container.querySelector('.cx-logo-word')).toHaveTextContent('חשבוניקס');
+      expect(container.querySelector('img')).toBeNull();
+      expect(container.querySelector('.cx-logo')).toHaveClass(`cx-logo-${size}`);
+      unmount();
+    }
+  });
+
+  it('logo follows the UI language', async () => {
+    await useLanguage('en');
+    const { container } = renderWithProviders(<CheshbonixLogo />);
+    expect(screen.getByRole('img', { name: 'Cheshbonix' })).toBeInTheDocument();
+    expect(container.querySelector('.cx-logo-word')).toHaveAttribute('dir', 'ltr');
+    expect(container.querySelector('.cx-logo-word')).toHaveTextContent('Cheshbonix');
   });
 });
 

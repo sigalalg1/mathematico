@@ -22,6 +22,7 @@ import {
   type ExamActivity,
 } from '../../../exam/examCatalog';
 import { filterTopicActivities } from '../../../topicsPicker/search';
+import { subjectToneForTopic } from '../../../topicsPicker/subjectTone';
 
 const PRIMARY_GRADES = [1, 2, 3, 4, 5, 6];
 
@@ -159,7 +160,7 @@ export function ExamComposer({ userId, config, onChange, onStart, error }: ExamC
 
         {groups.length > 0 ? (
           groups.map((group) => (
-            <fieldset className="cxe-group" key={`${group.gradeId}:${group.topicId}`} data-testid={`exam-group-${group.gradeId}-${group.topicId}`}>
+            <fieldset className="cxe-group" key={`${group.gradeId}:${group.topicId}`} data-subject={subjectToneForTopic(group.topicId)} data-testid={`exam-group-${group.gradeId}-${group.topicId}`}>
               <legend className="cxe-group-title">{t('primary.exam.groupTitle', { grade: t(`grades.${group.gradeId}`), topic: group.topicName })}</legend>
               {group.activities.map((activity) => {
                 const checked = selected.includes(activity.id);
@@ -213,7 +214,7 @@ export function ExamComposer({ userId, config, onChange, onStart, error }: ExamC
               const activity = getExamActivity(id);
               if (!activity) return null;
               return (
-                <li className="cxe-selected-item" key={id} data-testid={`exam-selected-${id}`}>
+                <li className="cxe-selected-item" key={id} data-subject={subjectToneForTopic(activity.topicId)} data-testid={`exam-selected-${id}`}>
                   <span className="cxe-selected-name">{examActivityLabel(t, activity)}</span>
                   <small>{t(`grades.${activity.gradeId}`)}</small>
                   <button

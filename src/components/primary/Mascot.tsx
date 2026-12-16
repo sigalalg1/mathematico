@@ -2,7 +2,7 @@ import { useId, type SVGProps } from 'react';
 
 /*
  * Cheshbonix mascot: an original orange rounded-square character with a face,
- * arms, legs and purple shoes. PLACEHOLDER artwork drawn in code so the screens
+ * arms, legs and teal shoes. PLACEHOLDER artwork drawn in code so the screens
  * do not depend on bitmap assets; the owner can swap it for final illustration
  * (keep the `Mascot` / `MascotHero` component API and nothing else changes).
  * Purely decorative by default (aria-hidden); pass `title` to expose it.
@@ -18,14 +18,14 @@ interface MascotProps extends Omit<SVGProps<SVGSVGElement>, 'title'> {
 
 const ORANGE = '#f77f1f';
 const ORANGE_DARK = '#d9650d';
-const PURPLE = '#7a5be8';
-const PURPLE_DARK = '#4529b8';
-const INK = '#1b1a3d';
+const TEAL = '#4f8580';
+const TEAL_DARK = '#255d58';
+const INK = '#233b39';
 
 function PlusSign({ x, y, size, rotate = 0 }: { x: number; y: number; size: number; rotate?: number }) {
   const arm = size / 2.6;
   return (
-    <g transform={`translate(${x} ${y}) rotate(${rotate})`} fill={PURPLE}>
+    <g transform={`translate(${x} ${y}) rotate(${rotate})`} fill={TEAL}>
       <rect x={-size / 2} y={-arm / 2} width={size} height={arm} rx={arm / 3} />
       <rect x={-arm / 2} y={-size / 2} width={arm} height={size} rx={arm / 3} />
     </g>
@@ -37,7 +37,7 @@ export function Mascot({ pose = 'cheer', title, ...rest }: MascotProps) {
   const label = title ? { role: 'img' as const, 'aria-label': title } : { 'aria-hidden': true as const };
   return (
     <svg viewBox="0 0 240 240" focusable="false" {...label} {...rest}>
-      <ellipse cx="124" cy="226" rx="70" ry="9" fill="#2a1a6b" opacity="0.1" />
+      <ellipse cx="124" cy="226" rx="70" ry="9" fill="#233b39" opacity="0.1" />
 
       {/* legs */}
       <g fill="none" stroke={ORANGE} strokeWidth="10" strokeLinecap="round">
@@ -47,14 +47,14 @@ export function Mascot({ pose = 'cheer', title, ...rest }: MascotProps) {
       {/* shoes */}
       <g>
         <g transform="rotate(-8 86 212)">
-          <ellipse cx="84" cy="213" rx="21" ry="11" fill={PURPLE_DARK} />
-          <path d="M66 218 Q84 226 104 217" stroke="#f4f0ff" strokeWidth="4" fill="none" strokeLinecap="round" />
-          <path d="M80 205 l8 4 M76 210 l8 4" stroke="#f4f0ff" strokeWidth="2.5" strokeLinecap="round" />
+          <ellipse cx="84" cy="213" rx="21" ry="11" fill={TEAL_DARK} />
+          <path d="M66 218 Q84 226 104 217" stroke="#f1f6f3" strokeWidth="4" fill="none" strokeLinecap="round" />
+          <path d="M80 205 l8 4 M76 210 l8 4" stroke="#f1f6f3" strokeWidth="2.5" strokeLinecap="round" />
         </g>
         <g transform="rotate(-24 182 194)">
-          <ellipse cx="182" cy="195" rx="21" ry="11" fill={PURPLE_DARK} />
-          <path d="M163 201 Q182 208 202 198" stroke="#f4f0ff" strokeWidth="4" fill="none" strokeLinecap="round" />
-          <path d="M178 187 l8 4 M174 192 l8 4" stroke="#f4f0ff" strokeWidth="2.5" strokeLinecap="round" />
+          <ellipse cx="182" cy="195" rx="21" ry="11" fill={TEAL_DARK} />
+          <path d="M163 201 Q182 208 202 198" stroke="#f1f6f3" strokeWidth="4" fill="none" strokeLinecap="round" />
+          <path d="M178 187 l8 4 M174 192 l8 4" stroke="#f1f6f3" strokeWidth="2.5" strokeLinecap="round" />
         </g>
       </g>
 
@@ -100,8 +100,8 @@ export function Mascot({ pose = 'cheer', title, ...rest }: MascotProps) {
       {pose === 'cheer' && <PlusSign x={207} y={26} size={40} rotate={-8} />}
       {pose === 'flag' && (
         <g>
-          <path d="M207 48 V6" stroke={PURPLE_DARK} strokeWidth="4" strokeLinecap="round" />
-          <path d="M207 8 H238 L230 20 L238 32 H207 Z" fill={PURPLE} />
+          <path d="M207 48 V6" stroke={TEAL_DARK} strokeWidth="4" strokeLinecap="round" />
+          <path d="M207 8 H238 L230 20 L238 32 H207 Z" fill={TEAL} />
           <PlusSign x={221} y={20} size={11} />
         </g>
       )}
@@ -118,7 +118,7 @@ export function Mascot({ pose = 'cheer', title, ...rest }: MascotProps) {
             <rect x="14" y="120" width="12" height="6" rx="3" transform="rotate(20 20 123)" />
             <circle cx="170" cy="20" r="4.5" />
           </g>
-          <g stroke="#7a5be8" strokeWidth="4" strokeLinecap="round">
+          <g stroke="#4f8580" strokeWidth="4" strokeLinecap="round">
             <path d="M52 34l8 8M60 34l-8 8M196 24l7 7M203 24l-7 7" />
           </g>
         </g>
@@ -156,15 +156,15 @@ export function Mascot({ pose = 'cheer', title, ...rest }: MascotProps) {
   );
 }
 
-/** Mascot standing on purple steps with a cone, ball and cube: the welcome-screen hero. */
+/** Mascot standing on pale teal steps with a cone, ball and cube: the welcome-screen hero. */
 export function MascotHero({ title, ...rest }: Omit<SVGProps<SVGSVGElement>, 'title'> & { title?: string }) {
   const label = title ? { role: 'img' as const, 'aria-label': title } : { 'aria-hidden': true as const };
   return (
     <svg viewBox="0 0 520 470" focusable="false" {...label} {...rest}>
       {/* background grid card */}
       <g transform="rotate(-6 70 330)">
-        <rect x="22" y="240" width="170" height="170" rx="18" fill="#efe9ff" stroke="#cfc4f5" strokeWidth="3" />
-        <g stroke="#cfc4f5" strokeWidth="2">
+        <rect x="22" y="240" width="170" height="170" rx="18" fill="#e8f1ec" stroke="#c7dad4" strokeWidth="3" />
+        <g stroke="#c7dad4" strokeWidth="2">
           <path d="M22 282 H192 M22 324 H192 M22 366 H192 M64 240 V410 M106 240 V410 M148 240 V410" />
         </g>
       </g>
@@ -176,11 +176,11 @@ export function MascotHero({ title, ...rest }: Omit<SVGProps<SVGSVGElement>, 'ti
           <circle cx="53" cy="82" r="6" />
           <circle cx="53" cy="124" r="6" />
         </g>
-        <g stroke="#7a5be8" strokeWidth="11" strokeLinecap="round">
+        <g stroke="#4f8580" strokeWidth="11" strokeLinecap="round">
           <path d="M62 190 l32 32 M94 190 l-32 32" />
         </g>
         <rect x="330" y="150" width="50" height="14" rx="7" fill="#f47b20" transform="rotate(-8 355 157)" />
-        <g fill="#7a5be8">
+        <g fill="#4f8580">
           <rect x="296" y="236" width="52" height="9" rx="4.5" />
           <rect x="296" y="254" width="52" height="9" rx="4.5" />
         </g>

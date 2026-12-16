@@ -5,6 +5,7 @@ import { toneForIndex } from '../../../components/activityTones';
 import { examActivityLabel, getExamActivity } from '../../../exam/examCatalog';
 import { getExamScene, type ExamScene } from '../../../exam/examScenes';
 import { answerQuestion, feedbackWhileRunning, skipQuestion, type Exam, type ExamAnswer } from '../../../exam/examSession';
+import { subjectToneForTopic } from '../../../topicsPicker/subjectTone';
 import type { TrainingQuestionRenderProps } from '../../../training/components/TrainingPlayScreen';
 import '../../../training/components/TrainingActivity.css';
 
@@ -129,7 +130,7 @@ export function ExamRun({ exam, onFinish, onLeave }: ExamRunProps) {
   }, []);
 
   return (
-    <div className="tr-play cxe-run" data-testid="exam-run">
+    <div className="tr-play cxe-run" data-subject={activity ? subjectToneForTopic(activity.topicId) : undefined} data-testid="exam-run">
       <div className="cxe-run-top">
         <button type="button" ref={leaveButtonRef} className="cx-inline-link cxe-leave" data-testid="exam-leave" onClick={() => setLeaving(true)}>
           {t('primary.exam.run.leave')}

@@ -20,6 +20,7 @@ import {
 } from '../../topicsPicker/catalog';
 import { readLastChoices, writeLastChoices } from '../../topicsPicker/lastChoices';
 import { filterTopicActivities } from '../../topicsPicker/search';
+import { subjectToneForTopic } from '../../topicsPicker/subjectTone';
 
 const PRIMARY_GRADES = [1, 2, 3, 4, 5, 6];
 
@@ -159,6 +160,7 @@ function TopicsPicker({ userId }: { userId: string | null }) {
                   type="button"
                   className={`cxt-card${selected ? ' is-selected' : ''}`}
                   aria-pressed={selected}
+                  data-subject={subjectToneForTopic(topic.id)}
                   data-testid={`topic-card-${topic.id}`}
                   onClick={() => chooseTopic(topic, matching)}
                 >
@@ -194,6 +196,7 @@ function TopicsPicker({ userId }: { userId: string | null }) {
 
       <SidePanel
         id="topics-panel"
+        subject={choice ? subjectToneForTopic(choice.topic.id) : undefined}
         title={choice ? t(choice.topic.nameKey) : t('primary.topicsPicker.panelEmptyTitle')}
         badge={choice ? t(`grades.${gradeId}`) : undefined}
         label={t('primary.topicsPicker.panelLabel')}

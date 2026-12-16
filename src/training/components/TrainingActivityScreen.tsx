@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { PageLayout } from '../../components/PageLayout';
+import { getActiveBand } from '../../bands/bands';
+import { subjectToneForActivity } from '../../topicsPicker/subjectTone';
 import { useIsDifficultyLocked } from '../../licensing/access';
 import { useGameSessionTracking } from '../../hooks/useGameSessionTracking';
 import type {
@@ -155,6 +157,7 @@ export function TrainingActivityScreen<TPayload = never>({
       backLabel={backLabel}
       subtitle={run ? undefined : t(`${activity.i18nPrefix}.intro`)}
       variant="game"
+      subject={getActiveBand() === 'primary' ? subjectToneForActivity(activity.id) : undefined}
     >
       {run === null ? (
         <TrainingSetupScreen

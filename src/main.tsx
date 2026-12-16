@@ -37,6 +37,7 @@ if (import.meta.env.VITE_BAND === 'primary') {
     await import('./styles/primary-prototype.css')
     await import('./styles/primary-topics-picker.css')
     await import('./styles/primary-exam.css')
+    await import('./styles/primary-colorful.css')
   })()
 }
 

@@ -34,11 +34,11 @@ export function FlagIcon(props: IconProps) {
 export function TargetArt(props: IconProps) {
   return (
     <svg viewBox="0 0 140 150" aria-hidden="true" focusable="false" {...props}>
-      <ellipse cx="73" cy="132" rx="49" ry="6" fill="#bca8e6" opacity=".4" />
-      <circle cx="68" cy="75" r="49" fill="#9375eb" />
-      <circle cx="65" cy="71" r="40" fill="#d7c9fc" />
-      <circle cx="65" cy="71" r="27" fill="#7955df" />
-      <circle cx="65" cy="71" r="15" fill="#f4edff" />
+      <ellipse cx="73" cy="132" rx="49" ry="6" fill="#8fb5ab" opacity=".4" />
+      <circle cx="68" cy="75" r="49" fill="#4f8580" />
+      <circle cx="65" cy="71" r="40" fill="#cfe3dc" />
+      <circle cx="65" cy="71" r="27" fill="#39736e" />
+      <circle cx="65" cy="71" r="15" fill="#f1f8f5" />
       <path d="m65 71 44-43" stroke="#ed9839" strokeWidth="9" strokeLinecap="round" />
       <path d="m101 24 1-17 13-1 2 17 17 2-1 13-18 1Z" fill="#ffae46" />
     </svg>
@@ -50,10 +50,10 @@ export function ChecklistArt(props: IconProps) {
   return (
     <svg viewBox="0 0 140 150" aria-hidden="true" focusable="false" {...props}>
       <g transform="rotate(-8 70 75)">
-        <rect x="31" y="26" width="80" height="108" rx="12" fill="#c4b3ef" />
+        <rect x="31" y="26" width="80" height="108" rx="12" fill="#b5d0c8" />
         <rect x="20" y="17" width="80" height="108" rx="12" fill="#fff" />
-        <rect x="43" y="10" width="36" height="16" rx="7" fill="#b99beb" />
-        <path d="M35 44h24m-24 25h24m-24 25h24" stroke="#c6b5ec" strokeWidth="5" strokeLinecap="round" />
+        <rect x="43" y="10" width="36" height="16" rx="7" fill="#78a69d" />
+        <path d="M35 44h24m-24 25h24m-24 25h24" stroke="#c7dad4" strokeWidth="5" strokeLinecap="round" />
         <path d="m72 43 5 5 9-11m-14 31 5 5 9-11m-14 31 5 5 9-11" stroke="#7d9c1c" strokeWidth="5" fill="none" strokeLinecap="round" />
       </g>
     </svg>

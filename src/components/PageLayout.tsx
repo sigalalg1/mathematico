@@ -23,6 +23,8 @@ interface PageLayoutProps {
   eyebrow?: ReactNode;
   /** Primary band: lime underline under the title. */
   titleUnderline?: boolean;
+  /** Primary band: subject tone (`data-subject`) that tints the page's panels (see src/styles/primary-colorful.css). */
+  subject?: string;
   children: ReactNode;
 }
 
@@ -37,10 +39,11 @@ export function PageLayout({
   brandTitle = false,
   eyebrow,
   titleUnderline = false,
+  subject,
   children,
 }: PageLayoutProps) {
   return (
-    <div className={`page${variant === 'game' ? ' page-game' : ''}`}>
+    <div className={`page${variant === 'game' ? ' page-game' : ''}`} data-subject={subject}>
       <header className="page-header">
         <div className="page-header-bar">
           <div className="page-header-start">

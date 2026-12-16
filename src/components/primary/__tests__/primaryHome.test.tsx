@@ -34,6 +34,13 @@ describe('prototype copy', () => {
 });
 
 describe('primary home: no history', () => {
+  it('gives the three cards their teal, orange and lime tones', () => {
+    renderWithProviders(<PrimaryHomePage />, ['/home']);
+    expect(screen.getByTestId('home-card-topic')).toHaveClass('cx-route-card-teal');
+    expect(screen.getByTestId('home-card-exam')).toHaveClass('cx-route-card-orange');
+    expect(screen.getByTestId('home-card-personal')).toHaveClass('cx-route-card-lime');
+  });
+
   it('shows three cards, topic and exam are links, "my practice" is a disabled "soon" block', async () => {
     renderWithProviders(<PrimaryHomePage />, ['/home']);
     const topic = screen.getByTestId('home-card-topic');

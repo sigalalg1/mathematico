@@ -66,6 +66,14 @@ describe('exam composer', () => {
     expect(screen.getByTestId('exam-selected-count')).toHaveTextContent('פעילות אחת נבחרה');
   });
 
+  it('tints groups and selected items with the subject tone of their topic', async () => {
+    await renderExam();
+    fireEvent.click(screen.getByRole('button', { name: "כיתה ד'" }));
+    expect(screen.getByTestId('exam-group-4-multiplication')).toHaveAttribute('data-subject', 'multiply');
+    pick('multiplicationTables');
+    expect(screen.getByTestId('exam-selected-multiplicationTables')).toHaveAttribute('data-subject', 'multiply');
+  });
+
   it('enforces and explains the minimum question count, and shows the split before the start', async () => {
     await renderExam();
     const g1 = ['g1Match', 'g1Sequence', 'g1NumberLine', 'g1Compose', 'g1Compare'];
