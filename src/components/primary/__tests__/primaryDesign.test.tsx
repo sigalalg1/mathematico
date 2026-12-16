@@ -41,7 +41,7 @@ describe('mascot and logo', () => {
 
   it('logo shows the band name from the band table', () => {
     renderWithProviders(<CheshbonixLogo />);
-    expect(screen.getByText('חשבוניקס')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'חשבוניקס' })).toBeInTheDocument();
   });
 });
 
