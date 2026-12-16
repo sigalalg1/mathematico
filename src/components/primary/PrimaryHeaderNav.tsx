@@ -14,7 +14,6 @@ export function PrimaryHeaderNav() {
     { id: 'home', to: '/home', active: pathname === '/home' },
     { id: 'topics', to: '/topics', active: pathname.startsWith('/topics') || pathname.startsWith('/start') || pathname.startsWith('/grade') },
     { id: 'exam', to: '/exam', active: pathname.startsWith('/exam') },
-    { id: 'achievements', to: '/activity', active: pathname.startsWith('/activity') },
   ];
 
   return (
@@ -57,6 +56,7 @@ export function PrimaryTrophyLink() {
   return (
     <NavLink className="cx-trophy-link" to="/activity" aria-label={t('primary.tabs.achievements')} title={t('primary.tabs.achievements')} data-testid="trophy-link">
       <TrophyIcon />
+      <span className="cx-trophy-label">{t('primary.tabs.achievements')}</span>
     </NavLink>
   );
 }

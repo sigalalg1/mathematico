@@ -122,3 +122,15 @@ Assets (`public/brand/primary/`): `cheshbonix-mark.svg` (the mark alone, for oth
 - **Mascot:** `cheshbonix-fox.png` is the updated full-body tennis fox (bold orange, dark-teal headband and shirt with white
   plus signs, lime waistband and soles), cleaned and cropped to 640px wide. UI tokens keep the softer `--cx-orange`
   (#f4ab60) and teal (#39736e), as the updated prototype does; the mascot and head icon are the only vivid-orange pieces.
+
+## Calm round (round 5)
+
+The owner asked for quiet: (1) no scrolling on the home and single-exercise screens, (2) straight, clean lines, (3) minimalism everywhere. `src/styles/primary-calm.css` is loaded last and only removes noise from the earlier layers; structure stays.
+
+- **One line family.** 1px `#dbe1db` borders, 10-16px radii (home route card 20px). No box shadows, no coloured top or side borders, no tilted badges, no gradients, no paper grid or glows (`body::before/::after` are off).
+- **One colour family.** The six warm subject tones (`--tone-*`) all resolve to the pale sage set (`#eff4ec` fill, `#cbd9cf` line, teal ink, `#6d9790` selected ring); a subject is told by icon and name. Orange survives only on the trophy icon, the exam start button and the fox; lime only on the check button and the fox belt. Stat numbers share one ink.
+- **Buttons.** 46px, radius 11px, no shadow and no press offset. Primary teal; every other button is a quiet outline (`#c7d7d1`, transparent).
+- **Header.** Brand, three text tabs (home, practice by topic, exam; the active one has a 2px teal underline), English as a text link, a trophy link with its label "ההישגים שלי" (icon only on phones) and the profile chip. The achievements tab is gone; `trophy-link` and `user-chip` keep their test ids.
+- **Home.** Greeting line (only with a nickname), one heading "במה מתאמנים היום?", one large tinted route card (practice by topic, with the tennis fox) and two white secondary cards (my practice, exam preparation). The tennis court scene (`CourtScene`) is no longer rendered on the home screen. The closing line (profile, achievements, parents, legal links) stays as a muted footer row. Height-aware: the card body text is dropped at 700px and 620px window height so the page never scrolls.
+- **No-scroll rule.** Unchanged mechanism: the home is a 100dvh column, game pages, /account, /profile and /reset-password use `useFitToWindow`. Still scrolling by design: grade topic listings (e.g. geometry), legal text, and every page on a phone.
+- **Not copied from the prototype.** Pagination of the topic and exam lists (the prototype pages three rows at a time): the lists here are not paged, the page scrolls instead; the prototype's footer line and its fixed no-scroll body.

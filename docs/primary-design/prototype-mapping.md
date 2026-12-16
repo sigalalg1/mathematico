@@ -228,3 +228,19 @@ pause, no child profiles, the profile button reads "הפרופיל שלי".
 Compared with the earlier fox prototype only the header brand changed (fox-head PNG at 62px, 48px on phones, instead of
 the inline SVG) and the favicon (PNG). Everything else is identical to the earlier fox prototype and mapped above. The app
 keeps the trophy button and the profile chip in the header tools, which the prototype does not have.
+
+## Calm prototype (round 5): screen by screen
+
+Source: `cheshbonix-calm-prototype.html`, diffed against `cheshbonix-updated-fox-header.html`.
+
+| Screen | Calm prototype | App |
+| --- | --- | --- |
+| Header / nav | Three tabs, trophy with label, English text link, quiet profile pill | Same; the fourth tab (achievements) removed, trophy shows its label (icon only on phones) |
+| Home | Greeting, "במה מתאמנים היום?", one large tinted card with the fox, two small cards | Same structure (`cx-calm-main`, `cx-calm-card`); court scene retired; card text hidden on short windows; the resume strip and the saved-list link are kept |
+| Topics | Vertical category list plus a paged result panel | Existing picker (topic cards plus a side panel of activities) flattened to the calm lines and one colour family; no pagination (page scrolls) |
+| Exam composer | Subject tabs, paged checkbox list, "your selection" panel | Existing grouped list plus side panel, flattened; no subject tabs or paging |
+| Exam run / practice | Narrow centred panel, 5px progress bar, orange top border kept | Narrow panel, 5px teal progress bar, flat question card (orange top border dropped, deliberately) |
+| Summary | Heading with small fox, three plain stat cards, tabbed rows | Fox, three plain stat cards (one ink), result list; no tabs |
+| Achievements | Three stat cards and a paged history | Results page untouched apart from tokens (flat stat cards, one ink) |
+| Account / profile / auth | Not in the prototype | Same calm tokens; profile keeps the sound and vibration switches |
+| 404 / empty states | Orange trophy empty state | Plain bordered box, 14px radius |

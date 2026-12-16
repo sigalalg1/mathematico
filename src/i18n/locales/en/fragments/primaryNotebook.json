@@ -8,14 +8,13 @@
         "scribbleLine1": "Mistakes",
         "scribbleLine2": "allowed here",
         "scribbleBall": "One more try?",
-        "headingLine1": "You've got a head for the game.",
-        "headingLine2": "Let's train it.",
-        "subtitle": "Pick a challenge, try, get stronger",
+        "headingLine1": "What shall we practise today?",
+        "subtitle": "Pick a topic. Move at your own pace.",
         "questions": "{{count}} questions",
         "bottomTitle": "Grades 1-6 · at your own pace",
         "topic": {
-          "title": "A specific topic",
-          "body": "Choose what to get stronger at",
+          "title": "Practice by topic",
+          "body": "Grades 1-6 · arithmetic and geometry",
           "labelNone": "Pick a topic for your grade",
           "action": "Let's practise",
           "other": "Pick another topic"
@@ -36,7 +35,8 @@
           "action": "What's the next challenge?",
           "how": "How does it work?",
           "howBody": "We mix {{count}} questions from different topics of your grade, and after each answer you see whether you got it right. It is a short intro practice: the level does not adapt automatically yet."
-        }
+        },
+        "startHere": "Start here"
       },
       "optionsOpen": "Practice options",
       "optionsClose": "Close options",

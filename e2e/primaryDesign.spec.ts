@@ -25,6 +25,29 @@ test.describe('primary colorful notebook design', () => {
     expect(weight).toBe('800');
   });
 
+  test('calm: three tabs, a labelled trophy, flat surfaces and one main route card on home', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto('/topics');
+    await expect(page.getByTestId('nav-achievements')).toHaveCount(0);
+    await expect(page.getByTestId('trophy-link')).toContainText('ההישגים שלי');
+    await expect(page.getByTestId('user-chip')).toBeVisible();
+    const primaryShadow = await page.locator('.btn-primary').first().evaluate((node) => getComputedStyle(node).boxShadow);
+    expect(primaryShadow).toBe('none');
+    const bodyImage = await page.evaluate(() => getComputedStyle(document.body).backgroundImage);
+    expect(bodyImage).toBe('none');
+    await page.goto('/home');
+    await expect(page.getByTestId('home-card-topic')).toHaveClass(/cx-calm-main/);
+    await expect(page.locator('.cx-calm-card')).toHaveCount(2);
+    await expect(page.locator('.cx-tennis-scene')).toHaveCount(0);
+    const main = await page.getByTestId('home-card-topic').evaluate((node) => {
+      const style = getComputedStyle(node);
+      return { shadow: style.boxShadow, border: style.borderTopWidth };
+    });
+    expect(main).toEqual({ shadow: 'none', border: '1px' });
+    const tops = await page.evaluate(() => ({ doc: document.scrollingElement!.scrollHeight - innerHeight }));
+    expect(tops.doc).toBeLessThanOrEqual(1);
+  });
+
   test('the logo follows the language and the tab icon is the new mark', async ({ page }) => {
     await page.goto('/home');
     await expect(page.locator('link[rel="icon"][type="image/png"]').first()).toHaveAttribute('href', '/brand/primary/cheshbonix-favicon-32.png');
@@ -38,7 +61,7 @@ test.describe('primary colorful notebook design', () => {
     await expect(page.locator('.cx-logo-word').first()).toHaveText('Cheshbonix');
   });
 
-  test('the teal palette and the subject tones are applied', async ({ page }) => {
+  test('the teal palette applies and the subject tones collapse into one calm set', async ({ page }) => {
     await page.goto('/home');
     const colour = await page
       .getByTestId('home-topic-start')
@@ -50,7 +73,7 @@ test.describe('primary colorful notebook design', () => {
     await expect(card).toHaveAttribute('data-subject', 'multiply');
     await expect(page.getByTestId('topic-card-fractionsPart1')).toHaveAttribute('data-subject', 'fractions');
     const line = await card.evaluate((node) => getComputedStyle(node).borderInlineStartColor);
-    expect(line).toBe('rgb(232, 198, 91)');
+    expect(line).toBe('rgb(219, 225, 219)');
     await card.click();
     await expect(page.locator('#topics-panel')).toHaveAttribute('data-subject', 'multiply');
   });
