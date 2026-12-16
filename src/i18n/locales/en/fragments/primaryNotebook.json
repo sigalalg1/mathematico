@@ -16,8 +16,8 @@
           "title": "Practice by topic",
           "body": "Grades 1-6 · arithmetic and geometry",
           "labelNone": "Pick a topic for your grade",
-          "action": "Let's practise",
-          "other": "Pick another topic"
+          "action": "Practise",
+          "last": "Continue: {{topic}}"
         },
         "exam": {
           "title": "Getting ready for a test",
