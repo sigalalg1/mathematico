@@ -46,6 +46,7 @@
       "loadedLocked": "{{count}} activities in the list are part of the full version, so they were not loaded.",
       "loadedEmpty": "None of the saved items are available any more, so nothing was loaded.",
       "run": {
+        "levelFallback": "The level you picked is part of the full version, so this practice uses the basic level.",
         "label": "Test",
         "progress": "Question {{current}} of {{total}}",
         "progressLabel": "Progress in the test",
