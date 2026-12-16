@@ -17,6 +17,7 @@ import {
 } from './games';
 import { grade1A01A03Topics, grade1A01A03TopicGames } from '../grade1/activities';
 import { grade1LateTopicGames, grade1LateTopics } from '../grade1Late/registry';
+import { grade1BooksTopicGames, grade1BooksTopics } from '../grade1/books/registry';
 import { grade2MeasuresTopicGames, grade2MeasuresTopics } from '../grade2/measures/registry';
 import { grade2bTopicGames, grade2bTopics } from '../grade2/b/registry';
 import { grade2Book8TopicGames, grade2Book8Topics } from '../grade2/book8/registry';
@@ -120,6 +121,7 @@ export const topics: Topic[] = [
   },
   // Grade 1: A08 numbers to 100, A09 whole tens, A10 data and time (see src/grade1Late).
   ...grade1LateTopics,
+  ...grade1BooksTopics,
   ...grade2MeasuresTopics,
   ...grade2bTopics,
   ...grade2Book8Topics,
@@ -167,6 +169,7 @@ export const TOPIC_GAMES: Partial<Record<string, Game[]>> = {
   geometry: geometryGrade7Games,
   geometry4: geometry4Games,
   ...grade1LateTopicGames,
+  ...grade1BooksTopicGames,
   ...grade2MeasuresTopicGames,
   ...grade2bTopicGames,
   ...grade2Book8TopicGames,

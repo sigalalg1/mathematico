@@ -1,0 +1,71 @@
+{
+  "topics": {
+    "grade1BooksBuild": {
+      "name": "Build it",
+      "description": "Counters on ten-frames and quick drawings"
+    }
+  },
+  "grade1Books": {
+    "build": {
+      "title": "Build it",
+      "listIntro": "Place counters on ten-frames and pick quick drawings.",
+      "skills": {
+        "g1bTenFrame": {
+          "gameName": "Counters on the ten-frame",
+          "gameDescription": "Place an amount on the frame",
+          "intro": "Tap squares to place counters. Fill the first frame first.",
+          "prompt": "Place counters",
+          "difficulty": {
+            "basic": "1 to 10, one frame.",
+            "intermediate": "11 to 15, two frames.",
+            "hard": "The sum of an exercise, up to 18."
+          }
+        },
+        "g1bMakeTen": {
+          "gameName": "Make ten",
+          "gameDescription": "Move counters",
+          "intro": "Move counters from the second frame to fill ten in the first.",
+          "prompt": "Make ten",
+          "difficulty": {
+            "basic": "9 or 8 in the first frame.",
+            "intermediate": "6 to 9 in the first frame.",
+            "hard": "4 to 7 in the first frame."
+          }
+        },
+        "g1bQuickDraw": {
+          "gameName": "Quick drawing",
+          "gameDescription": "Which drawing fits?",
+          "intro": "A rectangle is ten, and circles are ones.",
+          "prompt": "Quick drawing",
+          "difficulty": {
+            "basic": "A number from 11 to 19.",
+            "intermediate": "A number from 11 to 20.",
+            "hard": "An addition, like 15 + 2."
+          }
+        }
+      },
+      "prompt": {
+        "placeN": "Place {{n}} counters.",
+        "placeSum": "Place counters: how many are there together?",
+        "makeTen": "Move counters until the first frame is full.",
+        "quickDraw": "The rectangle is 10. Which drawing fits?",
+        "quickDrawSum": "The rectangle is 10. Which drawing fits the exercise?"
+      },
+      "explain": {
+        "fillFirst": "Fill the first frame to 10, then the second.",
+        "makeTen": "Move counters from the second frame until the first has 10.",
+        "quickDraw": "One rectangle is ten. The circles are the ones.",
+        "quickDrawSum": "Draw a rectangle and circles for the first number, and another group for the second."
+      },
+      "frameFirst": "First frame",
+      "frameSecond": "Second frame",
+      "cellLabel": "Square {{n}}: {{state}}",
+      "full": "has a counter",
+      "empty": "empty",
+      "reset": "Start over",
+      "alt": {
+        "quick": "Drawing: {{rects}} rectangles, {{dots}} circles, and {{more}} more circles"
+      }
+    }
+  }
+}

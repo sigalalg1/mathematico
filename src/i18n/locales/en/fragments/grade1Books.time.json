@@ -1,0 +1,115 @@
+{
+  "topics": {
+    "grade1BooksTime": {
+      "name": "Clock, days and a table",
+      "description": "Clock hands, hours passed, days, months and a table"
+    }
+  },
+  "grade1Books": {
+    "time": {
+      "title": "Clock, days and a table",
+      "listIntro": "Set clock hands, count hours, days and months, and read a table.",
+      "skills": {
+        "g1bClockSet": {
+          "gameName": "Set the hands",
+          "gameDescription": "Tap the number the hand shows",
+          "intro": "Tap the number the hand points to.",
+          "prompt": "Set the hands",
+          "difficulty": {
+            "basic": "O'clock, 1 to 6: the short hand.",
+            "intermediate": "O'clock, 1 to 12: the short hand.",
+            "hard": "O'clock or half past: the long hand."
+          }
+        },
+        "g1bDuration": {
+          "gameName": "How many hours passed?",
+          "gameDescription": "Two clocks",
+          "intro": "Compare two o'clock clocks.",
+          "prompt": "Hours passed",
+          "difficulty": {
+            "basic": "1 to 3 hours.",
+            "intermediate": "1 to 5 hours, and: on time?",
+            "hard": "2 to 6 hours, and: early, on time or late."
+          }
+        },
+        "g1bDays": {
+          "gameName": "Days of the week",
+          "gameDescription": "Which day comes after?",
+          "intro": "The days of the week in order, from Sunday to Saturday.",
+          "prompt": "Days of the week",
+          "difficulty": {
+            "basic": "The day after.",
+            "intermediate": "The day after or before.",
+            "hard": "Two days after or before."
+          }
+        },
+        "g1bMonths": {
+          "gameName": "Months of the year",
+          "gameDescription": "Which month comes after?",
+          "intro": "The months in order, from January to December.",
+          "prompt": "Months of the year",
+          "difficulty": {
+            "basic": "The month after.",
+            "intermediate": "The month after or before.",
+            "hard": "Also: which month is between them?"
+          }
+        },
+        "g1bTable": {
+          "gameName": "Read a table",
+          "gameDescription": "Numbers and tally marks in a table",
+          "intro": "Read a small table and answer questions.",
+          "prompt": "Read a table",
+          "difficulty": {
+            "basic": "How many in the marked row, numbers to 8.",
+            "intermediate": "Tally marks: which shape is the most or the least?",
+            "hard": "How many shapes in all?"
+          }
+        }
+      },
+      "prompt": {
+        "tapHour": "Tap the number the short hand shows.",
+        "tapMinute": "Tap the number the long hand shows.",
+        "hoursPassed": "How many hours passed?",
+        "onTime": "When did they arrive?",
+        "dayAfter": "Which day comes after {{day}}?",
+        "dayBefore": "Which day comes before {{day}}?",
+        "dayAfter2": "Which day is two days after {{day}}?",
+        "dayBefore2": "Which day is two days before {{day}}?",
+        "monthAfter": "Which month comes after {{month}}?",
+        "monthBefore": "Which month comes before {{month}}?",
+        "monthBetween": "Which month is between {{a}} and {{b}}?",
+        "tableRow": "How many are in the marked row?",
+        "tableMost": "Which shape is there most of?",
+        "tableLeast": "Which shape is there least of?",
+        "tableTotal": "How many shapes are there in all?"
+      },
+      "explain": {
+        "hourHand": "The short hand shows the hour. The long hand is on 12.",
+        "minuteHand": "O'clock: the long hand is on 12. Half past: on 6.",
+        "hoursPassed": "Count the hours from the first clock to the second.",
+        "onTime": "Compare the second clock with the planned time.",
+        "week": "The order: Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday.",
+        "months": "The order starts with January and ends with December.",
+        "tableRow": "Look at the row with the arrow and the thick frame.",
+        "tableCompare": "Compare the rows. A bigger row has more.",
+        "tableTotal": "Add all the rows."
+      },
+      "pair": {
+        "duration": {
+          "first": "Start",
+          "second": "End"
+        },
+        "event": {
+          "first": "Planned time",
+          "second": "Arrival"
+        }
+      },
+      "alt": {
+        "clockSet": "A clock with numbers to tap",
+        "week": "The days of the week",
+        "table": "A table"
+      },
+      "numberLabel": "The number {{n}}"
+    }
+  }
+}
