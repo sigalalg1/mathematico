@@ -365,3 +365,22 @@ describe('book 13 comparison problems', () => {
     }
   });
 });
+
+describe('layout limits (jsdom cannot measure, so the strings are bounded)', () => {
+  it('no expression or option is long or holds a long unbreakable token, so it can wrap inside a 390px card', () => {
+    for (const [id, build] of Object.entries(ALL_BUILDERS)) {
+      for (const level of LEVELS) {
+        for (const seed of [3, 9, 31, 77, 123]) {
+          for (const question of session(build, level, seed, 20)) {
+            const texts = [question.payload?.math ?? '', question.payload?.math2 ?? '', ...question.options.map(String)];
+            for (const text of texts) {
+              const label = `${id} ${level} ${text}`;
+              expect(text.length, label).toBeLessThanOrEqual(90);
+              for (const token of text.split(/\s+/)) expect(token.length, label).toBeLessThanOrEqual(20);
+            }
+          }
+        }
+      }
+    }
+  });
+});

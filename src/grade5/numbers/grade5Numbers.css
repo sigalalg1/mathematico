@@ -199,3 +199,16 @@
   direction: ltr;
   unicode-bidi: isolate;
 }
+
+/* Safety net: whatever a question shows, nothing may widen the page. Content wraps first (rules above); anything
+   that is still wider than the card is clipped inside the card instead of scrolling the page sideways. */
+[data-band='primary'] .g5-q {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+[data-band='primary'] .g5-q * {
+  min-width: 0;
+  max-width: 100%;
+}
