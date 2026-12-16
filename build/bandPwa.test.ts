@@ -41,6 +41,12 @@ describe('bandPwa', () => {
     expect(out).toContain('href="/brand/middle/apple-touch-icon.png"');
   });
 
+  it('the primary tab icon is its own PNG, not the full app SVG favicon', () => {
+    const out = transformIndexHtml(html, 'primary');
+    expect(out).not.toContain('/favicon.svg');
+    expect(out).toContain('href="/brand/primary/mathletica-icon-192.png"');
+  });
+
   it('every band has icon files', () => {
     for (const band of ['primary', 'middle']) {
       for (const name of ['mathletica-icon-192.png', 'mathletica-icon-512.png', 'apple-touch-icon.png']) {
