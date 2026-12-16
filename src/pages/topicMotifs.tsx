@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { GridGlyph } from '../components/icons';
 import { grade1A01A03TopicMotifs } from '../grade1/activities';
 import { grade1A04A07TopicMotifs } from '../grade1/a04a07/registry';
+import { grade1BooksTopicMotifs } from '../grade1/books/registry';
 import { grade2MeasuresTopicMotifs } from '../grade2/measures/registry';
 import { grade2bTopicMotifs } from '../grade2/b/registry';
 import { grade2Book8TopicMotifs } from '../grade2/book8/registry';
@@ -33,6 +34,7 @@ export const TOPIC_MOTIF: Record<string, ReactNode> = {
   decimalPlaceValue: '#',
   ...grade1A01A03TopicMotifs,
   ...grade1A04A07TopicMotifs,
+  ...grade1BooksTopicMotifs,
   ...grade2bTopicMotifs,
   ...grade2Book8TopicMotifs,
   grade1NumbersTo100: '100',

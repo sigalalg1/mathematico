@@ -2,6 +2,7 @@ import { lazy } from 'react';
 import { Route } from 'react-router-dom';
 import { grade1A04A07Routes } from './grade1A04A07Routes';
 import { grade1LateRoutes } from '../grade1Late/routes';
+import { grade1BooksRoutes } from '../grade1/books/routes';
 import { grade2MeasuresRoutes } from '../grade2/measures/routes';
 import { grade2bRoutes } from '../grade2/b/routes';
 import { grade2Book8Routes } from '../grade2/book8/routes';
@@ -161,6 +162,7 @@ export function primaryRoutes() {
     <Route key="/grade/1/basic-facts/:activityId" path="/grade/1/basic-facts/:activityId" element={<G1ActivityPage topicId="g1BasicFacts" />} />,
     ...grade1A04A07Routes(),
     ...grade1LateRoutes(),
+    ...grade1BooksRoutes(),
     ...grade2MeasuresRoutes(),
     ...grade2bRoutes(),
     ...grade2Book8Routes(),

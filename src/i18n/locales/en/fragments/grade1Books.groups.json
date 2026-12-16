@@ -1,0 +1,75 @@
+{
+  "topics": {
+    "grade1BooksGroups": {
+      "name": "Groups and counting",
+      "description": "Whole and parts, counting and marking"
+    }
+  },
+  "grade1Books": {
+    "groups": {
+      "title": "Groups and counting",
+      "listIntro": "Whole and parts of mixed groups, and counting scattered shapes.",
+      "skills": {
+        "g1bMixedParts": {
+          "gameName": "Mixed whole and parts",
+          "gameDescription": "Two kinds of shapes in the whole",
+          "intro": "Each kind of shape is one part of the whole.",
+          "prompt": "Whole and parts",
+          "difficulty": {
+            "basic": "How many in the whole, up to 8.",
+            "intermediate": "What is missing: a number or a picture, up to 10.",
+            "hard": "What is missing, and how many in the whole."
+          }
+        },
+        "g1bCountScattered": {
+          "gameName": "Count scattered shapes",
+          "gameDescription": "How many shapes?",
+          "intro": "Count shapes that are not in a row.",
+          "prompt": "Count the shapes",
+          "difficulty": {
+            "basic": "6 to 12 shapes.",
+            "intermediate": "11 to 18 shapes.",
+            "hard": "Up to 20 shapes of two kinds: count only one kind."
+          }
+        },
+        "g1bTapCount": {
+          "gameName": "Mark an amount",
+          "gameDescription": "Tap shapes to mark them",
+          "intro": "Tap shapes and mark exactly the amount asked for.",
+          "prompt": "Mark an amount",
+          "difficulty": {
+            "basic": "Mark 3 to 10.",
+            "intermediate": "Mark 11 to 16.",
+            "hard": "Mark 15 to 20."
+          }
+        }
+      },
+      "prompt": {
+        "wholeOf": "How many are in the whole?",
+        "missingCount": "How many are missing in the other part?",
+        "missingPart": "Which part is missing?",
+        "howMany": "How many are there?",
+        "howManyOfKind": "How many of this shape are there?",
+        "markN": "Mark {{n}} shapes."
+      },
+      "explain": {
+        "wholeOf": "Put the two parts together.",
+        "missing": "The whole has all the shapes. What is left after the part we have?",
+        "missingPart": "The whole is both parts together. Look for the shape that is missing.",
+        "countOnce": "Mark each shape as you count it, so you do not count twice.",
+        "countKind": "Count only the shape in the box.",
+        "markN": "Count out loud as you mark."
+      },
+      "whole": "Whole",
+      "part": "Part",
+      "targetLabel": "The shape to count",
+      "pointLabel": "Shape {{n}}",
+      "markedLabel": "{{n}} marked",
+      "groupLabel": "{{n}} x {{shape}}",
+      "alt": {
+        "mixed": "A whole and its parts",
+        "scatter": "Scattered shapes"
+      }
+    }
+  }
+}
