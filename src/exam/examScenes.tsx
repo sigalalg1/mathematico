@@ -38,15 +38,15 @@ function ids(list: readonly { id: string }[]): Set<string> {
 }
 
 /**
- * Grade 2 and Grade 3 modules (src/grade2/<module>/, src/grade3/<module>/) are discovered by convention, so a new
+ * Grade 2, 3 and 5 modules (src/grade{2,3,5}/<module>/) are discovered by convention, so a new
  * module appears in the exam without editing this file. A module needs only:
  *  - `registry.ts` exporting its training activities as an array whose export name ends in `Activities`
  *    (each with `id` and `i18nPrefix`; the prompt is `<i18nPrefix>.prompt`), and
  *  - `QuestionView.tsx` exporting its question view as a function whose name ends in `QuestionView`
  *    (the same view its activity page passes to `TrainingActivityScreen`).
  */
-const registryModules = import.meta.glob('../grade{2,3}/*/registry.ts', { eager: true }) as Record<string, Record<string, unknown>>;
-const viewModules = import.meta.glob('../grade{2,3}/*/QuestionView.tsx', { eager: true }) as Record<string, Record<string, unknown>>;
+const registryModules = import.meta.glob('../grade{2,3,5}/*/registry.ts', { eager: true }) as Record<string, Record<string, unknown>>;
+const viewModules = import.meta.glob('../grade{2,3,5}/*/QuestionView.tsx', { eager: true }) as Record<string, Record<string, unknown>>;
 
 const MODULE_PREFIXES = new Map<string, string>();
 const MODULE_RENDERS = new Map<string, Render>();

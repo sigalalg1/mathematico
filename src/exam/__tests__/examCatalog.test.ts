@@ -18,7 +18,7 @@ beforeEach(() => setActiveBandOverride('primary'));
 afterEach(() => setActiveBandOverride(undefined));
 
 /**
- * Practice-picker activities of grades 1-4 that the exam documents as not embeddable. Everything else in the picker
+ * Practice-picker activities of grades 1-5 that the exam documents as not embeddable. Everything else in the picker
  * that runs on the shared training engine must have an exam scene (see the test below). Adding an id here needs a reason.
  */
 const DOCUMENTED_EXCLUSIONS: Record<string, string> = {
@@ -48,9 +48,9 @@ const DOCUMENTED_EXCLUSIONS: Record<string, string> = {
 };
 
 describe('exam catalog', () => {
-  it('every picker activity of grades 1-4 with a training engine has an exam scene, or is a documented exclusion', () => {
+  it('every picker activity of grades 1-5 with a training engine has an exam scene, or is a documented exclusion', () => {
     const missing: string[] = [];
-    for (const gradeId of [1, 2, 3, 4]) {
+    for (const gradeId of [1, 2, 3, 4, 5]) {
       for (const topic of getPickerTopics(gradeId)) {
         for (const activity of topic.activities) {
           if (!activity.hasSetup) continue;
@@ -61,7 +61,7 @@ describe('exam catalog', () => {
     expect(missing).toEqual([]);
     // The exclusion list stays honest: no entry that the exam now offers, and no stale id.
     const picker = new Set<string>();
-    for (const gradeId of [1, 2, 3, 4]) for (const topic of getPickerTopics(gradeId)) for (const a of topic.activities) picker.add(a.id);
+    for (const gradeId of [1, 2, 3, 4, 5]) for (const topic of getPickerTopics(gradeId)) for (const a of topic.activities) picker.add(a.id);
     for (const id of Object.keys(DOCUMENTED_EXCLUSIONS)) {
       expect(picker.has(id), id).toBe(true);
       expect(getExamActivity(id), id).toBeUndefined();
@@ -79,7 +79,7 @@ describe('exam catalog', () => {
         expect(scene.promptKey.endsWith('.prompt')).toBe(true);
       }
     }
-    expect(getExamGrades()).toEqual(expect.arrayContaining([1, 2, 3, 4]));
+    expect(getExamGrades()).toEqual(expect.arrayContaining([1, 2, 3, 4, 5]));
   });
 
   it('offers only activities that run on the training engine and have an embeddable scene', () => {

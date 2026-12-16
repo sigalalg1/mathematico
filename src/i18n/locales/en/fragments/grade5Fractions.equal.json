@@ -1,0 +1,91 @@
+{
+  "topics": {
+    "grade5FractionsEqual": {
+      "name": "Equal fractions, expanding and reducing",
+      "description": "Different fractions with the same value: expand and reduce"
+    }
+  },
+  "grade5Fractions": {
+    "equal": {
+      "title": "Equal fractions, expanding and reducing",
+      "listIntro": "The same part can be written as many fractions. Expand and reduce without changing the value.",
+      "skills": {
+        "g5EqualPicture": {
+          "gameName": "Equal fractions in a picture",
+          "intro": "Cut every part into smaller parts: the coloured part stays the same, only the fraction changes.",
+          "gameDescription": "The same part, different fractions",
+          "prompt": "Which fraction describes the coloured part?",
+          "difficulty": {
+            "basic": "Two, three or four parts, each cut into two or three.",
+            "intermediate": "Up to six parts, cut up to four times, and finding a smaller equal fraction.",
+            "hard": "Up to eight parts, cut up to five times. Fill in without the colour."
+          }
+        },
+        "g5Expand": {
+          "gameName": "Expanding",
+          "intro": "Multiply the numerator and the denominator by the same number and the fraction keeps its value.",
+          "gameDescription": "Multiply the top and the bottom",
+          "prompt": "Expand the fraction",
+          "difficulty": {
+            "basic": "Factor 2 or 3, denominators up to 6, with arrows that show the factor.",
+            "intermediate": "Factors up to 5, denominators up to 10. Type the missing number.",
+            "hard": "Factors up to 10, also fractions above one, denominators up to 99."
+          }
+        },
+        "g5Reduce": {
+          "gameName": "Reducing",
+          "intro": "Divide the numerator and the denominator by the same number and the fraction keeps its value.",
+          "gameDescription": "Divide the top and the bottom",
+          "prompt": "Reduce the fraction",
+          "difficulty": {
+            "basic": "Factor 2 or 3, denominators up to 24, with arrows that show the factor.",
+            "intermediate": "Factors up to 6, and questions about the simplest form.",
+            "hard": "Factors up to 9, fractions above one. Write the simplest form."
+          }
+        },
+        "g5ExpandReduce": {
+          "gameName": "Expanding and reducing together",
+          "intro": "Expand and reduce one after the other, and check whether two fractions are equal.",
+          "gameDescription": "One step after the other",
+          "prompt": "Expanding, reducing and equality",
+          "difficulty": {
+            "basic": "Expanding then reducing with small factors, and what was done to get from one fraction to the other.",
+            "intermediate": "Reducing too, and whether two fractions are equal.",
+            "hard": "Larger fractions, the odd one out of four, and typing the result."
+          }
+        }
+      },
+      "prompt": {
+        "refine": "The coloured part is {{n}}/{{d}} of the bar. Every part is cut into {{k}} equal parts. Which fraction describes the same coloured part now?",
+        "fill": "Fill in the missing number so that the fractions are equal.",
+        "names": "The coloured part is {{n}}/{{d}} of the bar. Which other fraction fits the same part?",
+        "expandFill": "Expand the fraction: fill in the missing number.",
+        "expandFactor": "By what number was the fraction expanded?",
+        "pickEqual": "Which fraction equals {{n}}/{{d}}?",
+        "reduceFill": "Reduce the fraction: fill in the missing number.",
+        "reduceFactor": "By what number was the fraction reduced?",
+        "simplest": "Reduce the fraction all the way: write its simplest form.",
+        "isSimplest": "Is the fraction written in its simplest form?",
+        "reducePick": "Reduce {{n}}/{{d}} by {{k}}. Which fraction do you get?",
+        "chain": "Expand by {{m}} and then reduce by {{q}}. Which fraction do you get?",
+        "whichOp": "How did we get from the first fraction to the second one?",
+        "equalOrNot": "Are the two fractions equal?",
+        "oddOne": "Three of the fractions are equal to each other. Which fraction is different?"
+      },
+      "explain": {
+        "refine": "Both the number of coloured parts and the number of all parts grow by the same factor.",
+        "fill": "Multiply the numerator by the same number as the denominator, or count the coloured parts in the picture.",
+        "names": "Look for a fraction where the numerator and the denominator are smaller by the same factor.",
+        "expand": "To expand: multiply the numerator and the denominator by the same number.",
+        "pickEqual": "An equal fraction multiplies the numerator and the denominator by the same number. Adding does not keep the value.",
+        "reduce": "To reduce: divide the numerator and the denominator by the same number.",
+        "simplest": "Find a number that divides the numerator and the denominator, and divide. Repeat until you cannot.",
+        "isSimplest": "Check whether a number above 1 divides both the numerator and the denominator.",
+        "chain": "Do each step on its own, or think about what happens to the fraction overall.",
+        "whichOp": "Compare the denominators: if it grew, we expanded; if it shrank, we reduced. By how many times?",
+        "equalOrNot": "Check whether the same number multiplied or divided both the numerator and the denominator.",
+        "oddOne": "Expand or reduce every fraction to one denominator to see which is different."
+      }
+    }
+  }
+}
