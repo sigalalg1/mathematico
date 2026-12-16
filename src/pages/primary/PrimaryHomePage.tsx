@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { PageLayout } from '../../components/PageLayout';
 import { LegalLinks } from '../../components/LegalLinks';
@@ -10,7 +10,11 @@ import { useAuth } from '../../auth/useAuth';
 import { findGame } from '../../data/games';
 import { useProfileSettings } from '../../profile/useProfileSettings';
 import { readSavedList, restoreSavedList } from '../../exam/examComposer';
+import { getExamGrades } from '../../exam/examCatalog';
 import { PERSONAL_QUESTION_COUNT, personalPracticeGrade } from '../../exam/personalPractice';
+import { personalStartPath, readPersonalChoice, writePersonalChoice, type PersonalChoice } from '../../exam/practiceLevel';
+import { useIsDifficultyLocked } from '../../licensing/access';
+import { PersonalChooser } from './PersonalChooser';
 import { buildStartPath, findPickerChoice, getPickerGrades, locateActivity, resolveCount } from '../../topicsPicker/catalog';
 import { readLastChoices } from '../../topicsPicker/lastChoices';
 import { useLastSession } from '../useLastSession';
@@ -58,7 +62,10 @@ export function PrimaryHomePage() {
   const lastSession = useLastSession();
   const lastGame = lastSession ? findGame(lastSession.gameId) : undefined;
   const hasHistory = Boolean(lastSession && lastGame?.path);
-  const [aboutOpen, setAboutOpen] = useState(false);
+  const navigate = useNavigate();
+  const isDifficultyLocked = useIsDifficultyLocked();
+  const [chooserOpen, setChooserOpen] = useState(false);
+  const [savedChoice, setSavedChoice] = useState<PersonalChoice | null>(() => readPersonalChoice(userId));
 
   // The learner's last practice choice (a real, validated one) is the default of the first card.
   const quick = useMemo(() => {
@@ -76,10 +83,22 @@ export function PrimaryHomePage() {
   }, [userId]);
 
   // My practice: the grade of the last real session, else the grade of the last topic choice, else the first with content.
+  // A grade and level the learner chose before (remembered in localStorage) win; "personalPracticeGrade" validates every grade.
+  const examGrades = useMemo(() => getExamGrades(), []);
+  const rememberedGrade = savedChoice && examGrades.includes(savedChoice.gradeId) ? savedChoice : null;
   const personalGrade = useMemo(() => {
+    if (rememberedGrade) return rememberedGrade.gradeId;
     const located = lastSession ? locateActivity(lastSession.gameId) : undefined;
     return personalPracticeGrade(located?.gradeId ?? quick?.gradeId ?? null);
-  }, [lastSession, quick]);
+  }, [lastSession, quick, rememberedGrade]);
+  const personalLevel = rememberedGrade?.level ?? null;
+
+  const startChosen = (choice: PersonalChoice) => {
+    writePersonalChoice(userId, choice);
+    setSavedChoice(choice);
+    setChooserOpen(false);
+    navigate(personalStartPath(choice));
+  };
 
   const greeting = nickname
     ? t(hasHistory ? 'primary.home.greetingNamedReturning' : 'primary.home.greetingNamedNew', { name: nickname })
@@ -156,7 +175,13 @@ export function PrimaryHomePage() {
             label={
               personalGrade === null
                 ? t('primary.notebook.home.personal.labelNone')
-                : t('primary.notebook.home.personal.label', { grade: t(`grades.${personalGrade}`), count: PERSONAL_QUESTION_COUNT })
+                : personalLevel
+                  ? t('primary.notebook.home.personal.labelLevel', {
+                      grade: t(`grades.${personalGrade}`),
+                      level: t(`primary.notebook.home.personal.level.${personalLevel}`),
+                      count: PERSONAL_QUESTION_COUNT,
+                    })
+                  : t('primary.notebook.home.personal.label', { grade: t(`grades.${personalGrade}`), count: PERSONAL_QUESTION_COUNT })
             }
           >
             {personalGrade === null ? (
@@ -164,27 +189,29 @@ export function PrimaryHomePage() {
                 {t('primary.notebook.home.personal.action')}
               </span>
             ) : (
-              <Link className="btn btn-soft" to={`/exam?start=personal&grade=${personalGrade}`} data-testid="home-personal-start">
+              <Link className="btn btn-soft" to={personalStartPath({ gradeId: personalGrade, level: personalLevel })} data-testid="home-personal-start">
                 {t('primary.notebook.home.personal.action')}
               </Link>
             )}
-            <button
-              type="button"
-              className="cx-mini-link"
-              aria-expanded={aboutOpen}
-              aria-controls="home-personal-about"
-              data-testid="home-personal-about-toggle"
-              onClick={() => setAboutOpen((open) => !open)}
-            >
-              {t('primary.notebook.home.personal.how')}
-            </button>
-            {aboutOpen && (
-              <p className="cx-home-card-note" id="home-personal-about" data-testid="home-personal-about">
-                {t('primary.notebook.home.personal.howBody', { count: PERSONAL_QUESTION_COUNT })}
-              </p>
+            {personalGrade === null ? (
+              <span className="cx-mini-link cx-mini-link-spacer" aria-hidden="true">{'\u00a0'}</span>
+            ) : (
+              <button type="button" className="cx-mini-link" data-testid="home-personal-choose" onClick={() => setChooserOpen(true)}>
+                {t('primary.notebook.home.personal.choose')}
+              </button>
             )}
           </HomeCard>
         </section>
+
+        {chooserOpen && personalGrade !== null && (
+          <PersonalChooser
+            grades={examGrades}
+            initial={{ gradeId: personalGrade, level: personalLevel }}
+            levelsLocked={isDifficultyLocked('intermediate')}
+            onStart={startChosen}
+            onClose={() => setChooserOpen(false)}
+          />
+        )}
 
         {hasHistory && lastSession && lastGame?.path && (
           <ContinueCard

@@ -109,7 +109,7 @@ describe('profile page', () => {
     fireEvent.change(input, { target: { value: '  <b>דנה</b>  ' } });
     fireEvent.click(screen.getByTestId('profile-save'));
     await waitFor(() => expect(screen.getByTestId('profile-status')).toHaveTextContent('נשמר'));
-    expect(JSON.parse(localStorage.getItem('mathematico-guest-profile') ?? '{}')).toEqual({ nickname: 'b דנה /b' });
+    expect(JSON.parse(localStorage.getItem('mathematico-guest-profile') ?? '{}')).toEqual({ nickname: 'b דנה /b', soundEnabled: true, vibrationEnabled: true });
     expect(screen.getByTestId('profile-nickname')).toHaveValue('b דנה /b');
     await routeReady();
   });

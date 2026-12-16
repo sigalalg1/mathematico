@@ -9,6 +9,7 @@ import { getExamActivity, isExamActivityLocked } from '../../exam/examCatalog';
 import { resolveExamCount, readSavedList, restoreSavedList } from '../../exam/examComposer';
 import { buildExam, createTrainingGenerator, type Exam, type ExamAnswer } from '../../exam/examSession';
 import { PERSONAL_QUESTION_COUNT, personalPracticeGrade, pickPersonalActivities } from '../../exam/personalPractice';
+import { isPracticeLevel, type PracticeLevel } from '../../exam/practiceLevel';
 import { ExamComposer, type ExamConfig } from './exam/ExamComposer';
 import { ExamRun } from './exam/ExamRun';
 import { ExamSummary } from './exam/ExamSummary';
@@ -17,6 +18,14 @@ type Stage =
   | { kind: 'compose' }
   | { kind: 'run'; exam: Exam; key: number }
   | { kind: 'summary'; exam: Exam; answers: ExamAnswer[]; key: number };
+
+interface ExamSource {
+  activityIds: string[];
+  total: number;
+  deferred: boolean;
+  /** Only "my practice" sets it. */
+  level?: PracticeLevel | null;
+}
 
 /** A fresh seed for each exam (the exam itself is then reproducible from it). */
 function newSeed(): number {
@@ -43,19 +52,25 @@ function ExamFlow({ userId }: { userId: string | null }) {
   const [params, setParams] = useSearchParams();
   const autoStarted = useRef(false);
   /** What the current exam was built from, so "another one" repeats a quick start too (not only the composer list). */
-  const lastSource = useRef<{ activityIds: string[]; total: number; deferred: boolean } | null>(null);
+  const lastSource = useRef<ExamSource | null>(null);
+  /** True when a chosen level was locked on this plan for some activity and a free one was used (said plainly above the questions). */
+  const [levelFellBack, setLevelFellBack] = useState(false);
 
   const begin = useCallback(
-    (source: { activityIds: string[]; total: number; deferred: boolean }, previousKey = 0) => {
+    (source: ExamSource, previousKey = 0) => {
       try {
+        let fellBack = false;
         const exam = buildExam({
           activityIds: source.activityIds,
           total: source.total,
           deferred: source.deferred,
           seed: newSeed(),
-          generate: createTrainingGenerator(isDifficultyLocked),
+          generate: createTrainingGenerator(isDifficultyLocked, source.level, () => {
+            fellBack = true;
+          }),
         });
         lastSource.current = source;
+        setLevelFellBack(fellBack);
         setError(null);
         setStage({ kind: 'run', exam, key: previousKey + 1 });
       } catch {
@@ -101,7 +116,9 @@ function ExamFlow({ userId }: { userId: string | null }) {
     }
     const grade = personalPracticeGrade(Number(params.get('grade')) || null);
     const ids = grade === null ? [] : pickPersonalActivities(grade, plan);
-    if (ids.length > 0) begin({ activityIds: ids, total: PERSONAL_QUESTION_COUNT, deferred: false });
+    const levelParam = params.get('level');
+    const level = isPracticeLevel(levelParam) ? levelParam : null;
+    if (ids.length > 0) begin({ activityIds: ids, total: PERSONAL_QUESTION_COUNT, deferred: false, level });
   }, [params, setParams, userId, plan, unlocked, begin]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
@@ -109,6 +126,11 @@ function ExamFlow({ userId }: { userId: string | null }) {
     // No back link while the exam runs: leaving goes through the confirmation inside the exam.
     return (
       <PageLayout title={t('primary.exam.run.label')} eyebrow={t('primary.exam.eyebrow')} titleUnderline variant="game">
+        {levelFellBack && (
+          <p className="cxp-level-note" role="status" data-testid="exam-level-fallback">
+            {t('primary.exam.run.levelFallback')}
+          </p>
+        )}
         <ExamRun
           key={stage.key}
           exam={stage.exam}

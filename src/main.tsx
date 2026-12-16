@@ -10,6 +10,7 @@ import './styles/primitives.css'
 import './styles/bands.css'
 import App from './App.tsx'
 import { applyBandToDocument } from './bands/applyBand'
+import { AnswerFeedbackPrefsSync } from './audio/AnswerFeedbackPrefsSync'
 import { registerServiceWorker } from './pwa/registerServiceWorker'
 
 applyBandToDocument()
@@ -50,6 +51,7 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
       <AuthProvider>
+        {import.meta.env.VITE_BAND === 'primary' && <AnswerFeedbackPrefsSync />}
         <EntitlementProvider>
           <App />
         </EntitlementProvider>

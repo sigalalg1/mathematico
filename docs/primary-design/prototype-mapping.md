@@ -222,3 +222,9 @@ the fox head logo and tab icon, the fox in the court scene and on the summary sc
 and the fox on empty states, lessons and the sign-in screen (via `Mascot`). Where the prototype scrolls (home at laptop
 heights, practice, account) the app does not: see "Window fit" in design-system.md. Honest differences: no hint button or
 pause, no child profiles, the profile button reads "הפרופיל שלי".
+
+## Updated fox header prototype (round 4)
+
+Compared with the earlier fox prototype only the header brand changed (fox-head PNG at 62px, 48px on phones, instead of
+the inline SVG) and the favicon (PNG). Everything else is identical to the earlier fox prototype and mapped above. The app
+keeps the trophy button and the profile chip in the header tools, which the prototype does not have.

@@ -10,6 +10,7 @@ import type {
 import { computeSessionResult, longestStreakOf } from './metrics';
 import { systemTrainingClock, type TrainingClock } from './clock';
 import { createActiveTimeTracker } from './activeTime';
+import { giveAnswerFeedback, nextFeedbackInstanceId } from '../audio/answerFeedback';
 
 export type TrainingPhase = 'answering' | 'feedback' | 'retry' | 'completed';
 
@@ -101,6 +102,9 @@ export function useTrainingSession<TPayload = never>({
   const [answers, setAnswers] = useState<TrainingAnswerRecord[]>([]);
   const [result, setResult] = useState<TrainingSessionResult | null>(null);
   const [roundKey, setRoundKey] = useState(0);
+  // Sound and vibration for each answer (primary band only; see audio/answerFeedback). The key makes a double tap play once.
+  const [feedbackId] = useState(nextFeedbackInstanceId);
+  const retryCountRef = useRef(0);
 
   /**
    * Mirrors `answers` so the final metrics can be computed in the same tick the
@@ -162,6 +166,7 @@ export function useTrainingSession<TPayload = never>({
       if (phase !== 'answering' && phase !== 'retry') return;
       const question = questions[index];
       const isCorrect = question.grade ? question.grade(value) : value === question.answer;
+      giveAnswerFeedback(isCorrect, `train:${feedbackId}:${roundKey}:${index}:${phase}:${retryCountRef.current}`);
 
       if (phase === 'retry') {
         // Resolving the same question's earlier mistake — nothing new is
@@ -188,12 +193,13 @@ export function useTrainingSession<TPayload = never>({
       setLastAnswer({ value, isCorrect, correctAnswer: question.answer });
       setPhase('feedback');
     },
-    [activeTime, index, phase, questions],
+    [activeTime, feedbackId, index, phase, questions, roundKey],
   );
 
   /** See the `retry` field on `TrainingSessionState`. */
   const retry = useCallback(() => {
     if (phase !== 'feedback' || !lastAnswer || lastAnswer.isCorrect) return;
+    retryCountRef.current += 1;
     setPhase('retry');
   }, [phase, lastAnswer]);
 
