@@ -5,6 +5,7 @@ import { toneForIndex } from '../../../components/activityTones';
 import { examActivityLabel, getExamActivity } from '../../../exam/examCatalog';
 import { getExamScene, type ExamScene } from '../../../exam/examScenes';
 import { answerQuestion, feedbackWhileRunning, skipQuestion, type Exam, type ExamAnswer } from '../../../exam/examSession';
+import { giveAnswerFeedback } from '../../../audio/answerFeedback';
 import { subjectToneForTopic } from '../../../topicsPicker/subjectTone';
 import type { TrainingQuestionRenderProps } from '../../../training/components/TrainingPlayScreen';
 import '../../../training/components/TrainingActivity.css';
@@ -110,6 +111,8 @@ export function ExamRun({ exam, onFinish, onLeave }: ExamRunProps) {
         setAnnounce(t('primary.exam.run.answerSaved'));
         goNext(next);
       } else {
+        // Immediate-feedback exams only: the child is told right or wrong on screen, so the sound may be too.
+        giveAnswerFeedback(answer.status === 'correct'); // once per question: handledRef above
         setShown(answer);
       }
     },
