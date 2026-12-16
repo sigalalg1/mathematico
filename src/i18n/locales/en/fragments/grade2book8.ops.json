@@ -197,14 +197,14 @@
       },
       "story": {
         "text": {
-          "remaining": "The basket had {{start}} {{item}}. {{n}} {{item}} were taken out. How many {{item}} are left in the basket?",
-          "added": "The basket had {{start}} {{item}}. {{n}} {{item}} were added. How many {{item}} are in the basket now?",
-          "addedUnknown": "The basket had {{start}} {{item}}. More {{item}} were added and now it has {{end}}. How many {{item}} were added?",
-          "removedUnknown": "The basket had {{start}} {{item}}. Some {{item}} were taken out and {{end}} are left. How many {{item}} were taken out?",
+          "remaining": "The tray had {{start}} {{item}}. {{n}} {{item}} were taken off. How many {{item}} are left on the tray?",
+          "added": "The tray had {{start}} {{item}}. {{n}} {{item}} were added. How many {{item}} are on the tray now?",
+          "addedUnknown": "The tray had {{start}} {{item}}. More {{item}} were added and now it has {{end}}. How many {{item}} were added?",
+          "removedUnknown": "The tray had {{start}} {{item}}. Some {{item}} were taken off and {{end}} are left. How many {{item}} were taken off?",
           "difference": "The first box has {{a}} {{item}} and the second box has {{b}} {{item}}. How many more {{item}} are in the first box?",
           "groupsTotal": "There are {{groups}} {{containers}}. Each {{container}} has {{size}} {{item}}. How many {{item}} are there in all?",
           "groupsShare": "{{total}} {{item}} were shared equally into {{groups}} {{containers}}. How many {{item}} are in each {{container}}?",
-          "twoStep": "The basket had {{start}} {{item}}. {{a}} {{item}} were taken out and then {{b}} {{item}} were added. How many {{item}} are in the basket now?",
+          "twoStep": "The tray had {{start}} {{item}}. {{a}} {{item}} were taken off and then {{b}} {{item}} were added. How many {{item}} are on the tray now?",
           "groupsPlus": "There are {{groups}} {{containers}}. Each {{container}} has {{size}} {{item}}. {{extra}} more {{item}} were added. How many {{item}} are there now?"
         },
         "explain": {

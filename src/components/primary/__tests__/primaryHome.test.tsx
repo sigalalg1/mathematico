@@ -34,25 +34,28 @@ describe('prototype copy', () => {
 });
 
 describe('primary home: no history', () => {
-  it('shows three cards, topic and exam are links, "my practice" is a disabled "soon" block', async () => {
+  it('gives the three cards their teal, orange and lime tones', () => {
     renderWithProviders(<PrimaryHomePage />, ['/home']);
-    const topic = screen.getByTestId('home-card-topic');
-    expect(within(topic).getByRole('link')).toHaveAttribute('href', '/topics');
-    const exam = screen.getByTestId('home-card-exam');
-    expect(within(exam).getByRole('link')).toHaveAttribute('href', '/exam');
-    expect(within(exam).queryByText('בקרוב')).not.toBeInTheDocument();
+    expect(screen.getByTestId('home-card-topic')).toHaveClass('cx-home-card-teal');
+    expect(screen.getByTestId('home-card-exam')).toHaveClass('cx-home-card-orange');
+    expect(screen.getByTestId('home-card-personal')).toHaveClass('cx-home-card-lime');
+  });
+
+  it('shows three equal cards: topic and exam link to their screens, my practice starts a mixed set', () => {
+    renderWithProviders(<PrimaryHomePage />, ['/home']);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('יש לך ראש למשחק');
+    expect(within(screen.getByTestId('home-card-topic')).getByTestId('home-topic-start')).toHaveAttribute('href', '/topics');
+    expect(within(screen.getByTestId('home-card-exam')).getByTestId('home-exam-build')).toHaveAttribute('href', '/exam');
     const personal = screen.getByTestId('home-card-personal');
-    expect(personal).toHaveAttribute('aria-disabled', 'true');
-    expect(within(personal).queryByRole('link')).not.toBeInTheDocument();
-    expect(within(personal).getByText('בקרוב')).toBeInTheDocument();
-    expect(screen.getByTestId('home-invite')).toBeInTheDocument();
+    expect(within(personal).queryByText('בקרוב')).not.toBeInTheDocument();
+    expect(within(personal).getByTestId('home-personal-start')).toHaveAttribute('href', expect.stringContaining('/exam?start=personal&grade='));
     expect(screen.queryByTestId('home-continue')).not.toBeInTheDocument();
     expect(screen.getByTestId('home-progress-link')).toHaveAttribute('href', '/activity');
   });
 
-  it('greets neutrally and links to the profile page when there is no nickname', () => {
+  it('has no greeting without a nickname, and links to the profile page', () => {
     renderWithProviders(<PrimaryHomePage />, ['/home']);
-    expect(screen.getByTestId('home-greeting')).toHaveTextContent('היי, טוב שבאת');
+    expect(screen.queryByTestId('home-greeting')).not.toBeInTheDocument();
     expect(screen.getByTestId('home-profile-link')).toHaveAttribute('href', '/profile');
   });
 
@@ -74,22 +77,18 @@ describe('primary home: with a real last session', () => {
     const card = await screen.findByTestId('home-continue');
     expect(card).toHaveTextContent('8 מתוך 10');
     expect(within(card).getByRole('link')).toHaveAttribute('href', expect.stringContaining('/grade/4/multiplication'));
-    expect(screen.queryByTestId('home-invite')).not.toBeInTheDocument();
-    expect(screen.getByTestId('home-greeting')).toHaveTextContent('טוב שחזרת');
   });
 });
 
 describe('primary navigation', () => {
-  it('has home, topics and exam as links and my practice as a disabled soon tab', () => {
+  it('has four plain tabs: home, a specific topic, exam preparation and my achievements', () => {
     renderWithProviders(<PrimaryHeaderNav />, ['/home']);
     expect(screen.getByTestId('nav-home')).toHaveAttribute('href', '/home');
     expect(screen.getByTestId('nav-home')).toHaveAttribute('aria-current', 'page');
     expect(screen.getByTestId('nav-topics')).toHaveAttribute('href', '/topics');
     expect(screen.getByTestId('nav-exam')).toHaveAttribute('href', '/exam');
-    const tab = screen.getByTestId('nav-personal');
-    expect(tab).toHaveAttribute('aria-disabled', 'true');
-    expect(tab.tagName).not.toBe('A');
-    expect(within(tab).getByText('בקרוב')).toBeInTheDocument();
+    expect(screen.getByTestId('nav-achievements')).toHaveAttribute('href', '/activity');
+    expect(screen.queryByTestId('nav-personal')).not.toBeInTheDocument();
   });
 
   it('the user chip links to /profile and names the nickname', () => {

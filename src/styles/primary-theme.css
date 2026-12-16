@@ -6,10 +6,14 @@
  * band are untouched. See docs/primary-design/design-system.md.
  *
  * Strategy: the shell already reads its colours, radii, shadows and type from the
- * variables in src/index.css. We redefine those variables (warm cream surface,
- * deep indigo text, purple primary, orange + lime accents) so every existing
+ * variables in src/index.css. We redefine those variables (warm cream "notebook" paper,
+ * deep green-ink text, teal primary, orange + lime accents) so every existing
  * screen inherits the new look, then restyle the shared base components
  * (buttons, cards, tags, header) and add a few reusable `cx-*` building blocks.
+ * The warm per-subject accents and the paper details are in primary-colorful.css (loaded last).
+ *
+ * Naming note: the `--cx-purple*` variables kept their names when the palette moved from
+ * purple to teal (the grade stylesheets reference them); read them as "action colour".
  */
 
 /* ------------------------------------------------------------------ tokens */
@@ -17,42 +21,50 @@
 @import './primary-topics.css';
 
 :root[data-band='primary'] {
-  /* Brand palette (named, from the reference art) */
-  --cx-cream: #fbf7f0;
-  --cx-cream-deep: #f3ecdf;
-  --cx-ink: #1b1a3d;
-  --cx-ink-soft: #3a3a63;
-  --cx-purple: #5b3fd6;
-  --cx-purple-dark: #4529b8;
-  --cx-purple-soft: #ece7ff;
-  --cx-purple-line: #cfc4f5;
-  --cx-orange: #f47b20;
-  --cx-orange-soft: #ffeddc;
-  --cx-lime: #a6d41c;
-  --cx-lime-dark: #5f7d00;
-  --cx-lime-soft: #f0f8d4;
-  --cx-yellow: #ffc928;
+  /* Brand palette: the owner's "colorful notebook" prototype.
+     `--cx-purple*` are legacy names, now the teal action colour (see the file header). */
+  --cx-cream: #fbf8f1;
+  --cx-cream-deep: #f3eee2;
+  --cx-ink: #233b39;
+  --cx-ink-soft: #2f4845;
+  --cx-purple: #39736e;
+  --cx-purple-dark: #255d58;
+  --cx-purple-soft: #e8f1ec;
+  --cx-purple-line: #c7dad4;
+  --cx-teal: #4f8580;
+  --cx-orange: #f4ab60;
+  --cx-orange-dark: #d98e46;
+  --cx-orange-ink: #89501f;
+  --cx-orange-soft: #fff0df;
+  --cx-orange-line: #edc8a0;
+  --cx-lime: #b8d736;
+  --cx-lime-dark: #586a1a;
+  --cx-lime-soft: #f0f5d9;
+  --cx-lime-line: #d4df9a;
+  --cx-yellow: #e8c65b;
+  --cx-sky-soft: #e8f2f5;
+  --cx-sky-line: #bed7de;
 
   /* Legacy shell variables, remapped so existing screens inherit the theme.
-     "mint" was the old primary interaction colour: it is now purple. */
+     "mint" was the old primary interaction colour: it is now the teal action colour. */
   --mint: var(--cx-purple);
-  --mint-strong: #7a62e4;
+  --mint-strong: #5c918b;
   --mint-deep: var(--cx-purple-dark);
-  --purple: #8a6be8;
+  --purple: var(--cx-teal);
   --blue: #2f6fe0;
   --yellow: var(--cx-yellow);
 
   --text: var(--cx-ink-soft);
   --text-h: var(--cx-ink);
-  --muted: #5d5b80;
+  --muted: #566b66;
 
   --bg: var(--cx-cream);
   --bg-alt: var(--cx-cream-deep);
   --surface: #ffffff;
-  --surface-raised: #f7f4ff;
-  --surface-sunken: #f6f1e8;
-  --border: #e6dff2;
-  --border-strong: #cfc4f5;
+  --surface-raised: #f3f8f5;
+  --surface-sunken: #f4f0e6;
+  --border: #d5e4de;
+  --border-strong: #c7dad4;
 
   --primary: var(--cx-purple);
   --primary-dark: var(--cx-purple-dark);
@@ -60,15 +72,15 @@
   --primary-bg: var(--cx-purple-soft);
   --primary-tint: var(--cx-purple-line);
 
-  --secondary: #c85a0a;
+  --secondary: var(--cx-orange-ink);
   --secondary-bg: var(--cx-orange-soft);
-  --secondary-tint: #f6c79f;
+  --secondary-tint: var(--cx-orange-line);
 
   --accent: #2f6fe0;
   --accent-bg: #e8f0ff;
 
-  --disabled-bg: #efeaf5;
-  --disabled-text: #77748f;
+  --disabled-bg: #eceee8;
+  --disabled-text: #6c7a75;
 
   --success: #17663f;
   --success-bg: #e4f5ec;
@@ -88,11 +100,11 @@
   --radius-lg: 22px;
   --radius-xl: 30px;
 
-  /* Soft, purple-tinted shadows */
-  --shadow-sm: 0 1px 2px rgba(52, 35, 120, 0.08), 0 2px 8px rgba(52, 35, 120, 0.05);
-  --shadow-md: 0 8px 22px -8px rgba(52, 35, 120, 0.22);
-  --shadow-lg: 0 18px 40px -14px rgba(52, 35, 120, 0.3);
-  --cx-shadow-cta: 0 6px 0 var(--cx-purple-dark), 0 14px 26px -10px rgba(69, 41, 184, 0.55);
+  /* Soft, green-ink-tinted shadows; the call-to-action uses a flat "3D" offset like the prototype */
+  --shadow-sm: 0 1px 2px rgba(35, 59, 57, 0.06), 0 5px 18px rgba(35, 59, 57, 0.04);
+  --shadow-md: 0 8px 22px -8px rgba(35, 59, 57, 0.2);
+  --shadow-lg: 0 18px 40px -14px rgba(35, 59, 57, 0.28);
+  --cx-shadow-cta: 0 4px 0 var(--cx-purple-dark);
 
   /* Type: rounded, friendly Hebrew. Rubik/Heebo are used when installed or
      self-hosted (see design-system.md); otherwise a clean system stack. */
@@ -102,7 +114,7 @@
   --text-4xl: 52px;
   --cx-text-hero: clamp(40px, 7.4vw, 76px);
 
-  /* Focus ring: high contrast on cream and on purple */
+  /* Focus ring: high contrast on cream and on teal */
   --cx-focus: 0 0 0 3px #ffffff, 0 0 0 6px var(--cx-purple);
 
   --container: 1040px;
@@ -133,7 +145,7 @@
 /* --------------------------------------------------------------- buttons */
 
 [data-band='primary'] .btn {
-  border-radius: var(--radius-lg);
+  border-radius: 14px;
   font-weight: 800;
   min-height: 48px;
 }
@@ -146,12 +158,12 @@
 }
 
 [data-band='primary'] .btn-primary:hover:not(:disabled) {
-  background: #6a4fe0;
+  background: #30645f;
 }
 
 [data-band='primary'] .btn-primary:active:not(:disabled) {
   transform: translateY(4px);
-  box-shadow: 0 2px 0 var(--cx-purple-dark);
+  box-shadow: 0 1px 0 var(--cx-purple-dark);
 }
 
 [data-band='primary'] .btn-secondary {
@@ -223,7 +235,7 @@
 
 [data-band='primary'] .card-accent-purple .card-icon {
   background: var(--cx-orange-soft);
-  color: #c85a0a;
+  color: var(--cx-orange-ink);
 }
 
 [data-band='primary'] .card-accent-mint .card-icon {
@@ -415,7 +427,7 @@
 
 [data-band='primary'] .cx-tag-orange {
   background: var(--cx-orange-soft);
-  color: #a64a00;
+  color: var(--cx-orange-ink);
 }
 
 [data-band='primary'] .cx-progress {

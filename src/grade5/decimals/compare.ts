@@ -3,7 +3,7 @@ import { fmtUnits, UNITS } from './dec';
 import type { G5Difficulty } from './types';
 
 /**
- * Book 14 pp. 196-211: comparing and ordering decimals (0.5 against 0.45, 0.30 against 0.3). A number is
+ * Comparing and ordering decimals (0.5 against 0.45, 0.30 against 0.3). A number is
  * written with its own count of decimal places; the value is kept in thousandths so the comparison is exact.
  */
 

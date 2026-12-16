@@ -2,11 +2,11 @@ import { useCallback, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { PageLayout } from '../../components/PageLayout';
-import { FilterBar, FilterPills, SearchField, SegmentedControl, SidePanel } from '../../components/primary/proto';
+import { FilterBar, FilterPills, SearchField, SidePanel } from '../../components/primary/proto';
 import { useAuth } from '../../auth/useAuth';
 import { useLockedActivity } from '../../licensing/access';
 import { LockBadge } from '../../licensing/LockBadge';
-import { TOPIC_MOTIF } from '../topicMotifs';
+import { NotebookIcon } from '../../components/primary/NotebookIcon';
 import { useLastSession } from '../useLastSession';
 import {
   buildStartPath,
@@ -20,6 +20,7 @@ import {
 } from '../../topicsPicker/catalog';
 import { readLastChoices, writeLastChoices } from '../../topicsPicker/lastChoices';
 import { filterTopicActivities } from '../../topicsPicker/search';
+import { subjectToneForTopic } from '../../topicsPicker/subjectTone';
 
 const PRIMARY_GRADES = [1, 2, 3, 4, 5, 6];
 
@@ -51,6 +52,7 @@ function TopicsPicker({ userId }: { userId: string | null }) {
   const [activityId, setActivityId] = useState<string | null>(initialChoice?.activity.id ?? null);
   const [wantedCount, setWantedCount] = useState<number | null>(stored?.count ?? null);
   const [query, setQuery] = useState('');
+  const [optionsOpen, setOptionsOpen] = useState(false);
 
   // No remembered grade: open on the grade of the last real session, else the first grade with content.
   // Derived (not an effect), so an explicit choice always wins.
@@ -126,159 +128,194 @@ function TopicsPicker({ userId }: { userId: string | null }) {
   const startPath = activity ? buildStartPath(activity, count) : null;
   const setupPath = activity?.hasSetup ? buildStartPath(activity, count, { withSetup: true }) : null;
 
-  return (
-    <div className="cx-workspace cxt-workspace" data-testid="topics-picker">
-      <section aria-label={t('primary.topicsPicker.sectionLabel')}>
-        <FilterBar>
-          <SearchField
-            id="topics-search"
-            value={query}
-            onChange={setQuery}
-            label={t('primary.topicsPicker.searchLabel')}
-            placeholder={t('primary.topicsPicker.searchPlaceholder')}
-          />
-          <FilterPills
-            label={t('primary.topicsPicker.gradeFilter')}
-            options={gradeOptions}
-            selected={[gradeId]}
-            onToggle={chooseGrade}
-          />
-        </FilterBar>
+  const subject = choice ? subjectToneForTopic(choice.topic.id) : undefined;
+  const summary =
+    choice && activity
+      ? t(count !== null ? 'primary.notebook.topics.summaryWithCount' : 'primary.notebook.topics.summary', {
+          topic: t(choice.topic.nameKey),
+          activity: t(activity.nameKey),
+          grade: t(`grades.${gradeId}`),
+          count,
+        })
+      : t('primary.topicsPicker.subtitle');
 
-        <p className="cxt-sr" role="status" data-testid="topics-count">
-          {visible.length === 0 ? t('primary.topicsPicker.empty') : t('primary.topicsPicker.resultCount', { count: visible.length })}
-        </p>
-
-        {visible.length > 0 ? (
-          <div className="cxt-grid" data-testid="topics-grid">
-            {visible.map(({ topic, matching }) => {
-              const selected = topic.id === topicId;
-              return (
-                <button
-                  key={topic.id}
-                  type="button"
-                  className={`cxt-card${selected ? ' is-selected' : ''}`}
-                  aria-pressed={selected}
-                  data-testid={`topic-card-${topic.id}`}
-                  onClick={() => chooseTopic(topic, matching)}
-                >
-                  <span className="cxt-card-icon" aria-hidden="true" dir="ltr">
-                    {TOPIC_MOTIF[topic.id] ?? '×'}
-                  </span>
-                  <span className="cxt-card-text">
-                    <span className="cxt-card-name">{t(topic.nameKey)}</span>
-                    <small>
-                      {topic.activities.length === 1
-                        ? t('primary.topicsPicker.activitiesOne')
-                        : t('primary.topicsPicker.activitiesMany', { count: topic.activities.length })}
-                    </small>
-                  </span>
-                  {selected && (
-                    <span className="cxt-card-tick" aria-hidden="true">
-                      ✓
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="cxt-empty" data-testid="topics-empty">
-            <p>{t('primary.topicsPicker.empty')}</p>
-            <button type="button" className="cx-inline-link cxt-clear" data-testid="topics-clear-search" onClick={() => setQuery('')}>
-              {t('primary.topicsPicker.clearSearch')}
-            </button>
-          </div>
-        )}
-      </section>
-
-      <SidePanel
-        id="topics-panel"
-        title={choice ? t(choice.topic.nameKey) : t('primary.topicsPicker.panelEmptyTitle')}
-        badge={choice ? t(`grades.${gradeId}`) : undefined}
-        label={t('primary.topicsPicker.panelLabel')}
+  const actions = (
+    <>
+      <button
+        type="button"
+        className="btn btn-soft"
+        aria-expanded={optionsOpen}
+        aria-controls="topics-options"
+        data-testid="topics-options-toggle"
+        onClick={() => setOptionsOpen((open) => !open)}
       >
-        {choice && activity ? (
-          <>
-            <fieldset className="cxt-fieldset" data-testid="topics-activities">
-              <legend className="cxt-legend">{t('primary.topicsPicker.activitiesLabel')}</legend>
-              {choice.topic.activities.map((entry) => (
-                <ActivityOption key={entry.id} activity={entry} checked={entry.id === activity.id} onSelect={() => chooseActivity(entry)} />
-              ))}
-            </fieldset>
-            <div className="cxt-separator" />
-            {count !== null && activity.counts.length > 0 ? (
-              <>
-                <h3 className="cxt-h3" id="topics-count-label">
-                  {t('primary.topicsPicker.countLabel')}
-                </h3>
-                <SegmentedControl
-                  label={t('primary.topicsPicker.countLabel')}
-                  options={activity.counts.map((value) => ({ value }))}
-                  value={count}
-                  onChange={chooseCount}
-                />
-              </>
-            ) : (
-              <p className="cxt-note" data-testid="topics-count-fixed">
-                {t('primary.topicsPicker.countFixed')}
-              </p>
-            )}
-            <p className="cxt-summary" data-testid="topics-summary">
-              {count !== null
-                ? t('primary.topicsPicker.summaryWithCount', { topic: t(choice.topic.nameKey), activity: t(activity.nameKey), count })
-                : t('primary.topicsPicker.summary', { topic: t(choice.topic.nameKey), activity: t(activity.nameKey) })}
-            </p>
-            {locked && (
-              <p className="cxt-lock-note" data-testid="topics-lock-note">
-                {t('primary.topicsPicker.lockedNote')}
-              </p>
-            )}
-            <Link className="btn btn-primary cxt-start" to={startPath ?? '#'} data-testid="topics-start">
-              {t('primary.topicsPicker.start')}
+        {t(optionsOpen ? 'primary.notebook.optionsClose' : 'primary.notebook.optionsOpen')}
+      </button>
+      {startPath ? (
+        <Link className="btn btn-primary" to={startPath} data-testid="topics-start">
+          {t(count !== null ? 'primary.notebook.topics.startWithCount' : 'primary.notebook.topics.start', { count })}
+        </Link>
+      ) : (
+        <button type="button" className="btn btn-primary" disabled data-testid="topics-start-disabled">
+          {t('primary.notebook.topics.start')}
+        </button>
+      )}
+    </>
+  );
+
+  const settings = optionsOpen ? (
+    <div className="cx-settings-inline" id="topics-options" data-testid="topics-options">
+      {count !== null && activity && activity.counts.length > 0 ? (
+        <FilterPills
+          label={t('primary.topicsPicker.countLabel')}
+          caption={t('primary.topicsPicker.countLabel')}
+          options={activity.counts.map((value) => ({ value, label: String(value) }))}
+          selected={[count]}
+          onToggle={chooseCount}
+        />
+      ) : (
+        <span className="cxt-note" data-testid="topics-count-fixed">
+          {activity ? t('primary.topicsPicker.countFixed') : t('primary.notebook.topics.optionsNeedTopic')}
+        </span>
+      )}
+      {setupPath && (
+        <Link className="cx-inline-link cxt-more" to={setupPath} data-testid="topics-more-settings">
+          {t('primary.topicsPicker.moreSettings')}
+        </Link>
+      )}
+    </div>
+  ) : null;
+
+  return (
+    <PageLayout
+      title={t('primary.topicsPicker.title')}
+      subtitle={<span data-testid="topics-summary">{summary}</span>}
+      backTo="/home"
+      backLabel={t('primary.notebook.backHome')}
+      actions={actions}
+      settings={settings}
+    >
+      <p className="cx-defaults-note" data-testid="topics-defaults-note">
+        {t(choice ? 'primary.notebook.topics.defaultsNote' : 'primary.notebook.topics.chooseNote')}
+      </p>
+      <div className="cx-workspace cxt-workspace" data-testid="topics-picker">
+        <section aria-label={t('primary.topicsPicker.sectionLabel')}>
+          <FilterBar>
+            <SearchField
+              id="topics-search"
+              value={query}
+              onChange={setQuery}
+              label={t('primary.topicsPicker.searchLabel')}
+              placeholder={t('primary.topicsPicker.searchPlaceholder')}
+            />
+            <FilterPills
+              label={t('primary.topicsPicker.gradeFilter')}
+              caption={t('primary.notebook.gradeCaption')}
+              options={gradeOptions}
+              selected={[gradeId]}
+              onToggle={chooseGrade}
+            />
+          </FilterBar>
+
+          <p className="cxt-sr" role="status" data-testid="topics-count">
+            {visible.length === 0 ? t('primary.topicsPicker.empty') : t('primary.topicsPicker.resultCount', { count: visible.length })}
+          </p>
+
+          {visible.length > 0 ? (
+            <div className="cxt-grid" data-testid="topics-grid">
+              {visible.map(({ topic, matching }) => {
+                const selected = topic.id === topicId;
+                const tone = subjectToneForTopic(topic.id);
+                return (
+                  <button
+                    key={topic.id}
+                    type="button"
+                    className={`cxt-card${selected ? ' is-selected' : ''}`}
+                    aria-pressed={selected}
+                    data-subject={tone}
+                    data-testid={`topic-card-${topic.id}`}
+                    onClick={() => chooseTopic(topic, matching)}
+                  >
+                    <NotebookIcon name={tone} size={35} className="cxt-card-icon" />
+                    <span className="cxt-card-text">
+                      <span className="cxt-card-name">{t(topic.nameKey)}</span>
+                      <small>
+                        {topic.activities.length === 1
+                          ? t('primary.topicsPicker.activitiesOne')
+                          : t('primary.topicsPicker.activitiesMany', { count: topic.activities.length })}
+                      </small>
+                    </span>
+                    {selected && (
+                      <span className="cxt-card-tick" aria-hidden="true">
+                        ✓
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="cxt-empty" data-testid="topics-empty">
+              <p>{t('primary.topicsPicker.empty')}</p>
+              <button type="button" className="cx-inline-link cxt-clear" data-testid="topics-clear-search" onClick={() => setQuery('')}>
+                {t('primary.topicsPicker.clearSearch')}
+              </button>
+            </div>
+          )}
+
+          <p className="cxt-note cx-combine" data-testid="topics-exam-hint">
+            <span>{t('primary.topicsPicker.examHint')}</span>{' '}
+            <Link className="cx-inline-link" to="/exam" data-testid="topics-exam-link">
+              {t('primary.notebook.topics.examLink')}
             </Link>
-            {setupPath && (
-              <Link className="cx-inline-link cxt-more" to={setupPath} data-testid="topics-more-settings">
-                {t('primary.topicsPicker.moreSettings')}
-              </Link>
-            )}
-            <p className="cxt-note cxt-center">{t('primary.topicsPicker.stopNote')}</p>
-          </>
-        ) : (
-          <>
+          </p>
+        </section>
+
+        <SidePanel
+          id="topics-panel"
+          title={choice ? t(choice.topic.nameKey) : t('primary.topicsPicker.panelEmptyTitle')}
+          badge={choice ? t(`grades.${gradeId}`) : undefined}
+          label={t('primary.topicsPicker.panelLabel')}
+          subject={subject}
+        >
+          {choice && activity ? (
+            <>
+              <fieldset className="cxt-fieldset" data-testid="topics-activities">
+                <legend className="cxt-legend">{t('primary.topicsPicker.activitiesLabel')}</legend>
+                {choice.topic.activities.map((entry) => (
+                  <ActivityOption key={entry.id} activity={entry} checked={entry.id === activity.id} onSelect={() => chooseActivity(entry)} />
+                ))}
+              </fieldset>
+              {locked && (
+                <p className="cxt-lock-note" data-testid="topics-lock-note">
+                  {t('primary.topicsPicker.lockedNote')}
+                </p>
+              )}
+            </>
+          ) : (
             <p className="cxt-note" data-testid="topics-panel-empty">
               {t('primary.topicsPicker.panelEmpty')}
             </p>
-            <button type="button" className="btn btn-primary cxt-start" disabled data-testid="topics-start-disabled">
-              {t('primary.topicsPicker.start')}
-            </button>
-          </>
-        )}
-        <div className="cxt-hint" data-testid="topics-exam-hint">
-          <span>{t('primary.topicsPicker.examHint')}</span>
-          <Link className="cx-inline-link" to="/exam" data-testid="topics-exam-link">
-            {t('primary.topicsPicker.examLink')}
-          </Link>
-        </div>
-      </SidePanel>
-    </div>
+          )}
+          <div className="cxt-separator" />
+          <p className="cxt-note">{t('primary.topicsPicker.stopNote')}</p>
+          <p className="cxt-note">{t('primary.notebook.topics.rememberNote')}</p>
+        </SidePanel>
+      </div>
+    </PageLayout>
   );
 }
 
 export function PrimaryTopicsPage() {
   const { t } = useTranslation();
   const { user, isInitializing } = useAuth();
-  return (
-    <PageLayout
-      title={t('primary.topicsPicker.title')}
-      subtitle={t('primary.topicsPicker.subtitle')}
-      eyebrow={t('primary.topicsPicker.eyebrow')}
-      titleUnderline
-      backTo="/home"
-      backLabel={t('primary.nav.home')}
-    >
-      {/* Wait for the session so "last choices" are read for the right user. */}
-      {isInitializing ? null : <TopicsPicker key={user?.id ?? 'guest'} userId={user?.id ?? null} />}
-    </PageLayout>
-  );
+  // Wait for the session so "last choices" are read for the right user.
+  if (isInitializing) {
+    return (
+      <PageLayout title={t('primary.topicsPicker.title')} backTo="/home" backLabel={t('primary.notebook.backHome')}>
+        {null}
+      </PageLayout>
+    );
+  }
+  return <TopicsPicker key={user?.id ?? 'guest'} userId={user?.id ?? null} />;
 }

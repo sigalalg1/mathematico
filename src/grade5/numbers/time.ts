@@ -2,9 +2,9 @@ import { builderFor, createG5Activity, entryOr, numericQuestion, randomInt, text
 import type { G5Difficulty } from './types';
 
 /**
- * Book 15 pp. 54-58 ("time calculations"): the time between two clock times, the time after or before a given number
+ * Time calculations: the time between two clock times, the time after or before a given number
  * of minutes, and the 24-hour clock against the 12-hour clock. Times are minutes after midnight, shown as hh:mm.
- * Calendars and months (pp. 55-56) are not part of this engine.
+ * Calendars and months are not part of this engine.
  */
 
 export function fmtTime(minutes: number): string {

@@ -10,7 +10,7 @@ test.describe('primary test prep (/exam)', () => {
 
   test('compose from two grades, remove, run with feedback at the end, per-topic summary, scoreboard, saved list', async ({ page }) => {
     await page.goto('/exam');
-    await expect(page.getByRole('heading', { level: 1, name: 'מרכיבים מבדק משלך' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'המבדק שלך, בדרך שלך' })).toBeVisible();
     await expect(page.getByTestId('exam-start')).toBeDisabled();
 
     await page.getByTestId('exam-pick-g1Match').check();
@@ -24,6 +24,8 @@ test.describe('primary test prep (/exam)', () => {
     await expect(page.getByTestId('exam-selected-count')).toContainText('4 פעילויות');
     await page.getByTestId('exam-remove-g1Sequence').click();
     await expect(page.getByTestId('exam-selected-count')).toContainText('3 פעילויות');
+
+    await page.getByTestId('exam-options-toggle').click();
 
     await page.getByRole('group', { name: 'מספר שאלות' }).getByRole('button', { name: '5', exact: true }).click();
     await expect(page.getByTestId('exam-split')).toContainText('שאלה אחת מכל פעילות');
@@ -68,6 +70,7 @@ test.describe('primary test prep (/exam)', () => {
     const group = page.locator('[data-testid^="exam-group-3-"]').first();
     await expect(group).toBeVisible();
     await group.locator('input[type="checkbox"]:not([disabled])').first().check();
+    await page.getByTestId('exam-options-toggle').click();
     await page.getByRole('group', { name: 'מספר שאלות' }).getByRole('button', { name: '5', exact: true }).click();
     await page.getByTestId('exam-start').click();
     for (let i = 0; i < 5; i += 1) {

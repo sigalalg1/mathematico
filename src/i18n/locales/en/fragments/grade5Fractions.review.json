@@ -45,8 +45,8 @@
         },
         "g5FractionQuotient": {
           "gameName": "A fraction as a division",
-          "intro": "Share pizzas among children: the result is a fraction.",
-          "gameDescription": "3 pizzas for 4 children",
+          "intro": "Share cakes among children: the result is a fraction.",
+          "gameDescription": "3 cakes for 4 children",
           "prompt": "A fraction as a division",
           "difficulty": {
             "basic": "Sharing a small quantity among up to 6 children.",
@@ -63,7 +63,7 @@
         "sameSub": "Subtract. The denominators are equal.",
         "of": "A group has {{total}} balls. {{a}} of them are blue. How many blue balls are there?",
         "whole": "{{a}} of the balls in a group is {{part}} balls. How many balls are in the whole group?",
-        "share": "{{k}} pizzas are shared equally among {{m}} children. How much pizza does each child get?",
+        "share": "{{k}} cakes are shared equally among {{m}} children. What part of a cake does each child get?",
         "division": "Which fraction equals the result of the division?"
       },
       "explain": {

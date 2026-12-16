@@ -3,7 +3,7 @@ import { shuffle as shuffled } from '../../utils/shuffle';
 import type { G5Difficulty } from './types';
 
 /**
- * Book 15 pp. 117-155 (the average, its properties, the median). The average is the number each would have if the
+ * The average, its properties and the median. The average is the number each would have if the
  * total were shared equally; the median is the middle value of the ordered data (the mean of the two middle values
  * when there is an even number of values). Every data set here has a whole-number average and median.
  */
@@ -200,7 +200,7 @@ export function generatePick(difficulty: G5Difficulty, random: RandomSource): Pi
     const order = shuffled([0, 1, 2, 3], random);
     return { target, groups: order.map((i) => groups[i]), correctIndex: order.indexOf(0) };
   }
-  return { target: 8, groups: [[2, 4, 6], [8, 8, 8, 8], [16, 0], [1, 3, 5]], correctIndex: 1 };
+  return { target: 7, groups: [[2, 3, 4], [4, 7, 10], [12, 4], [6, 6, 6, 6]], correctIndex: 1 };
 }
 
 export function assertSoundPick(spec: PickSpec): void {

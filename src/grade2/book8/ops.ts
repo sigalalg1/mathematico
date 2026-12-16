@@ -5,11 +5,11 @@ import { signOf } from './mult';
 import type { B8Difficulty, B8Payload, ChainStep, Hidden } from './types';
 
 /**
- * Book 8, chapter 2b (operations to 100): comparing expressions without
- * computing (3.6), 0 in addition and subtraction (3.2), three-term expressions
- * (3.3), missing digits in columns (3.9), the addition table (3.10),
- * inequalities with an unknown (3.8), shape puzzles (1.18, 3.15), arrow chains
- * (1.10, 3.17) and word problems of one or two steps (1.12, 3.11).
+ * Operations to 100: comparing expressions without
+ * computing, 0 in addition and subtraction, three-term expressions,
+ * missing digits in columns, the addition table,
+ * inequalities with an unknown, shape puzzles, arrow chains
+ * and word problems of one or two steps.
  * Numbers stay within 0..100, no negative results. Everything needs verification.
  */
 
@@ -18,7 +18,7 @@ export const OPS_SKILL_IDS: OpsSkillId[] = ['b8CompareAS', 'b8AddSubZero', 'b8Th
 const PREFIX = `${B8_PREFIX}.ops`;
 const MAX = 100;
 
-// --- 3.6 compare without computing ---------------------------------------------------
+// --- compare without computing ---------------------------------------------------
 
 export interface AsExpr {
   a: number;
@@ -96,7 +96,7 @@ const compareASQuestion = (difficulty: B8Difficulty, random: RandomSource, index
   });
 };
 
-// --- 3.2 zero in addition and subtraction -----------------------------------------------
+// --- zero in addition and subtraction -----------------------------------------------
 
 export interface ZeroSpec {
   text: string;
@@ -143,7 +143,7 @@ const zeroQuestion = (difficulty: B8Difficulty, random: RandomSource, index: num
   });
 };
 
-// --- 3.3 three-term expressions ----------------------------------------------------------
+// --- three-term expressions ----------------------------------------------------------
 
 export interface ThreeSpec {
   a: number;
@@ -197,7 +197,7 @@ const threeQuestion = (difficulty: B8Difficulty, random: RandomSource, index: nu
   });
 };
 
-// --- 3.9 missing digit in a column ------------------------------------------------------
+// --- missing digit in a column ------------------------------------------------------
 
 export interface ColumnSpec {
   op: '+' | '−';
@@ -263,7 +263,7 @@ const columnQuestion = (difficulty: B8Difficulty, random: RandomSource, index: n
   });
 };
 
-// --- 3.10 addition table -------------------------------------------------------------------
+// --- addition table -------------------------------------------------------------------
 
 export interface AddTableSpec {
   rows: number[];
@@ -313,7 +313,7 @@ const addTableQuestion = (difficulty: B8Difficulty, random: RandomSource, index:
   });
 };
 
-// --- 3.8 inequality with an unknown ----------------------------------------------------------
+// --- inequality with an unknown ----------------------------------------------------------
 
 export interface InequalitySpec {
   form: 'addGt' | 'addLt' | 'subGt' | 'subLt';
@@ -383,7 +383,7 @@ const inequalityQuestion = (difficulty: B8Difficulty, random: RandomSource, inde
   });
 };
 
-// --- 1.18, 3.15 shape puzzles -----------------------------------------------------------------
+// --- shape puzzles -----------------------------------------------------------------
 
 export const SHAPES = ['●', '■', '▲'] as const;
 
@@ -437,7 +437,7 @@ const shapesQuestion = (difficulty: B8Difficulty, random: RandomSource, index: n
   });
 };
 
-// --- 1.10, 3.17 arrow chains -------------------------------------------------------------------
+// --- arrow chains -------------------------------------------------------------------
 
 export interface ChainSpec {
   start: number;
@@ -502,7 +502,7 @@ const chainQuestion = (difficulty: B8Difficulty, random: RandomSource, index: nu
   });
 };
 
-// --- 1.12, 3.11 word problems ------------------------------------------------------------------
+// --- word problems ------------------------------------------------------------------
 
 export const STORY_ITEMS = ['apple', 'sticker', 'cookie', 'ball', 'flower', 'star'] as const;
 export const STORY_CONTAINERS = ['box', 'bag', 'basket', 'shelf'] as const;

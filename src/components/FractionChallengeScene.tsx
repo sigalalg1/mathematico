@@ -315,7 +315,7 @@ export function FractionGuide({ status }: { status: FractionSceneStatus }) {
   return (
     <svg className={`fp-guide fp-guide-${status}`} viewBox="0 0 120 150" aria-hidden="true">
       <ellipse cx="60" cy="140" rx="38" ry="7" fill="rgba(25,45,90,.18)" />
-      <path d="M28 82 Q60 58 92 82 L84 130 Q60 143 36 130 Z" fill="#5b46d6" />
+      <path className="fp-guide-robe" d="M28 82 Q60 58 92 82 L84 130 Q60 143 36 130 Z" fill="#5b46d6" />
       <circle cx="60" cy="56" r="34" fill="#ffcf9f" />
       <path d="M29 52 Q35 15 62 20 Q90 22 91 57 Q75 37 29 52" fill="#29416f" />
       <circle cx="49" cy="58" r="4" fill="#252144" />

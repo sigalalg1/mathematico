@@ -4,22 +4,22 @@ import { B8_PREFIX, builderFor, createB8Activity, makeQuestion, numberOptions, p
 import type { B8Difficulty, B8Payload, Hidden } from './types';
 
 /**
- * Book 8, chapter 2a (numbers to 1,000): two-digit riddles by digit clues
- * (2.1), a missing digit in a comparison (2.2), number names in words (2.6),
- * placing a number on a number line (2.3), sequences with equal jumps and their
- * rule (2.4), a partial hundred board (2.5) and the "number between 1 and 50"
- * riddle (1.19). Everything here needs verification.
+ * Numbers to 1,000: two-digit riddles by digit clues,
+ * a missing digit in a comparison, number names in words,
+ * placing a number on a number line, sequences with equal jumps and their
+ * rule, a partial hundred board and the "number between 1 and 60"
+ * riddle. Everything here needs verification.
  */
 
 export type NumbersSkillId = 'b8DigitPuzzle' | 'b8DigitCompare' | 'b8NumberWords' | 'b8NumberLine' | 'b8Sequence' | 'b8Board' | 'b8Riddle';
 export const NUMBERS_SKILL_IDS: NumbersSkillId[] = ['b8DigitPuzzle', 'b8DigitCompare', 'b8NumberWords', 'b8NumberLine', 'b8Sequence', 'b8Board', 'b8Riddle'];
 const PREFIX = `${B8_PREFIX}.numbers`;
 
-// --- clue riddles (2.1 and 1.19) ----------------------------------------------------------
+// --- clue riddles ----------------------------------------------------------
 
 export type Clue =
-  | { kind: 'unitsLess' | 'unitsMore' | 'bothOdd' | 'bothEven' | 'same' | 'sumTen' }
-  | { kind: 'multOf' | 'gt' | 'lt'; n: number };
+  | { kind: 'unitsLess' | 'unitsMore' | 'bothOdd' | 'bothEven' | 'same' | 'sumTen' | 'odd' | 'even' }
+  | { kind: 'multOf' | 'gt' | 'lt' | 'endsIn'; n: number };
 
 export function clueHolds(clue: Clue, value: number): boolean {
   const tens = Math.floor(value / 10) % 10;
@@ -37,6 +37,12 @@ export function clueHolds(clue: Clue, value: number): boolean {
       return tens === units;
     case 'sumTen':
       return tens + units === 10;
+    case 'odd':
+      return value % 2 === 1;
+    case 'even':
+      return value % 2 === 0;
+    case 'endsIn':
+      return units === clue.n;
     case 'multOf':
       return value % clue.n === 0;
     case 'gt':
@@ -82,18 +88,19 @@ export function generateDigitPuzzle(difficulty: B8Difficulty, random: RandomSour
 }
 
 export function generateRiddle(difficulty: B8Difficulty, random: RandomSource): RiddleSpec {
-  const multiples = [2, 4, 5, 10] as const;
+  const multiples = [6, 7, 8, 9] as const;
   const one: Clue[][] = multiples.map((n) => [{ kind: 'multOf', n } as Clue]);
   const two: Clue[][] = [
-    [{ kind: 'multOf', n: 4 }, { kind: 'multOf', n: 5 }],
-    [{ kind: 'multOf', n: 2 }, { kind: 'multOf', n: 5 }, { kind: 'gt', n: 20 }],
-    [{ kind: 'multOf', n: 4 }, { kind: 'gt', n: 30 }],
-    [{ kind: 'multOf', n: 10 }, { kind: 'lt', n: 30 }],
-    [{ kind: 'multOf', n: 5 }, { kind: 'lt', n: 25 }],
-    [{ kind: 'multOf', n: 4 }, { kind: 'lt', n: 20 }],
-    [{ kind: 'multOf', n: 2 }, { kind: 'multOf', n: 10 }, { kind: 'gt', n: 25 }],
+    [{ kind: 'multOf', n: 3 }, { kind: 'odd' }, { kind: 'gt', n: 30 }],
+    [{ kind: 'multOf', n: 9 }, { kind: 'even' }],
+    [{ kind: 'multOf', n: 4 }, { kind: 'endsIn', n: 6 }],
+    [{ kind: 'multOf', n: 7 }, { kind: 'lt', n: 40 }],
+    [{ kind: 'multOf', n: 6 }, { kind: 'gt', n: 40 }],
+    [{ kind: 'odd' }, { kind: 'multOf', n: 5 }, { kind: 'lt', n: 35 }],
+    [{ kind: 'endsIn', n: 2 }, { kind: 'multOf', n: 3 }],
+    [{ kind: 'multOf', n: 7 }, { kind: 'even' }, { kind: 'gt', n: 20 }],
   ];
-  return riddleFrom(random, difficulty === 'basic' ? one : two, 1, 50);
+  return riddleFrom(random, difficulty === 'basic' ? one : two, 1, 60);
 }
 
 function riddleQuestion(spec: RiddleSpec, difficulty: B8Difficulty, random: RandomSource, id: string, promptKey: string, explainKey: string): TrainingQuestion<B8Payload> {
@@ -121,7 +128,7 @@ const digitPuzzleQuestion = (difficulty: B8Difficulty, random: RandomSource, ind
 const riddleNumberQuestion = (difficulty: B8Difficulty, random: RandomSource, index: number) =>
   riddleQuestion(generateRiddle(difficulty, random), difficulty, random, `b8rd-${index}`, `${PREFIX}.riddle.prompt`, `${PREFIX}.riddle.explain`);
 
-// --- 2.2 a missing digit in a comparison ------------------------------------------------------
+// --- a missing digit in a comparison ------------------------------------------------------
 
 export interface DigitCompareSpec {
   /** Digits of the number with the hole; `null` is the hole. */
@@ -188,7 +195,7 @@ const digitCompareQuestion = (difficulty: B8Difficulty, random: RandomSource, in
   });
 };
 
-// --- 2.6 number names ---------------------------------------------------------------------------
+// --- number names ---------------------------------------------------------------------------
 
 /** Numbers that have a name in this unit: whole tens up to 990, and 1,000. */
 export const NAMED_NUMBERS: number[] = [...Array.from({ length: 99 }, (_, i) => (i + 1) * 10), 1000];
@@ -258,7 +265,7 @@ const wordsQuestion = (difficulty: B8Difficulty, random: RandomSource, index: nu
   });
 };
 
-// --- 2.3 number line --------------------------------------------------------------------------------
+// --- number line --------------------------------------------------------------------------------
 
 export interface LineSpec {
   from: number;
@@ -314,7 +321,7 @@ const lineQuestion = (difficulty: B8Difficulty, random: RandomSource, index: num
   });
 };
 
-// --- 2.4 sequences with equal jumps ---------------------------------------------------------------------
+// --- sequences with equal jumps ---------------------------------------------------------------------
 
 export interface SequenceSpec {
   start: number;
@@ -383,7 +390,7 @@ const sequenceQuestion = (difficulty: B8Difficulty, random: RandomSource, index:
   });
 };
 
-// --- 2.5 hundred board ----------------------------------------------------------------------------------
+// --- hundred board ----------------------------------------------------------------------------------
 
 export function boardValue(row: number, col: number, reversed: boolean): number {
   return (reversed ? 9 - row : row) * 10 + col + 1;

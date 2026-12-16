@@ -1,0 +1,84 @@
+{
+  "primary": {
+    "notebook": {
+      "backHome": "Back to home",
+      "home": {
+        "sceneLabel": "A playful tennis court inside a maths notebook",
+        "courtLabel": "An orange character playing tennis on the notebook squares",
+        "scribbleLine1": "Mistakes",
+        "scribbleLine2": "allowed here",
+        "scribbleBall": "One more try?",
+        "headingLine1": "You've got a head for the game.",
+        "headingLine2": "Let's train it.",
+        "subtitle": "Pick a challenge, try, get stronger",
+        "questions": "{{count}} questions",
+        "bottomTitle": "Grades 1-6 · at your own pace",
+        "topic": {
+          "title": "A specific topic",
+          "body": "Choose what to get stronger at",
+          "labelNone": "Pick a topic for your grade",
+          "action": "Let's practise",
+          "other": "Pick another topic"
+        },
+        "exam": {
+          "title": "Getting ready for a test",
+          "body": "Your topics, your challenge",
+          "labelSaved": "{{count}} topics already chosen to start",
+          "labelNone": "Mix several topics and grades",
+          "action": "Build a test",
+          "quick": "Start with the saved choices"
+        },
+        "personal": {
+          "title": "My practice",
+          "body": "Get to know what you already know",
+          "label": "Short intro practice · {{grade}} · {{count}} questions",
+          "labelNone": "No topics for this practice yet",
+          "action": "What's the next challenge?",
+          "how": "How does it work?",
+          "howBody": "We mix {{count}} questions from different topics of your grade, and after each answer you see whether you got it right. It is a short intro practice: the level does not adapt automatically yet."
+        }
+      },
+      "optionsOpen": "Practice options",
+      "optionsClose": "Close options",
+      "gradeCaption": "Grade",
+      "topics": {
+        "summary": "{{topic}} · {{activity}} · {{grade}}",
+        "summaryWithCount": "{{topic}} · {{activity}} · {{grade}} · {{count}} questions",
+        "start": "Start",
+        "startWithCount": "Start · {{count}} questions",
+        "optionsNeedTopic": "Pick a topic first, then you can change the length.",
+        "defaultsNote": "We picked a topic to begin with, from last time. Fine with you? The start button is waiting above.",
+        "chooseNote": "Pick a topic from the list and the start button above will be ready.",
+        "examLink": "Build a personal test",
+        "rememberNote": "Your choices are remembered for next time in this browser."
+      },
+      "exam": {
+        "title": "Your test, your way",
+        "summary": "{{selected}} · {{count}} questions · {{feedback}}",
+        "feedbackEnd": "feedback at the end",
+        "feedbackEach": "feedback after every question",
+        "start": "Start",
+        "startWithCount": "Start · {{count}} questions",
+        "defaultsNote": "The chosen activities are ticked. Start right away or edit them here, no extra step.",
+        "countCaption": "How many questions?",
+        "gradeCaption": "You can pick several grades",
+        "panelTitle": "What's in the test?",
+        "badge": "{{count}} chosen",
+        "panelNote": "Every activity gets at least one question. Change the number and the feedback in \"Practice options\" above.",
+        "filterKeeps": "Changing the grade filter does not remove choices.",
+        "summaryStats": {
+          "answered": "Questions answered",
+          "correct": "Correct answers",
+          "skipped": "Questions skipped",
+          "topicsTitle": "How did each topic go?"
+        }
+      },
+      "practice": {
+        "modePractice": "Practice on a topic",
+        "modeChallenge": "Personal challenge",
+        "questionOf": "Question {{current}} of {{total}}",
+        "everyTry": "Every try counts"
+      }
+    }
+  }
+}

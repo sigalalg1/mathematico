@@ -2,7 +2,7 @@ import { builderFor, createG5Activity, entryOr, numericQuestion, pick, randomInt
 import type { G5Difficulty } from './types';
 
 /**
- * Book 14 pp. 115-126: Roman numerals. I, V, X (1, 5, 10) and L, C, D, M (50, 100, 500, 1,000); the values are added
+ * Roman numerals. I, V, X (1, 5, 10) and L, C, D, M (50, 100, 500, 1,000); the values are added
  * from left to right unless a smaller symbol stands before a larger one, then it is subtracted (IV, IX, XL, XC, CD, CM).
  * Only the standard spelling is used (99 is XCIX), numbers 1 to 3,999.
  */

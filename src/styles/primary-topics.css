@@ -42,20 +42,20 @@
 }
 
 [data-band='primary'] .g4-art-shadow {
-  fill: rgba(60, 40, 120, 0.12);
+  fill: rgba(35, 59, 57, 0.12);
 }
 
 [data-band='primary'] .g4-illustration {
-  filter: drop-shadow(0 8px 8px rgba(60, 40, 120, 0.18));
+  filter: drop-shadow(0 8px 8px rgba(35, 59, 57, 0.18));
 }
 
 [data-band='primary'] .g4-goal-frame {
-  fill: rgba(91, 63, 214, 0.08);
-  stroke: #8a7bc9;
+  fill: rgba(57, 115, 110, 0.08);
+  stroke: #78a69d;
 }
 
 [data-band='primary'] .g4-football {
-  stroke: #1b1a3d;
+  stroke: #233b39;
 }
 
 [data-band='primary'] .g4-spark {

@@ -76,7 +76,7 @@
         "heightDiff": "Eyal is {{v1}} m tall and Yotam is {{v2}} m tall. What is the difference between their heights?",
         "weightTotal": "A bag holds {{v1}} kg of apples and {{v2}} kg of pears. How many kg are in the bag?",
         "pourLeft": "A bottle holds {{v1}} L. {{v2}} L were poured out. How much is left?",
-        "jumpMore": "In her first jump Noga jumped {{v2}} m and in her second {{v1}} m. By how much is the second jump longer?"
+        "jumpMore": "One rope is {{v2}} m long and another rope is {{v1}} m long. By how much is the second rope longer?"
       }
     },
     "lessons": {
@@ -89,11 +89,11 @@
           },
           "carry": {
             "title": "Add from the right",
-            "body": "6 hundredths and 9 hundredths are 15 hundredths. Write 5 and carry 1 to the tenths."
+            "body": "8 hundredths plus 7 hundredths make 15 hundredths: one tenth and 5 hundredths. Put 5 in the hundredths column, and the tenth joins the column next to it."
           },
           "done": {
             "title": "On to the next column",
-            "body": "4 tenths, 3 tenths and 1 more are 8 tenths. And 1 whole plus 0 is 1 whole. The result: 1.85."
+            "body": "In the tenths column: 6 plus 2 plus the tenth that joined makes 9. The ones column stays 3. The result: 3.95."
           },
           "zeros": {
             "title": "A whole number",

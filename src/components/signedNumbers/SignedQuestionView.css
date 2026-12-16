@@ -307,6 +307,7 @@ button:disabled.sn-tile,
 .sn-order-ends {
   display: flex;
   justify-content: space-between;
+  direction: ltr; /* same direction as .sn-slots: smallest label sits above the first slot */
   width: 100%;
   max-width: 420px;
   margin: 0;

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
-export type RouteCardTone = 'purple' | 'orange' | 'lime';
+export type RouteCardTone = 'teal' | 'orange' | 'lime';
 
 interface RouteCardProps {
   title: string;
@@ -28,7 +28,7 @@ interface RouteCardProps {
 export function RouteCard({ title, description, tone, art, actionLabel, to, soon = false, soonLabel, primary = false, testId }: RouteCardProps) {
   const available = Boolean(to) && !soon;
   return (
-    <article className={`cx-route-card${soon ? ' is-soon' : ''}`} data-testid={testId} aria-disabled={available ? undefined : true}>
+    <article className={`cx-route-card cx-route-card-${tone}${soon ? ' is-soon' : ''}`} data-testid={testId} aria-disabled={available ? undefined : true}>
       <div className={`cx-route-art cx-route-art-${tone}`} aria-hidden="true">
         {art}
       </div>

@@ -3,9 +3,10 @@
     "tabs": {
       "label": "Main navigation",
       "home": "Home",
-      "topics": "Practise by topic",
+      "topics": "A specific topic",
       "exam": "Test prep",
       "personal": "My practice",
+      "achievements": "My achievements",
       "soon": "Soon"
     },
     "chip": {

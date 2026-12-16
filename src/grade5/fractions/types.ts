@@ -1,5 +1,5 @@
 /**
- * Question model of the Grade 5 fractions topics (book 14 chapters A-G, plus the book 13 review). The payload carries
+ * Question model of the Grade 5 fractions topics (including a review of earlier fractions). The payload carries
  * everything the picture needs, so the drawing and the answer are always built from the same numbers. Fractions are
  * plain text (`3/4`, mixed `2_3/4`) and are drawn stacked by the view.
  */

@@ -4,6 +4,29 @@ Reference: the owner's clickable prototype (`cheshbonix/index.html`) and the Heb
 
 This file is maintained per part. Part 1 = shared components, navigation, home screen, profile page. Part 2 = practice by topic (`/topics`). Part 3 = test prep (`/exam`): composer, mixed exam session, per-topic summary.
 
+## Colorful notebook v2 (visual language)
+
+The owner's second prototype ("colorful notebook") changed the look without changing structure or behaviour. What was ported, and where (details in `design-system.md`):
+
+| Prototype (`COLORFUL_NOTEBOOK_V2`) | App |
+| --- | --- |
+| teal `#39736E` action, cream `#FBF8F1` paper, ink `#233B39`, orange `#F4AB60`, lime `#B8D736`, peach / lime-soft / sky tints | redefined tokens in `primary-theme.css` (the old purple palette is gone; `--cx-purple*` names are legacy) |
+| warm glow + grid patches on `body` | `primary-colorful.css` (`body::before/::after`, fixed) |
+| `.home-card` teal / orange / lime tops, orange action on card 2 | `.cx-route-card-teal/-orange/-lime` (`RouteCard` tone `teal` replaces `purple`); illustrations recoloured to teal |
+| `data-subject` / `data-group` tones | `data-subject` (`numbers`, `fractions`, `geometry`, `multiply`, `time`, `data`) from `src/topicsPicker/subjectTone.ts`; on topic cards, picker side panel, exam groups / selected items / run / summary rows, and training practice pages |
+| `.topic-card`, `.selection-detail`, `.group`, `.selected-topic` tints | `.cxt-card`, `.cx-side`, `.cxe-group`, `.cxe-selected-item` |
+| `.chip.selected` lime, `.settings-inline .chip.selected` peach | `.cx-pill.is-selected`, `.cx-segmented button.is-selected` |
+| `.header-nav button.current` lime bar | `.header-nav-link[aria-current='page']` |
+| `.exam-summary` orange card and orange start button | `#exam-panel` (warm tone, orange `.cxt-start`) |
+| `.notebook-panel` grid patch fading into the card, tinted top border | `.tr-question` of the standard practice card (custom scenes keep their own art) |
+| `.question-tag` tinted | `.tr-prompt` |
+| gradient progress bar | `.tr-progress-fill`, `.cx-progress` |
+| `.summary-stats .stat` teal / orange / lime | `.scb-stat`, `.tr-stat` |
+| `.resume-strip` lime-soft, `.modal` orange top | `.cx-continue-card`, `.cxe-dialog` |
+| brand SVG mark + live text | `CheshbonixLogo` (see "Logo" in `design-system.md`), new `cheshbonix-mark.svg` / `cheshbonix-favicon.svg` |
+
+Not ported: the tennis-court hero scene (the app's home has none), the prototype's `.quiet-button`, `.defaults-note`, hint-pill and session-nav badge (no matching element in the app), and the embedded Notebook Hebrew font (Rubik is kept). Behaviour, routes, copy and tests are unchanged.
+
 ## Owner decisions (binding)
 
 1. **No child profiles and no child switcher.** The signed-in user is also the practitioner (a guest = this device). The brief's "active child" and "separate data between children" items are out of scope. Documented future gap: if child profiles are ever added, every store (`activityTracker`, `trainingTracker`, profile settings, saved exam lists) needs a learner id.
@@ -167,3 +190,35 @@ The existing rule is applied, not re-implemented: an activity the plan cannot op
 - Pre-existing, found while testing: the Grade 1 ten-frame picture (`.g1-frame`) overflows the left edge on a 390px phone (also on its own practice page), so a phone page with such a question scrolls sideways a little.
 - Leaving through the header does not confirm; no resume after reload.
 - No per-question time, no "what to practise" beyond weak/skipped activities, no cross-session exam history.
+
+## Colorful notebook v2, structural pass (round 2)
+
+The first pass only re-skinned the old layout. This pass ports the prototype's structure. The primary band now has its
+own page shell (`src/components/primary/PrimaryPageLayout.tsx`, used by `PageLayout` when `getActiveBand() === 'primary'`;
+the full app and the middle band keep the old shell). Styles: `src/styles/primary-notebook.css`.
+
+| Prototype | App |
+| --- | --- |
+| Compact header: logo (right), four text tabs, quiet profile button + English (left) | `cx-site-header`, `PrimaryHeaderNav` (בית / נושא מסוים / הכנה למבחן / ההישגים שלי -> `/home`, `/topics`, `/exam`, `/activity`); tabs hidden on home |
+| Home: two-line heading, tennis-court scene, three equal cards, bottom line | `PrimaryHomePage`, `CourtScene` (prototype SVG as JSX), `HomeCard` x3 |
+| Third card "האימון שלי" | `/exam?start=personal&grade=N`: five mixed questions from the exam engine (first free activity of each topic), feedback after each answer. Not adaptive; no new content |
+| Top action bar (back link, title, summary line, options button, start button) | `PrimaryPageLayout` `actions`/`settings`; topics and exam composer pass them |
+| Options panel (count, feedback timing) collapsed by default | `topics-options-toggle`, `exam-options-toggle` |
+| Practice: meta row, gradient progress, notebook panel, badge row | `TrainingPlayScreen` (`tr-meta`, `tr-session-nav`) |
+| Summary: flag, three coloured stat cards, per-topic rows | `ExamSummary` (`cxe-stats`, `cxe-results`) |
+
+Known differences: no hint button or pause (no such engine), no preselected default topic on a first visit, topic cards
+follow the app's topic list (not the prototype's six subject groups), the profile button says "הפרופיל שלי" (no child profiles),
+the "ההישגים שלי" tab opens `/activity` until the results page lands.
+
+Landing page: `/` and `/home` render the same `PrimaryHomePage` (the old welcome screen is no longer routed). On desktop
+and tablet (>= 761px wide) the home is height-aware (`100dvh`, `clamp()` with `vh`, the court scene shrinks), so it needs
+no page scroll from 650px of height. Practice screens use the same idea under `@media (max-height: 900px)`.
+
+## Fox prototype (round 3)
+
+Source: `cheshbonix-fox-brand-prototype`. Same structure as the colorful notebook v2 above; what changed is the brand:
+the fox head logo and tab icon, the fox in the court scene and on the summary screen (120px, 72px on short windows),
+and the fox on empty states, lessons and the sign-in screen (via `Mascot`). Where the prototype scrolls (home at laptop
+heights, practice, account) the app does not: see "Window fit" in design-system.md. Honest differences: no hint button or
+pause, no child profiles, the profile button reads "הפרופיל שלי".

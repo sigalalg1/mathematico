@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { buildManifest, transformIndexHtml, transformServiceWorker, type ManifestFile } from './bandPwa.ts';
+import { bandPwa, buildManifest, transformIndexHtml, transformServiceWorker, type ManifestFile } from './bandPwa.ts';
 
 const at = (relative: string) => path.join(import.meta.dirname, '..', relative);
 const manifest = JSON.parse(fs.readFileSync(at('public/manifest.webmanifest'), 'utf8')) as ManifestFile;
@@ -41,10 +41,12 @@ describe('bandPwa', () => {
     expect(out).toContain('href="/brand/middle/apple-touch-icon.png"');
   });
 
-  it('the primary tab icon is its own PNG, not the full app SVG favicon', () => {
+  it('the primary tab icon is its own mark (SVG plus PNG), not the full app SVG favicon', () => {
     const out = transformIndexHtml(html, 'primary');
-    expect(out).not.toContain('/favicon.svg');
+    expect(out).not.toContain('href="/favicon.svg"');
+    expect(out).toContain('href="/brand/primary/cheshbonix-favicon.svg"');
     expect(out).toContain('href="/brand/primary/mathletica-icon-192.png"');
+    expect(fs.existsSync(at('public/brand/primary/cheshbonix-favicon.svg'))).toBe(true);
   });
 
   it('every band has icon files', () => {
@@ -53,5 +55,11 @@ describe('bandPwa', () => {
         expect(fs.existsSync(at(`public/brand/${band}/${name}`))).toBe(true);
       }
     }
+  });
+
+  it('also runs in the dev server, so the tab shows the band title and icon', () => {
+    const plugin = bandPwa('primary');
+    expect(plugin.apply).toBeUndefined();
+    expect(typeof plugin.configureServer).toBe('function');
   });
 });
