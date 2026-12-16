@@ -34,7 +34,21 @@
           "labelNone": "No topics for this practice yet",
           "action": "What's the next challenge?",
           "how": "How does it work?",
-          "howBody": "We mix {{count}} questions from different topics of your grade, and after each answer you see whether you got it right. It is a short intro practice: the level does not adapt automatically yet."
+          "howBody": "We mix {{count}} questions from different topics of your grade, and after each answer you see whether you got it right. You pick the grade and level; the practice does not adapt on its own.",
+          "labelLevel": "{{grade}} · {{level}} level · {{count}} questions",
+          "choose": "Pick grade and level",
+          "chooserTitle": "Where do we start?",
+          "chooserBody": "Pick a grade and a level, and we mix {{count}} questions.",
+          "gradeGroup": "Grade",
+          "levelGroup": "Level",
+          "level": {
+            "easy": "Easy",
+            "medium": "Medium",
+            "hard": "Hard"
+          },
+          "levelNoteLocked": "Medium and hard continue in the full version. For now you practise at the basic level.",
+          "chooserStart": "Let's go!",
+          "chooserClose": "Close"
         },
         "startHere": "Start here"
       },
