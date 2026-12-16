@@ -76,6 +76,7 @@ import { anglesMeasureActivity } from '../data/games/anglesMeasureData';
 import { grade1A01A03Activities } from '../grade1/activities';
 import { grade1A04A07Activities } from '../grade1/a04a07/registry';
 import { grade1LateActivities } from '../grade1Late/registry';
+import { grade1BooksActivities } from '../grade1/books/registry';
 import { grade2MeasuresActivities } from '../grade2/measures/registry';
 import { grade2bActivities } from '../grade2/b/registry';
 import { grade2Book8Activities } from '../grade2/book8/registry';
@@ -117,6 +118,7 @@ const PRIMARY_ACTIVITIES: TrainingActivityDefinition<unknown>[] = [
   geo4CapacityActivity,
   geo4DensityActivity,
   ...grade1LateActivities,
+  ...(grade1BooksActivities as TrainingActivityDefinition<unknown>[]),
   ...grade2MeasuresActivities,
   ...grade2bActivities,
   ...grade2Book8Activities,

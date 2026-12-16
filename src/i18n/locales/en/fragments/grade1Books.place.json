@@ -1,0 +1,88 @@
+{
+  "topics": {
+    "grade1BooksPlace": {
+      "name": "Place and direction",
+      "description": "Above and below, left and right, near and far"
+    }
+  },
+  "grade1Books": {
+    "place": {
+      "title": "Place and direction",
+      "listIntro": "Above and below, left and right, near and far.",
+      "skills": {
+        "g1bPlace": {
+          "gameName": "Above and below",
+          "gameDescription": "Where is it?",
+          "intro": "Look at the picture and choose the word that tells where it is.",
+          "prompt": "Above, below, beside",
+          "difficulty": {
+            "basic": "A ball and a box: above, below or beside.",
+            "intermediate": "What is above or below, on two shelves.",
+            "hard": "What is above or below, on three shelves."
+          }
+        },
+        "g1bLeftRight": {
+          "gameName": "Left and right",
+          "gameDescription": "What is on the right and what is on the left?",
+          "intro": "Look at the row of shapes and choose by left and right.",
+          "prompt": "Left and right",
+          "difficulty": {
+            "basic": "A row of 3 shapes.",
+            "intermediate": "A row of 5 shapes.",
+            "hard": "Two marked shapes: which is on the right and which on the left?"
+          }
+        },
+        "g1bNearFar": {
+          "gameName": "Near and far",
+          "gameDescription": "What is nearest to the flag?",
+          "intro": "Compare the distances from the flag.",
+          "prompt": "Near and far",
+          "difficulty": {
+            "basic": "Three shapes on a line, the nearest to the flag.",
+            "intermediate": "Four shapes, the nearest or the farthest.",
+            "hard": "Five shapes."
+          }
+        },
+        "g1bGridPath": {
+          "gameName": "Follow the arrows",
+          "gameDescription": "Where do you get to?",
+          "intro": "Start at the first square and walk by the arrows.",
+          "prompt": "Follow the arrows",
+          "difficulty": {
+            "basic": "A small grid, one or two moves.",
+            "intermediate": "Up to three moves on a 4 by 4 grid.",
+            "hard": "Up to four moves on a larger grid."
+          }
+        }
+      },
+      "prompt": {
+        "ball": "Where is the ball compared to the box?",
+        "whatAbove": "What is above the marked shape?",
+        "whatBelow": "What is below the marked shape?",
+        "whatRight": "What is to the right of the marked shape?",
+        "whatLeft": "What is to the left of the marked shape?",
+        "firstWhere": "Is shape 1 on the right or on the left of shape 2?",
+        "nearest": "What is nearest to the flag?",
+        "farthest": "What is farthest from the flag?",
+        "gridPath": "Start at \"Start\" and walk by the arrows. Where did you get to?"
+      },
+      "explain": {
+        "ball": "Above is up, below is down, beside is next to it.",
+        "shelf": "Above is on the shelf over it, below is on the shelf under it.",
+        "row": "Right is the right side of the picture, left is the left side.",
+        "rowTwo": "Right is the right side of the picture, left is the left side.",
+        "nearFar": "Nearest is the shortest way from the flag, farthest is the longest way.",
+        "gridPath": "Each arrow is one move. An arrow up goes up one square."
+      },
+      "alt": {
+        "ball": "A ball and a box",
+        "shelf": "Shapes on shelves",
+        "row": "A row of shapes",
+        "nearFar": "A flag and shapes",
+        "steps": "The moves",
+        "grid": "A grid of squares"
+      },
+      "stepLabel": "{{n}} moves {{dir}}"
+    }
+  }
+}
