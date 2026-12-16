@@ -2,24 +2,18 @@ import { useTranslation } from 'react-i18next';
 import { BANDS } from '../../bands/bandConfig';
 import './CheshbonixLogo.css';
 
-/**
- * PLACEHOLDER logo mark: a rounded purple plus with a lime swoosh. The owner
- * should supply the final logo (SVG) to replace it; keep this component's API.
- */
+/** The owner's final mark: a rounded purple plus with a lime swoosh (public/brand/primary/cheshbonix-mark.png). */
 export function CheshbonixMark({ className }: { className?: string }) {
   return (
-    <svg
+    <img
       className={`cx-logo-mark${className ? ` ${className}` : ''}`}
-      viewBox="0 0 48 48"
+      src="/brand/primary/cheshbonix-mark.png"
+      alt=""
       aria-hidden="true"
-      focusable="false"
-    >
-      <g transform="rotate(12 24 22)" fill="#5b3fd6">
-        <rect x="9" y="16" width="30" height="11" rx="4.5" />
-        <rect x="18.5" y="6" width="11" height="30" rx="4.5" />
-      </g>
-      <path d="M3 41 Q22 46 45 28" stroke="#a6d41c" strokeWidth="4.5" fill="none" strokeLinecap="round" />
-    </svg>
+      width={36}
+      height={36}
+      draggable={false}
+    />
   );
 }
 
@@ -28,14 +22,33 @@ interface CheshbonixLogoProps {
   className?: string;
 }
 
-/** Wordmark (live text from the band table, so it stays sharp and accessible) plus the mark. */
+/**
+ * The Hebrew lockup is the owner's final artwork (wordmark + plus mark in one image, `cheshbonix-wordmark.png`),
+ * named by the band table for assistive technology. The artwork has no Latin version yet, so English keeps live
+ * text next to the mark.
+ */
 export function CheshbonixLogo({ size = 'md', className }: CheshbonixLogoProps) {
   const { i18n } = useTranslation();
   const lang = i18n.language.startsWith('en') ? 'en' : 'he';
+  const cls = `cx-logo cx-logo-${size}${className ? ` ${className}` : ''}`;
+  if (lang === 'he') {
+    return (
+      <span className={cls}>
+        <img
+          className="cx-logo-lockup"
+          src="/brand/primary/cheshbonix-wordmark.png"
+          alt={BANDS.primary.names.he}
+          width={1086}
+          height={362}
+          draggable={false}
+        />
+      </span>
+    );
+  }
   return (
-    <span className={`cx-logo cx-logo-${size}${className ? ` ${className}` : ''}`}>
-      <span className="cx-logo-word" lang={lang} dir={lang === 'he' ? 'rtl' : 'ltr'}>
-        {BANDS.primary.names[lang]}
+    <span className={cls}>
+      <span className="cx-logo-word" lang="en" dir="ltr">
+        {BANDS.primary.names.en}
       </span>
       <CheshbonixMark />
     </span>
