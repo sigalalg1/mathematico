@@ -121,8 +121,8 @@ describe('routing smoke tests', () => {
   });
 
   it('redirects a grade with no content yet back to the home page', () => {
-    // Grade 5 is a known id with nothing behind it; grades 1-4 now have real units.
-    renderWithProviders(<App />, ['/grade/5']);
+    // Grade 6 is a known id with nothing behind it; grades 1-5 have real units.
+    renderWithProviders(<App />, ['/grade/6']);
     expect(screen.getByRole('heading', { level: 1, name: i18n.t('app.title') })).toBeInTheDocument();
   });
 

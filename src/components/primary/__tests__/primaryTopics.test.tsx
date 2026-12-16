@@ -48,7 +48,7 @@ describe('primary topics picker', () => {
     expect(pills.map((pill) => pill.textContent)).toEqual(['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳']);
     expect(pills[0]).toHaveAttribute('aria-pressed', 'true');
     expect(pills[3]).toBeEnabled();
-    expect(pills[4]).toBeDisabled();
+    expect(pills[4]).toBeEnabled(); // grade 5 has content (grade5/numbers)
     expect(pills[5]).toBeDisabled();
     expect(screen.getByTestId('topic-card-g1NumbersTo10')).toBeInTheDocument();
     // Nothing is chosen yet: the start button is disabled.

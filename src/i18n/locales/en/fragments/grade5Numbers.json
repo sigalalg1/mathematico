@@ -1,0 +1,642 @@
+{
+  "grade5N": {
+    "common": {
+      "backToTopics": "All topics",
+      "completed": "Completed",
+      "entryLabel": "Type the answer",
+      "check": "Check",
+      "entryInvalid": "Type a whole number, with no signs.",
+      "choices": "Possible answers",
+      "correct": "Correct! Well done!",
+      "wrong": "Almost.",
+      "tryAgain": "Try again.",
+      "yes": "Yes",
+      "no": "No",
+      "sign": {
+        "less": "less than",
+        "equal": "equal to",
+        "greater": "greater than"
+      },
+      "kind": {
+        "prime": "Prime",
+        "composite": "Composite",
+        "neither": "Neither"
+      },
+      "group": {
+        "ones": "Ones",
+        "thousands": "Thousands",
+        "millions": "Millions"
+      },
+      "visual": {
+        "groups": "The number {{n}} in groups of three digits"
+      }
+    },
+    "division": {
+      "title": "Long division",
+      "listIntro": "Divide in columns by one-digit and two-digit numbers. The remainder is always smaller than the divisor, and we check by multiplying.",
+      "skills": {
+        "g5DivOne": {
+          "gameName": "Division by one digit",
+          "gameDescription": "392 : 7",
+          "prompt": "Division by one digit",
+          "difficulty": {
+            "basic": "Three-digit numbers with no remainder. Choose the answer.",
+            "intermediate": "With a remainder, and sometimes the remainder is asked. Type the answer.",
+            "hard": "Four-digit numbers, and a zero inside the quotient. Type the answer."
+          },
+          "intro": "Divide in columns by one-digit and two-digit numbers. The remainder is always smaller than the divisor, and we check by multiplying."
+        },
+        "g5DivTwo": {
+          "gameName": "Division by two digits",
+          "gameDescription": "417 : 13",
+          "prompt": "Division by two digits",
+          "difficulty": {
+            "basic": "Divide by 11 to 19. Choose the answer.",
+            "intermediate": "Divide by 12 to 49, with a remainder. Type the answer.",
+            "hard": "Divide by up to 99, also by whole tens. Type the answer."
+          },
+          "intro": "Divide in columns by one-digit and two-digit numbers. The remainder is always smaller than the divisor, and we check by multiplying."
+        },
+        "g5DivCheck": {
+          "gameName": "Check by multiplication",
+          "gameDescription": "? × 13 + 1",
+          "prompt": "Checking a division",
+          "difficulty": {
+            "basic": "Choose the checking exercise, or fill in the missing quotient.",
+            "intermediate": "Also decide whether the result is right. Type the answer.",
+            "hard": "Two-digit divisors, and finding the mistake."
+          },
+          "intro": "Divide in columns by one-digit and two-digit numbers. The remainder is always smaller than the divisor, and we check by multiplying."
+        }
+      },
+      "q": {
+        "quotient": "What is the quotient?",
+        "quotientRem": "What is the quotient? (There is a remainder.)",
+        "remainder": "What is the remainder?",
+        "pickCheck": "Which multiplication and addition checks this division?",
+        "missingQuotient": "What is the missing number? This is the check of a division.",
+        "judge": "Is this division solved correctly? (The remainder is in brackets.)"
+      },
+      "x": {
+        "exact": "{{quotient}} × {{divisor}} = {{product}}, so {{dividend}} : {{divisor}} = {{quotient}}.",
+        "withRemainder": "{{quotient}} × {{divisor}} = {{product}}, and {{remainder}} is left. The quotient is {{quotient}} and the remainder is {{remainder}}.",
+        "check": "Check: quotient × divisor + remainder = dividend. Here {{quotient}} × {{divisor}} + {{remainder}} = {{dividend}}.",
+        "judgeRight": "Yes: {{quotient}} × {{divisor}} + {{remainder}} = {{dividend}}, and the remainder is smaller than {{divisor}}.",
+        "judgeBigRemainder": "The remainder {{shownRemainder}} is not smaller than the divisor, so we can divide more. The right quotient is {{quotient}} with remainder {{remainder}}.",
+        "judgeWrong": "In the check, {{shownQuotient}} × {{divisor}} + {{shownRemainder}} does not give {{dividend}}. The right quotient is {{quotient}} with remainder {{remainder}}."
+      }
+    },
+    "times10": {
+      "title": "Multiply and divide by 10, 100, 1,000",
+      "listIntro": "When we multiply by 10, 100 or 1,000 we add zeros, and when we divide we remove zeros. We can also split a product into easy parts.",
+      "skills": {
+        "g5Mul10": {
+          "gameName": "Multiply by 10, 100, 1,000",
+          "gameDescription": "4,090 × 100",
+          "prompt": "Multiplying by ten, a hundred, a thousand",
+          "difficulty": {
+            "basic": "Multiply by 10 and 100. Choose the answer.",
+            "intermediate": "Also by 1,000, and finding the missing factor. Type the answer.",
+            "hard": "Up to a million: 8 × 1,000,000. Type the answer."
+          },
+          "intro": "When we multiply by 10, 100 or 1,000 we add zeros, and when we divide we remove zeros. We can also split a product into easy parts."
+        },
+        "g5Div10": {
+          "gameName": "Divide by 10, 100, 1,000",
+          "gameDescription": "305,000 : 100",
+          "prompt": "Dividing by ten, a hundred, a thousand",
+          "difficulty": {
+            "basic": "Divide by 10 and 100. Choose the answer.",
+            "intermediate": "Also by 1,000, and finding the missing divisor. Type the answer.",
+            "hard": "Numbers in the millions. Type the answer."
+          },
+          "intro": "When we multiply by 10, 100 or 1,000 we add zeros, and when we divide we remove zeros. We can also split a product into easy parts."
+        },
+        "g5MulWhole": {
+          "gameName": "Multiply by whole tens and hundreds",
+          "gameDescription": "300 × 40",
+          "prompt": "Multiplying by tens and hundreds",
+          "difficulty": {
+            "basic": "3 × 4, then add the zeros. Choose the answer.",
+            "intermediate": "Two-digit numbers with zeros. Type the answer.",
+            "hard": "Up to thousands and ten thousands: 40,000 × 50. Type the answer."
+          },
+          "intro": "When we multiply by 10, 100 or 1,000 we add zeros, and when we divide we remove zeros. We can also split a product into easy parts."
+        },
+        "g5DivEquiv": {
+          "gameName": "Division with zeros",
+          "gameDescription": "3,400 : 34 = 100",
+          "prompt": "Quotients that are linked",
+          "difficulty": {
+            "basic": "One zero is added. Choose the answer.",
+            "intermediate": "One number changes by 10 or 100. Type the answer.",
+            "hard": "Also by 1,000, with large numbers. Type the answer."
+          },
+          "intro": "When we multiply by 10, 100 or 1,000 we add zeros, and when we divide we remove zeros. We can also split a product into easy parts."
+        }
+      },
+      "q": {
+        "mul": "What is the result?",
+        "div": "What is the result?",
+        "mulMissing": "What do we multiply by?",
+        "divMissing": "What do we divide by?",
+        "whole": "Multiply. Multiply the first digits, then add the zeros.",
+        "equiv": "The first exercise is solved. What is the result of the second?"
+      },
+      "x": {
+        "mul": "Multiplying {{n}} adds {{zeros}} zeros.",
+        "div": "Dividing removes {{zeros}} zeros from the number.",
+        "missing": "Compare the zeros: {{n}} became {{big}}.",
+        "whole": "{{a}} × {{b}} = {{base}}, then add {{zeros}} zeros.",
+        "equiv": {
+          "divisor": "The divisor grew, so the quotient shrank by the same factor. The result is {{answer}}.",
+          "dividend": "The dividend grew and the divisor stayed, so the quotient grew by the same factor. The result is {{answer}}."
+        }
+      }
+    },
+    "order": {
+      "title": "Order of operations",
+      "listIntro": "In an exercise with several operations: brackets first, then multiplication and division, then addition and subtraction, from left to right.",
+      "skills": {
+        "g5OrderEval": {
+          "gameName": "Solve the exercise",
+          "gameDescription": "2,750,000 − 250,000 × 4",
+          "prompt": "Solve in the right order",
+          "difficulty": {
+            "basic": "Two operations, no brackets. Choose the answer.",
+            "intermediate": "Two operations with large numbers. Type the answer.",
+            "hard": "Three operations with brackets. Type the answer."
+          },
+          "intro": "In an exercise with several operations: brackets first, then multiplication and division, then addition and subtraction, from left to right."
+        },
+        "g5OrderFirst": {
+          "gameName": "What comes first",
+          "gameDescription": "5 + 3 × 4",
+          "prompt": "Which operation comes first",
+          "difficulty": {
+            "basic": "Two operations. Choose the first one.",
+            "intermediate": "Also with brackets.",
+            "hard": "Three operations, with brackets."
+          },
+          "intro": "In an exercise with several operations: brackets first, then multiplication and division, then addition and subtraction, from left to right."
+        },
+        "g5OrderSigns": {
+          "gameName": "Fill in the signs",
+          "gameDescription": "60,000 ? 30,000 ? 10,000",
+          "prompt": "Filling in the operation signs",
+          "difficulty": {
+            "basic": "Small numbers, no division.",
+            "intermediate": "Tens and hundreds.",
+            "hard": "Thousands and ten thousands, with all four operations."
+          },
+          "intro": "In an exercise with several operations: brackets first, then multiplication and division, then addition and subtraction, from left to right."
+        },
+        "g5OrderParens": {
+          "gameName": "Brackets in the right place",
+          "gameDescription": "(2 + 3) × 4",
+          "prompt": "Placing brackets",
+          "difficulty": {
+            "basic": "Small numbers.",
+            "intermediate": "Tens, hundreds and thousands.",
+            "hard": "Large numbers."
+          },
+          "intro": "In an exercise with several operations: brackets first, then multiplication and division, then addition and subtraction, from left to right."
+        }
+      },
+      "q": {
+        "eval": "Solve. Remember the order of operations.",
+        "first": "Which operation do we solve first?",
+        "signs": "Choose the two operation signs that complete the exercise.",
+        "parens": "Which exercise gives the number that is written?"
+      },
+      "x": {
+        "eval": "Brackets first, then multiply and divide, then add and subtract. The result is {{value}}.",
+        "first": "Brackets first, then multiplication and division, then addition and subtraction. The first operation is {{step}}.",
+        "signs": "The right exercise is {{exercise}}.",
+        "parens": "{{exercise}} = {{value}}. The brackets change the order."
+      }
+    },
+    "primes": {
+      "title": "Primes and composites",
+      "listIntro": "A prime has only two factors: 1 and itself. A composite has more. Every composite is a product of primes.",
+      "skills": {
+        "g5PrimeKind": {
+          "gameName": "Prime or composite",
+          "gameDescription": "17",
+          "prompt": "Prime, composite or neither",
+          "difficulty": {
+            "basic": "Numbers up to 30.",
+            "intermediate": "Numbers up to 100, and the number 1.",
+            "hard": "Numbers up to 200, including odd composites."
+          },
+          "intro": "A prime has only two factors: 1 and itself. A composite has more. Every composite is a product of primes."
+        },
+        "g5Factorization": {
+          "gameName": "Prime factorization",
+          "gameDescription": "60 = 2 × 2 × 3 × 5",
+          "prompt": "Writing as a product of primes",
+          "difficulty": {
+            "basic": "Numbers up to 60.",
+            "intermediate": "Numbers up to 200.",
+            "hard": "Numbers up to 1,200."
+          },
+          "intro": "A prime has only two factors: 1 and itself. A composite has more. Every composite is a product of primes."
+        },
+        "g5FactorSet": {
+          "gameName": "The prime factors",
+          "gameDescription": "{2, 3, 5}",
+          "prompt": "What are the prime factors",
+          "difficulty": {
+            "basic": "Numbers up to 60.",
+            "intermediate": "Numbers up to 200.",
+            "hard": "Numbers up to 1,200."
+          },
+          "intro": "A prime has only two factors: 1 and itself. A composite has more. Every composite is a product of primes."
+        },
+        "g5FactorCount": {
+          "gameName": "How many factors",
+          "gameDescription": "12",
+          "prompt": "How many factors a number has",
+          "difficulty": {
+            "basic": "Numbers up to 24. Choose the answer.",
+            "intermediate": "Numbers up to 60. Choose the answer.",
+            "hard": "Numbers up to 100. Type the answer."
+          },
+          "intro": "A prime has only two factors: 1 and itself. A composite has more. Every composite is a product of primes."
+        }
+      },
+      "q": {
+        "kind": "Is the number prime, composite, or neither?",
+        "factorization": "Which is the prime factorization of the number?",
+        "factorSet": "What are the prime factors of the number?",
+        "factorCount": "How many factors does the number have? (Including 1 and itself.)"
+      },
+      "x": {
+        "prime": "{{n}} is prime: its only factors are 1 and {{n}}.",
+        "composite": "{{n}} is composite: it also divides by {{first}}. Factors: {{factors}}.",
+        "neither": "The number 1 is neither prime nor composite: it has only one factor.",
+        "factorization": "{{n}} = {{product}}, and every factor is prime.",
+        "factorSet": "{{n}} = {{product}}. The prime factors are the primes in this product.",
+        "factorCount": "The factors of {{n}}: {{list}}. There are {{count}}."
+      }
+    },
+    "average": {
+      "title": "Average and median",
+      "listIntro": "The average is the number everyone would have if we shared equally. The median is the middle number when they are in order.",
+      "skills": {
+        "g5Mean": {
+          "gameName": "The average",
+          "gameDescription": "4, 8, 12",
+          "prompt": "Finding the average",
+          "difficulty": {
+            "basic": "Three or four small numbers. Choose the answer.",
+            "intermediate": "Four or five numbers. Type the answer.",
+            "hard": "Five to seven numbers, up to 1,000. Type the answer."
+          },
+          "intro": "The average is the number everyone would have if we shared equally. The median is the middle number when they are in order."
+        },
+        "g5Median": {
+          "gameName": "The median",
+          "gameDescription": "3, 9, 5, 7, 1",
+          "prompt": "Finding the median",
+          "difficulty": {
+            "basic": "Ordered numbers, an odd count. Choose the answer.",
+            "intermediate": "Order them first. Type the answer.",
+            "hard": "Also an even count: the mean of the two middle numbers. Type the answer."
+          },
+          "intro": "The average is the number everyone would have if we shared equally. The median is the middle number when they are in order."
+        },
+        "g5MeanMissing": {
+          "gameName": "The missing number",
+          "gameDescription": "10, 12, ?, 8",
+          "prompt": "Finding the missing number",
+          "difficulty": {
+            "basic": "Small numbers. Choose the answer.",
+            "intermediate": "Numbers up to 100. Type the answer.",
+            "hard": "Numbers up to 1,000. Type the answer."
+          },
+          "intro": "The average is the number everyone would have if we shared equally. The median is the middle number when they are in order."
+        },
+        "g5MeanPick": {
+          "gameName": "Which group",
+          "gameDescription": "2, 4, 6",
+          "prompt": "Which group has this average",
+          "difficulty": {
+            "basic": "Small numbers.",
+            "intermediate": "Numbers up to 100.",
+            "hard": "Numbers up to 1,000."
+          },
+          "intro": "The average is the number everyone would have if we shared equally. The median is the middle number when they are in order."
+        }
+      },
+      "q": {
+        "mean": "What is the average of the numbers?",
+        "median": "What is the median of the numbers?",
+        "missing": "The average of the {{count}} numbers is {{mean}}. What is the missing number?",
+        "pick": "In which group is the average {{mean}}?"
+      },
+      "x": {
+        "mean": "The sum is {{total}}. Divide by {{count}} and get {{mean}}.",
+        "medianOdd": "In order: {{sorted}}. The middle one is {{median}}.",
+        "medianEven": "In order: {{sorted}}. The median is the average of the two middle numbers: {{median}}.",
+        "missing": "All the numbers must add up to {{total}}. The known numbers give {{known}}, so {{answer}} is missing.",
+        "pick": "In the group {{group}} the sum is {{total}}; divided by {{count}} it gives {{mean}}."
+      }
+    },
+    "big": {
+      "title": "Numbers beyond a million",
+      "listIntro": "Read and write numbers up to hundreds of millions, compare them, round them and estimate results.",
+      "skills": {
+        "g5BigPlace": {
+          "gameName": "Place value",
+          "gameDescription": "3,250,000",
+          "prompt": "Place value in a large number",
+          "difficulty": {
+            "basic": "Six- and seven-digit numbers. Choose the answer.",
+            "intermediate": "Up to eight digits, and how many thousands a number holds. Type the answer.",
+            "hard": "Up to nine digits, and a missing part of the expansion. Type the answer."
+          },
+          "intro": "Read and write numbers up to hundreds of millions, compare them, round them and estimate results."
+        },
+        "g5BigCompare": {
+          "gameName": "Comparing large numbers",
+          "gameDescription": "23,245,012 ? 23,045,012",
+          "prompt": "Comparing large numbers",
+          "difficulty": {
+            "basic": "Six or seven digits: the sign, or the largest.",
+            "intermediate": "Also a missing digit: how many digits fit. Type the answer.",
+            "hard": "Eight or nine digits that look very alike."
+          },
+          "intro": "Read and write numbers up to hundreds of millions, compare them, round them and estimate results."
+        },
+        "g5BigRound": {
+          "gameName": "Rounding large numbers",
+          "gameDescription": "345,678 ≈ 350,000",
+          "prompt": "Rounding a large number",
+          "difficulty": {
+            "basic": "To the nearest thousand or ten thousand.",
+            "intermediate": "To the nearest ten thousand or hundred thousand, also halfway.",
+            "hard": "Up to a million. Type the answer."
+          },
+          "intro": "Read and write numbers up to hundreds of millions, compare them, round them and estimate results."
+        },
+        "g5Estimate": {
+          "gameName": "Estimating",
+          "gameDescription": "38,420 + 6,950",
+          "prompt": "Estimating a result",
+          "difficulty": {
+            "basic": "Add and subtract, rounding each number to its first digit.",
+            "intermediate": "Also multiplying by one digit.",
+            "hard": "Multiplying large numbers. Type the answer."
+          },
+          "intro": "Read and write numbers up to hundreds of millions, compare them, round them and estimate results."
+        }
+      },
+      "q": {
+        "digitValue": "What is the value of the marked digit {{digit}}?",
+        "howMany": "How many {{unit}} does the number hold?",
+        "expand": "Write the number you get.",
+        "missingPart": "What is the missing part?",
+        "sign": "Choose the comparison sign.",
+        "largest": "Which is the largest number?",
+        "smallest": "Which is the smallest number?",
+        "missingDigit": "How many digits can go on the line to make the inequality true?",
+        "round": "Round to the nearest {{unit}}.",
+        "estimate": "Estimate: round each number to its first digit, then solve. What is the estimate?"
+      },
+      "x": {
+        "digitValue": "The digit {{digit}} is in the {{place}} place, so its value is {{value}}.",
+        "howMany": "The number holds {{value}} {{unit}}.",
+        "expand": "Add the parts: the result is {{value}}.",
+        "missingPart": "The missing part is {{value}}.",
+        "sign": "Compare from the left digit: {{a}} and {{b}}.",
+        "extreme": "Compare digit by digit from the left. The answer: {{value}}.",
+        "missingDigit": "The digits that fit are {{digits}}.",
+        "round": "The nearest multiple of {{unit}} is {{result}}. Halfway rounds up.",
+        "estimate": "Rounding: {{a}} {{sign}} {{b}} = {{result}}."
+      },
+      "unit": {
+        "ones": "ones",
+        "tens": "tens",
+        "hundreds": "hundreds",
+        "thousands": "thousands",
+        "tenThousands": "ten thousands",
+        "hundredThousands": "hundred thousands",
+        "millions": "millions",
+        "tenMillions": "ten millions",
+        "hundredMillions": "hundred millions"
+      },
+      "place": {
+        "ones": "ones",
+        "tens": "tens",
+        "hundreds": "hundreds",
+        "thousands": "thousands",
+        "tenThousands": "ten thousands",
+        "hundredThousands": "hundred thousands",
+        "millions": "millions",
+        "tenMillions": "ten millions",
+        "hundredMillions": "hundred millions"
+      }
+    },
+    "roman": {
+      "title": "Roman numerals",
+      "listIntro": "In Roman numerals every number is written with letters: I=1, V=5, X=10, L=50, C=100, D=500, M=1,000. A smaller sign before a larger one is subtracted.",
+      "skills": {
+        "g5RomanRead": {
+          "gameName": "Reading Roman numerals",
+          "gameDescription": "XIV = 14",
+          "prompt": "Reading a Roman numeral",
+          "difficulty": {
+            "basic": "Numbers up to 39. Choose the answer.",
+            "intermediate": "Numbers up to 399. Choose the answer.",
+            "hard": "Numbers up to 3,999. Type the answer."
+          },
+          "intro": "In Roman numerals every number is written with letters: I=1, V=5, X=10, L=50, C=100, D=500, M=1,000. A smaller sign before a larger one is subtracted."
+        },
+        "g5RomanWrite": {
+          "gameName": "Writing Roman numerals",
+          "gameDescription": "14 = XIV",
+          "prompt": "Writing in Roman numerals",
+          "difficulty": {
+            "basic": "Numbers up to 39.",
+            "intermediate": "Numbers up to 399.",
+            "hard": "Numbers up to 3,999."
+          },
+          "intro": "In Roman numerals every number is written with letters: I=1, V=5, X=10, L=50, C=100, D=500, M=1,000. A smaller sign before a larger one is subtracted."
+        },
+        "g5RomanCalc": {
+          "gameName": "Roman calculations",
+          "gameDescription": "IX + XII",
+          "prompt": "Calculating with Roman numerals",
+          "difficulty": {
+            "basic": "Adding and subtracting up to 39.",
+            "intermediate": "Also multiplying, up to 399.",
+            "hard": "Also dividing, up to 3,999."
+          },
+          "intro": "In Roman numerals every number is written with letters: I=1, V=5, X=10, L=50, C=100, D=500, M=1,000. A smaller sign before a larger one is subtracted."
+        },
+        "g5RomanSeq": {
+          "gameName": "Roman sequences",
+          "gameDescription": "IV, VIII, ?, XVI",
+          "prompt": "The missing number in a Roman sequence",
+          "difficulty": {
+            "basic": "Small steps, up to 39.",
+            "intermediate": "Steps of 5 to 50.",
+            "hard": "Big steps, up to 3,999."
+          },
+          "intro": "In Roman numerals every number is written with letters: I=1, V=5, X=10, L=50, C=100, D=500, M=1,000. A smaller sign before a larger one is subtracted."
+        }
+      },
+      "q": {
+        "read": "Which number is written in Roman numerals?",
+        "write": "Write the number in Roman numerals.",
+        "calc": "Solve, and write the result in Roman numerals.",
+        "seq": "A sequence with equal steps. Which Roman numeral is missing?"
+      },
+      "x": {
+        "read": "{{numeral}}: {{parts}} = {{value}}.",
+        "write": "{{value}} is written {{numeral}}.",
+        "calc": "{{exercise}}, and in Roman numerals {{numeral}}.",
+        "seq": "Each time we add {{step}}. The missing number is {{value}}, in Roman numerals {{numeral}}."
+      }
+    },
+    "time": {
+      "title": "Time calculations",
+      "listIntro": "Work out how much time has passed, add and subtract minutes, and move between the 12-hour and the 24-hour clock.",
+      "skills": {
+        "g5TimeDuration": {
+          "gameName": "How long it took",
+          "gameDescription": "08:15 → 09:58",
+          "prompt": "Working out a duration",
+          "difficulty": {
+            "basic": "Within about an hour and a half. Choose the answer.",
+            "intermediate": "Up to four hours, passing a full hour. Type the answer.",
+            "hard": "Up to 13 hours. Type the answer."
+          },
+          "intro": "Work out how much time has passed, add and subtract minutes, and move between the 12-hour and the 24-hour clock."
+        },
+        "g5TimeAfter": {
+          "gameName": "The time after",
+          "gameDescription": "08:40 + 50",
+          "prompt": "The time after or before",
+          "difficulty": {
+            "basic": "Add up to 55 minutes, in fives.",
+            "intermediate": "Add or subtract up to three hours.",
+            "hard": "Up to seven hours."
+          },
+          "intro": "Work out how much time has passed, add and subtract minutes, and move between the 12-hour and the 24-hour clock."
+        },
+        "g5Clock24": {
+          "gameName": "The 24-hour clock",
+          "gameDescription": "7:45 → 19:45",
+          "prompt": "Moving between clocks",
+          "difficulty": {
+            "basic": "From the 12-hour to the 24-hour clock. Choose the answer.",
+            "intermediate": "Also from 24 hours back to 12. Type the answer.",
+            "hard": "Minutes that are not round."
+          },
+          "intro": "Work out how much time has passed, add and subtract minutes, and move between the 12-hour and the 24-hour clock."
+        }
+      },
+      "am": "in the morning (a.m.)",
+      "pm": "in the afternoon or evening (p.m.)",
+      "q": {
+        "duration": "How many minutes passed between the two times?",
+        "after": "What time is it {{minutes}} minutes after the time shown?",
+        "before": "What time was it {{minutes}} minutes before the time shown?",
+        "to24": "The time is {{time}} {{period}}. What is the time on the 24-hour clock?",
+        "to12": "On the 24-hour clock it is {{time}} ({{period}}). What hour is that on the 12-hour clock? Type only the hour."
+      },
+      "x": {
+        "duration": "{{hours}} hours and {{rest}} minutes make {{total}} minutes in all.",
+        "after": "Adding {{minutes}} minutes to {{start}} gives {{result}}. After 60 minutes the hour changes.",
+        "before": "Taking {{minutes}} minutes from {{start}} gives {{result}}.",
+        "to24am": "Before noon the hour stays the same: {{time}}.",
+        "to24pm": "In the afternoon we add 12 hours: {{time}}.",
+        "to12am": "Before noon the hour stays the same: {{hour12}}.",
+        "to12pm": "In the afternoon we subtract 12 hours: {{hour12}}."
+      }
+    },
+    "words": {
+      "title": "Word problems",
+      "listIntro": "Read the problem slowly, decide on the steps and solve them one by one.",
+      "skills": {
+        "g5Words": {
+          "gameName": "Multi-step problems",
+          "gameDescription": "2 + 3 steps",
+          "prompt": "Solve the problem",
+          "difficulty": {
+            "basic": "Two-step problems with small numbers. Choose the answer.",
+            "intermediate": "Two or three steps, larger numbers. Type the answer.",
+            "hard": "Longer problems with large numbers. Type the answer."
+          },
+          "intro": "Read the problem slowly, decide on the steps and solve them one by one."
+        }
+      },
+      "t": {
+        "tickets": "At a show, {{adults}} adult tickets were sold at {{adultPrice}} each and {{kids}} children tickets at {{kidPrice}} each. How much money was collected in all?",
+        "change": "Dana bought {{count}} notebooks at {{price}} each and paid {{paid}}. How much change did she get?",
+        "boxes": "There are {{total}} eggs. A box holds {{size}} eggs. How many boxes are needed to pack them all?",
+        "leftover": "{{total}} sweets were shared equally among {{kids}} children. How many were left over?",
+        "production": "A factory makes {{perDay}} items a day. After {{days}} days, {{sold}} items were sold. How many items are left?",
+        "savings": "Gil has {{have}}. He saves {{weekly}} each week. After how many weeks will he have {{price}} to buy a game?",
+        "average4": "Noam's average on four tests is {{mean}}. On three of them she got {{m1}}, {{m2}} and {{m3}}. What was the fourth grade?",
+        "average5": "Noam's average on five tests is {{mean}}. On four of them he got {{m1}}, {{m2}}, {{m3}} and {{m4}}. What was the fifth grade?",
+        "compare": "In shop A you buy {{n1}} pens at {{p1}} each, and in shop B {{n2}} pens at {{p2}} each. What is the difference between the two prices?",
+        "share": "The meal bill was {{cost}}, and a discount of {{discount}} was given. The rest was shared equally among {{people}} friends. How much did each pay?",
+        "pages": "A book has {{total}} pages. Yaron read {{perDay}} pages a day for {{daysDone}} days. How many more days will he need if he reads {{perLater}} pages a day?"
+      },
+      "x": {
+        "tickets": "First the adults, {{adults}} × {{adultPrice}}, then the children, and add: {{answer}}.",
+        "change": "First the total price, {{first}}, then {{paid}} minus {{first}}: {{answer}}.",
+        "boxes": "Dividing leaves a remainder, and the leftover eggs need one more box: {{answer}}.",
+        "leftover": "Divide {{total}} by {{kids}}. The remainder is {{answer}}.",
+        "production": "First everything made, {{perDay}} × {{days}}, then subtract what was sold: {{answer}}.",
+        "savings": "He still needs {{first}}. Divide by {{weekly}}: {{answer}} weeks.",
+        "average4": "The four grades add up to 4 × {{mean}}. Subtract the three known grades: {{answer}}.",
+        "average5": "The five grades add up to 5 × {{mean}}. Subtract the four known grades: {{answer}}.",
+        "compare": "Work out each total price, then subtract the smaller from the larger: {{answer}}.",
+        "share": "First {{cost}} minus {{discount}}, then divide by {{people}}: {{answer}}.",
+        "pages": "First how many pages are left ({{first}}), then divide by {{perLater}}: {{answer}}."
+      }
+    }
+  },
+  "topics": {
+    "grade5LongDivision": {
+      "name": "Long division",
+      "description": "Column division, remainder and the check by multiplication"
+    },
+    "grade5Times10": {
+      "name": "Multiply and divide by 10, 100, 1,000",
+      "description": "Zeros, millions, and multiplying by tens and hundreds"
+    },
+    "grade5OrderOps": {
+      "name": "Order of operations",
+      "description": "Multiply and divide before add and subtract, and brackets"
+    },
+    "grade5Primes": {
+      "name": "Primes and composites",
+      "description": "Factors and prime factorization"
+    },
+    "grade5Average": {
+      "name": "Average and median",
+      "description": "Average, median and a missing value"
+    },
+    "grade5BigNumbers": {
+      "name": "Numbers beyond a million",
+      "description": "Place value, comparing, rounding and estimating"
+    },
+    "grade5Roman": {
+      "name": "Roman numerals",
+      "description": "Reading, writing, calculating and sequences"
+    },
+    "grade5TimeCalc": {
+      "name": "Time calculations",
+      "description": "Duration, time after minutes, and the 24-hour clock"
+    },
+    "grade5WordProblems": {
+      "name": "Word problems",
+      "description": "Problems with several steps"
+    }
+  }
+}
