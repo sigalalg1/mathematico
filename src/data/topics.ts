@@ -19,12 +19,14 @@ import { grade1A01A03Topics, grade1A01A03TopicGames } from '../grade1/activities
 import { grade1LateTopicGames, grade1LateTopics } from '../grade1Late/registry';
 import { grade2MeasuresTopicGames, grade2MeasuresTopics } from '../grade2/measures/registry';
 import { grade2bTopicGames, grade2bTopics } from '../grade2/b/registry';
+import { grade2Book8TopicGames, grade2Book8Topics } from '../grade2/book8/registry';
 import { grade2ATopicGames, grade2ATopics } from '../grade2/a/registry';
 import { grade3bTopicGames, grade3bTopics } from '../grade3/b/registry';
 import { grade3cTopicGames, grade3cTopics } from '../grade3/c/registry';
 import { grade3ATopicGames, grade3ATopics } from '../grade3/a/registry';
 import { grade5FractionsTopicGames, grade5FractionsTopics } from '../grade5/fractions/registry';
 import { grade5NumbersTopicGames, grade5NumbersTopics } from '../grade5/numbers/registry';
+import { grade5DecTopicGames, grade5DecTopics } from '../grade5/decimals/registry';
 
 export const topics: Topic[] = [
   // Grade 1 arithmetic, KAN-10 part A01-A03 (own file: src/grade1/activities.ts).
@@ -119,6 +121,7 @@ export const topics: Topic[] = [
   ...grade1LateTopics,
   ...grade2MeasuresTopics,
   ...grade2bTopics,
+  ...grade2Book8Topics,
   // Grade 2 base arithmetic B01-B04, B09, B10 (see src/grade2/a).
   ...grade2ATopics,
   ...grade3bTopics,
@@ -127,6 +130,7 @@ export const topics: Topic[] = [
   ...grade3ATopics,
   ...grade5FractionsTopics,
   ...grade5NumbersTopics,
+  ...grade5DecTopics,
 ];
 
 /** Topics of the grades the active app band serves (all topics when no band is active). */
@@ -163,12 +167,14 @@ export const TOPIC_GAMES: Partial<Record<string, Game[]>> = {
   ...grade1LateTopicGames,
   ...grade2MeasuresTopicGames,
   ...grade2bTopicGames,
+  ...grade2Book8TopicGames,
   ...grade2ATopicGames,
   ...grade3bTopicGames,
   ...grade3cTopicGames,
   ...grade3ATopicGames,
   ...grade5FractionsTopicGames,
   ...grade5NumbersTopicGames,
+  ...grade5DecTopicGames,
 };
 
 function topicHasActivity(topic: Topic): boolean {

@@ -4,12 +4,14 @@ import { grade1A04A07Routes } from './grade1A04A07Routes';
 import { grade1LateRoutes } from '../grade1Late/routes';
 import { grade2MeasuresRoutes } from '../grade2/measures/routes';
 import { grade2bRoutes } from '../grade2/b/routes';
+import { grade2Book8Routes } from '../grade2/book8/routes';
 import { grade2ARoutes } from '../grade2/a/routes';
 import { grade3bRoutes } from '../grade3/b/routes';
 import { grade3cRoutes } from '../grade3/c/routes';
 import { grade3ARoutes } from '../grade3/a/routes';
 import { grade5FractionsRoutes } from '../grade5/fractions/routes';
 import { grade5NumbersRoutes } from '../grade5/numbers/routes';
+import { grade5DecRoutes } from '../grade5/decimals/routes';
 
 /** Grade 1-6 routes. Every page is lazy so the middle build never downloads (or, with VITE_BAND=middle, bundles) them. */
 export function primaryRoutes() {
@@ -161,11 +163,13 @@ export function primaryRoutes() {
     ...grade1LateRoutes(),
     ...grade2MeasuresRoutes(),
     ...grade2bRoutes(),
+    ...grade2Book8Routes(),
     ...grade2ARoutes(),
     ...grade3bRoutes(),
     ...grade3cRoutes(),
     ...grade3ARoutes(),
     ...grade5FractionsRoutes(),
     ...grade5NumbersRoutes(),
+    ...grade5DecRoutes(),
   ];
 }

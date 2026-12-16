@@ -1,0 +1,83 @@
+{
+  "grade5Dec": {
+    "convert": {
+      "title": "Fractions, decimals and rounding",
+      "listIntro": "Change a fraction into a decimal and back, and round to a whole number and to a tenth.",
+      "skills": {
+        "g5DecConvert": {
+          "gameName": "Fraction and decimal",
+          "intro": "Multiply the numerator and the denominator by the same number until the denominator is 10, 100 or 1,000.",
+          "gameDescription": "A fraction can become tenths or hundredths",
+          "prompt": "Fraction and decimal",
+          "difficulty": {
+            "basic": "Halves, quarters and fifths. Choose the answer.",
+            "intermediate": "Twentieths, 25ths and 50ths, and mixed numbers. Type the answer.",
+            "hard": "Eighths and fractions with a big denominator. Type the answer."
+          }
+        },
+        "g5RoundWhole": {
+          "gameName": "Round to a whole number",
+          "intro": "Round to the nearest whole number. A number exactly halfway goes up.",
+          "gameDescription": "12.8 ≈ 13",
+          "prompt": "Round to a whole number",
+          "difficulty": {
+            "basic": "A number with one tenth, with a number line.",
+            "intermediate": "A number with two digits after the point, with and without a line.",
+            "hard": "Also thousandths and numbers halfway. Type the answer."
+          }
+        },
+        "g5RoundTenth": {
+          "gameName": "Round to a tenth",
+          "intro": "Round to the nearest tenth: look at the hundredths digit.",
+          "gameDescription": "2.87 ≈ 2.9",
+          "prompt": "Round to a tenth",
+          "difficulty": {
+            "basic": "A number with hundredths, with a number line.",
+            "intermediate": "Also numbers halfway, without a line.",
+            "hard": "Thousandths, rounded to a tenth. Type the answer."
+          }
+        }
+      },
+      "prompt": {
+        "fracToDec": "Write the fraction as a decimal.",
+        "decToFrac": "Which fraction equals the decimal?",
+        "scale": "Complete the numerator so the fractions are equal."
+      },
+      "explain": {
+        "fracToDec": "Turn the fraction into one with the denominator {{target}}, then write it as a decimal.",
+        "decToFrac": "Write the number as a fraction with the denominator 10, 100 or 1,000, then simplify.",
+        "scale": "Multiply the denominator by {{factor}} to get {{target}}. Multiply the numerator by the same number."
+      }
+    },
+    "round": {
+      "prompt": {
+        "whole": "Round to the nearest whole number.",
+        "tenth": "Round to the nearest tenth."
+      },
+      "explain": {
+        "whole": "Between {{lower}} and {{upper}}. Check which of the two the number is closer to.",
+        "tenth": "Between {{lower}} and {{upper}}. Look at the hundredths digit: 5 or more, round up.",
+        "half": "Between {{lower}} and {{upper}}. The number is exactly halfway, so round up."
+      }
+    },
+    "lessons": {
+      "nearest": {
+        "tileTitle": "Lesson: which way to round?",
+        "steps": {
+          "whole": {
+            "title": "Round to a whole",
+            "body": "12.8 is between 12 and 13, closer to 13. So 12.8 ≈ 13."
+          },
+          "tenth": {
+            "title": "Round to a tenth",
+            "body": "2.87 is between 2.8 and 2.9, closer to 2.9. So 2.87 ≈ 2.9."
+          },
+          "half": {
+            "title": "Exactly halfway",
+            "body": "7.5 is exactly halfway between 7 and 8. We round up: 7.5 ≈ 8."
+          }
+        }
+      }
+    }
+  }
+}
