@@ -135,3 +135,7 @@ The owner asked for quiet: (1) no scrolling on the home and single-exercise scre
 - **No-scroll rule.** Unchanged mechanism: the home is a 100dvh column, game pages, /account, /profile and /reset-password use `useFitToWindow`. Still scrolling by design: grade topic listings (e.g. geometry), legal text, and every page on a phone.
 - **Topics, exam composer, exam summary, achievements (round 5b).** On desktop and tablet the shell is exactly one window tall (`:has(.cxt-calm)`, `:has(.cxe-summary)`, `:has(.scb-stats)`) and the lists scroll inside their own regions; phones keep normal page scroll. Topic tabs in the composer and result tabs in the summary are `.cxe-tab` buttons.
 - **Not copied from the prototype.** Pagination of the topic and exam lists (the prototype pages three rows at a time): the lists here use their own scroll region instead; the prototype's footer line.
+
+## Calm orange (round 6)
+
+The calm prototype keeps a little orange, and `primary-calm.css` restores exactly that amount: the exercise card's 4px top border, the peach tag above the question, the peach "not learned yet" (skip) button in the exam run (the primary app has no hint button), the marker under page titles, the second stat card (3px orange top, peach tint, brown number), the selected chip in the options panel, the dialog's top border, plus the trophy and the exam start button. Everything else stays sage; no new orange was added.
