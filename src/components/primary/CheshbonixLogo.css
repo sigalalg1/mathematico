@@ -37,3 +37,18 @@
   width: 54px;
   height: 54px;
 }
+
+[data-band='primary'] .cx-logo-lockup {
+  display: block;
+  height: 44px;
+  width: auto;
+  max-width: 100%;
+}
+
+[data-band='primary'] .cx-logo-sm .cx-logo-lockup {
+  height: 34px;
+}
+
+[data-band='primary'] .cx-logo-lg .cx-logo-lockup {
+  height: 84px;
+}
