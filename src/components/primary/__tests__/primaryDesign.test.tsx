@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { renderWithProviders, resetLanguage, useLanguage } from '../../../test/testUtils';
 import { setActiveBandOverride } from '../../../bands/bands';
 import { HomePage } from '../../../pages/HomePage';
@@ -68,18 +68,17 @@ describe('mascot and logo', () => {
   });
 });
 
-describe('primary welcome screen', () => {
-  it('shows both entry paths: start is a live link, the skills check is honestly unavailable', async () => {
+describe('primary landing page', () => {
+  it('is the prototype home: three cards, parents link and legal links, no old welcome art', async () => {
     setActiveBandOverride('primary');
     renderWithProviders(<HomePage />);
-    const start = await screen.findByTestId('path-start');
-    expect(start).toHaveAttribute('href', '/home');
-    const skills = screen.getByTestId('path-skills');
-    expect(skills).toHaveAttribute('aria-disabled', 'true');
-    expect(within(skills).queryByRole('link')).not.toBeInTheDocument();
-    expect(within(skills).getByText('בקרוב')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'כניסה להורים' })).toHaveAttribute('href', '/account');
-    expect(screen.getByRole('link', { name: 'יוצרים חשבון משפחתי' })).toHaveAttribute('href', '/account?mode=signUp');
+    expect(await screen.findByTestId('home-card-topic')).toBeInTheDocument();
+    expect(screen.getByTestId('home-card-exam')).toBeInTheDocument();
+    expect(screen.getByTestId('home-card-personal')).toBeInTheDocument();
+    expect(screen.queryByTestId('path-start')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('path-skills')).not.toBeInTheDocument();
+    expect(screen.getByTestId('home-parents-link')).toHaveAttribute('href', '/account');
+    expect(screen.getByRole('link', { name: 'מדיניות הפרטיות' })).toHaveAttribute('href', '/privacy');
   });
 
   it('the full app (no band) keeps its original home', () => {

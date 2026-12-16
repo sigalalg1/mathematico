@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { subjectToneForTopic } from '../../../topicsPicker/subjectTone';
 import { Panel } from '../../../components/primary/proto';
-import { Mascot } from '../../../components/primary/Mascot';
+import { NotebookIcon } from '../../../components/primary/NotebookIcon';
 import { MIN_ANSWERED_FOR_SUMMARY } from '../../../exam/examComposer';
 import { examActivityLabel, getExamActivity } from '../../../exam/examCatalog';
 import { recordExamResults } from '../../../exam/examRecording';
@@ -40,18 +40,35 @@ export function ExamSummary({ exam, answers, userId, onAgain, onEdit }: ExamSumm
   return (
     <div className="cxe-summary" data-testid="exam-summary">
       <div className="cxe-summary-head">
-        <Mascot className="cxe-summary-mascot" pose="happy" />
-        <div>
-          <p className="cxe-total" data-testid="exam-total">
-            {summary.answered > 0 ? t('primary.exam.summary.total', { answered: summary.answered, correct: summary.correct }) : t('primary.exam.summary.totalNone')}
+        <span className="cxe-summary-flag" aria-hidden="true">
+          <NotebookIcon name="flag" size={56} />
+        </span>
+        <p className="cxe-total" data-testid="exam-total">
+          {summary.answered > 0 ? t('primary.exam.summary.total', { answered: summary.answered, correct: summary.correct }) : t('primary.exam.summary.totalNone')}
+        </p>
+        {summary.skipped > 0 && (
+          <p className="cxt-note" data-testid="exam-skipped-total">
+            {t('primary.exam.summary.skipped', { count: summary.skipped })}
           </p>
-          {summary.skipped > 0 && (
-            <p className="cxt-note" data-testid="exam-skipped-total">
-              {t('primary.exam.summary.skipped', { count: summary.skipped })}
-            </p>
-          )}
+        )}
+      </div>
+
+      <div className="cxe-stats">
+        <div className="cxe-stat cxe-stat-teal">
+          <strong>{summary.answered}</strong>
+          <span>{t('primary.notebook.exam.summaryStats.answered')}</span>
+        </div>
+        <div className="cxe-stat cxe-stat-orange">
+          <strong>{summary.correct}</strong>
+          <span>{t('primary.notebook.exam.summaryStats.correct')}</span>
+        </div>
+        <div className="cxe-stat cxe-stat-lime">
+          <strong>{summary.skipped}</strong>
+          <span>{t('primary.notebook.exam.summaryStats.skipped')}</span>
         </div>
       </div>
+
+      <h2 className="cxe-results-title">{t('primary.notebook.exam.summaryStats.topicsTitle')}</h2>
 
       <ul className="cxe-results" aria-label={t('primary.exam.summary.listLabel')}>
         {summary.perActivity.map((item) => {

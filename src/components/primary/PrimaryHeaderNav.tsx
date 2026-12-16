@@ -1,70 +1,35 @@
-import type { ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { InstallAppAction } from '../InstallAppAction';
-import { GridGlyph, PersonIcon } from '../icons';
+import { PersonIcon } from '../icons';
 import { useProfileSettings } from '../../profile/useProfileSettings';
-import { ChecklistGlyph, HomeGlyph, SparkGlyph } from './proto/protoIcons';
-
-/** A tab whose screen is not built yet: not a link, announced as unavailable, with a visible "soon" tag. */
-function SoonTab({ label, soonLabel, testId, children }: { label: string; soonLabel: string; testId: string; children: ReactNode }) {
-  return (
-    <span className="header-nav-link is-soon" aria-disabled="true" data-testid={testId}>
-      {children}
-      <span className="header-nav-link-text">
-        <span className="header-nav-link-label">{label}</span>
-        <span className="header-nav-soon-tag">{soonLabel}</span>
-      </span>
-    </span>
-  );
-}
 
 /**
- * Primary (חשבוניקס) main navigation, aligned with the prototype: home, practise
- * by topic, test prep, my practice. "My practice" has no working screen yet, so
- * it is shown disabled with a "soon" tag (see docs/primary-design/prototype-mapping.md).
+ * Primary (חשבוניקס) inner-page navigation, as in the owner's prototype: home, practise by topic, test prep and
+ * my achievements (the progress screen). Plain text tabs; the page shell hides the bar on the home screen.
  */
 export function PrimaryHeaderNav() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
-  const topicsActive = pathname.startsWith('/topics') || pathname.startsWith('/start') || pathname.startsWith('/grade');
-  const homeActive = pathname === '/home';
-  const examActive = pathname.startsWith('/exam');
-  const soon = t('primary.tabs.soon');
+  const tabs = [
+    { id: 'home', to: '/home', active: pathname === '/home' },
+    { id: 'topics', to: '/topics', active: pathname.startsWith('/topics') || pathname.startsWith('/start') || pathname.startsWith('/grade') },
+    { id: 'exam', to: '/exam', active: pathname.startsWith('/exam') },
+    { id: 'achievements', to: '/activity', active: pathname.startsWith('/activity') },
+  ];
 
   return (
-    <nav className="header-nav" aria-label={t('primary.tabs.label')}>
-      <InstallAppAction />
-      <Link
-        className={`header-nav-link${homeActive ? ' is-active' : ''}`}
-        to="/home"
-        aria-current={homeActive ? 'page' : undefined}
-        data-testid="nav-home"
-      >
-        <HomeGlyph className="header-nav-icon" />
-        <span className="header-nav-link-label">{t('primary.tabs.home')}</span>
-      </Link>
-      <Link
-        className={`header-nav-link${topicsActive ? ' is-active' : ''}`}
-        to="/topics"
-        aria-current={topicsActive ? 'page' : undefined}
-        data-testid="nav-topics"
-      >
-        <GridGlyph className="header-nav-icon" />
-        <span className="header-nav-link-label">{t('primary.tabs.topics')}</span>
-      </Link>
-      <Link
-        className={`header-nav-link${examActive ? ' is-active' : ''}`}
-        to="/exam"
-        aria-current={examActive ? 'page' : undefined}
-        data-testid="nav-exam"
-      >
-        <ChecklistGlyph className="header-nav-icon" />
-        <span className="header-nav-link-label">{t('primary.tabs.exam')}</span>
-      </Link>
-      <SoonTab label={t('primary.tabs.personal')} soonLabel={soon} testId="nav-personal">
-        <SparkGlyph className="header-nav-icon" />
-      </SoonTab>
+    <nav className="cx-nav" aria-label={t('primary.tabs.label')}>
+      {tabs.map((tab) => (
+        <Link
+          key={tab.id}
+          className={`cx-nav-link header-nav-link${tab.active ? ' is-active' : ''}`}
+          to={tab.to}
+          aria-current={tab.active ? 'page' : undefined}
+          data-testid={`nav-${tab.id}`}
+        >
+          <span className="header-nav-link-label">{t(`primary.tabs.${tab.id}`)}</span>
+        </Link>
+      ))}
     </nav>
   );
 }

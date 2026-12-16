@@ -3,13 +3,13 @@ import { Link } from 'react-router-dom';
 import { BrandHomeLink } from './BrandHomeLink';
 import { HeaderNav } from './HeaderNav';
 import { LanguageSwitcher } from './LanguageSwitcher';
-import { PrimaryUserChip } from './primary/PrimaryHeaderNav';
+import { PrimaryPageLayout } from './primary/PrimaryPageLayout';
 import { getActiveBand } from '../bands/bands';
 import './PageLayout.css';
 
 interface PageLayoutProps {
   title: string;
-  subtitle?: string;
+  subtitle?: ReactNode;
   backTo?: string;
   backLabel?: string;
   /** Small pill in the header bar showing where the learner is (e.g. the grade). */
@@ -25,6 +25,12 @@ interface PageLayoutProps {
   titleUnderline?: boolean;
   /** Primary band: subject tone (`data-subject`) that tints the page's panels (see src/styles/primary-colorful.css). */
   subject?: string;
+  /** Primary band: buttons on the end side of the top action bar. */
+  actions?: ReactNode;
+  /** Primary band: panel that opens under the top action bar. */
+  settings?: ReactNode;
+  /** Primary band: the home screen (no tabs, no top action bar). */
+  home?: boolean;
   children: ReactNode;
 }
 
@@ -40,8 +46,31 @@ export function PageLayout({
   eyebrow,
   titleUnderline = false,
   subject,
+  actions,
+  settings,
+  home,
   children,
 }: PageLayoutProps) {
+  // The primary app has its own page shell (the owner's prototype); the full app and the middle band keep this one.
+  if (getActiveBand() === 'primary') {
+    return (
+      <PrimaryPageLayout
+        title={title}
+        subtitle={subtitle}
+        backTo={backTo}
+        backLabel={backLabel}
+        context={context}
+        variant={variant}
+        eyebrow={eyebrow}
+        subject={subject}
+        actions={actions}
+        settings={settings}
+        home={home}
+      >
+        {children}
+      </PrimaryPageLayout>
+    );
+  }
   return (
     <div className={`page${variant === 'game' ? ' page-game' : ''}`} data-subject={subject}>
       <header className="page-header">
@@ -61,7 +90,6 @@ export function PageLayout({
           </div>
           <div className="page-header-actions">
             <HeaderNav />
-            {getActiveBand() === 'primary' && <PrimaryUserChip />}
             <LanguageSwitcher />
           </div>
         </div>
@@ -83,7 +111,11 @@ export function PageLayout({
           {subtitle && <p className="page-subtitle">{subtitle}</p>}
         </div>
       </header>
-      <main className="page-content">{children}</main>
+      <main className="page-content">
+        {actions && <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-3)', marginBottom: 'var(--space-4)' }}>{actions}</div>}
+        {settings}
+        {children}
+      </main>
     </div>
   );
 }

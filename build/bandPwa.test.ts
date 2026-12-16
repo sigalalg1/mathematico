@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { buildManifest, transformIndexHtml, transformServiceWorker, type ManifestFile } from './bandPwa.ts';
+import { bandPwa, buildManifest, transformIndexHtml, transformServiceWorker, type ManifestFile } from './bandPwa.ts';
 
 const at = (relative: string) => path.join(import.meta.dirname, '..', relative);
 const manifest = JSON.parse(fs.readFileSync(at('public/manifest.webmanifest'), 'utf8')) as ManifestFile;
@@ -55,5 +55,11 @@ describe('bandPwa', () => {
         expect(fs.existsSync(at(`public/brand/${band}/${name}`))).toBe(true);
       }
     }
+  });
+
+  it('also runs in the dev server, so the tab shows the band title and icon', () => {
+    const plugin = bandPwa('primary');
+    expect(plugin.apply).toBeUndefined();
+    expect(typeof plugin.configureServer).toBe('function');
   });
 });

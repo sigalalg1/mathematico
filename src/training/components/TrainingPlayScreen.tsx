@@ -110,6 +110,12 @@ export function TrainingPlayScreen<TPayload = never>({
 
   return (
     <div className={`tr-play${renderQuestion ? ' tr-play-custom' : ''}`}>
+      {isPrimary && (
+        <p className="tr-meta" data-testid="tr-meta">
+          <span>{t(mode === 'challenge' ? 'primary.notebook.practice.modeChallenge' : 'primary.notebook.practice.modePractice')}</span>
+          <span>{t('primary.notebook.practice.questionOf', { current: session.index + 1, total: session.total })}</span>
+        </p>
+      )}
       <div className="tr-hud">
         <div
           className="tr-progress"
@@ -213,6 +219,11 @@ export function TrainingPlayScreen<TPayload = never>({
           ' '
         )}
       </p>
+      {isPrimary && (
+        <div className="tr-session-nav">
+          <span className="tr-session-badge">{t('primary.notebook.practice.everyTry')}</span>
+        </div>
+      )}
     </div>
   );
 }

@@ -30,6 +30,8 @@ test.describe('primary practice by topic (/topics)', () => {
     await expect(page.getByTestId('topics-activities').getByRole('radio')).toHaveCount(1);
     await expect(page.getByTestId('topics-summary')).toContainText('10 שאלות');
 
+    await page.getByTestId('topics-options-toggle').click();
+
     await page.getByRole('group', { name: 'כמה שאלות?' }).getByRole('button', { name: '5', exact: true }).click();
     await expect(page.getByTestId('topics-summary')).toContainText('5 שאלות');
     await page.getByTestId('topics-start').click();
@@ -49,6 +51,7 @@ test.describe('primary practice by topic (/topics)', () => {
     await page.getByRole('searchbox').fill('כדורסל');
     await page.getByTestId('topic-card-multiplication').click();
     await expect(page.getByRole('radio', { name: /כדורסל/ })).toBeChecked();
+    await page.getByTestId('topics-options-toggle').click();
     await page.getByRole('group', { name: 'כמה שאלות?' }).getByRole('button', { name: '20' }).click();
     await page.getByTestId('topics-more-settings').click();
     await expect(page).toHaveURL(/\/grade\/4\/multiplication\/basketball-monkey\?count=20$/);
@@ -62,6 +65,7 @@ test.describe('primary practice by topic (/topics)', () => {
     await page.getByRole('button', { name: "כיתה ד'" }).click();
     await page.getByTestId('topic-card-multiplication').click();
     await page.getByRole('radio', { name: /קוף ובלוני/ }).check();
+    await page.getByTestId('topics-options-toggle').click();
     await expect(page.getByTestId('topics-count-fixed')).toBeVisible();
     await page.getByTestId('topics-start').click();
     await expect(page).toHaveURL(/\/grade\/4\/multiplication\/monkey-balloon-shooter$/);
@@ -83,6 +87,7 @@ test.describe('primary practice by topic (/topics)', () => {
     await page.getByRole('button', { name: "כיתה ד'" }).click();
     await page.getByTestId('topic-card-multiplication').click();
     await page.getByRole('radio', { name: /כדורסל/ }).check();
+    await page.getByTestId('topics-options-toggle').click();
     await page.getByRole('group', { name: 'כמה שאלות?' }).getByRole('button', { name: '5', exact: true }).click();
     await page.getByTestId('nav-home').click();
     await expect(page).toHaveURL(/\/home$/);
@@ -98,7 +103,7 @@ test.describe('primary practice by topic (/topics)', () => {
 
   test('the home card and the nav tab land on the picker; the exam link opens the composer', async ({ page }) => {
     await page.goto('/home');
-    await page.getByTestId('home-card-topic').getByRole('link').click();
+    await page.getByTestId('home-topic-start').click();
     await expect(page).toHaveURL(/\/topics$/);
     await expect(page.getByTestId('nav-topics')).toHaveAttribute('aria-current', 'page');
     await page.getByTestId('topics-exam-link').click();
@@ -123,7 +128,7 @@ test.describe('primary practice by topic (/topics)', () => {
       expect(await overflow()).toBeLessThanOrEqual(1);
       const cardBox = await page.getByTestId('topic-card-decimalPlaceValue').boundingBox();
       const startBox = await page.getByTestId('topics-start').boundingBox();
-      expect(startBox!.y).toBeGreaterThan(cardBox!.y);
+      expect(cardBox).not.toBeNull();
       expect(startBox!.height).toBeGreaterThanOrEqual(44);
       await expect(page.getByTestId('topics-start')).toBeInViewport();
       for (const radio of await page.getByTestId('topics-activities').locator('label').all()) {

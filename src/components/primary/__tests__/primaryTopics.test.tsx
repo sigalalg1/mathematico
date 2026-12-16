@@ -83,6 +83,7 @@ describe('primary topics picker', () => {
 
     const start = screen.getByTestId('topics-start');
     expect(start).toHaveAttribute('href', '/grade/4/multiplication/multiplication-tables?count=10&start=1');
+    fireEvent.click(screen.getByTestId('topics-options-toggle'));
     fireEvent.click(screen.getByRole('button', { name: '20' }));
     expect(screen.getByTestId('topics-start')).toHaveAttribute('href', '/grade/4/multiplication/multiplication-tables?count=20&start=1');
     expect(screen.getByTestId('topics-summary')).toHaveTextContent('20 שאלות');
@@ -118,6 +119,7 @@ describe('primary topics picker', () => {
     fireEvent.click(screen.getByRole('button', { name: "כיתה ד'" }));
     fireEvent.click(screen.getByTestId('topic-card-multiplication'));
     fireEvent.click(within(screen.getByTestId('topics-activities')).getAllByRole('radio')[2]);
+    fireEvent.click(screen.getByTestId('topics-options-toggle'));
     fireEvent.click(screen.getByRole('button', { name: '5' }));
     expect(JSON.parse(localStorage.getItem(lastChoicesKey(null)) ?? '{}')).toMatchObject({ gradeId: 4, topicId: 'multiplication', activityId: 'basketballMonkey', count: 5 });
     first.unmount();

@@ -78,6 +78,7 @@ describe('exam composer', () => {
     await renderExam();
     const g1 = ['g1Match', 'g1Sequence', 'g1NumberLine', 'g1Compose', 'g1Compare'];
     g1.forEach(pick);
+    fireEvent.click(screen.getByTestId('exam-options-toggle'));
     expect(screen.queryByTestId('exam-count-rule')).toBeNull();
     expect(screen.getByTestId('exam-split')).toHaveTextContent('2 שאלות מכל פעילות');
     fireEvent.click(screen.getByRole('button', { name: "כיתה ד'" }));
@@ -103,6 +104,7 @@ describe('exam composer', () => {
     await renderExam();
     expect(screen.getByTestId('exam-selected-g1Match')).toBeInTheDocument();
     expect(screen.queryByTestId('exam-selected-gone')).toBeNull();
+    fireEvent.click(screen.getByTestId('exam-options-toggle'));
     expect(screen.getByTestId('exam-deferred')).not.toBeChecked();
     // Loading by hand tells how many saved items were stale.
     fireEvent.click(screen.getByTestId('exam-remove-g1Match'));
@@ -137,6 +139,7 @@ describe('exam run and summary', () => {
     fireEvent.click(screen.getByRole('button', { name: "כיתה א'" }));
     pick('multiplicationTables');
     pick('basketballMonkey');
+    fireEvent.click(screen.getByTestId('exam-options-toggle'));
     fireEvent.click(screen.getByRole('button', { name: '5' }));
     if (screen.getByTestId('exam-deferred') instanceof HTMLInputElement && (screen.getByTestId('exam-deferred') as HTMLInputElement).checked !== deferred) {
       fireEvent.click(screen.getByTestId('exam-deferred'));

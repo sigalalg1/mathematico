@@ -39,8 +39,7 @@ test.describe('primary colorful notebook design', () => {
   test('the teal palette and the subject tones are applied', async ({ page }) => {
     await page.goto('/home');
     const colour = await page
-      .getByTestId('home-card-topic')
-      .getByRole('link')
+      .getByTestId('home-topic-start')
       .evaluate((node) => getComputedStyle(node).backgroundColor);
     expect(colour).toBe('rgb(57, 115, 110)');
     await page.goto('/topics');
@@ -74,7 +73,7 @@ test.describe('primary colorful notebook design', () => {
         await page.goto('/grade/4/multiplication/multiplication-tables?count=5&start=1');
         const card = page.locator('.tr-question').first();
         await expect(card).toBeVisible();
-        await expect(page.locator('.page[data-subject="multiply"]')).toHaveCount(1);
+        await expect(page.locator('.cx-shell[data-subject="multiply"]')).toHaveCount(1);
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         expect(overflow).toBeLessThanOrEqual(1);
       });

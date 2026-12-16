@@ -66,10 +66,18 @@ export function bandPwa(band: BandId | null): Plugin {
   let publicDir = '';
   return {
     name: 'mathletica-band-pwa',
-    apply: 'build',
     configResolved(config) {
       outDir = path.resolve(config.root, config.build.outDir);
       publicDir = config.publicDir;
+    },
+    // Dev server: serve the band's manifest from memory (the build writes it to disk instead).
+    configureServer(server) {
+      if (band === null) return;
+      server.middlewares.use('/manifest.webmanifest', (_req, res) => {
+        const base = JSON.parse(fs.readFileSync(path.join(publicDir, 'manifest.webmanifest'), 'utf8')) as ManifestFile;
+        res.setHeader('Content-Type', 'application/manifest+json');
+        res.end(JSON.stringify(buildManifest(base, band), null, 2));
+      });
     },
     transformIndexHtml(html) {
       return band === null ? html : transformIndexHtml(html, band);

@@ -190,3 +190,27 @@ The existing rule is applied, not re-implemented: an activity the plan cannot op
 - Pre-existing, found while testing: the Grade 1 ten-frame picture (`.g1-frame`) overflows the left edge on a 390px phone (also on its own practice page), so a phone page with such a question scrolls sideways a little.
 - Leaving through the header does not confirm; no resume after reload.
 - No per-question time, no "what to practise" beyond weak/skipped activities, no cross-session exam history.
+
+## Colorful notebook v2, structural pass (round 2)
+
+The first pass only re-skinned the old layout. This pass ports the prototype's structure. The primary band now has its
+own page shell (`src/components/primary/PrimaryPageLayout.tsx`, used by `PageLayout` when `getActiveBand() === 'primary'`;
+the full app and the middle band keep the old shell). Styles: `src/styles/primary-notebook.css`.
+
+| Prototype | App |
+| --- | --- |
+| Compact header: logo (right), four text tabs, quiet profile button + English (left) | `cx-site-header`, `PrimaryHeaderNav` (בית / נושא מסוים / הכנה למבחן / ההישגים שלי -> `/home`, `/topics`, `/exam`, `/activity`); tabs hidden on home |
+| Home: two-line heading, tennis-court scene, three equal cards, bottom line | `PrimaryHomePage`, `CourtScene` (prototype SVG as JSX), `HomeCard` x3 |
+| Third card "האימון שלי" | `/exam?start=personal&grade=N`: five mixed questions from the exam engine (first free activity of each topic), feedback after each answer. Not adaptive; no new content |
+| Top action bar (back link, title, summary line, options button, start button) | `PrimaryPageLayout` `actions`/`settings`; topics and exam composer pass them |
+| Options panel (count, feedback timing) collapsed by default | `topics-options-toggle`, `exam-options-toggle` |
+| Practice: meta row, gradient progress, notebook panel, badge row | `TrainingPlayScreen` (`tr-meta`, `tr-session-nav`) |
+| Summary: flag, three coloured stat cards, per-topic rows | `ExamSummary` (`cxe-stats`, `cxe-results`) |
+
+Known differences: no hint button or pause (no such engine), no preselected default topic on a first visit, topic cards
+follow the app's topic list (not the prototype's six subject groups), the profile button says "הפרופיל שלי" (no child profiles),
+the "ההישגים שלי" tab opens `/activity` until the results page lands.
+
+Landing page: `/` and `/home` render the same `PrimaryHomePage` (the old welcome screen is no longer routed). On desktop
+and tablet (>= 761px wide) the home is height-aware (`100dvh`, `clamp()` with `vh`, the court scene shrinks), so it needs
+no page scroll from 650px of height. Practice screens use the same idea under `@media (max-height: 900px)`.
