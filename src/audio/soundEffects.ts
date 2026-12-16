@@ -93,11 +93,19 @@ function tone(ctx: AudioContext, { freq, freqEnd, start, duration, type = 'sine'
   oscillator.stop(start + duration + 0.02);
 }
 
+let soundMuted = false;
+
+/** The primary app's profile switch: when the child turned sound off, no game or answer sound plays at all. */
+export function setSoundMuted(muted: boolean): void {
+  soundMuted = muted;
+}
+
 /**
  * Short, synthesized game sounds — no audio assets to load or license.
  * Designed to be reused by any future Mathletica game via playSound(name).
  */
 export function playSoundEffect(name: SoundName): void {
+  if (soundMuted) return;
   const ctx = getContext();
   if (!ctx) return;
 

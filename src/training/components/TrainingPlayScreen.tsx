@@ -97,6 +97,9 @@ interface TrainingPlayScreenProps<TPayload = never> {
  * the fact itself stays the thing being looked at. There is never a countdown:
  * nothing runs out, so the timer informs rather than pressures.
  */
+/** How long the "well done" stays before the next question appears (primary band). */
+export const AUTO_ADVANCE_MS = 1800;
+
 export function TrainingPlayScreen<TPayload = never>({
   session,
   mode,
@@ -107,6 +110,15 @@ export function TrainingPlayScreen<TPayload = never>({
   const { t } = useTranslation();
   const { question, lastAnswer, phase } = session;
   const isPrimary = getActiveBand() === 'primary';
+  const { advance } = session;
+  const correctShown = phase === 'feedback' && lastAnswer?.isCorrect === true;
+
+  // Primary band: after a right answer the praise stays a moment, then the next question comes by itself.
+  useEffect(() => {
+    if (!isPrimary || !correctShown) return;
+    const timer = window.setTimeout(advance, AUTO_ADVANCE_MS);
+    return () => window.clearTimeout(timer);
+  }, [isPrimary, correctShown, advance, question]);
 
   return (
     <div className={`tr-play${renderQuestion ? ' tr-play-custom' : ''}`}>

@@ -76,11 +76,8 @@ export function PrimaryHomePage() {
     ? t(hasHistory ? 'primary.home.greetingNamedReturning' : 'primary.home.greetingNamedNew', { name: nickname })
     : null;
 
-  const topicLabel = quick
-    ? [t(quick.topicNameKey), t(`grades.${quick.gradeId}`), quick.count !== null ? t('primary.notebook.home.questions', { count: quick.count }) : null]
-        .filter(Boolean)
-        .join(' · ')
-    : t('primary.notebook.home.topic.labelNone');
+  // The last topic is offered as a separate link; the main button always opens the topic list.
+  const lastTopicName = quick ? t(quick.topicNameKey) : null;
 
   const personalLabel =
     personalGrade === null
@@ -113,16 +110,15 @@ export function PrimaryHomePage() {
               <h2>{t('primary.notebook.home.topic.title')}</h2>
               <p className="cx-home-card-body">{t('primary.notebook.home.topic.body')}</p>
               <div className="cx-calm-actions">
-                <Link className="btn btn-primary" to={quick?.path ?? '/topics'} data-testid="home-topic-start">
-                  {t(quick ? 'primary.notebook.home.topic.action' : 'primary.home.topic.action')}
+                <Link className="btn btn-primary" to="/topics" data-testid="home-topic-start">
+                  {t('primary.notebook.home.topic.action')}
                 </Link>
-                <Link className="cx-mini-link" to="/topics">
-                  {t('primary.notebook.home.topic.other')}
-                </Link>
+                {quick && lastTopicName && (
+                  <Link className="cx-mini-link" to={quick.path} data-testid="home-topic-last">
+                    {t('primary.notebook.home.topic.last', { topic: lastTopicName })}
+                  </Link>
+                )}
               </div>
-              <p className="cx-default-label" data-testid="home-card-topic-label">
-                {topicLabel}
-              </p>
             </div>
             <div className="cx-calm-art" aria-hidden="true">
               <Mascot />

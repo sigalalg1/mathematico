@@ -50,7 +50,7 @@ test.describe('primary app: topic selection, exam composer and exam summary fill
     test(`topics with a topic chosen at ${width}x${height}`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await page.goto('/topics');
-      await page.getByRole('button', { name: "כיתה ד'" }).click();
+      await page.getByRole('button', { name: "כיתה ד'", exact: true }).click();
       await page.getByTestId('topic-card-fractionsPart1').click();
       await expect(page.getByTestId('topics-start')).toBeVisible();
       const extra = await page.evaluate(() => (document.scrollingElement?.scrollHeight ?? 0) - window.innerHeight);
@@ -60,7 +60,7 @@ test.describe('primary app: topic selection, exam composer and exam summary fill
     test(`exam composer with a selection and exam summary at ${width}x${height}`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await page.goto('/exam');
-      await page.getByRole('button', { name: "כיתה ד'" }).click();
+      await page.getByRole('button', { name: "כיתה ד'", exact: true }).click();
       await page.getByTestId('exam-pick-multiplicationTables').check();
       await expect(page.getByTestId('exam-start')).toBeVisible();
       let extra = await page.evaluate(() => (document.scrollingElement?.scrollHeight ?? 0) - window.innerHeight);

@@ -48,6 +48,21 @@ test.describe('primary colorful notebook design', () => {
     expect(tops.doc).toBeLessThanOrEqual(1);
   });
 
+  test('calm orange: exercise card top border, tag and trophy are orange, the rest stays sage', async ({ page }) => {
+    await page.goto('/grade/4/multiplication/multiplication-tables?count=5&start=1');
+    const card = page.locator('.tr-question').first();
+    await expect(card).toBeVisible();
+    const top = await card.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return { colour: style.borderTopColor, width: style.borderTopWidth };
+    });
+    expect(top).toEqual({ colour: 'rgb(244, 171, 96)', width: '4px' });
+    const tag = await page.locator('.tr-prompt').first().evaluate((node) => getComputedStyle(node).backgroundColor);
+    expect(tag).toBe('rgb(255, 240, 223)');
+    const trophy = await page.locator('.cx-trophy-link svg').first().evaluate((node) => getComputedStyle(node).color);
+    expect(trophy).toBe('rgb(220, 140, 53)');
+  });
+
   test('the logo follows the language and the tab icon is the new mark', async ({ page }) => {
     await page.goto('/home');
     await expect(page.locator('link[rel="icon"][type="image/png"]').first()).toHaveAttribute('href', '/brand/primary/cheshbonix-favicon-32.png');
@@ -68,7 +83,7 @@ test.describe('primary colorful notebook design', () => {
       .evaluate((node) => getComputedStyle(node).backgroundColor);
     expect(colour).toBe('rgb(57, 115, 110)');
     await page.goto('/topics');
-    await page.getByRole('button', { name: "כיתה ד'" }).click();
+    await page.getByRole('button', { name: "כיתה ד'", exact: true }).click();
     const card = page.getByTestId('topic-card-multiplication');
     await expect(card).toHaveAttribute('data-subject', 'multiply');
     await expect(page.getByTestId('topic-card-fractionsPart1')).toHaveAttribute('data-subject', 'fractions');

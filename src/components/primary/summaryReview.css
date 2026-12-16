@@ -1,0 +1,41 @@
+/* Summary chart and mistakes review (primary band). Flat, calm. */
+.sr-ring {
+  position: relative;
+  flex: none;
+  width: clamp(72px, 13vh, 112px);
+  aspect-ratio: 1;
+}
+.sr-ring svg { width: 100%; height: 100%; display: block; }
+.sr-ring-track { fill: none; stroke: #e3e9e3; stroke-width: 12; }
+.sr-ring-fill { fill: none; stroke: #2f9e5b; stroke-width: 12; stroke-linecap: butt; }
+.sr-ring-num {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: clamp(16px, 3vh, 24px);
+  color: #1f3a2e;
+}
+.cxe-stats-row { display: flex; align-items: center; gap: 12px; }
+.cxe-stats-row .cxe-stats { flex: 1 1 auto; min-width: 0; }
+
+.sr-bar { height: 6px; border-radius: 3px; background: #e3e9e3; overflow: hidden; margin-top: 6px; }
+.sr-bar > span { display: block; height: 100%; background: #2f9e5b; }
+
+.sr-praise { margin: 8px 0; font-weight: 700; color: #1f6f43; }
+.sr-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sr-item {
+  border: 1px solid var(--calm-line, #dbe1db);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #fff;
+}
+.sr-prompt { font-weight: 700; font-size: 1.05rem; }
+.sr-line { margin: 4px 0 0; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.sr-tag { font-size: 0.85rem; color: var(--calm-muted, #5f6f6a); }
+.sr-mine .sr-val { color: #a4402f; text-decoration: line-through; }
+.sr-item[data-status='skipped'] .sr-mine .sr-tag { font-style: italic; }
+.sr-right .sr-tag { color: #1f6f43; font-weight: 700; }
+.sr-right .sr-val { color: #1f6f43; font-weight: 800; background: #e6f4ea; padding: 0 8px; border-radius: 8px; }
+.sr-region { max-height: 38vh; overflow: auto; overscroll-behavior: contain; margin: 8px 0; }

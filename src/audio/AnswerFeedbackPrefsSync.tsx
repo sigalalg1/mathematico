@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useProfileSettings } from '../profile/useProfileSettings';
 import { setAnswerFeedbackPrefs } from './answerFeedback';
+import { setSoundMuted } from './soundEffects';
 
 /**
  * Mounted once (primary build only, inside the AuthProvider): mirrors the signed-in
@@ -11,7 +12,12 @@ export function AnswerFeedbackPrefsSync() {
   const { soundEnabled, vibrationEnabled } = settings;
   useEffect(() => {
     setAnswerFeedbackPrefs({ soundEnabled, vibrationEnabled });
-    return () => setAnswerFeedbackPrefs(null);
+    // One switch for everything: games with their own sound toggle obey the profile switch too.
+    setSoundMuted(!soundEnabled);
+    return () => {
+      setAnswerFeedbackPrefs(null);
+      setSoundMuted(false);
+    };
   }, [soundEnabled, vibrationEnabled]);
   return null;
 }
