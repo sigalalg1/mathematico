@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { playSoundEffect } from '../soundEffects';
+import { playSoundEffect, setSoundMuted } from '../soundEffects';
 
 /**
  * A minimal fake Web Audio graph that records every oscillator's starting
@@ -76,5 +76,18 @@ describe('sound variant rotation', () => {
     for (let i = 0; i < 10; i++) playSoundEffect('stageComplete');
     const firstNotes = capturedFrequencies.filter((_, i) => i % 2 === 0);
     expect(new Set(firstNotes).size).toBe(1);
+  });
+});
+
+describe('global mute (the profile sound switch)', () => {
+  afterEach(() => setSoundMuted(false));
+
+  it('plays nothing while muted and plays again after', () => {
+    setSoundMuted(true);
+    playSoundEffect('hit');
+    expect(capturedFrequencies).toHaveLength(0);
+    setSoundMuted(false);
+    playSoundEffect('hit');
+    expect(capturedFrequencies.length).toBeGreaterThan(0);
   });
 });

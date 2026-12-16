@@ -7,6 +7,7 @@ import { getExamScene, type ExamScene } from '../../../exam/examScenes';
 import { answerQuestion, feedbackWhileRunning, skipQuestion, type Exam, type ExamAnswer } from '../../../exam/examSession';
 import { giveAnswerFeedback } from '../../../audio/answerFeedback';
 import { subjectToneForTopic } from '../../../topicsPicker/subjectTone';
+import { AUTO_ADVANCE_MS } from '../../../training/components/TrainingPlayScreen';
 import type { TrainingQuestionRenderProps } from '../../../training/components/TrainingPlayScreen';
 import '../../../training/components/TrainingActivity.css';
 
@@ -126,6 +127,14 @@ export function ExamRun({ exam, onFinish, onLeave }: ExamRunProps) {
   const phase = feedback ? 'feedback' : 'answering';
   const lastAnswer = feedback ? { value: feedback.value, isCorrect: feedback.isCorrect, correctAnswer: feedback.correctAnswer } : null;
   const questionKey = `${index}-${question.id}`;
+
+  // A right answer keeps the praise on screen a moment, then the exam moves on by itself (the button still works).
+  const correctShown = feedback?.isCorrect === true;
+  useEffect(() => {
+    if (!correctShown || leaving) return;
+    const timer = window.setTimeout(() => goNext(answers), AUTO_ADVANCE_MS);
+    return () => window.clearTimeout(timer);
+  }, [correctShown, leaving, goNext, answers]);
 
   const closeLeave = useCallback(() => {
     setLeaving(false);
