@@ -145,12 +145,15 @@ describe('chapter 2a: numbers', () => {
         for (const clue of s.clues) expect(clueHolds(clue, s.answer)).toBe(true);
         const r = generateRiddle(level, random);
         expect(r.answer).toBeGreaterThanOrEqual(1);
-        expect(r.answer).toBeLessThanOrEqual(50);
+        expect(r.answer).toBeLessThanOrEqual(60);
+        for (const clue of r.clues) expect(clueHolds(clue, r.answer)).toBe(true);
       }
     }
     expect(clueHolds({ kind: 'unitsLess' }, 52)).toBe(true);
     expect(clueHolds({ kind: 'unitsLess' }, 25)).toBe(false);
     expect(clueHolds({ kind: 'bothOdd' }, 37)).toBe(true);
+    expect(clueHolds({ kind: 'endsIn', n: 6 }, 36)).toBe(true);
+    expect(clueHolds({ kind: 'odd' }, 36)).toBe(false);
   });
 
   it('digit comparison: a hole in the leading place never takes 0', () => {

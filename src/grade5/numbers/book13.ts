@@ -3,9 +3,8 @@ import { drawNumber } from './bigNumbers';
 import type { G5Difficulty } from './types';
 
 /**
- * Book 13, part "natural numbers A" (printed pp. 107-168): the decimal structure (p. 110-113, cards of 10 / 100 / 1,000 /
- * 1,000,000 and the exercise "3 x 1,000,000 + 2 x 100,000 + 4 x 100"), column addition and subtraction (pp. 121-123),
- * column multiplication (pp. 139-141) and comparison problems "k times", "more by" (pp. 165-166).
+ * Natural numbers: the decimal structure (cards of 10 / 100 / 1,000 / 1,000,000 and expanded form), column addition and
+ * subtraction, column multiplication and comparison problems "k times", "more by".
  */
 
 // --- decimal structure ------------------------------------------------------------------------------------------------------

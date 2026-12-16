@@ -4,7 +4,7 @@ import { columnsOf } from './visuals/columns';
 import type { G5Difficulty, G5Visual } from './types';
 
 /**
- * Book 14 B and D (printed pp. 151-195) and book 15 C (pp. 77-92): adding and subtracting decimals. Mental and
+ * Adding and subtracting decimals. Mental and
  * horizontal first (tenths, then hundredths, a whole number with a decimal), then the missing number, then in a column
  * with the points under each other. All values are exact thousandths.
  */
@@ -272,9 +272,9 @@ export function generateVertical(difficulty: G5Difficulty, random: RandomSource)
     if (difficulty === 'intermediate' && (hasChain(work) || regroup > 2)) continue;
     return { a, b, op, result: finalResult, work };
   }
-  const a = 1460;
-  const b = 390;
-  return { a, b, op: '+', result: a + b, work: columnWork(a, b, '+', '1.85') };
+  const a = 3680;
+  const b = 270;
+  return { a, b, op: '+', result: a + b, work: columnWork(a, b, '+', '3.95') };
 }
 
 export function verticalBuilder(): G5Builder {

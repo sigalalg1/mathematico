@@ -3,7 +3,7 @@ import { fmtUnits, placesOf, UNITS } from './dec';
 import type { G5Difficulty } from './types';
 
 /**
- * Book 14 pp. 187-188 and book 15 pp. 83-84: decimals in money (shekels) and in measures (metres, kilograms, litres).
+ * Decimals in money (shekels) and in measures (metres, kilograms, litres).
  * One short story per question; the numbers are built first and the sentence is filled in from them. Money is always
  * written with two places (12.90). basic: tenths, one step; intermediate: hundredths, one step; hard: change from a
  * note and two-step stories.

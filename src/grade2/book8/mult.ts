@@ -5,11 +5,11 @@ import { DIVIDE, TIMES, B8_PREFIX, builderFor, createB8Activity, evalSimple, mak
 import type { B8Difficulty, B8Payload, Hidden } from './types';
 
 /**
- * Book 8, chapter 1 (multiplication and division, part 2): the terms game
- * (1.1), the multiplication and division template (1.2, 1.3, 1.5), the
- * multiplication table with missing cells and headers (1.6), comparing
- * expressions without computing (1.16) and 0 and 1 (1.14).
- * Ranges follow the book summary: tables 2, 4, 5, 10 (plus 0 and 1), products
+ * Multiplication and division: the terms game, the multiplication and division
+ * template, the
+ * multiplication table with missing cells and headers, comparing
+ * expressions without computing and 0 and 1.
+ * Ranges: tables 2, 4, 5, 10 (plus 0 and 1), products
  * up to 100, no remainders. Everything here needs verification.
  */
 
@@ -19,7 +19,7 @@ const PREFIX = `${B8_PREFIX}.mult`;
 
 export const TABLE_NUMBERS = [2, 4, 5, 10] as const;
 
-// --- 1.1 terms game ------------------------------------------------------------
+// --- terms game ------------------------------------------------------------
 
 export const TERM_NAMES = ['factor', 'product', 'dividend', 'divisor', 'quotient'] as const;
 export type TermName = (typeof TERM_NAMES)[number];
@@ -93,7 +93,7 @@ const termsQuestion = (difficulty: B8Difficulty, random: RandomSource, index: nu
   });
 };
 
-// --- 1.2, 1.3, 1.5 template ----------------------------------------------------
+// --- template ----------------------------------------------------
 
 export interface TemplateSpec {
   containers: number;
@@ -180,7 +180,7 @@ const templateQuestion = (difficulty: B8Difficulty, random: RandomSource, index:
   });
 };
 
-// --- 1.6 multiplication table ----------------------------------------------------
+// --- multiplication table ----------------------------------------------------
 
 export interface TableSpec {
   table: number;
@@ -229,7 +229,7 @@ const tableQuestion = (difficulty: B8Difficulty, random: RandomSource, index: nu
   });
 };
 
-// --- 1.16 compare multiplication and division expressions ----------------------------
+// --- compare multiplication and division expressions ----------------------------
 
 export interface Expr {
   a: number;
@@ -308,7 +308,7 @@ const compareMDQuestion = (difficulty: B8Difficulty, random: RandomSource, index
   });
 };
 
-// --- 1.14 zero and one ---------------------------------------------------------------
+// --- zero and one ---------------------------------------------------------------
 
 export interface ZeroOneSpec {
   text: string;

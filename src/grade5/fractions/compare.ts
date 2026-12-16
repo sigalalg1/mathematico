@@ -5,7 +5,7 @@ import { builderFor, createG5Activity, makeQuestion, numericQuestion, pick, rand
 import type { G5Difficulty } from './types';
 
 /**
- * Book 14 chapter E: a common denominator of two fractions (a common multiple of the denominators), comparing
+ * A common denominator of two fractions (a common multiple of the denominators), comparing
  * fractions and mixed numbers with different denominators, and ordering fractions.
  */
 

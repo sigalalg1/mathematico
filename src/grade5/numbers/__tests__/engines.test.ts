@@ -327,7 +327,7 @@ describe('word problems', () => {
   });
 });
 
-describe('book 13 decimal structure', () => {
+describe('decimal structure', () => {
   it('builds, finds and changes digits soundly', () => {
     for (const level of LEVELS) {
       eachSpec((random) => generateBuild(level, random), assertSoundBuild);
@@ -337,7 +337,7 @@ describe('book 13 decimal structure', () => {
   });
 });
 
-describe('book 13 column operations', () => {
+describe('column operations', () => {
   it('adds, subtracts, finds missing numbers and multiplies soundly', () => {
     for (const level of LEVELS) {
       eachSpec((random) => generateAdd(level, random), assertSoundAdd);
@@ -349,7 +349,7 @@ describe('book 13 column operations', () => {
   });
 });
 
-describe('book 13 comparison problems', () => {
+describe('comparison problems', () => {
   it('exactly one pair fits, and every story answer is recomputed from the printed numbers', () => {
     for (const level of LEVELS) {
       eachSpec((random) => generatePairs(level, random), assertSoundPairs);

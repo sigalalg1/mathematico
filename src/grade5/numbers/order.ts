@@ -2,7 +2,7 @@ import { builderFor, createG5Activity, entryOr, fmt, numericQuestion, pick, rand
 import type { G5Difficulty } from './types';
 
 /**
- * Book 15 chapter D (pp. 46-53): the four operations in one exercise, multiplication and division before addition and
+ * Order of operations: the four operations in one exercise, multiplication and division before addition and
  * subtraction, parentheses first, left to right otherwise. Exercises are small trees (`Node`): the printed text and the
  * value both come from the same tree, so they cannot disagree. Every step is a whole number, never negative.
  */
@@ -118,8 +118,8 @@ export function generateOrder(difficulty: G5Difficulty, random: RandomSource, op
     if (kinds.size < 2 && difficulty !== 'hard') continue;
     return { tree, value };
   }
-  const tree: Node = { op: '−', left: 2_750_000, right: { op: '×', left: 250_000, right: 4, paren: false }, paren: false };
-  return { tree, value: 1_750_000 };
+  const tree: Node = { op: '−', left: 2_480_000, right: { op: '×', left: 130_000, right: 5, paren: false }, paren: false };
+  return { tree, value: 1_830_000 };
 }
 
 export function assertSoundOrder(spec: OrderSpec, difficulty: G5Difficulty): void {
@@ -235,7 +235,7 @@ export function generateSigns(difficulty: G5Difficulty, random: RandomSource): S
     }
     return { numbers, signs, value, options: chosen };
   }
-  return { numbers: [60000, 30000, 10000], signs: ['−', '+'], value: 40000, options: [['−', '+'], ['+', '+'], ['×', '+'], [':', '−']] };
+  return { numbers: [80000, 20000, 40000], signs: ['−', '+'], value: 100000, options: [['−', '+'], ['+', '+'], ['×', '+'], [':', '−']] };
 }
 
 export function assertSoundSigns(spec: SignsSpec & { options: [Op, Op][] }): void {

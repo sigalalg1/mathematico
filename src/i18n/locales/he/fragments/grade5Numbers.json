@@ -92,7 +92,7 @@
       "skills": {
         "g5Mul10": {
           "gameName": "כפל ב-10, 100 ו-1,000",
-          "gameDescription": "4,090 × 100",
+          "gameDescription": "7,060 × 100",
           "prompt": "כפל בעשר, במאה ובאלף",
           "difficulty": {
             "basic": "כפל ב-10 וב-100. בוחרים תשובה.",
@@ -103,7 +103,7 @@
         },
         "g5Div10": {
           "gameName": "חילוק ב-10, 100 ו-1,000",
-          "gameDescription": "305,000 : 100",
+          "gameDescription": "81,000 : 100",
           "prompt": "חילוק בעשר, במאה ובאלף",
           "difficulty": {
             "basic": "חילוק ב-10 וב-100. בוחרים תשובה.",
@@ -114,7 +114,7 @@
         },
         "g5MulWhole": {
           "gameName": "כפל בעשרות ובמאות שלמות",
-          "gameDescription": "300 × 40",
+          "gameDescription": "500 × 60",
           "prompt": "כפל בעשרות ובמאות",
           "difficulty": {
             "basic": "3 × 4 ואחר כך מוסיפים אפסים. בוחרים תשובה.",
@@ -125,7 +125,7 @@
         },
         "g5DivEquiv": {
           "gameName": "חילוק עם אפסים",
-          "gameDescription": "3,400 : 34 = 100",
+          "gameDescription": "5,600 : 56 = 100",
           "prompt": "מנות שקשורות זו לזו",
           "difficulty": {
             "basic": "מוסיפים אפס אחד. בוחרים תשובה.",
@@ -160,7 +160,7 @@
       "skills": {
         "g5OrderEval": {
           "gameName": "פותרים תרגיל",
-          "gameDescription": "2,750,000 − 250,000 × 4",
+          "gameDescription": "2,480,000 − 130,000 × 5",
           "prompt": "פתרו לפי סדר הפעולות",
           "difficulty": {
             "basic": "שתי פעולות, בלי סוגריים. בוחרים תשובה.",
@@ -182,7 +182,7 @@
         },
         "g5OrderSigns": {
           "gameName": "משלימים סימני פעולה",
-          "gameDescription": "60,000 ? 30,000 ? 10,000",
+          "gameDescription": "80,000 ? 20,000 ? 40,000",
           "prompt": "השלמת סימני פעולה",
           "difficulty": {
             "basic": "מספרים קטנים, בלי חילוק.",
@@ -360,7 +360,7 @@
         },
         "g5BigCompare": {
           "gameName": "משווים מספרים גדולים",
-          "gameDescription": "23,245,012 ? 23,045,012",
+          "gameDescription": "41,306,520 ? 41,036,520",
           "prompt": "השוואת מספרים גדולים",
           "difficulty": {
             "basic": "שש-שבע ספרות, סימן השוואה או הגדול ביותר.",
@@ -444,7 +444,7 @@
       "skills": {
         "g5RomanRead": {
           "gameName": "קוראים ספרות רומיות",
-          "gameDescription": "XIV = 14",
+          "gameDescription": "XVI = 16",
           "prompt": "קריאת ספרה רומית",
           "difficulty": {
             "basic": "מספרים עד 39. בוחרים תשובה.",
@@ -455,7 +455,7 @@
         },
         "g5RomanWrite": {
           "gameName": "כותבים בספרות רומיות",
-          "gameDescription": "14 = XIV",
+          "gameDescription": "16 = XVI",
           "prompt": "כתיבה בספרות רומיות",
           "difficulty": {
             "basic": "מספרים עד 39.",
@@ -466,7 +466,7 @@
         },
         "g5RomanCalc": {
           "gameName": "חישוב ברומית",
-          "gameDescription": "IX + XII",
+          "gameDescription": "VII + XIV",
           "prompt": "חישוב עם ספרות רומיות",
           "difficulty": {
             "basic": "חיבור וחיסור עד 39.",
@@ -506,7 +506,7 @@
       "skills": {
         "g5TimeDuration": {
           "gameName": "כמה זמן עבר",
-          "gameDescription": "08:15 → 09:58",
+          "gameDescription": "07:25 → 10:12",
           "prompt": "חישוב משך זמן",
           "difficulty": {
             "basic": "בתוך שעה וחצי בערך. בוחרים תשובה.",
@@ -791,7 +791,7 @@
       "skills": {
         "g5WordsReview": {
           "gameName": "חזרה: שנים, דקות ו\"פי\"",
-          "gameDescription": "נפתח ב-1925, אחרי 40 שנה",
+          "gameDescription": "נבנה ב-1960, אחרי 35 שנה",
           "prompt": "פותרים בעיה בשלב אחד",
           "difficulty": {
             "basic": "בעיות קצרות בשלב אחד. בוחרים תשובה.",
@@ -802,7 +802,7 @@
         },
         "g5WordsTwoStep": {
           "gameName": "בעיות בשני שלבים",
-          "gameDescription": "3 קופסאות של 84",
+          "gameDescription": "4 מחברות בכל חבילה, 7 חבילות",
           "prompt": "פותרים בעיה בשני שלבים",
           "difficulty": {
             "basic": "שאלת ביניים ושאלה אחת. בוחרים תשובה.",
@@ -813,7 +813,7 @@
         },
         "g5WordsMulti": {
           "gameName": "בעיות בכמה שלבים",
-          "gameDescription": "6 × 13 + 5 × 20",
+          "gameDescription": "8 × 15 + 3 × 40",
           "prompt": "פותרים בעיה בכמה שלבים",
           "difficulty": {
             "basic": "בעיות בשניים או שלושה שלבים. בוחרים תשובה.",

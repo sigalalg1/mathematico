@@ -5,8 +5,8 @@ import { builderFor, createG5Activity, entryQuestion, makeQuestion, numericQuest
 import type { G5Difficulty } from './types';
 
 /**
- * Book 14 chapter G: word problems with fractions. Parts of a whole (read, painted, filled), weights bought in
- * several boxes (repeated addition), and a fraction of a quantity. Every story is a template with the numbers as
+ * Word problems with fractions. Parts of a whole (read, painted, filled), ingredient weights for several batches
+ * (repeated addition), and a fraction of a quantity. Every story is a template with the numbers as
  * parameters, so the question, the answer and the hint all come from the same numbers.
  */
 
@@ -77,14 +77,14 @@ export const partsBuilder: G5Builder = builderFor((difficulty, random, index) =>
 
 /* ---------------------------------------------------------------- weights in boxes */
 
-export const FRUITS = ['apricots', 'dates', 'figs', 'plums'] as const;
-export type Fruit = (typeof FRUITS)[number];
+export const GOODS = ['rice', 'flour', 'sugar', 'lentils'] as const;
+export type Good = (typeof GOODS)[number];
 
 export interface WeightsSpec {
   kind: 'boxes' | 'twoKinds' | 'moreThan';
-  fruitA: Fruit;
-  fruitB: Fruit;
-  /** Weight of one box and how many boxes of each kind. */
+  fruitA: Good;
+  fruitB: Good;
+  /** Kilograms one tray (or one batch of a recipe) needs, and how many of each. 'moreThan' is the "is the limit enough?" question. */
   boxA: Frac;
   countA: number;
   boxB: Frac;
@@ -102,8 +102,8 @@ export function generateWeights(difficulty: G5Difficulty, random: RandomSource):
     const boxB = drawBase(random, d2, d2);
     const countA = randomInt(random, 2, difficulty === 'hard' ? 4 : 3);
     const countB = kind === 'boxes' ? 0 : randomInt(random, 1, difficulty === 'hard' ? 3 : 2);
-    const fruitA = pick(random, FRUITS);
-    const fruitB = pick(random, FRUITS.filter((fruit) => fruit !== fruitA));
+    const fruitA = pick(random, GOODS);
+    const fruitB = pick(random, GOODS.filter((good) => good !== fruitA));
     const total = kind === 'boxes' ? timesWhole(boxA, countA) : addFrac(timesWhole(boxA, countA), timesWhole(boxB, countB));
     if (total.n / total.d > 5 || total.n / total.d < 0.5) continue;
     if (difficulty === 'basic' && total.n >= total.d) continue;
@@ -111,7 +111,7 @@ export function generateWeights(difficulty: G5Difficulty, random: RandomSource):
     if (kind === 'moreThan' && (limit < 1 || total.n === limit * total.d)) continue;
     return { kind, fruitA, fruitB, boxA, countA, boxB, countB, total, limit };
   }
-  return { kind: 'boxes', fruitA: 'apricots', fruitB: 'dates', boxA: frac(2, 5), countA: 3, boxB: frac(1, 4), countB: 0, total: frac(6, 5), limit: 1 };
+  return { kind: 'boxes', fruitA: 'rice', fruitB: 'flour', boxA: frac(2, 5), countA: 3, boxB: frac(1, 4), countB: 0, total: frac(6, 5), limit: 1 };
 }
 
 export function assertSoundWeights(spec: WeightsSpec): void {
@@ -130,18 +130,18 @@ export const weightsBuilder: G5Builder = builderFor((difficulty, random, index) 
     b: fmtFrac(spec.boxB),
     ca: spec.countA,
     cb: spec.countB,
-    fa: `i18n:grade5Fractions.words.fruit.${spec.fruitA}`,
-    fb: `i18n:grade5Fractions.words.fruit.${spec.fruitB}`,
+    fa: `i18n:grade5Fractions.words.goods.${spec.fruitA}`,
+    fb: `i18n:grade5Fractions.words.goods.${spec.fruitB}`,
     limit: spec.limit,
   };
   if (spec.kind === 'moreThan') {
-    const more = compare(spec.total, frac(spec.limit, 1)) > 0;
+    const enough = compare(spec.total, frac(spec.limit, 1)) < 0;
     return makeQuestion({
       id,
-      prompt: `more ${fmtFrac(spec.boxA)} ${spec.countA} ${fmtFrac(spec.boxB)} ${spec.countB} ${spec.limit}`,
-      answer: more ? 'yes' : 'no',
+      prompt: `enough ${fmtFrac(spec.boxA)} ${spec.countA} ${fmtFrac(spec.boxB)} ${spec.countB} ${spec.limit}`,
+      answer: enough ? 'yes' : 'no',
       options: ['yes', 'no'],
-      payload: { promptKey: 'grade5Fractions.words.weights.moreThan', promptParams: params, visual: { kind: 'none' }, response: 'choice', optionStyle: 'yesno', explainKey: 'grade5Fractions.words.explain.weights' },
+      payload: { promptKey: 'grade5Fractions.words.weights.enough', promptParams: params, visual: { kind: 'none' }, response: 'choice', optionStyle: 'yesno', explainKey: 'grade5Fractions.words.explain.weights' },
     });
   }
   const payload = { promptKey: spec.kind === 'boxes' ? 'grade5Fractions.words.weights.boxes' : 'grade5Fractions.words.weights.twoKinds', promptParams: params, visual: { kind: 'none' as const }, explainKey: 'grade5Fractions.words.explain.weights' };

@@ -24,9 +24,9 @@ export const COMPARE_LESSON: G5Lesson = {
 export const ALIGN_LESSON: G5Lesson = {
   id: 'line-up-the-points',
   steps: [
-    { key: 'align', visual: { kind: 'vertical', op: '+', top: '1.46', bottom: '0.39', result: null, resultShape: '1.85', marks: [] }, equation: '1.46 + 0.39' },
-    { key: 'carry', visual: { kind: 'vertical', op: '+', top: '1.46', bottom: '0.39', result: null, resultShape: '1.85', marks: ['', '', '1', ''] }, equation: '6 + 9 = 15' },
-    { key: 'done', visual: { kind: 'vertical', op: '+', top: '1.46', bottom: '0.39', result: '1.85', resultShape: '1.85', marks: ['', '', '1', ''] }, equation: '1.46 + 0.39 = 1.85' },
+    { key: 'align', visual: { kind: 'vertical', op: '+', top: '3.68', bottom: '0.27', result: null, resultShape: '3.95', marks: [] }, equation: '3.68 + 0.27' },
+    { key: 'carry', visual: { kind: 'vertical', op: '+', top: '3.68', bottom: '0.27', result: null, resultShape: '3.95', marks: ['', '', '1', ''] }, equation: '8 + 7 = 15' },
+    { key: 'done', visual: { kind: 'vertical', op: '+', top: '3.68', bottom: '0.27', result: '3.95', resultShape: '3.95', marks: ['', '', '1', ''] }, equation: '3.68 + 0.27 = 3.95' },
     { key: 'zeros', visual: { kind: 'vertical', op: '−', top: '30', bottom: '10.9', result: null, resultShape: '19.1', marks: [] }, equation: '30 − 10.9 = 19.1' },
   ],
 };
