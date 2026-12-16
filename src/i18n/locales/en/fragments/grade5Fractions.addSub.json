@@ -1,0 +1,63 @@
+{
+  "topics": {
+    "grade5FractionsAddSub": {
+      "name": "Adding and subtracting fractions",
+      "description": "Adding and subtracting fractions and mixed numbers with different denominators"
+    }
+  },
+  "grade5Fractions": {
+    "addSub": {
+      "title": "Adding and subtracting fractions",
+      "listIntro": "Expand to a common denominator, then add or subtract the numerators.",
+      "skills": {
+        "g5AddSubFractions": {
+          "gameName": "Adding and subtracting fractions",
+          "intro": "Expand both fractions to the same denominator, then add or subtract only the numerators.",
+          "gameDescription": "Fractions with different denominators",
+          "prompt": "Add or subtract",
+          "difficulty": {
+            "basic": "One denominator is a multiple of the other, the result is below 1, and you pick an answer. Addition comes with a picture of two jugs.",
+            "intermediate": "Denominators up to 10. You type the answer, also when it is above 1.",
+            "hard": "Denominators up to 12, results above 1 too."
+          }
+        },
+        "g5FractionGap": {
+          "gameName": "Which fraction is missing?",
+          "intro": "Find the missing fraction in an addition or a subtraction.",
+          "gameDescription": "fraction + ? = fraction",
+          "prompt": "Which fraction is missing?",
+          "difficulty": {
+            "basic": "Complete to a whole or to a larger fraction, and pick an answer.",
+            "intermediate": "Subtraction with a missing fraction too. You type the answer.",
+            "hard": "Denominators up to 12, and fractions that go past one whole."
+          }
+        },
+        "g5MixedAddSub": {
+          "gameName": "Adding and subtracting mixed numbers",
+          "intro": "Add and subtract the wholes and the fractions, and break a whole when you need to.",
+          "gameDescription": "Wholes and fractions together",
+          "prompt": "Mixed numbers",
+          "difficulty": {
+            "basic": "No carrying and no breaking a whole, one denominator a multiple of the other.",
+            "intermediate": "Carrying one whole or breaking a whole.",
+            "hard": "Different denominators up to 12, and two mixed numbers."
+          }
+        }
+      },
+      "prompt": {
+        "add": "Add the fractions.",
+        "sub": "Subtract the fractions.",
+        "gap": "Which fraction is missing?",
+        "mixedAdd": "Add the numbers.",
+        "mixedSub": "Subtract the numbers."
+      },
+      "explain": {
+        "commonDenominator": "First expand both fractions to a common denominator. Then add or subtract only the numerators.",
+        "gap": "The opposite operation helps: subtract, and use a common denominator.",
+        "mixedCarry": "When the fractions add up to a whole or more, add one to the whole part.",
+        "mixedBorrow": "When you cannot subtract the fraction, break one whole from the whole part and add it to the fraction.",
+        "mixedWhole": "Add or subtract the whole parts, and the fractions once the denominator is the same."
+      }
+    }
+  }
+}

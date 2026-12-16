@@ -1,0 +1,359 @@
+/*
+ * Grade 5 fractions topics (book 14 chapters A-G, book 13 review): stacked fractions, bars, jugs, the expand/reduce
+ * arrows, fraction entry fields and the lesson layout. Primary band only: every rule is scoped under
+ * [data-band='primary'] and uses the primary theme tokens. The question shell reuses the Grade 1/2 classes.
+ */
+
+/* ---------------------------------------------------------------- stacked fractions */
+
+[data-band='primary'] .g5-text {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  max-width: 100%;
+  unicode-bidi: isolate;
+}
+
+[data-band='primary'] .g5-frac {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18em;
+  vertical-align: middle;
+  font-weight: 900;
+  line-height: 1;
+  font-size: var(--g5-frac-size, 1em);
+  unicode-bidi: isolate;
+}
+
+[data-band='primary'] .g5-frac-sm {
+  --g5-frac-size: 0.95em;
+}
+
+[data-band='primary'] .g5-frac-md {
+  --g5-frac-size: 1em;
+}
+
+[data-band='primary'] .g5-frac-lg {
+  --g5-frac-size: 1em;
+}
+
+[data-band='primary'] .g5-frac-whole {
+  font-size: 1.25em;
+}
+
+[data-band='primary'] .g5-frac-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.12em;
+}
+
+[data-band='primary'] .g5-frac-n,
+[data-band='primary'] .g5-frac-d {
+  display: block;
+  min-width: 0.7em;
+  text-align: center;
+  padding: 0 0.12em;
+}
+
+[data-band='primary'] .g5-frac-bar {
+  display: block;
+  width: 100%;
+  min-width: 0.9em;
+  height: max(2px, 0.09em);
+  border-radius: 999px;
+  background: currentColor;
+}
+
+[data-band='primary'] .g5-blank {
+  display: inline-block;
+  width: 0.9em;
+  height: 1em;
+  border: 2px dashed var(--cx-purple);
+  border-radius: 6px;
+  background: var(--cx-purple-soft);
+  vertical-align: middle;
+}
+
+[data-band='primary'] .g5-q .g1-prompt {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+[data-band='primary'] .g5-q .g1-prompt .g5-frac,
+[data-band='primary'] .g1-feedback .g5-frac {
+  font-size: 0.95em;
+  margin-inline: 0.15em;
+}
+
+[data-band='primary'] .g5-q .g1-math {
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  font-size: clamp(26px, 7vw, 40px);
+}
+
+[data-band='primary'] .g5-math2 {
+  display: flex;
+  justify-content: center;
+}
+
+[data-band='primary'] .g5-q .g1-option {
+  min-width: 0;
+  font-size: clamp(22px, 6vw, 32px);
+}
+
+[data-band='primary'] .g5-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+[data-band='primary'] .g5-options.g2-options-sign {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+[data-band='primary'] .g5-op-option {
+  text-align: center;
+}
+
+/* three fractions in order: one wide option per row, smaller type so a whole row fits a phone */
+[data-band='primary'] .g5-options.g2-options-order {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+[data-band='primary'] .g5-order-option {
+  font-size: clamp(16px, 4.6vw, 26px);
+  flex-wrap: nowrap;
+  gap: 0.25em;
+}
+
+/* ---------------------------------------------------------------- bars */
+
+[data-band='primary'] .g5-bar {
+  width: min(100%, 420px);
+  height: auto;
+}
+
+[data-band='primary'] .g5-bar-pair {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+  width: 100%;
+}
+
+[data-band='primary'] .g5-bar-cell {
+  fill: #fff;
+}
+
+[data-band='primary'] .g5-bar-cell.is-shaded {
+  fill: var(--cx-purple);
+  fill-opacity: 0.55;
+}
+
+[data-band='primary'] .g5-bar-line {
+  stroke: var(--cx-purple-dark);
+  stroke-width: 1.5;
+}
+
+[data-band='primary'] .g5-bar-dotted {
+  stroke: var(--cx-purple-line);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+
+[data-band='primary'] .g5-bar-frame {
+  fill: none;
+  stroke: var(--cx-purple-dark);
+  stroke-width: 3;
+}
+
+/* ---------------------------------------------------------------- jugs */
+
+[data-band='primary'] .g5-jug {
+  width: 96px;
+  height: auto;
+}
+
+[data-band='primary'] .g5-jug-pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  direction: ltr;
+}
+
+[data-band='primary'] .g5-jug-plus {
+  font-size: 40px;
+  font-weight: 900;
+  color: var(--cx-purple-dark);
+}
+
+[data-band='primary'] .g5-jug-body {
+  fill: #fff;
+}
+
+[data-band='primary'] .g5-jug-fill {
+  fill: var(--cx-purple);
+  fill-opacity: 0.55;
+}
+
+[data-band='primary'] .g5-jug-frame {
+  fill: none;
+  stroke: var(--cx-purple-dark);
+  stroke-width: 3;
+}
+
+[data-band='primary'] .g5-jug-tick {
+  stroke: var(--cx-purple-dark);
+  stroke-width: 2;
+}
+
+[data-band='primary'] .g5-jug-handle {
+  fill: none;
+  stroke: var(--cx-purple-dark);
+  stroke-width: 3;
+}
+
+[data-band='primary'] .g5-jug-label {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: 14px;
+  color: var(--cx-purple-dark);
+}
+
+/* ---------------------------------------------------------------- expand / reduce arrows */
+
+[data-band='primary'] .g5-arrow-eq {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  max-width: 100%;
+  direction: ltr;
+}
+
+[data-band='primary'] .g5-arrow-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  font-size: clamp(26px, 8vw, 40px);
+  font-weight: 900;
+}
+
+[data-band='primary'] .g5-arrow-row {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 220px);
+}
+
+[data-band='primary'] .g5-arrow-row.is-bottom {
+  transform: scaleY(-1);
+}
+
+[data-band='primary'] .g5-arrow-row.is-bottom .g5-arc-label {
+  transform: scaleY(-1);
+  order: 2;
+}
+
+[data-band='primary'] .g5-arc-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--cx-purple-soft);
+  border: 2px solid var(--cx-purple-line);
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--cx-purple-dark);
+}
+
+[data-band='primary'] .g5-arc {
+  width: 100%;
+  height: 22px;
+}
+
+[data-band='primary'] .g5-arc-path {
+  fill: none;
+  stroke: var(--cx-purple);
+  stroke-width: 3;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+[data-band='primary'] .g5-arc-head {
+  fill: none;
+  stroke: var(--cx-purple);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---------------------------------------------------------------- fraction entry */
+
+[data-band='primary'] .g5-entry-row {
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+[data-band='primary'] .g5-entry-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+[data-band='primary'] .g5-entry-bar {
+  display: block;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--text-h);
+}
+
+[data-band='primary'] .g5-entry-part {
+  width: 84px;
+  min-width: 56px;
+  text-align: center;
+}
+
+[data-band='primary'] #g5-entry-whole {
+  width: 72px;
+}
+
+/* ---------------------------------------------------------------- lessons */
+
+[data-band='primary'] .g5-lesson-ask {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+[data-band='primary'] .g5-lesson-ask .g1-prompt {
+  text-align: start;
+}
+
+[data-band='primary'] .g5-lesson-picture {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+[data-band='primary'] .g5-lesson-equation {
+  font-size: clamp(22px, 6vw, 34px);
+  font-weight: 900;
+  color: var(--text-h);
+  max-width: 100%;
+}

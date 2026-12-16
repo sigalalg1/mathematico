@@ -1,0 +1,99 @@
+{
+  "grade5Fractions": {
+    "lessons": {
+      "expand-and-reduce": {
+        "tileTitle": "Expanding and reducing",
+        "steps": {
+          "same": {
+            "title": "The same part, two names",
+            "body": "Cut every part into smaller parts: the colour does not change, only the fraction is written differently."
+          },
+          "expand": {
+            "title": "Expanding",
+            "body": "Multiply the numerator and the denominator by the same number and the fraction stays equal."
+          },
+          "reduce": {
+            "title": "Reducing",
+            "body": "Divide the numerator and the denominator by the same number and the fraction stays equal."
+          },
+          "simplest": {
+            "title": "The simplest form",
+            "body": "Reduce until no number divides both the numerator and the denominator."
+          }
+        }
+      },
+      "common-denominator": {
+        "tileTitle": "A common denominator",
+        "steps": {
+          "why": {
+            "title": "Different parts are hard to compare",
+            "body": "When the denominators differ, it is not easy to see which fraction is greater."
+          },
+          "multiple": {
+            "title": "Expand to the same denominator",
+            "body": "Choose a number that both denominators go into and expand each fraction to it."
+          },
+          "compare": {
+            "title": "Compare the numerators",
+            "body": "When the denominators are the same, the fraction with the larger numerator is the greater one."
+          }
+        }
+      },
+      "add-different-denominators": {
+        "tileTitle": "Adding fractions with different denominators",
+        "steps": {
+          "jugs": {
+            "title": "Two jugs, two scales",
+            "body": "The jugs are marked differently, so you cannot add the numerators straight away."
+          },
+          "common": {
+            "title": "A common denominator",
+            "body": "Expand the fractions to the same denominator."
+          },
+          "add": {
+            "title": "Add the numerators",
+            "body": "Now add the numerators and the denominator stays."
+          },
+          "mixed": {
+            "title": "Mixed numbers",
+            "body": "If you need to, break one whole into parts to subtract."
+          }
+        }
+      },
+      "mixed-and-improper": {
+        "tileTitle": "Mixed numbers and fractions above 1",
+        "steps": {
+          "toMixed": {
+            "title": "From a fraction to a mixed number",
+            "body": "How many times does the denominator go into the numerator? That is the number of wholes. What is left is the fraction."
+          },
+          "toImproper": {
+            "title": "From a mixed number to a fraction",
+            "body": "Each whole is as many parts as the denominator. Add the parts you already have."
+          },
+          "between": {
+            "title": "Between two wholes",
+            "body": "A fraction above 1 lies between two whole numbers: its whole part and the number after it."
+          }
+        }
+      },
+      "solve-a-story": {
+        "tileTitle": "Solving a word problem",
+        "steps": {
+          "read": {
+            "title": "Read and turn it into a fraction",
+            "body": "What is the whole? Which part of it is mentioned? You can draw a bar and colour it."
+          },
+          "add": {
+            "title": "Choose an operation",
+            "body": "When parts are put together, add. With different denominators use a common denominator."
+          },
+          "left": {
+            "title": "What is left?",
+            "body": "To find what is left, subtract what is done from the whole, which is 1."
+          }
+        }
+      }
+    }
+  }
+}

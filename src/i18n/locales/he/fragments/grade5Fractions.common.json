@@ -1,0 +1,44 @@
+{
+  "grade5Fractions": {
+    "common": {
+      "backToTopics": "כל הנושאים",
+      "completed": "הושלם",
+      "lessonDescription": "שיעור קצר עם תמונות",
+      "entryLabel": "כתבו את התשובה",
+      "entryFractionLabel": "כתבו את התשובה כשבר",
+      "entryMixedLabel": "כתבו את התשובה: שבר או מספר מעורב",
+      "check": "בדיקה",
+      "entryInvalid": "כתבו מספר שלם, בלי סימנים.",
+      "entryFractionInvalid": "כתבו מונה ומכנה, מספרים שלמים.",
+      "entryMixedInvalid": "כתבו מספר שלם, או שבר עם מונה ומכנה, או מספר מעורב.",
+      "choices": "תשובות אפשריות",
+      "correct": "נכון! כל הכבוד!",
+      "wrong": "כמעט.",
+      "tryAgain": "נסו שוב.",
+      "yes": "כן",
+      "no": "לא",
+      "wholePart": "החלק השלם",
+      "numerator": "מונה",
+      "denominator": "מכנה",
+      "sign": {
+        "less": "קטן מ",
+        "equal": "שווה ל",
+        "greater": "גדול מ"
+      },
+      "op": {
+        "x": "הרחבה בגורם {{k}}",
+        "d": "צמצום בגורם {{k}}"
+      },
+      "visual": {
+        "bar": "מלבן מחולק ל-{{parts}} חלקים שווים, {{shaded}} מהם צבועים",
+        "jug": "כלי מדידה של ליטר אחד, מחולק ל-{{parts}} חלקים, מלא עד {{level}}"
+      },
+      "lesson": {
+        "progress": "שלב {{current}} מתוך {{total}}",
+        "back": "אחורה",
+        "next": "הבא",
+        "done": "סיימנו"
+      }
+    }
+  }
+}
