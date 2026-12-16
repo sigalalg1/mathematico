@@ -1,0 +1,16 @@
+{
+  "primary": {
+    "resetStats": {
+      "title": "Reset statistics",
+      "intro": "Deletes practice results and achievements. Settings, nickname and saved lists stay.",
+      "start": "Reset statistics...",
+      "dialogTitle": "Delete all results and achievements?",
+      "dialogBody": "All practice results and achievements will be deleted for good. This cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Yes, delete everything",
+      "working": "Deleting...",
+      "success": "Statistics were reset.",
+      "cloudFailed": "We could not delete the results saved in the account. Results on this device were deleted, but the ones in the account still exist. Please try again later."
+    }
+  }
+}
