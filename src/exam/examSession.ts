@@ -2,6 +2,7 @@ import type { TrainingQuestion } from '../types/training';
 import { getTrainingActivity } from '../training/registry';
 import { seededRandom } from '../utils/random';
 import { shuffle } from '../utils/shuffle';
+import { resolveLevelDifficulty, type PracticeLevel } from './practiceLevel';
 import { MIN_ANSWERED_FOR_SUMMARY, planSplit, type ExamSplit } from './examComposer';
 
 /**
@@ -47,11 +48,22 @@ export type ExamQuestionGenerator = (activityId: string, count: number) => Train
  * Generates through the real training activity, at its default difficulty (the first free level when the
  * default is locked on the current plan, the same fallback the activity's own screen applies).
  */
-export function createTrainingGenerator(isDifficultyLocked: (difficultyId: string) => boolean = () => false): ExamQuestionGenerator {
+export function createTrainingGenerator(
+  isDifficultyLocked: (difficultyId: string) => boolean = () => false,
+  /** "My practice" level: when given, the difficulty comes from the level (see practiceLevel.ts), not the default. */
+  level?: PracticeLevel | null,
+  /** Called when a locked level was replaced by a free one. */
+  onFallback?: (activityId: string) => void,
+): ExamQuestionGenerator {
   return (activityId, count) => {
     const activity = getTrainingActivity(activityId);
     if (!activity) throw new Error(`exam: unknown training activity ${activityId}`);
     const { capabilities } = activity;
+    if (level) {
+      const resolved = resolveLevelDifficulty(capabilities, level, isDifficultyLocked);
+      if (resolved.fellBack) onFallback?.(activityId);
+      return activity.generateQuestions({ difficultyId: resolved.difficultyId, count, mode: 'practice' });
+    }
     const chosen = capabilities.defaultDifficultyId;
     const difficultyId =
       chosen !== null && isDifficultyLocked(chosen)

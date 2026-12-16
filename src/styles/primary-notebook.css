@@ -1515,3 +1515,81 @@
 [data-band='primary'] .cx-header-tools .cx-trophy-link[aria-current='page'] {
   background: var(--cx-purple-soft);
 }
+
+/* ------------------------------------------------- my practice: grade and level chooser */
+
+[data-band='primary'] .cxp-backdrop {
+  background: rgb(35 59 57 / 0.5);
+  overflow-y: auto;
+}
+
+[data-band='primary'] .cxp-dialog {
+  width: min(480px, 100%);
+  padding: 20px 22px;
+  background: var(--cx-cream);
+  box-shadow: 0 20px 60px rgb(35 59 57 / 0.3);
+}
+
+[data-band='primary'] .cxp-dialog h2 {
+  margin: 0 0 6px;
+  color: var(--cx-ink);
+}
+
+[data-band='primary'] .cxp-hint {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+[data-band='primary'] .cxp-caption {
+  margin: 6px 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cx-ink-soft);
+}
+
+[data-band='primary'] .cxp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+[data-band='primary'] .cxp-chip {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 2px solid var(--cx-purple-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--cx-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+[data-band='primary'] .cxp-chip[aria-checked='true'] {
+  border-color: var(--cx-purple);
+  background: var(--cx-purple);
+  color: #fff;
+}
+
+[data-band='primary'] .cxp-levels .cxp-chip[aria-checked='true'] {
+  border-color: var(--cx-orange-dark);
+  background: var(--cx-orange);
+  color: var(--cx-ink);
+}
+
+[data-band='primary'] .cxp-dialog .cxe-dialog-actions {
+  margin-top: 12px;
+  grid-template-columns: 1fr 1fr;
+}
+
+[data-band='primary'] .cxp-level-note {
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--cx-orange-soft);
+  color: var(--cx-orange-ink);
+  font-size: 14px;
+}
