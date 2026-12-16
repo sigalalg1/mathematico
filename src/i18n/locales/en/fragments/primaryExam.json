@@ -90,7 +90,16 @@
         "practice": "Practise: {{name}}",
         "again": "Another test from the same list",
         "edit": "Edit the list",
-        "home": "Back home"
+        "home": "Back home",
+        "percentLabel": "{{percent}}% correct"
+      },
+      "review": {
+        "button": "Review my mistakes",
+        "praise": "Well done! No questions to go back to.",
+        "listLabel": "Questions I got wrong",
+        "yours": "My answer:",
+        "skippedTag": "Skipped",
+        "correct": "Correct answer:"
       }
     }
   }

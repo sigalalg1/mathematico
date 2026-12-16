@@ -7,6 +7,9 @@ import { MIN_ANSWERED_FOR_SUMMARY } from '../../../exam/examComposer';
 import { examActivityLabel, getExamActivity } from '../../../exam/examCatalog';
 import { recordExamResults } from '../../../exam/examRecording';
 import { summarizeExam, type Exam, type ExamAnswer } from '../../../exam/examSession';
+import { PercentRing } from '../../../components/primary/PercentRing';
+import { MistakesReview } from '../../../components/primary/MistakesReview';
+import { percentCorrect, reviewItemsFromExam } from '../../../components/primary/summaryReview';
 import { buildStartPath, resolveCount } from '../../../topicsPicker/catalog';
 
 interface ExamSummaryProps {
@@ -35,8 +38,10 @@ export function ExamSummary({ exam, answers, userId, onAgain, onEdit }: ExamSumm
   }, [exam, answers, userId]);
 
   const practice = summary.perActivity.filter((item) => item.weak || item.skipped > 0);
-  const [tab, setTab] = useState<'results' | 'practice'>('results');
-  const activeTab = tab === 'practice' && practice.length > 0 ? 'practice' : 'results';
+  const reviewItems = useMemo(() => reviewItemsFromExam(exam, answers), [exam, answers]);
+  const percent = percentCorrect(summary.correct, summary.answered);
+  const [tab, setTab] = useState<'results' | 'practice' | 'review'>('results');
+  const activeTab = tab === 'practice' && practice.length > 0 ? 'practice' : tab === 'review' && reviewItems.length > 0 ? 'review' : 'results';
 
   return (
     <div className="cxe-summary" data-testid="exam-summary">
@@ -52,6 +57,12 @@ export function ExamSummary({ exam, answers, userId, onAgain, onEdit }: ExamSumm
         )}
       </div>
 
+      {summary.answered > 0 && summary.skipped === 0 && reviewItems.length === 0 && (
+        <p className="sr-praise" data-testid="review-praise">{t('primary.exam.review.praise')}</p>
+      )}
+
+      <div className="cxe-stats-row">
+      {summary.answered > 0 && <PercentRing percent={percent} label={t('primary.exam.summary.percentLabel', { percent })} testId="exam-percent" />}
       <div className="cxe-stats">
         <div className="cxe-stat cxe-stat-teal">
           <strong>{summary.answered}</strong>
@@ -66,11 +77,15 @@ export function ExamSummary({ exam, answers, userId, onAgain, onEdit }: ExamSumm
           <span>{t('primary.notebook.exam.summaryStats.skipped')}</span>
         </div>
       </div>
+      </div>
 
       <div className="cxe-tabs cxe-summary-tabs" role="group" aria-label={t('primary.notebook.exam.summaryStats.topicsTitle')}>
         <button type="button" className={`cxe-tab${activeTab === 'results' ? ' is-active' : ''}`} aria-pressed={activeTab === 'results'} data-testid="exam-tab-results" onClick={() => setTab('results')}>
           {t('primary.notebook.exam.summaryStats.topicsTitle')}
         </button>
+        {reviewItems.length > 0 && <button type="button" className={`cxe-tab${activeTab === 'review' ? ' is-active' : ''}`} aria-pressed={activeTab === 'review'} data-testid="exam-tab-review" onClick={() => setTab('review')}>
+          {t('primary.exam.review.button')}
+        </button>}
         {practice.length > 0 && (
           <button type="button" className={`cxe-tab${activeTab === 'practice' ? ' is-active' : ''}`} aria-pressed={activeTab === 'practice'} data-testid="exam-tab-practice" onClick={() => setTab('practice')}>
             {t('primary.exam.summary.practiceTitle')}
@@ -89,6 +104,11 @@ export function ExamSummary({ exam, answers, userId, onAgain, onEdit }: ExamSumm
               <div className="cxe-result-main">
                 <strong className="cxe-result-name">{examActivityLabel(t, activity)}</strong>
                 <small>{t(`grades.${activity.gradeId}`)}</small>
+                {item.answered > 0 && (
+                  <div className="sr-bar" aria-hidden="true" data-testid={`exam-bar-${item.activityId}`}>
+                    <span style={{ width: `${percentCorrect(item.correct, item.answered)}%` }} />
+                  </div>
+                )}
               </div>
               <div className="cxe-result-numbers">
                 {item.answered > 0 ? (
@@ -125,6 +145,10 @@ export function ExamSummary({ exam, answers, userId, onAgain, onEdit }: ExamSumm
           );
         })}
       </ul>
+      )}
+
+      {activeTab === 'review' && (
+        <MistakesReview items={reviewItems} />
       )}
 
       {activeTab === 'practice' && (
