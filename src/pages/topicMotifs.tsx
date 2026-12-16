@@ -4,6 +4,7 @@ import { grade1A01A03TopicMotifs } from '../grade1/activities';
 import { grade1A04A07TopicMotifs } from '../grade1/a04a07/registry';
 import { grade2MeasuresTopicMotifs } from '../grade2/measures/registry';
 import { grade2bTopicMotifs } from '../grade2/b/registry';
+import { grade2Book8TopicMotifs } from '../grade2/book8/registry';
 import { grade2ATopicMotifs } from '../grade2/a/registry';
 import { grade3bTopicMotifs } from '../grade3/b/registry';
 import { grade3cTopicMotifs } from '../grade3/c/registry';
@@ -31,6 +32,7 @@ export const TOPIC_MOTIF: Record<string, ReactNode> = {
   ...grade1A01A03TopicMotifs,
   ...grade1A04A07TopicMotifs,
   ...grade2bTopicMotifs,
+  ...grade2Book8TopicMotifs,
   grade1NumbersTo100: '100',
   grade1WholeTens: '10',
   grade1DataTime: '◔',

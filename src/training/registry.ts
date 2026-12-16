@@ -78,6 +78,7 @@ import { grade1A04A07Activities } from '../grade1/a04a07/registry';
 import { grade1LateActivities } from '../grade1Late/registry';
 import { grade2MeasuresActivities } from '../grade2/measures/registry';
 import { grade2bActivities } from '../grade2/b/registry';
+import { grade2Book8Activities } from '../grade2/book8/registry';
 import { grade2AActivities } from '../grade2/a/registry';
 import { grade3bActivities } from '../grade3/b/registry';
 import { grade3cActivities } from '../grade3/c/registry';
@@ -116,6 +117,7 @@ const PRIMARY_ACTIVITIES: TrainingActivityDefinition<unknown>[] = [
   ...grade1LateActivities,
   ...grade2MeasuresActivities,
   ...grade2bActivities,
+  ...grade2Book8Activities,
   ...(grade2AActivities as TrainingActivityDefinition<unknown>[]),
   ...(grade3bActivities as TrainingActivityDefinition<unknown>[]),
   ...(grade3cActivities as TrainingActivityDefinition<unknown>[]),

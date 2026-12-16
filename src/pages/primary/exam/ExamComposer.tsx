@@ -195,6 +195,15 @@ export function ExamComposer({ userId, config, onChange, onStart, error }: ExamC
       </section>
 
       <SidePanel id="exam-panel" title={t('primary.exam.panelTitle')} label={t('primary.exam.panelLabel')}>
+        {error && (
+          <p className="cxt-lock-note" role="alert" data-testid="exam-error">
+            {error}
+          </p>
+        )}
+        <button type="button" className="btn btn-primary cxt-start" disabled={selected.length === 0} data-testid="exam-start" onClick={onStart}>
+          {t('primary.exam.start')}
+        </button>
+        {selected.length === 0 && <p className="cxt-note cxt-center">{t('primary.exam.startHint')}</p>}
         <p className="cxt-note" role="status" data-testid="exam-selected-count">
           {selected.length === 0 ? t('primary.exam.selectedNone') : t('primary.exam.selectedCount', { count: selected.length })}
         </p>
@@ -255,16 +264,6 @@ export function ExamComposer({ userId, config, onChange, onStart, error }: ExamC
           />
         </label>
         <p className="cxt-note">{t(config.deferred ? 'primary.exam.feedbackOnHelp' : 'primary.exam.feedbackOffHelp')}</p>
-
-        {error && (
-          <p className="cxt-lock-note" role="alert" data-testid="exam-error">
-            {error}
-          </p>
-        )}
-        <button type="button" className="btn btn-primary cxt-start" disabled={selected.length === 0} data-testid="exam-start" onClick={onStart}>
-          {t('primary.exam.start')}
-        </button>
-        {selected.length === 0 && <p className="cxt-note cxt-center">{t('primary.exam.startHint')}</p>}
         <button type="button" className="btn cx-btn-outline cxe-secondary" disabled={selected.length === 0} data-testid="exam-save" onClick={save}>
           {t('primary.exam.save')}
         </button>
