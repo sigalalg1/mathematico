@@ -17,9 +17,11 @@ test.describe('primary test prep (/exam)', () => {
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await expect(page.getByTestId('exam-pick-g1Match')).toHaveCount(0);
     await expect(page.getByTestId('exam-selected-g1Match')).toBeVisible();
-    await page.getByTestId('exam-fold-all').click();
+    // One group is folded, so "unfold all" is offered; then "fold all".
     await page.getByTestId('exam-fold-all').click();
     await expect(page.getByTestId('exam-pick-g1Match')).toBeVisible();
+    await page.getByTestId('exam-fold-all').click();
+    await expect(page.getByTestId('exam-pick-g1Match')).toHaveCount(0);
   });
 
   test('compose from two grades, remove, run with feedback at the end, per-topic summary, scoreboard, saved list', async ({ page }) => {
@@ -29,11 +31,11 @@ test.describe('primary test prep (/exam)', () => {
 
     await page.getByTestId('exam-pick-g1Match').check();
     await page.getByTestId('exam-pick-g1Sequence').check();
-    await page.getByRole('button', { name: "כיתה ד'" }).click();
+    await page.getByRole('button', { name: "כיתה ד'", exact: true }).click();
     await page.getByTestId('exam-pick-multiplicationTables').check();
     await page.getByTestId('exam-pick-basketballMonkey').check();
     // Turning a grade off keeps what was chosen in it.
-    await page.getByRole('button', { name: "כיתה א'" }).click();
+    await page.getByRole('button', { name: "כיתה א'", exact: true }).click();
     await expect(page.getByTestId('exam-selected-g1Match')).toBeVisible();
     await expect(page.getByTestId('exam-selected-count')).toContainText('4 פעילויות');
     await page.getByTestId('exam-remove-g1Sequence').click();
@@ -77,10 +79,10 @@ test.describe('primary test prep (/exam)', () => {
 
   test('grade 3 is selectable: pick an activity, start an exam and answer it', async ({ page }) => {
     await page.goto('/exam');
-    const pill = page.getByRole('button', { name: "כיתה ג'" });
+    const pill = page.getByRole('button', { name: "כיתה ג'", exact: true });
     await expect(pill).toBeEnabled();
     await pill.click();
-    await page.getByRole('button', { name: "כיתה א'" }).click();
+    await page.getByRole('button', { name: "כיתה א'", exact: true }).click();
     const group = page.locator('[data-testid^="exam-group-3-"]').first();
     await expect(group).toBeVisible();
     await group.locator('input[type="checkbox"]:not([disabled])').first().check();
@@ -119,8 +121,8 @@ test.describe('primary test prep (/exam)', () => {
 
     test('composer and exam fit the screen without sideways scrolling', async ({ page }) => {
       await page.goto('/exam');
-      await page.getByRole('button', { name: "כיתה ד'" }).click();
-      await page.getByRole('button', { name: "כיתה א'" }).click();
+      await page.getByRole('button', { name: "כיתה ד'", exact: true }).click();
+      await page.getByRole('button', { name: "כיתה א'", exact: true }).click();
       await page.getByTestId('exam-pick-multiplicationTables').check();
       const overflow = () => page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
       expect(await overflow()).toBe(false);
@@ -136,7 +138,7 @@ test.describe('exam under licensing (flag on, guest)', () => {
 
   test('a locked activity shows the lock badge, cannot be picked, and the page explains why', async ({ page }) => {
     await page.goto('/exam');
-    await page.getByRole('button', { name: "כיתה ד'" }).click();
+    await page.getByRole('button', { name: "כיתה ד'", exact: true }).click();
     const group = page.getByTestId('exam-group-4-geometry4');
     const locked = group.locator('label.is-locked').first();
     await expect(locked.getByTestId('lock-badge')).toBeVisible();

@@ -83,7 +83,7 @@ test.describe('primary colorful notebook design', () => {
       .evaluate((node) => getComputedStyle(node).backgroundColor);
     expect(colour).toBe('rgb(57, 115, 110)');
     await page.goto('/topics');
-    await page.getByRole('button', { name: "כיתה ד'" }).click();
+    await page.getByRole('button', { name: "כיתה ד'", exact: true }).click();
     const card = page.getByTestId('topic-card-multiplication');
     await expect(card).toHaveAttribute('data-subject', 'multiply');
     await expect(page.getByTestId('topic-card-fractionsPart1')).toHaveAttribute('data-subject', 'fractions');

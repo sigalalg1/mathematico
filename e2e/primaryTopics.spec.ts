@@ -17,9 +17,9 @@ test.describe('primary practice by topic (/topics)', () => {
     });
     await page.goto('/topics');
     await expect(page.getByRole('heading', { level: 1, name: 'במה מתמקדים היום?' })).toBeVisible();
-    await expect(page.getByRole('button', { name: "כיתה א'" })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('button', { name: "כיתה א'", exact: true })).toHaveAttribute('aria-pressed', 'true');
     // Grade 6 is the grade without content yet (Grade 5 now has its decimals and percent topics).
-    await expect(page.getByRole('button', { name: "כיתה ו'" })).toBeDisabled();
+    await expect(page.getByRole('button', { name: "כיתה ו'", exact: true })).toBeDisabled();
     await expect(page.getByTestId('topics-start-disabled')).toBeDisabled();
 
     await page.getByRole('searchbox').fill('מספרים  עד 20');
@@ -47,7 +47,7 @@ test.describe('primary practice by topic (/topics)', () => {
 
   test('a count and activity chosen here reach the real activity page; more settings opens the setup screen', async ({ page }) => {
     await page.goto('/topics');
-    await page.getByRole('button', { name: "כיתה ד'" }).click();
+    await page.getByRole('button', { name: "כיתה ד'", exact: true }).click();
     await page.getByRole('searchbox').fill('כדורסל');
     await page.getByTestId('topic-card-multiplication').click();
     await expect(page.getByRole('radio', { name: /כדורסל/ })).toBeChecked();
@@ -62,7 +62,7 @@ test.describe('primary practice by topic (/topics)', () => {
 
   test('an activity with its own length starts at its page; the existing grade page keeps working', async ({ page }) => {
     await page.goto('/topics');
-    await page.getByRole('button', { name: "כיתה ד'" }).click();
+    await page.getByRole('button', { name: "כיתה ד'", exact: true }).click();
     await page.getByTestId('topic-card-multiplication').click();
     await page.getByRole('radio', { name: /קוף ובלוני/ }).check();
     await page.getByTestId('topics-options-toggle').click();
@@ -84,7 +84,7 @@ test.describe('primary practice by topic (/topics)', () => {
 
   test('the last choices come back on the next visit', async ({ page }) => {
     await page.goto('/topics');
-    await page.getByRole('button', { name: "כיתה ד'" }).click();
+    await page.getByRole('button', { name: "כיתה ד'", exact: true }).click();
     await page.getByTestId('topic-card-multiplication').click();
     await page.getByRole('radio', { name: /כדורסל/ }).check();
     await page.getByTestId('topics-options-toggle').click();
@@ -93,7 +93,7 @@ test.describe('primary practice by topic (/topics)', () => {
     await expect(page).toHaveURL(/\/home$/);
     await page.getByTestId('nav-topics').click();
     await expect(page).toHaveURL(/\/topics$/);
-    await expect(page.getByRole('button', { name: "כיתה ד'" })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('button', { name: "כיתה ד'", exact: true })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByTestId('topic-card-multiplication')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByRole('radio', { name: /כדורסל/ })).toBeChecked();
     await expect(page.getByTestId('topics-start')).toHaveAttribute('href', /count=5&start=1/);
@@ -123,7 +123,7 @@ test.describe('primary practice by topic (/topics)', () => {
         expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
         expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
       }
-      await page.getByRole('button', { name: "כיתה ד'" }).click();
+      await page.getByRole('button', { name: "כיתה ד'", exact: true }).click();
       await page.getByTestId('topic-card-decimalPlaceValue').click();
       expect(await overflow()).toBeLessThanOrEqual(1);
       const cardBox = await page.getByTestId('topic-card-decimalPlaceValue').boundingBox();
@@ -143,7 +143,7 @@ test.describe('practice by topic under licensing (flag on, guest)', () => {
 
   test('a locked activity shows the lock badge and its start link lands on the existing lock screen', async ({ page }) => {
     await page.goto('/topics');
-    await page.getByRole('button', { name: "כיתה ד'" }).click();
+    await page.getByRole('button', { name: "כיתה ד'", exact: true }).click();
     await page.getByTestId('topic-card-geometry4').click();
     const radios = page.getByTestId('topics-activities').locator('label');
     // The first practice activity is inside the three free slots; the second one (parallel/perpendicular) is not.
