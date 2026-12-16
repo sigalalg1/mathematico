@@ -1,0 +1,105 @@
+{
+  "topics": {
+    "grade5FractionsWords": {
+      "name": "Fraction word problems",
+      "description": "Stories with fractions: parts of a whole, weights and quantities"
+    }
+  },
+  "grade5Fractions": {
+    "words": {
+      "title": "Fraction word problems",
+      "listIntro": "Read the story, choose an operation and solve.",
+      "skills": {
+        "g5WordsParts": {
+          "gameName": "Parts of a whole",
+          "intro": "Read how much of the whole was done, and add or subtract.",
+          "gameDescription": "How much was read, painted or filled?",
+          "prompt": "Parts of a whole",
+          "difficulty": {
+            "basic": "Adding, subtracting and what is left, related denominators, pick an answer.",
+            "intermediate": "\"Less than\" too, denominators up to 10. You type the answer.",
+            "hard": "Denominators up to 12."
+          }
+        },
+        "g5WordsWeights": {
+          "gameName": "Weights and boxes",
+          "intro": "Several boxes, each holding a fraction of a kilogram: what do they weigh together?",
+          "gameDescription": "Adding the same fraction again and again",
+          "prompt": "How many kg?",
+          "difficulty": {
+            "basic": "Several boxes of one kind, less than 1 kg.",
+            "intermediate": "Two kinds of fruit, and \"is it more than...\". You type the answer.",
+            "hard": "More boxes, denominators up to 12."
+          }
+        },
+        "g5WordsQuantity": {
+          "gameName": "A fraction of a quantity",
+          "intro": "Divide the quantity by the denominator and multiply by the numerator.",
+          "gameDescription": "How many pages, balls or flowers?",
+          "prompt": "A fraction of a quantity",
+          "difficulty": {
+            "basic": "One fraction of a quantity up to 60, pick an answer.",
+            "intermediate": "Two fractions of the same quantity up to 120 too.",
+            "hard": "How many are left, a quantity up to 360."
+          }
+        }
+      },
+      "parts": {
+        "total": {
+          "book": "Yuval read {{a}} of the book on the first day and {{b}} of the book on the second day. What part of the book did he read in the two days?",
+          "wall": "Yael painted {{a}} of the wall in the morning and another {{b}} of the wall in the afternoon. What part of the wall is painted now?",
+          "tank": "{{a}} of a tank was filled with water, and then another {{b}} of the tank was added. What part of the tank is full now?"
+        },
+        "left": {
+          "book": "Yuval read {{a}} of the book on the first day and {{b}} of the book on the second day. What part of the book is left to read?",
+          "wall": "Yael painted {{a}} of the wall in the morning and another {{b}} of the wall in the afternoon. What part of the wall is not painted yet?",
+          "tank": "The tank was empty. {{a}} of the tank was filled, and then another {{b}} of the tank. What part of the tank is still empty?"
+        },
+        "difference": {
+          "book": "Yuval read {{a}} of the book and Yael read {{b}} of the book. How much more of the book did Yuval read than Yael?",
+          "wall": "Yuval painted {{a}} of the wall and Yael painted {{b}} of the wall. How much more of the wall did Yuval paint than Yael?",
+          "tank": "Two identical tanks: the first holds water to {{a}} of the tank and the second to {{b}} of the tank. How much more of a tank is in the first?"
+        },
+        "lessThan": {
+          "book": "Yuval read {{a}} of the book. Yael read {{b}} of the book less than Yuval. What part of the book did Yael read?",
+          "wall": "Yuval painted {{a}} of the wall. Yael painted {{b}} of the wall less than Yuval. What part of the wall did Yael paint?",
+          "tank": "The first tank holds water to {{a}} of the tank. The second tank holds {{b}} of a tank less. What part of the second tank is full?"
+        }
+      },
+      "explain": {
+        "parts": "The operation is adding or subtracting fractions: find a common denominator.",
+        "left": "First work out how much is already done, then subtract from the whole. The whole is 1.",
+        "weights": "Add the same fraction as many times as there are boxes, then add the two weights with a common denominator.",
+        "quantity": "Divide the quantity by the denominator to find one part, then multiply by the numerator."
+      },
+      "fruit": {
+        "apricots": "dried apricots",
+        "dates": "dates",
+        "figs": "dried figs",
+        "plums": "dried plums"
+      },
+      "weights": {
+        "boxes": "A shop sells {{fa}} in boxes. Each box holds {{a}} kg. {{ca}} boxes were bought. How many kg were bought?",
+        "twoKinds": "A shop sells {{fa}} and {{fb}} in boxes. Each box of {{fa}} holds {{a}} kg and each box of {{fb}} holds {{b}} kg. Amir bought {{ca}} boxes of {{fa}} and {{cb}} of {{fb}}. How many kg did he buy in all?",
+        "moreThan": "A shop sells {{fa}} and {{fb}} in boxes. Each box of {{fa}} holds {{a}} kg and each box of {{fb}} holds {{b}} kg. Amir bought {{ca}} boxes of {{fa}} and {{cb}} of {{fb}}. Did he buy more than {{limit}} kg?"
+      },
+      "quantity": {
+        "part": {
+          "book": "A book has {{total}} pages. Yuval read {{a}} of the book. How many pages did he read?",
+          "box": "A box has {{total}} balls. {{a}} of the balls are red. How many red balls are there?",
+          "garden": "A garden has {{total}} flowers. {{a}} of the flowers are yellow. How many yellow flowers are there?"
+        },
+        "twoParts": {
+          "book": "A book has {{total}} pages. On the first day {{a}} of the book was read and on the second {{b}} of the book. How many pages were read in the two days?",
+          "box": "A box has {{total}} balls. {{a}} of the balls are red and {{b}} of the balls are blue. How many red and blue balls are there together?",
+          "garden": "A garden has {{total}} flowers. {{a}} of the flowers are yellow and {{b}} of the flowers are red. How many yellow and red flowers are there together?"
+        },
+        "rest": {
+          "book": "A book has {{total}} pages. On the first day {{a}} of the book was read and on the second {{b}} of the book. How many pages are left to read?",
+          "box": "A box has {{total}} balls. {{a}} of the balls are red and {{b}} of the balls are blue. How many balls are neither red nor blue?",
+          "garden": "A garden has {{total}} flowers. {{a}} of the flowers are yellow and {{b}} of the flowers are red. How many flowers are in other colours?"
+        }
+      }
+    }
+  }
+}

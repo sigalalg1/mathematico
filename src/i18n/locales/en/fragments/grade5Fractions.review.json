@@ -1,0 +1,81 @@
+{
+  "topics": {
+    "grade5FractionsReview": {
+      "name": "Fractions: review",
+      "description": "Mixed numbers, equal denominators, a fraction of a quantity and a fraction as a division"
+    }
+  },
+  "grade5Fractions": {
+    "review": {
+      "title": "Fractions: review",
+      "listIntro": "Review the fractions from earlier before moving on.",
+      "skills": {
+        "g5MixedNumbers": {
+          "gameName": "Mixed numbers and fractions above 1",
+          "intro": "A fraction above 1 can be written as a mixed number, and the other way round.",
+          "gameDescription": "From a fraction to a mixed number and back",
+          "prompt": "Mixed numbers",
+          "difficulty": {
+            "basic": "Denominators up to 5, wholes up to 3, pick an answer.",
+            "intermediate": "Denominators up to 9, and between which wholes a fraction lies.",
+            "hard": "Denominators up to 12, wholes up to 9."
+          }
+        },
+        "g5SameDenominator": {
+          "gameName": "Adding and subtracting with the same denominator",
+          "intro": "When the denominators are equal, add or subtract only the numerators.",
+          "gameDescription": "The denominator stays",
+          "prompt": "Add or subtract",
+          "difficulty": {
+            "basic": "Fractions up to denominator 8, pick an answer.",
+            "intermediate": "Denominators up to 12, mixed numbers too.",
+            "hard": "Denominators up to 20, mixed numbers with breaking and carrying."
+          }
+        },
+        "g5FractionOfQuantity": {
+          "gameName": "A fraction of a quantity",
+          "intro": "Divide the quantity by the denominator and multiply by the numerator.",
+          "gameDescription": "How much are three quarters of 24?",
+          "prompt": "A fraction of a quantity",
+          "difficulty": {
+            "basic": "A quantity up to 40, fractions up to fifths, pick an answer.",
+            "intermediate": "A quantity up to 90, and finding the whole from a part.",
+            "hard": "A quantity up to 240, denominators up to 12."
+          }
+        },
+        "g5FractionQuotient": {
+          "gameName": "A fraction as a division",
+          "intro": "Share pizzas among children: the result is a fraction.",
+          "gameDescription": "3 pizzas for 4 children",
+          "prompt": "A fraction as a division",
+          "difficulty": {
+            "basic": "Sharing a small quantity among up to 6 children.",
+            "intermediate": "A larger quantity too, with a result above 1.",
+            "hard": "Among up to 12 children, and finding the fraction for a division."
+          }
+        }
+      },
+      "prompt": {
+        "toMixed": "Write the fraction as a mixed number.",
+        "toImproper": "Write the mixed number as a fraction: fill in the numerator.",
+        "between": "Between which two whole numbers is the fraction? Pick the smaller one.",
+        "sameAdd": "Add. The denominators are equal.",
+        "sameSub": "Subtract. The denominators are equal.",
+        "of": "A group has {{total}} balls. {{a}} of them are blue. How many blue balls are there?",
+        "whole": "{{a}} of the balls in a group is {{part}} balls. How many balls are in the whole group?",
+        "share": "{{k}} pizzas are shared equally among {{m}} children. How much pizza does each child get?",
+        "division": "Which fraction equals the result of the division?"
+      },
+      "explain": {
+        "toMixed": "Divide the numerator by the denominator: the quotient is the number of wholes and the remainder is the numerator of the fraction.",
+        "toImproper": "Each whole is as many parts as the denominator. Multiply the wholes by the denominator and add the numerator.",
+        "between": "Check how many times the denominator fits whole into the numerator.",
+        "same": "When the denominators are equal, add or subtract only the numerators and the denominator stays.",
+        "of": "Divide the quantity by the denominator to find one part, and multiply by the numerator.",
+        "whole": "Find how many balls are one part, then how many parts make the whole.",
+        "share": "A division can be written as a fraction: the dividend is the numerator and the divisor is the denominator.",
+        "division": "In a fraction, the dividend is the numerator and the divisor is the denominator."
+      }
+    }
+  }
+}

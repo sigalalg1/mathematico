@@ -1,0 +1,67 @@
+{
+  "topics": {
+    "grade5FractionsCompare": {
+      "name": "Common denominator and comparing",
+      "description": "A common denominator, comparing and ordering fractions"
+    }
+  },
+  "grade5Fractions": {
+    "compare": {
+      "title": "Common denominator and comparing",
+      "listIntro": "Expand fractions to the same denominator to compare and order them.",
+      "skills": {
+        "g5CommonDenominator": {
+          "gameName": "A common denominator",
+          "intro": "A common denominator of two fractions is a number that both denominators divide.",
+          "gameDescription": "A common multiple of the denominators",
+          "prompt": "A common denominator",
+          "difficulty": {
+            "basic": "One denominator is a multiple of the other, up to 18.",
+            "intermediate": "Denominators up to 10, and finding the smallest common denominator.",
+            "hard": "Denominators up to 12, typing the smallest common denominator."
+          }
+        },
+        "g5CompareFractions": {
+          "gameName": "Comparing fractions",
+          "intro": "Expand to the same denominator, then compare the numerators.",
+          "gameDescription": "Which fraction is greater?",
+          "prompt": "Compare fractions",
+          "difficulty": {
+            "basic": "One denominator is a multiple of the other, with a picture of two bars.",
+            "intermediate": "Different denominators up to 10, and equal fractions too.",
+            "hard": "Mixed numbers too, denominators up to 12."
+          }
+        },
+        "g5OrderFractions": {
+          "gameName": "Ordering fractions",
+          "intro": "Use a common denominator to put three fractions in order from smallest to largest.",
+          "gameDescription": "From smallest to largest",
+          "prompt": "Order fractions",
+          "difficulty": {
+            "basic": "Three fractions with a common denominator up to 24.",
+            "intermediate": "A common denominator up to 36.",
+            "hard": "Fractions above one too, a common denominator up to 60."
+          }
+        }
+      },
+      "prompt": {
+        "isCommon": "Is {{d}} a common denominator of the two fractions?",
+        "smallest": "What is the smallest common denominator of the two fractions?",
+        "rewrite": "Expand the fractions to the common denominator {{d}} and fill in the missing number.",
+        "pickCommon": "Which number is a common denominator of the two fractions?",
+        "sign": "Which sign fits between the fractions?",
+        "signMixed": "Which sign fits between the mixed numbers?",
+        "order": "Put the fractions in order, from the smallest to the largest."
+      },
+      "explain": {
+        "isCommon": "A common denominator is a multiple of both denominators. Do both go into it exactly?",
+        "smallest": "Look for the smallest common multiple of the two denominators.",
+        "rewrite": "Multiply the numerator by the same number as the denominator.",
+        "pickCommon": "A common denominator is a multiple of both denominators: both go into it exactly.",
+        "sign": "Expand both fractions to the same denominator, then compare the numerators.",
+        "signMixed": "Compare the whole parts first. If they are equal, expand the fractions to the same denominator.",
+        "order": "Expand all the fractions to the same denominator, then order by the numerators."
+      }
+    }
+  }
+}

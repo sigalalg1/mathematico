@@ -1,0 +1,44 @@
+{
+  "grade5Fractions": {
+    "common": {
+      "backToTopics": "All topics",
+      "completed": "Completed",
+      "lessonDescription": "A short lesson with pictures",
+      "entryLabel": "Write the answer",
+      "entryFractionLabel": "Write the answer as a fraction",
+      "entryMixedLabel": "Write the answer: a fraction or a mixed number",
+      "check": "Check",
+      "entryInvalid": "Write a whole number, with no signs.",
+      "entryFractionInvalid": "Write a numerator and a denominator, whole numbers.",
+      "entryMixedInvalid": "Write a whole number, a fraction with a numerator and a denominator, or a mixed number.",
+      "choices": "Possible answers",
+      "correct": "Correct! Well done!",
+      "wrong": "Almost.",
+      "tryAgain": "Try again.",
+      "yes": "Yes",
+      "no": "No",
+      "wholePart": "Whole part",
+      "numerator": "Numerator",
+      "denominator": "Denominator",
+      "sign": {
+        "less": "less than",
+        "equal": "equal to",
+        "greater": "greater than"
+      },
+      "op": {
+        "x": "expanded by {{k}}",
+        "d": "reduced by {{k}}"
+      },
+      "visual": {
+        "bar": "A bar divided into {{parts}} equal parts, {{shaded}} of them coloured",
+        "jug": "A one-litre jug marked in {{parts}} parts, filled up to {{level}}"
+      },
+      "lesson": {
+        "progress": "Step {{current}} of {{total}}",
+        "back": "Back",
+        "next": "Next",
+        "done": "Done"
+      }
+    }
+  }
+}

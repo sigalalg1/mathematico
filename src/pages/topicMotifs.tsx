@@ -9,6 +9,8 @@ import { grade2ATopicMotifs } from '../grade2/a/registry';
 import { grade3bTopicMotifs } from '../grade3/b/registry';
 import { grade3cTopicMotifs } from '../grade3/c/registry';
 import { grade3ATopicMotifs } from '../grade3/a/registry';
+import { grade5FractionsTopicMotifs } from '../grade5/fractions/registry';
+import { grade5NumbersTopicMotifs } from '../grade5/numbers/registry';
 import { grade5DecTopicMotifs } from '../grade5/decimals/registry';
 
 /**
@@ -41,5 +43,7 @@ export const TOPIC_MOTIF: Record<string, ReactNode> = {
   ...grade3bTopicMotifs,
   ...grade3cTopicMotifs,
   ...grade3ATopicMotifs,
+  ...grade5FractionsTopicMotifs,
+  ...grade5NumbersTopicMotifs,
   ...grade5DecTopicMotifs,
 };
