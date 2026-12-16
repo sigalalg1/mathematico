@@ -1492,3 +1492,26 @@
     height: 76px;
   }
 }
+
+/* Trophy button beside the profile chip (achievements). */
+[data-band='primary'] .cx-header-tools .cx-trophy-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--cx-purple);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.56);
+  color: var(--cx-purple);
+}
+
+[data-band='primary'] .cx-header-tools .cx-trophy-link svg {
+  width: 24px;
+  height: 24px;
+}
+
+[data-band='primary'] .cx-header-tools .cx-trophy-link:hover,
+[data-band='primary'] .cx-header-tools .cx-trophy-link[aria-current='page'] {
+  background: var(--cx-purple-soft);
+}
