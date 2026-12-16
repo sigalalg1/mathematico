@@ -288,6 +288,7 @@ function TrainingRun<TPayload>({
     return (
       <TrainingResultsScreen
         result={result}
+        answers={session.answers}
         mode={mode}
         improvement={improvement}
         personalBest={personalBest}

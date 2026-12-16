@@ -1,9 +1,13 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { getActiveBand } from '../../bands/bands';
 import { Mascot } from '../../components/primary/Mascot';
 import { MathText } from '../../components/MathText';
+import { MistakesReview } from '../../components/primary/MistakesReview';
+import { reviewItemsFromPractice } from '../../components/primary/summaryReview';
 import type {
+  TrainingAnswerRecord,
   TrainingImprovement,
   TrainingMode,
   TrainingPersonalBest,
@@ -14,6 +18,8 @@ import './TrainingActivity.css';
 
 interface TrainingResultsScreenProps {
   result: TrainingSessionResult;
+  /** This session's answers, in memory only (not stored). Enables the primary "review my mistakes" view. */
+  answers?: TrainingAnswerRecord[];
   mode: TrainingMode;
   /** `null` in practice mode and until a challenge result has been compared. */
   improvement: TrainingImprovement | null;
@@ -45,6 +51,7 @@ function Stat({ label, value, detail }: { label: string; value: string; detail?:
  */
 export function TrainingResultsScreen({
   result,
+  answers,
   mode,
   improvement,
   personalBest,
@@ -54,6 +61,8 @@ export function TrainingResultsScreen({
   backLabel,
 }: TrainingResultsScreenProps) {
   const { t } = useTranslation();
+  const [reviewing, setReviewing] = useState(false);
+  const reviewItems = answers ? reviewItemsFromPractice(answers) : [];
   const isChallenge = mode === 'challenge';
   const isPrimary = getActiveBand() === 'primary';
   const praiseKey =
@@ -175,6 +184,26 @@ export function TrainingResultsScreen({
             </dl>
           )}
         </section>
+      )}
+
+      {isPrimary && answers && answers.length > 0 && reviewItems.length === 0 && (
+        <p className="sr-praise" data-testid="review-praise">{t('primary.exam.review.praise')}</p>
+      )}
+      {isPrimary && reviewItems.length > 0 && (
+        <button
+          type="button"
+          className="btn cx-btn-outline tr-review-toggle"
+          aria-expanded={reviewing}
+          data-testid="tr-review-toggle"
+          onClick={() => setReviewing((v) => !v)}
+        >
+          {t('primary.exam.review.button')}
+        </button>
+      )}
+      {isPrimary && reviewing && reviewItems.length > 0 && (
+        <div className="sr-region" data-testid="tr-review">
+          <MistakesReview items={reviewItems} />
+        </div>
       )}
 
       <div className="tr-results-actions">
