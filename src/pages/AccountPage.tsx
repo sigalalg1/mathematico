@@ -6,6 +6,7 @@ import { LegalLinks } from '../components/LegalLinks';
 import { useAuth } from '../auth/useAuth';
 import { getActiveBand } from '../bands/bands';
 import { PrimaryAuthShell } from '../components/primary/PrimaryAuthHero';
+import { ResetStatisticsSection } from './ResetStatisticsSection';
 import './AccountPage.css';
 
 type Mode = 'signIn' | 'signUp' | 'forgotPassword';
@@ -125,6 +126,8 @@ export function AccountPage() {
           <button type="button" className="btn btn-primary" onClick={handleSignOut} disabled={submitting}>
             {t('auth.signOut')}
           </button>
+
+          {getActiveBand() === 'primary' && <ResetStatisticsSection />}
 
           <section className="account-delete" aria-labelledby="account-delete-title">
             <h2 className="account-subtitle" id="account-delete-title">
@@ -298,6 +301,7 @@ export function AccountPage() {
 
           {deletedNotice && <p className="account-message">{t('legal.deleteAccount.done')}</p>}
           <p className="account-guest-note">{t('auth.guestNote')}</p>
+          {getActiveBand() === 'primary' && <ResetStatisticsSection />}
           <LegalLinks />
         </div>
       )}
