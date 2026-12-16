@@ -2,10 +2,9 @@ import { MINUS, TIMES, builderFor, createG5Activity, entryOr, fmt, numericQuesti
 import type { G5Difficulty } from './types';
 
 /**
- * Book 15 chapter A (pp. 6-9, "large numbers from a million: review and deepening") and the estimation that goes with
+ * Large numbers from a million (review and deepening) and the estimation that goes with
  * it: place value up to hundreds of millions, comparing and ordering with equal leading digits, rounding, and
  * estimating a sum, difference or product by rounding each number to its leading digit.
- * Book 13 (the "natural numbers A" part of the brief) is the fractions book: there is no scope to verify against it.
  */
 
 const PLACE_NAMES = ['ones', 'tens', 'hundreds', 'thousands', 'tenThousands', 'hundredThousands', 'millions', 'tenMillions', 'hundredMillions'] as const;

@@ -94,9 +94,9 @@
     },
     "visual": {
       "template": {
-        "containers": "Packs",
-        "each": "In each pack",
-        "total": "In all"
+        "containers": "Number of bags",
+        "each": "Items per bag",
+        "total": "All the items"
       },
       "table": "Table with a missing number",
       "column": "Column sum with a missing digit",

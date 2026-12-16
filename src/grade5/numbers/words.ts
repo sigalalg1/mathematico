@@ -2,10 +2,8 @@ import { builderFor, createG5Activity, entryOr, numericQuestion, pick, randomInt
 import type { G5Difficulty } from './types';
 
 /**
- * Word problems after book 13 pp. 169-199 (printed): A. review and deepening (p. 170-177: years, minutes, "k times
- * longer"), B. two-step problems (p. 178-191: an inner question, the exercise for it, then the question of the problem;
- * "270 pencils, 3 boxes of 84, how many were not packed"), C. multi-step problems (p. 192-199: "50 packages, 30 of them
- * mint, 150 g each, the weight of the lemon ones"; "6 crates of 13 and 5 crates of 20 saplings"). The scan ends at p. 199.
+ * Word problems: A. review and deepening (years, minutes, "k times longer"), B. two-step problems (an inner question,
+ * the exercise for it, then the question of the problem), C. multi-step problems.
  * Every text is original; the nouns are chosen so that the Hebrew verbs agree (no people with a gender).
  */
 

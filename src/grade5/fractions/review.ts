@@ -4,9 +4,9 @@ import { builderFor, createG5Activity, entryQuestion, makeQuestion, numericQuest
 import type { G5Difficulty } from './types';
 
 /**
- * Review of the fractions of book 13 part A that the later chapters rely on and that the Grade 4 fractions unit does
+ * Review of the fractions that the later chapters rely on and that the Grade 4 fractions unit does
  * not practise: mixed numbers and improper fractions, adding and subtracting with equal denominators, a fraction of
- * a quantity, and a fraction as a division. Scope taken from the contents page of book 13 only: needs verification.
+ * a quantity, and a fraction as a division. Scope needs verification.
  */
 
 /* ---------------------------------------------------------------- mixed numbers and improper fractions */

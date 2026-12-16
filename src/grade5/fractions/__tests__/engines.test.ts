@@ -167,7 +167,7 @@ describe('every builder', () => {
   });
 });
 
-describe('book 14 A-D: equal fractions, expanding, reducing', () => {
+describe('equal fractions, expanding, reducing', () => {
   for (const level of LEVELS) {
     it(`equal-picture specs are sound (${level})`, () => eachSpec((random) => generateEqualPicture(level, random), assertSoundEqualPicture));
     it(`expand specs are sound (${level})`, () => eachSpec((random) => generateExpand(level, random), (spec) => assertSoundExpand(spec, level)));
@@ -227,7 +227,7 @@ describe('book 14 A-D: equal fractions, expanding, reducing', () => {
   });
 });
 
-describe('book 14 E: common denominator, comparing, ordering', () => {
+describe('common denominator, comparing, ordering', () => {
   for (const level of LEVELS) {
     it(`common-denominator specs are sound (${level})`, () => eachSpec((random) => generateCommon(level, random), assertSoundCommon));
     it(`comparison specs are sound (${level})`, () => eachSpec((random) => generateCompare(level, random), assertSoundCompare));
@@ -282,7 +282,7 @@ describe('book 14 E: common denominator, comparing, ordering', () => {
   });
 });
 
-describe('book 14 F: adding and subtracting fractions and mixed numbers', () => {
+describe('adding and subtracting fractions and mixed numbers', () => {
   for (const level of LEVELS) {
     it(`add/subtract specs are sound (${level})`, () => eachSpec((random) => generateAddSub(level, random), (spec) => assertSoundAddSub(spec, level)));
     it(`gap specs are sound (${level})`, () => eachSpec((random) => generateGap(level, random), assertSoundGap));
@@ -334,7 +334,7 @@ describe('book 14 F: adding and subtracting fractions and mixed numbers', () => 
   });
 });
 
-describe('book 14 G: word problems', () => {
+describe('word problems', () => {
   for (const level of LEVELS) {
     it(`parts specs are sound (${level})`, () => eachSpec((random) => generateParts(level, random), assertSoundParts));
     it(`weights specs are sound (${level})`, () => eachSpec((random) => generateWeights(level, random), assertSoundWeights));
@@ -346,14 +346,14 @@ describe('book 14 G: word problems', () => {
     for (const level of LEVELS) eachSpec((random) => generateQuantity(level, random), (spec) => expect(spec.total).toBeLessThanOrEqual(caps[level]));
   });
 
-  it('the weight "more than" question compares the true total with the limit', () => {
+  it('the weight "is it enough" question compares the true total with the limit', () => {
     for (const question of session(weightsBuilder, 'intermediate', 51, 90)) {
-      if (!question.payload!.promptKey.endsWith('moreThan')) continue;
+      if (!question.payload!.promptKey.endsWith('enough')) continue;
       const p = question.payload!.promptParams as Record<string, string | number>;
       const [an, ad] = String(p.a).split('/').map(Number);
       const [bn, bd] = String(p.b).split('/').map(Number);
       const total = addFrac(frac(an * Number(p.ca), ad), frac(bn * Number(p.cb), bd));
-      expect(question.answer).toBe(compare(total, frac(Number(p.limit), 1)) > 0 ? 'yes' : 'no');
+      expect(question.answer).toBe(compare(total, frac(Number(p.limit), 1)) < 0 ? 'yes' : 'no');
     }
   });
 
@@ -367,7 +367,7 @@ describe('book 14 G: word problems', () => {
   });
 });
 
-describe('book 13 review', () => {
+describe('earlier-fractions review', () => {
   for (const level of LEVELS) {
     it(`mixed-number specs are sound (${level})`, () => eachSpec((random) => generateMixedNumbers(level, random), assertSoundMixedNumbers));
     it(`same-denominator specs are sound (${level})`, () => eachSpec((random) => generateSameDenominator(level, random), assertSoundSameDenominator));

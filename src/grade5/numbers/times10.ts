@@ -2,8 +2,8 @@ import { DIVIDE, TIMES, builderFor, createG5Activity, entryOr, fmt, numericQuest
 import type { G5Difficulty } from './types';
 
 /**
- * Book 15 chapter B (pp. 10-12): multiplying and dividing by 10, 100, 1,000 and 1,000,000, equal quotients when a
- * divisor or dividend gains zeros, and multiplication by whole tens, hundreds and thousands (300 x 40 = 12 x 1,000).
+ * Multiplying and dividing by 10, 100, 1,000 and 1,000,000, equal quotients when a
+ * divisor or dividend gains zeros, and multiplication by whole tens, hundreds and thousands (for example 20 x 50 = 10 x 100).
  * All divisions are exact, all results stay below 10,000,000,000.
  */
 
@@ -201,7 +201,7 @@ export function generateEquiv(difficulty: G5Difficulty, random: RandomSource): E
     if (form === 'divisor') return { form, dividend, divisor, quotient, shift, nextDividend: dividend, nextDivisor: divisor * 10 ** shift, nextQuotient: quotient / 10 ** shift };
     return { form, dividend, divisor, quotient, shift, nextDividend: dividend * 10 ** shift, nextDivisor: divisor, nextQuotient: quotient * 10 ** shift };
   }
-  return { form: 'divisor', dividend: 3400, divisor: 34, quotient: 100, shift: 1, nextDividend: 3400, nextDivisor: 340, nextQuotient: 10 };
+  return { form: 'divisor', dividend: 5600, divisor: 56, quotient: 100, shift: 1, nextDividend: 5600, nextDivisor: 560, nextQuotient: 10 };
 }
 
 export function assertSoundEquiv(spec: EquivSpec): void {

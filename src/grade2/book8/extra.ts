@@ -5,10 +5,10 @@ import { fitsTemplate } from './mult';
 import type { B8Difficulty, B8Payload, Hidden } from './types';
 
 /**
- * Extra arithmetic from the Shvilim book 7 summary (grade 2): can the sharing
- * be equal and the remainder (2), matching a division to its multiplication
- * (3), the add/subtract relation and checking by the opposite operation (7)
- * and sum pyramids (7). Everything here needs verification.
+ * Extra grade 2 arithmetic: can the sharing be equal and the remainder,
+ * matching a division to its multiplication, the add/subtract relation and
+ * checking by the opposite operation, and sum pyramids.
+ * Everything here needs verification.
  */
 
 export type ExtraMultSkillId = 'b8Possible' | 'b8FactMatch';

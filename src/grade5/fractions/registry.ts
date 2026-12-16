@@ -9,7 +9,7 @@ import { ADD_LESSON, COMMON_LESSON, EQUAL_LESSON, MIXED_LESSON, STORY_LESSON } f
 import type { G5Lesson, G5Payload } from './types';
 
 /**
- * Registry of the Grade 5 fractions topics (book 14 chapters A-G and a review of the book 13 fractions that the later
+ * Registry of the Grade 5 fractions topics (including a review of earlier fractions that the later
  * chapters rely on). The shared data files (`topics.ts`, the training registry, the route table, the topic motifs)
  * only spread what is exported here, so the other Grade 5 branches can add their own topics without touching these.
  */

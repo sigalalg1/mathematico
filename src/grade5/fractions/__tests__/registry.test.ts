@@ -42,7 +42,7 @@ describe('Grade 5 fractions is registered', () => {
     expect(new Set(GRADE5_FRACTIONS_TOPICS.map((entry) => entry.topic.path)).size).toBe(5);
   });
 
-  it('covers book 14 chapters A-G and the book 13 review, with unique grade-5 activity ids and paths', () => {
+  it('covers every fractions chapter and the review, with unique grade-5 activity ids and paths', () => {
     expect(GRADE5_FRACTIONS_TOPICS.flatMap((entry) => entry.bookRefs).sort()).toEqual(['13A (review)', '14A', '14B', '14C', '14D', '14E', '14F', '14G']);
     expect(grade5FractionsActivities).toHaveLength(17);
     const ids = grade5FractionsActivities.map((activity) => activity.id);
@@ -145,7 +145,7 @@ describe('Grade 5 fractions copy', () => {
   });
 
   it('resolves "i18n:" params in both languages', () => {
-    expect(resolveParams(i18n.getFixedT('en'), { a: 'i18n:grade5Fractions.words.fruit.dates' })).toEqual({ a: 'dates' });
+    expect(resolveParams(i18n.getFixedT('en'), { a: 'i18n:grade5Fractions.words.goods.flour' })).toEqual({ a: 'flour' });
   });
 
   it('has no hard-coded Hebrew in the feature code', () => {

@@ -3,7 +3,7 @@ import { fmtUnits, roundUnits, UNITS } from './dec';
 import type { G5Difficulty, G5Visual } from './types';
 
 /**
- * Book 15 B (printed pp. 70-76): rounding a decimal to a whole number and to tenths, with the number line (the
+ * Rounding a decimal to a whole number and to tenths, with the number line (the
  * number sits between two neighbours and goes to the nearer one). A number exactly halfway goes up (needs
  * verification: the book's wording is "the nearest"; halves are the usual rule). basic: line, no halves.
  */
