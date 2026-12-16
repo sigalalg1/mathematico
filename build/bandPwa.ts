@@ -45,7 +45,11 @@ export function transformServiceWorker(source: string, band: BandId): string {
 
 export function transformIndexHtml(html: string, band: BandId): string {
   const { manifest } = BANDS[band];
-  return html
+  // The shared page links the full app's SVG favicon first, which browsers prefer for the tab. The primary band
+  // ships its own PNG icons only, so its page must not link that SVG (the tab would keep the old logo).
+  const withoutSharedSvgIcon =
+    band === 'primary' ? html.replace(/[ \t]*<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg" \/>\r?\n?/, '') : html;
+  return withoutSharedSvgIcon
     .replace(/<title>[^<]*<\/title>/, `<title>${manifest.name}</title>`)
     .replace(/(<meta name="theme-color" content=")[^"]*(")/, `$1${manifest.themeColor}$2`)
     .replace(/(<meta name="application-name" content=")[^"]*(")/, `$1${manifest.shortName}$2`)
