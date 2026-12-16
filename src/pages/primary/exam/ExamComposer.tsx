@@ -61,6 +61,8 @@ export function ExamComposer({ userId, config, onChange, onStart, error }: ExamC
   const [message, setMessage] = useState<string | null>(null);
   const [optionsOpen, setOptionsOpen] = useState(false);
   const [limitHit, setLimitHit] = useState(false);
+  // Topics the child folded away. A search always shows its matches, so folding is ignored while searching.
+  const [folded, setFolded] = useState<Set<string>>(() => new Set());
   const [saved, setSaved] = useState(() => readSavedList(userId));
 
   const selected = config.activityIds;
@@ -86,6 +88,18 @@ export function ExamComposer({ userId, config, onChange, onStart, error }: ExamC
   const tabs = useMemo(() => [ALL_TAB, ...new Set(groups.map((group) => group.topicName))], [groups]);
   const activeTab = tabs.includes(tab) ? tab : ALL_TAB;
   const shownGroups = activeTab === ALL_TAB ? groups : groups.filter((group) => group.topicName === activeTab);
+
+  const groupKey = (group: { gradeId: number; topicId: string }) => `${group.gradeId}:${group.topicId}`;
+  const isOpen = (group: { gradeId: number; topicId: string }) => query.trim() !== '' || !folded.has(groupKey(group));
+  const toggleFold = (key: string) =>
+    setFolded((current) => {
+      const next = new Set(current);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  const allOpen = shownGroups.every(isOpen);
+  const setAllFolded = (fold: boolean) => setFolded(fold ? new Set(shownGroups.map(groupKey)) : new Set());
 
   const gradeOptions = PRIMARY_GRADES.map((id) => ({
     value: id,
@@ -266,29 +280,55 @@ export function ExamComposer({ userId, config, onChange, onStart, error }: ExamC
         )}
         <div className="cxe-list">
         {shownGroups.length > 0 ? (
-          shownGroups.map((group) => (
-            <fieldset className="cxe-group" key={`${group.gradeId}:${group.topicId}`} data-subject={subjectToneForTopic(group.topicId)} data-testid={`exam-group-${group.gradeId}-${group.topicId}`}>
-              <legend className="cxe-group-title">{t('primary.exam.groupTitle', { grade: t(`grades.${group.gradeId}`), topic: group.topicName })}</legend>
-              {group.activities.map((activity) => {
-                const checked = selected.includes(activity.id);
-                const locked = isExamActivityLocked(activity, plan);
-                return (
-                  <label className={`cxt-option cxe-option${checked ? ' is-selected' : ''}${locked ? ' is-locked' : ''}`} key={activity.id}>
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      disabled={locked && !checked}
-                      data-testid={`exam-pick-${activity.id}`}
-                      aria-describedby={locked ? 'exam-lock-note' : undefined}
-                      onChange={() => toggle(activity)}
-                    />
-                    <span className="cxt-option-name">{examActivityLabel(t, activity)}</span>
-                    {locked && <LockBadge />}
-                  </label>
-                );
-              })}
-            </fieldset>
-          ))
+          <>
+            {query.trim() === '' && (
+              <div className="cxe-fold-bar">
+                <button type="button" className="cx-inline-link" data-testid="exam-fold-all" onClick={() => setAllFolded(allOpen)}>
+                  {t(allOpen ? 'primary.exam.foldAll' : 'primary.exam.unfoldAll')}
+                </button>
+              </div>
+            )}
+            {shownGroups.map((group) => {
+              const open = isOpen(group);
+              const key = groupKey(group);
+              const picked = group.activities.filter((activity) => selected.includes(activity.id)).length;
+              return (
+                <fieldset className={`cxe-group${open ? '' : ' is-folded'}`} key={key} data-subject={subjectToneForTopic(group.topicId)} data-testid={`exam-group-${group.gradeId}-${group.topicId}`}>
+                  <legend className="cxe-group-title">
+                    <button
+                      type="button"
+                      className="cxe-fold"
+                      aria-expanded={open}
+                      data-testid={`exam-fold-${group.gradeId}-${group.topicId}`}
+                      onClick={() => toggleFold(key)}
+                    >
+                      <span className="cxe-fold-chevron" aria-hidden="true">{open ? '▾' : '◂'}</span>
+                      <span>{t('primary.exam.groupTitle', { grade: t(`grades.${group.gradeId}`), topic: group.topicName })}</span>
+                      <span className="cxe-fold-count">{picked > 0 ? t('primary.exam.foldPicked', { picked, total: group.activities.length }) : group.activities.length}</span>
+                    </button>
+                  </legend>
+                  {open && group.activities.map((activity) => {
+                    const checked = selected.includes(activity.id);
+                    const locked = isExamActivityLocked(activity, plan);
+                    return (
+                      <label className={`cxt-option cxe-option${checked ? ' is-selected' : ''}${locked ? ' is-locked' : ''}`} key={activity.id}>
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          disabled={locked && !checked}
+                          data-testid={`exam-pick-${activity.id}`}
+                          aria-describedby={locked ? 'exam-lock-note' : undefined}
+                          onChange={() => toggle(activity)}
+                        />
+                        <span className="cxt-option-name">{examActivityLabel(t, activity)}</span>
+                        {locked && <LockBadge />}
+                      </label>
+                    );
+                  })}
+                </fieldset>
+              );
+            })}
+          </>
         ) : (
           <div className="cxt-empty" data-testid="exam-empty">
             <p>{t('primary.exam.empty')}</p>

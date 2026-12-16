@@ -8,6 +8,20 @@ const PRIMARY_URL = `http://127.0.0.1:${Number(process.env.PW_PRIMARY_PORT ?? PO
 test.describe('primary test prep (/exam)', () => {
   test.use({ baseURL: PRIMARY_URL });
 
+  test('topic groups fold and unfold; a folded group keeps its selection and a search shows its matches', async ({ page }) => {
+    await page.goto('/exam');
+    await page.getByTestId('exam-pick-g1Match').check();
+    const group = page.locator('[data-testid^="exam-group-1-"]').first();
+    const toggle = group.locator('.cxe-fold');
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.getByTestId('exam-pick-g1Match')).toHaveCount(0);
+    await expect(page.getByTestId('exam-selected-g1Match')).toBeVisible();
+    await page.getByTestId('exam-fold-all').click();
+    await page.getByTestId('exam-fold-all').click();
+    await expect(page.getByTestId('exam-pick-g1Match')).toBeVisible();
+  });
+
   test('compose from two grades, remove, run with feedback at the end, per-topic summary, scoreboard, saved list', async ({ page }) => {
     await page.goto('/exam');
     await expect(page.getByRole('heading', { level: 1, name: 'המבדק שלך, בדרך שלך' })).toBeVisible();

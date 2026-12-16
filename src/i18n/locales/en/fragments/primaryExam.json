@@ -100,7 +100,10 @@
         "yours": "My answer:",
         "skippedTag": "Skipped",
         "correct": "Correct answer:"
-      }
+      },
+      "foldAll": "Fold all",
+      "unfoldAll": "Unfold all",
+      "foldPicked": "{{picked}} of {{total}} picked"
     }
   }
 }

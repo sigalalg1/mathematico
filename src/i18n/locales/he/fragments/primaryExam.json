@@ -100,7 +100,10 @@
         "yours": "התשובה שלי:",
         "skippedTag": "דילגתי",
         "correct": "התשובה הנכונה:"
-      }
+      },
+      "foldAll": "סוגרים הכול",
+      "unfoldAll": "פותחים הכול",
+      "foldPicked": "{{picked}} מתוך {{total}} נבחרו"
     }
   }
 }
