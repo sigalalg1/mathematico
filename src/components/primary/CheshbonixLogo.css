@@ -29,9 +29,14 @@
 [data-band='primary'] .cx-logo-mark {
   display: block;
   flex: none;
-  height: 100%;
+  /* 62px in the default lockup, like the prototype; the negative margin keeps the row height of the text. */
+  height: calc(var(--cx-logo-h) * 1.3);
+  margin-block: calc(var(--cx-logo-h) * -0.15);
   width: auto;
   aspect-ratio: 1;
+  max-height: none;
+  max-width: none;
+  object-fit: contain;
 }
 
 [data-band='primary'] .cx-logo-word {

@@ -13,24 +13,26 @@ const VIEWPORTS = [
 test.describe('primary colorful notebook design', () => {
   test.use({ baseURL: PRIMARY_URL });
 
-  test('the logo is the SVG mark plus live text, named for assistive technology', async ({ page }) => {
+  test('the logo is the fox-head image plus live text, named for assistive technology', async ({ page }) => {
     await page.goto('/home');
     const lockup = page.locator('.cx-logo-lockup').first();
     await expect(lockup).toHaveAttribute('role', 'img');
     await expect(lockup).toHaveAttribute('aria-label', 'חשבוניקס');
-    await expect(lockup.locator('svg.cx-logo-mark')).toBeVisible();
+    await expect(lockup.locator('img.cx-logo-mark')).toBeVisible();
     await expect(lockup.locator('.cx-logo-word')).toHaveText('חשבוניקס');
-    await expect(lockup.locator('img')).toHaveCount(0);
+    await expect(lockup.locator('img')).toHaveCount(1);
     const weight = await lockup.locator('.cx-logo-word').evaluate((node) => getComputedStyle(node).fontWeight);
     expect(weight).toBe('800');
   });
 
   test('the logo follows the language and the tab icon is the new mark', async ({ page }) => {
     await page.goto('/home');
-    await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute('href', '/brand/primary/cheshbonix-favicon.svg');
-    const svg = await page.request.get('/brand/primary/cheshbonix-mark.svg');
-    expect(svg.ok()).toBe(true);
-    expect(await svg.text()).toContain('#F4AB60');
+    await expect(page.locator('link[rel="icon"][type="image/png"]').first()).toHaveAttribute('href', '/brand/primary/cheshbonix-favicon-32.png');
+    for (const file of ['cheshbonix-favicon-32.png', 'cheshbonix-fox-head.png', 'mathletica-icon-512.png', 'apple-touch-icon.png']) {
+      const res = await page.request.get(`/brand/primary/${file}`);
+      expect(res.ok()).toBe(true);
+    }
+    await expect(page.locator('.cx-logo-mark').first()).toHaveAttribute('src', '/brand/primary/cheshbonix-fox-head.png');
     await page.locator('.language-switcher').first().click();
     await expect(page.locator('.cx-logo-lockup').first()).toHaveAttribute('aria-label', 'Cheshbonix');
     await expect(page.locator('.cx-logo-word').first()).toHaveText('Cheshbonix');

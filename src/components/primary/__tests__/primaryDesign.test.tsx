@@ -45,16 +45,14 @@ describe('mascot and logo', () => {
     expect(screen.getByRole('img', { name: 'חשבוניקס' })).toBeInTheDocument();
   });
 
-  it('logo is the inline SVG mark plus live text (no bitmap), in every size', () => {
+  it('logo is the fox-head image plus live text, in every size', () => {
     for (const size of ['sm', 'md', 'lg'] as const) {
       const { container, unmount } = renderWithProviders(<CheshbonixLogo size={size} />);
       const lockup = container.querySelector('.cx-logo-lockup');
       expect(lockup).toHaveAttribute('aria-label', 'חשבוניקס');
-      expect(lockup?.querySelector('svg.cx-logo-mark')).toHaveAttribute('aria-hidden', 'true');
-      expect(lockup?.querySelector('svg path[fill="#F4AB60"]')).not.toBeNull();
-      expect(lockup?.querySelector('svg path[fill="#8BBFB2"], svg path[stroke="#8BBFB2"]')).not.toBeNull();
+      expect(lockup?.querySelector('img.cx-logo-mark')).toHaveAttribute('src', '/brand/primary/cheshbonix-fox-head.png');
+      expect(lockup?.querySelector('img.cx-logo-mark')).toHaveAttribute('alt', '');
       expect(container.querySelector('.cx-logo-word')).toHaveTextContent('חשבוניקס');
-      expect(container.querySelector('img')).toBeNull();
       expect(container.querySelector('.cx-logo')).toHaveClass(`cx-logo-${size}`);
       unmount();
     }

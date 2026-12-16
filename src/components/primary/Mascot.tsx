@@ -27,7 +27,7 @@ export function Mascot({ pose, title, className, ...rest }: MascotProps) {
       className={`cx-fox${className ? ` ${className}` : ''}`}
       data-testid="cx-mascot"
       width={640}
-      height={679}
+      height={671}
       decoding="async"
       {...rest}
     />
