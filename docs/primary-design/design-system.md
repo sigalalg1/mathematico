@@ -107,3 +107,18 @@ Assets (`public/brand/primary/`): `cheshbonix-mark.svg` (the mark alone, for oth
 - **Window fit:** home, single-exercise screens, account and profile use height-aware sizing (`clamp()` with `vh`,
   compact top bar under `max-height: 800px`, and `useFitToWindow`, a CSS `zoom` of at most 45% reduction, for custom
   grade scenes). Lists (topics, exam composer, results) and legal text scroll.
+
+## Fox header v2 (round 4)
+
+- **Header mark:** the prototype's updated header uses the bold fox-head PNG instead of the earlier inline SVG. The app
+  shows `public/brand/primary/cheshbonix-fox-head.png` (192px, transparent, speckle-free) at 62px next to live text
+  (48px on phones), via `CheshbonixMark`. The lockup keeps its row height (the mark overflows with negative margins), so
+  the header does not grow.
+- **Favicon and PWA icons:** all made from the owner's "Cheshbonix fox math favicon.png" (cleaned: isolated speckle
+  components removed, cropped square). `cheshbonix-favicon-32.png` is the tab icon (`rel="icon"`, linked by
+  `build/bandPwa.ts`, also served by the dev server), `cheshbonix-favicon-192.png`, `mathletica-icon-192/512.png` and
+  `apple-touch-icon.png` (head on the cream background, 10% padding). No SVG favicon: tracing the bitmap was not
+  feasible, so the earlier SVG mark and favicon files were removed.
+- **Mascot:** `cheshbonix-fox.png` is the updated full-body tennis fox (bold orange, dark-teal headband and shirt with white
+  plus signs, lime waistband and soles), cleaned and cropped to 640px wide. UI tokens keep the softer `--cx-orange`
+  (#f4ab60) and teal (#39736e), as the updated prototype does; the mascot and head icon are the only vivid-orange pieces.

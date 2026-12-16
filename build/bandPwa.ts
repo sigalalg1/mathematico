@@ -46,11 +46,11 @@ export function transformServiceWorker(source: string, band: BandId): string {
 export function transformIndexHtml(html: string, band: BandId): string {
   const { manifest } = BANDS[band];
   // The shared page links the full app's SVG favicon first, which browsers prefer for the tab. The primary band
-  // links its own mark instead (public/brand/primary/cheshbonix-favicon.svg), so the tab never shows the old logo.
+  // links its own fox icon instead (public/brand/primary/cheshbonix-favicon-32.png), so the tab never shows the old logo.
   const sharedSvgIcon = /<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg" \/>/;
   const withoutSharedSvgIcon =
     band === 'primary'
-      ? html.replace(sharedSvgIcon, '<link rel="icon" type="image/svg+xml" href="/brand/primary/cheshbonix-favicon.svg" />')
+      ? html.replace(sharedSvgIcon, '<link rel="icon" type="image/png" sizes="32x32" href="/brand/primary/cheshbonix-favicon-32.png" />')
       : html;
   return withoutSharedSvgIcon
     .replace(/<title>[^<]*<\/title>/, `<title>${manifest.name}</title>`)
