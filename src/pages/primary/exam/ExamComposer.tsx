@@ -26,6 +26,8 @@ import { filterTopicActivities } from '../../../topicsPicker/search';
 import { subjectToneForTopic } from '../../../topicsPicker/subjectTone';
 
 const PRIMARY_GRADES = [1, 2, 3, 4, 5, 6];
+/** The first filter tab: every topic of the listed grades. */
+const ALL_TAB = '';
 
 export interface ExamConfig {
   activityIds: string[];
@@ -55,6 +57,7 @@ export function ExamComposer({ userId, config, onChange, onStart, error }: ExamC
     return chosen.length > 0 ? chosen.sort((a, b) => a - b) : grades.slice(0, 1);
   });
   const [query, setQuery] = useState('');
+  const [tab, setTab] = useState(ALL_TAB);
   const [message, setMessage] = useState<string | null>(null);
   const [optionsOpen, setOptionsOpen] = useState(false);
   const [limitHit, setLimitHit] = useState(false);
@@ -79,6 +82,10 @@ export function ExamComposer({ userId, config, onChange, onStart, error }: ExamC
     return result;
     // `t` changes with the language, which changes the names being searched.
   }, [gradeFilter, query, t]);
+
+  const tabs = useMemo(() => [ALL_TAB, ...new Set(groups.map((group) => group.topicName))], [groups]);
+  const activeTab = tabs.includes(tab) ? tab : ALL_TAB;
+  const shownGroups = activeTab === ALL_TAB ? groups : groups.filter((group) => group.topicName === activeTab);
 
   const gradeOptions = PRIMARY_GRADES.map((id) => ({
     value: id,
@@ -215,24 +222,25 @@ export function ExamComposer({ userId, config, onChange, onStart, error }: ExamC
       <p className="cx-defaults-note" data-testid="exam-defaults-note">
         {t(selected.length > 0 ? 'primary.notebook.exam.defaultsNote' : 'primary.exam.startHint')}
       </p>
+      <div className="cxt-calm">
+      <FilterBar>
+        <SearchField
+          id="exam-search"
+          value={query}
+          onChange={setQuery}
+          label={t('primary.exam.searchLabel')}
+          placeholder={t('primary.exam.searchPlaceholder')}
+        />
+        <FilterPills
+          label={t('primary.exam.gradeFilter')}
+          caption={t('primary.notebook.exam.gradeCaption')}
+          options={gradeOptions}
+          selected={gradeFilter}
+          onToggle={toggleGrade}
+        />
+      </FilterBar>
       <div className="cx-workspace cxe-workspace" data-testid="exam-composer">
       <section aria-label={t('primary.exam.sectionLabel')}>
-        <FilterBar>
-          <SearchField
-            id="exam-search"
-            value={query}
-            onChange={setQuery}
-            label={t('primary.exam.searchLabel')}
-            placeholder={t('primary.exam.searchPlaceholder')}
-          />
-          <FilterPills
-            label={t('primary.exam.gradeFilter')}
-            caption={t('primary.notebook.exam.gradeCaption')}
-            options={gradeOptions}
-            selected={gradeFilter}
-            onToggle={toggleGrade}
-          />
-        </FilterBar>
         <p className="cxt-note">{t('primary.exam.filterNote')}</p>
         {anyLocked && (
           <p className="cxt-lock-note" id="exam-lock-note" data-testid="exam-lock-note">
@@ -240,8 +248,25 @@ export function ExamComposer({ userId, config, onChange, onStart, error }: ExamC
           </p>
         )}
 
-        {groups.length > 0 ? (
-          groups.map((group) => (
+        {tabs.length > 2 && (
+          <div className="cxe-tabs" role="group" aria-label={t('primary.notebook.exam.tabsLabel')} data-testid="exam-tabs">
+            {tabs.map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                className={`cxe-tab${tab === activeTab ? ' is-active' : ''}`}
+                aria-pressed={tab === activeTab}
+                data-testid={`exam-tab-${tab === ALL_TAB ? 'all' : tab}`}
+                onClick={() => setTab(tab)}
+              >
+                {tab === ALL_TAB ? t('primary.notebook.exam.tabAll') : tab}
+              </button>
+            ))}
+          </div>
+        )}
+        <div className="cxe-list">
+        {shownGroups.length > 0 ? (
+          shownGroups.map((group) => (
             <fieldset className="cxe-group" key={`${group.gradeId}:${group.topicId}`} data-subject={subjectToneForTopic(group.topicId)} data-testid={`exam-group-${group.gradeId}-${group.topicId}`}>
               <legend className="cxe-group-title">{t('primary.exam.groupTitle', { grade: t(`grades.${group.gradeId}`), topic: group.topicName })}</legend>
               {group.activities.map((activity) => {
@@ -275,6 +300,7 @@ export function ExamComposer({ userId, config, onChange, onStart, error }: ExamC
           </div>
         )}
         <p className="cxt-note">{t('primary.exam.excludedNote')}</p>
+        </div>
       </section>
 
 
@@ -334,6 +360,7 @@ export function ExamComposer({ userId, config, onChange, onStart, error }: ExamC
           </p>
           <p className="cxt-note">{t('primary.notebook.exam.filterKeeps')}</p>
         </SidePanel>
+      </div>
       </div>
     </PageLayout>
   );

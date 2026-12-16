@@ -1,0 +1,1082 @@
+/*
+ * חשבוניקס primary band: the "calm" layer (owner prototype round 5), loaded LAST by a VITE_BAND=primary build.
+ *
+ * The owner asked for quiet: no scrolling on the home and single-exercise screens, straight clean lines, minimalism.
+ * So this file only REMOVES noise from the earlier colourful-notebook layers and keeps their structure:
+ *  - flat surfaces: no shadows, no gradients, no paper grid or glows, no coloured top borders, no tilted badges;
+ *  - one family of lines: 1px #dbe1db borders and 10-16px radii (the earlier 14-30px pillows are gone);
+ *  - one accent: the teal action colour. Orange is kept only for the trophy and the exam button, lime only for the
+ *    "check" button; tinted fills are a single pale sage (#eff4ec) or pale warm grey (#f0f3eb).
+ * Every rule is scoped under [data-band='primary']; the full app and the middle band are untouched.
+ */
+
+/* ------------------------------------------------------------------ tokens */
+
+:root[data-band='primary'] {
+  --bg: #fbf9f3;
+  --border: #dbe1db;
+  --border-strong: #c7d7d1;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 16px;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --cx-shadow-cta: none;
+  --calm-line: #dbe1db;
+  --calm-tint: #eff4ec;
+  --calm-tint-line: #cbd9cf;
+  --calm-muted: #5f6f6a;
+}
+
+:root[data-band='primary'] body {
+  background-color: #fbf9f3;
+  background-image: none;
+}
+
+:root[data-band='primary'] body::before,
+:root[data-band='primary'] body::after {
+  content: none;
+  display: none;
+}
+
+/* ---------------------------------------------------------- buttons, links */
+
+[data-band='primary'] .btn {
+  min-height: 46px;
+  border-radius: 11px;
+  box-shadow: none;
+}
+
+[data-band='primary'] .btn:active:not(:disabled) {
+  transform: none;
+  box-shadow: none;
+}
+
+[data-band='primary'] .btn-primary {
+  box-shadow: none;
+}
+
+[data-band='primary'] .btn-secondary,
+[data-band='primary'] .btn-soft,
+[data-band='primary'] .btn-ghost {
+  background: transparent;
+  border: 1px solid #c7d7d1;
+  border-radius: 11px;
+  color: var(--cx-purple-dark);
+  box-shadow: none;
+}
+
+[data-band='primary'] .btn-secondary:hover:not(:disabled),
+[data-band='primary'] .btn-soft:hover:not(:disabled),
+[data-band='primary'] .btn-ghost:hover:not(:disabled) {
+  background: #eff4ec;
+  border-color: var(--cx-purple);
+  color: var(--cx-purple-dark);
+}
+
+/* The exam button is the one orange action. */
+[data-band='primary'] .btn-orange,
+[data-band='primary'] .cx-top-actions .btn-orange {
+  box-shadow: none;
+}
+
+/* ------------------------------------------------------------------ header */
+
+[data-band='primary'] .cx-nav-link {
+  border-radius: 8px;
+  color: var(--calm-muted);
+}
+
+[data-band='primary'] .cx-nav-link:hover {
+  background: #eff4ec;
+  color: var(--cx-purple-dark);
+}
+
+[data-band='primary'] .cx-nav-link.is-active,
+[data-band='primary'] .header-nav-link[aria-current='page'] {
+  background: none;
+  box-shadow: inset 0 -2px 0 var(--cx-purple);
+  border-radius: 0;
+  color: var(--cx-purple-dark);
+}
+
+[data-band='primary'] .cx-header-tools .cx-user-chip {
+  border-color: #c7d7d1;
+  border-radius: 11px;
+  background: transparent;
+}
+
+[data-band='primary'] .cx-header-tools .cx-user-chip:hover,
+[data-band='primary'] .cx-header-tools .cx-user-chip[aria-current='page'] {
+  background: #eff4ec;
+}
+
+/* The trophy: one orange icon with its label, a plain link. */
+[data-band='primary'] .cx-header-tools .cx-trophy-link {
+  width: auto;
+  height: auto;
+  min-height: 44px;
+  padding: 8px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  box-shadow: none;
+  color: var(--cx-ink);
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+[data-band='primary'] .cx-header-tools .cx-trophy-link svg {
+  width: 22px;
+  height: 22px;
+  color: #dc8c35;
+}
+
+[data-band='primary'] .cx-header-tools .cx-trophy-link:hover,
+[data-band='primary'] .cx-header-tools .cx-trophy-link[aria-current='page'] {
+  background: #eff4ec;
+  box-shadow: none;
+}
+
+@media (max-width: 760px) {
+  [data-band='primary'] .cx-header-tools .cx-trophy-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  [data-band='primary'] .cx-header-tools .cx-trophy-link {
+    padding: 8px;
+    min-width: 44px;
+    justify-content: center;
+  }
+}
+
+/* -------------------------------------------------------------------- home */
+
+[data-band='primary'] .cx-home-heading {
+  text-align: start;
+}
+
+[data-band='primary'] .cx-home-heading h1 {
+  font-size: clamp(26px, 5.4vh, 40px);
+  letter-spacing: 0;
+  font-weight: 800;
+  background: none;
+}
+
+[data-band='primary'] .cx-home-heading p {
+  color: var(--calm-muted);
+  font-size: clamp(14px, 2.2vh, 18px);
+  margin: 0;
+}
+
+[data-band='primary'] .cx-welcome-inline {
+  font-size: 14px;
+  color: var(--calm-muted);
+}
+
+[data-band='primary'] .cx-calm-routes {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 2vh, 18px);
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: clamp(8px, 2vh, 20px);
+}
+
+[data-band='primary'] .cx-calm-main {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 380px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 34%);
+  align-items: center;
+  gap: 24px;
+  padding: clamp(14px, 3vh, 34px) clamp(20px, 3vw, 40px);
+  border: 1px solid var(--calm-tint-line);
+  border-radius: 20px;
+  background: var(--calm-tint);
+  overflow: hidden;
+}
+
+[data-band='primary'] .cx-calm-copy {
+  display: grid;
+  gap: clamp(4px, 1vh, 10px);
+  align-content: center;
+  justify-items: start;
+}
+
+[data-band='primary'] .cx-calm-eyebrow {
+  margin: 0;
+  color: var(--cx-purple);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+[data-band='primary'] .cx-calm-main h2 {
+  margin: 0;
+  font-size: clamp(22px, 4.2vh, 34px);
+}
+
+[data-band='primary'] .cx-calm-card h2 {
+  margin: 0;
+  font-size: clamp(18px, 3vh, 22px);
+}
+
+[data-band='primary'] .cx-calm-main .cx-home-card-body,
+[data-band='primary'] .cx-calm-card .cx-home-card-body {
+  margin: 0;
+  color: var(--calm-muted);
+  font-size: clamp(14px, 2.1vh, 17px);
+}
+
+[data-band='primary'] .cx-calm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+
+[data-band='primary'] .cx-calm-main .cx-default-label,
+[data-band='primary'] .cx-calm-card .cx-default-label {
+  margin: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--calm-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+[data-band='primary'] .cx-calm-art {
+  align-self: stretch;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-band='primary'] .cx-calm-art .cx-fox {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+[data-band='primary'] .cx-calm-row {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2vh, 18px);
+}
+
+[data-band='primary'] .cx-calm-card {
+  display: grid;
+  align-content: start;
+  gap: clamp(3px, 0.8vh, 8px);
+  padding: clamp(10px, 2vh, 20px) clamp(16px, 2vw, 24px);
+  border: 1px solid var(--calm-line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+[data-band='primary'] .cx-calm-card .btn {
+  min-height: clamp(36px, 5.4vh, 46px);
+}
+
+[data-band='primary'] .cx-calm-main .btn {
+  min-height: clamp(40px, 5.8vh, 48px);
+}
+
+[data-band='primary'] .cx-mini-link {
+  color: var(--cx-purple-dark);
+  font-weight: 600;
+}
+
+[data-band='primary'] .cx-home-bottom {
+  color: var(--calm-muted);
+}
+
+[data-band='primary'] .cx-home-bottom strong {
+  font-size: 12px;
+  font-weight: 500;
+  color: #85918b;
+}
+
+[data-band='primary'] .cx-continue-card {
+  box-shadow: none;
+  border-radius: 14px;
+}
+
+@media (min-width: 761px) and (max-height: 700px) {
+  [data-band='primary'] .cx-calm-main .cx-home-card-body {
+    display: none;
+  }
+}
+
+@media (min-width: 761px) and (max-height: 620px) {
+  [data-band='primary'] .cx-calm-card .cx-home-card-body,
+  [data-band='primary'] .cx-calm-card .cx-default-label {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  [data-band='primary'] .cx-calm-main {
+    grid-template-columns: minmax(0, 1fr) 96px;
+    gap: 10px;
+    padding: 18px;
+  }
+
+  [data-band='primary'] .cx-calm-art {
+    align-self: end;
+  }
+
+  [data-band='primary'] .cx-calm-art .cx-fox {
+    height: auto;
+  }
+
+  [data-band='primary'] .cx-calm-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------------------------------------------------- cards, panels, lists */
+
+[data-band='primary'] :is(
+    .cx-calm-card,
+    .cxt-card,
+    .cx-side,
+    .cxe-group,
+    .cxe-dialog,
+    .cx-continue-card,
+    .cxe-stat,
+    .scb-stat,
+    .tr-stat,
+    .tr-question,
+    .tr-play-custom,
+    .cx-panel,
+    .cx-card,
+    .card
+  ) {
+  box-shadow: none;
+}
+
+[data-band='primary'] .cxt-card,
+[data-band='primary'] .cxt-card:hover,
+[data-band='primary'] .cxt-card.is-selected {
+  background: #fff;
+  box-shadow: none;
+  transform: none;
+}
+
+[data-band='primary'] .cxt-card.is-selected,
+[data-band='primary'] .cxt-option.is-selected {
+  background: #eff5ef;
+  border-color: #6d9790;
+}
+
+[data-band='primary'] .cxt-card-icon {
+  background: #e9f0e9;
+  color: var(--cx-purple);
+}
+
+[data-band='primary'] .cx-side,
+[data-band='primary'] #exam-panel {
+  background: #f0f3eb;
+  border: 1px solid #dbe1d5;
+  border-top-width: 1px;
+  border-radius: 16px;
+}
+
+[data-band='primary'] .cxe-group[data-subject] {
+  background: #fff;
+  border: 1px solid var(--calm-line);
+}
+
+[data-band='primary'] .cxe-group[data-subject] .cxe-group-title {
+  background: none;
+  color: var(--cx-ink);
+}
+
+[data-band='primary'] .cxe-selected-item[data-subject],
+[data-band='primary'] .cxe-result[data-subject] {
+  background: #fff;
+  border-color: var(--calm-line);
+}
+
+[data-band='primary'] .cxt-option {
+  border-radius: 12px;
+  border-color: var(--calm-line);
+  box-shadow: none;
+}
+
+[data-band='primary'] .cxt-option:hover {
+  background: #f6f8f4;
+}
+
+[data-band='primary'] .cxe-dialog {
+  background: #fff;
+  border-top: 1px solid var(--calm-line);
+  border-radius: 16px;
+}
+
+[data-band='primary'] .cx-pill,
+[data-band='primary'] .cx-segmented button {
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+[data-band='primary'] .cx-pill.is-selected,
+[data-band='primary'] .cx-segmented button.is-selected {
+  background: #e9f0e9;
+  border-color: #6d9790;
+  color: var(--cx-purple-dark);
+  box-shadow: none;
+}
+
+/* top action bar: a single hairline under it */
+[data-band='primary'] .cx-top-action {
+  border-bottom: 1px solid var(--calm-line);
+  box-shadow: none;
+  background: none;
+}
+
+[data-band='primary'] .cx-top-action .cx-back-button {
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+[data-band='primary'] .page-title.is-underlined {
+  background: none;
+}
+
+[data-band='primary'] .cx-top-action .page-title,
+[data-band='primary'] .cx-top-action h1 {
+  background: none;
+}
+
+/* ---------------------------------------------------------------- practice */
+
+[data-band='primary'] .tr-play:not(.tr-play-custom) .tr-question {
+  background: #fff;
+  border: 1px solid var(--calm-line);
+  border-top: 1px solid var(--calm-line);
+  border-radius: 16px;
+}
+
+[data-band='primary'] .tr-play:not(.tr-play-custom) .tr-question::before {
+  content: none;
+}
+
+[data-band='primary'] .tr-prompt {
+  background: #eff4ec;
+  color: var(--cx-purple-dark);
+  border: 0;
+}
+
+[data-band='primary'] .tr-play:not(.tr-play-custom) .tr-option {
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+[data-band='primary'] .tr-play:not(.tr-play-custom) .tr-option:hover:not(:disabled) {
+  background: #eff5ef;
+  border-color: #6d9790;
+  box-shadow: none;
+}
+
+[data-band='primary'] .tr-progress-bar,
+[data-band='primary'] .cx-progress {
+  height: 5px;
+  background: #e4e9e2;
+  border: 0;
+}
+
+[data-band='primary'] .tr-progress-fill,
+[data-band='primary'] .cx-progress > span {
+  background: var(--cx-purple);
+}
+
+[data-band='primary'] .tr-session-badge {
+  transform: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--calm-muted);
+  font-weight: 500;
+}
+
+/* ----------------------------------------------------------------- results */
+
+[data-band='primary'] .cxe-stat,
+[data-band='primary'] .scb-stat,
+[data-band='primary'] .tr-stat,
+[data-band='primary'] :is(.scb-stat, .tr-stat):nth-child(3n + 2),
+[data-band='primary'] :is(.scb-stat, .tr-stat):nth-child(3n + 3),
+[data-band='primary'] .cxe-stat-orange,
+[data-band='primary'] .cxe-stat-lime {
+  background: #fff;
+  border: 1px solid var(--calm-line);
+  border-radius: 12px;
+}
+
+[data-band='primary'] .cxe-practice {
+  border-top: 1px solid var(--calm-line);
+}
+
+[data-band='primary'] .cxe-practice-list .btn {
+  background: transparent;
+  border: 1px solid #c7d7d1;
+  color: var(--cx-purple-dark);
+}
+
+/* ------------------------------------------------------ auth and settings */
+
+[data-band='primary'] .auth-card,
+[data-band='primary'] .profile-card,
+[data-band='primary'] .cx-auth-card {
+  box-shadow: none;
+  border: 1px solid var(--calm-line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+[data-band='primary'] .modal,
+[data-band='primary'] .cx-modal {
+  box-shadow: none;
+  border: 1px solid var(--calm-line);
+  border-radius: 16px;
+}
+
+/* ------------------------------------------------------- one colour family */
+
+/* The six warm subject tones collapse into one pale sage set: the subject is told by its icon and name, not by colour. */
+:root[data-band='primary'],
+[data-band='primary'] [data-subject],
+[data-band='primary'] [data-subject='fractions'],
+[data-band='primary'] [data-subject='geometry'],
+[data-band='primary'] [data-subject='multiply'],
+[data-band='primary'] [data-subject='time'],
+[data-band='primary'] [data-subject='data'],
+[data-band='primary'] #exam-panel {
+  --tone-bg: #eff4ec;
+  --tone-line: #cbd9cf;
+  --tone-ink: #39736e;
+  --tone-bright: #6d9790;
+}
+
+/* A selected thing carries one quiet ring: the app-wide .is-selected geometry outline must not show on cards and rows. */
+[data-band='primary'] .is-selected {
+  outline: none;
+}
+
+[data-band='primary'] .cxt-card,
+[data-band='primary'] .cxt-card.is-selected,
+[data-band='primary'] .cxe-group[data-subject] {
+  background: #fff;
+  border: 1px solid var(--calm-line);
+  border-radius: 14px;
+}
+
+[data-band='primary'] .cxt-card:hover {
+  border-color: #6d9790;
+}
+
+[data-band='primary'] .cxt-card.is-selected {
+  background: #eff5ef;
+  border-color: #6d9790;
+}
+
+[data-band='primary'] .cxt-card[data-subject] .cxt-card-icon {
+  background: #e9f0e9;
+  color: var(--cx-purple);
+  border-radius: 10px;
+}
+
+[data-band='primary'] .cxt-card-tick {
+  background: var(--cx-purple);
+}
+
+[data-band='primary'] .cx-side,
+[data-band='primary'] #exam-panel {
+  background: #f0f3eb;
+  border: 1px solid #dbe1d5;
+}
+
+[data-band='primary'] .cx-side .cxt-option.is-selected,
+[data-band='primary'] .cxt-option.is-selected,
+[data-band='primary'] [dir='rtl'] .cxt-option.is-selected {
+  background: #eff5ef;
+  border-color: #6d9790;
+  box-shadow: none;
+}
+
+[data-band='primary'] .cx-side .cxt-option.is-selected {
+  background: #fff;
+}
+
+/* The exam button is orange; inside the side panel the start action is the plain teal one. */
+[data-band='primary'] #exam-panel .cxt-start:not(:disabled) {
+  background: var(--cx-purple);
+  border-color: var(--cx-purple);
+  color: #fff;
+  box-shadow: none;
+}
+
+[data-band='primary'] #exam-panel .cxt-start:not(:disabled):hover {
+  background: #30645f;
+}
+
+/* Notes are plain muted text, not green banners. */
+[data-band='primary'] .cx-defaults-note {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  color: var(--calm-muted);
+  font-size: 14px;
+}
+
+[data-band='primary'] .cx-top-actions .btn-orange {
+  background: var(--cx-orange);
+  color: var(--cx-ink);
+  border-color: var(--cx-orange);
+}
+
+[data-band='primary'] .cx-search,
+[data-band='primary'] input[type='search'],
+[data-band='primary'] input[type='text'] {
+  border-radius: 10px;
+}
+
+[data-band='primary'] .cx-badge,
+[data-band='primary'] .context-pill {
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+[data-band='primary'] .cx-fox-badge,
+[data-band='primary'] .cxe-summary-fox {
+  filter: none;
+}
+
+/* Numbers in stat cards share one ink: the card is told apart by its label. */
+[data-band='primary'] .cxe-stat strong,
+[data-band='primary'] .cxe-stat-orange strong,
+[data-band='primary'] .cxe-stat-lime strong,
+[data-band='primary'] .scb-stat .scb-stat-value,
+[data-band='primary'] .tr-stat .tr-stat-value,
+[data-band='primary'] .scb-stat:nth-child(3n + 2) .scb-stat-value,
+[data-band='primary'] .scb-stat:nth-child(3n + 3) .scb-stat-value,
+[data-band='primary'] .tr-stat:nth-child(3n + 2) .tr-stat-value,
+[data-band='primary'] .tr-stat:nth-child(3n + 3) .tr-stat-value {
+  color: var(--cx-purple-dark);
+}
+
+/* Panels, empty states and dialogs: one 16px straight-lined box, no pillow shadow. */
+[data-band='primary'] .cx-panel,
+[data-band='primary'] .cx-profile-card,
+[data-band='primary'] .cxe-dialog {
+  border: 1px solid var(--calm-line);
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+[data-band='primary'] .cxt-empty,
+[data-band='primary'] .cx-empty {
+  border-radius: 14px;
+}
+
+[data-band='primary'] .cxe-dialog {
+  box-shadow: 0 0 0 1px var(--calm-line), 0 18px 40px -20px rgba(35, 59, 57, 0.25);
+}
+
+/* --------------------------------------------- topics and exam composer */
+
+[data-band='primary'] .cxe-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+
+[data-band='primary'] .cxe-tab {
+  flex: none;
+  white-space: nowrap;
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid var(--calm-line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--calm-muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+[data-band='primary'] .cxe-tab.is-active {
+  background: #e9f0e9;
+  border-color: #6d9790;
+  color: var(--cx-purple-dark);
+  font-weight: 800;
+}
+
+[data-band='primary'] .cxt-calm .cx-filterbar {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+[data-band='primary'] .cxt-calm .cx-filterbar .cx-search {
+  flex: 1 1 280px;
+  width: auto;
+}
+
+@media (min-width: 761px) {
+  /* The page never scrolls: the shell is exactly one window tall and the two columns scroll inside themselves. */
+  [data-band='primary'] .cx-shell:has(.cxt-calm) {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  [data-band='primary'] .cx-shell:has(.cxt-calm) .cx-site-header {
+    min-height: 0;
+    padding-block: clamp(6px, 1.4vh, 16px) clamp(2px, 0.6vh, 8px);
+    flex: none;
+  }
+
+  [data-band='primary'] .cx-shell:has(.cxt-calm) .cx-container {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: clamp(8px, 1.6vh, 20px);
+  }
+
+  [data-band='primary'] .cx-shell:has(.cxt-calm) .cx-top-action {
+    position: static;
+    flex: none;
+    margin-bottom: clamp(8px, 1.6vh, 16px);
+    padding: 0 0 clamp(6px, 1.2vh, 12px);
+    backdrop-filter: none;
+  }
+
+  [data-band='primary'] .cx-shell:has(.cxt-calm) .cx-top-action .cx-back-button {
+    min-height: 28px;
+  }
+
+  [data-band='primary'] .cx-shell:has(.cxt-calm) .cx-top-action h1 {
+    font-size: clamp(22px, 3.8vh, 32px);
+    margin: 0;
+  }
+
+  [data-band='primary'] .cx-shell:has(.cxt-calm) .cx-top-action .page-subtitle {
+    margin: 2px 0 0;
+    font-size: 14px;
+  }
+
+  [data-band='primary'] .cx-shell:has(.cxt-calm) .cx-top-actions .btn {
+    min-height: clamp(38px, 5.4vh, 46px);
+  }
+
+  [data-band='primary'] .cx-shell:has(.cxt-calm) .cx-defaults-note {
+    display: none;
+  }
+
+  [data-band='primary'] .cxt-calm {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  [data-band='primary'] .cxt-calm .cx-filterbar {
+    flex: none;
+  }
+
+  [data-band='primary'] .cxt-calm .cx-workspace {
+    flex: 1 1 auto;
+    min-height: 0;
+    align-items: stretch;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  /* Practice by topic: a vertical topic list beside the wide activity panel. */
+  [data-band='primary'] .cxt-workspace {
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  }
+
+  [data-band='primary'] .cxt-workspace > section,
+  [data-band='primary'] .cxt-workspace > .cx-side,
+  [data-band='primary'] .cxe-workspace > section,
+  [data-band='primary'] .cxe-workspace > .cx-side {
+    min-height: 0;
+    align-self: stretch;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  [data-band='primary'] .cxt-workspace .cxt-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  [data-band='primary'] .cxt-workspace .cxt-card {
+    min-height: 0;
+    padding: 8px 12px;
+    gap: 10px;
+  }
+
+  [data-band='primary'] .cxt-workspace .cxt-card[data-subject] .cxt-card-icon {
+    width: 30px;
+    height: 30px;
+    padding: 4px;
+  }
+
+  [data-band='primary'] .cxt-workspace .cxt-card small {
+    display: none;
+  }
+
+  [data-band='primary'] .cxt-workspace > .cx-side {
+    position: static;
+    background: #fff;
+    border-color: var(--calm-line);
+  }
+
+  /* Exam composer: the list (with its topic tabs) beside the "your selection" panel. */
+  [data-band='primary'] .cxe-workspace {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
+  }
+
+  [data-band='primary'] .cxe-workspace > section {
+    display: flex;
+    flex-direction: column;
+  }
+
+  [data-band='primary'] .cxe-workspace > section > * {
+    flex: none;
+  }
+
+  [data-band='primary'] .cxe-workspace .cxe-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding-inline-end: 4px;
+  }
+
+  [data-band='primary'] .cxe-workspace > section {
+    overflow: hidden;
+  }
+
+  [data-band='primary'] .cxe-workspace .cxe-group {
+    margin-bottom: 10px;
+  }
+
+  [data-band='primary'] .cxe-group-title {
+    padding-block: 8px;
+  }
+}
+
+@media (min-width: 761px) and (max-height: 800px) {
+  [data-band='primary'] .cxt-calm .cxt-note,
+  [data-band='primary'] .cxe-workspace .cxt-note:not([role]) {
+    font-size: 13px;
+  }
+
+  [data-band='primary'] .cxt-calm .cx-filterbar .cx-search input {
+    min-height: 40px;
+  }
+
+  [data-band='primary'] .cxt-calm .cx-filterbar {
+    margin-bottom: 8px;
+  }
+}
+
+/* ------------------------------------------------------------ exam summary */
+
+[data-band='primary'] .cxe-summary-tabs {
+  margin: 4px 0 0;
+}
+
+[data-band='primary'] .cxe-practice {
+  padding: 0;
+  border: 0;
+}
+
+@media (min-width: 761px) {
+  [data-band='primary'] .cx-shell:has(.cxe-summary) {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  [data-band='primary'] .cx-shell:has(.cxe-summary) .cx-site-header {
+    min-height: 0;
+    padding-block: clamp(6px, 1.4vh, 16px) clamp(2px, 0.6vh, 8px);
+    flex: none;
+  }
+
+  [data-band='primary'] .cx-shell:has(.cxe-summary) .cx-container {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: clamp(8px, 1.6vh, 20px);
+  }
+
+  [data-band='primary'] .cx-shell:has(.cxe-summary) .cx-top-action {
+    position: static;
+    flex: none;
+    margin-bottom: clamp(6px, 1.2vh, 14px);
+    padding: 0 0 clamp(4px, 1vh, 10px);
+  }
+
+  [data-band='primary'] .cx-shell:has(.cxe-summary) .cx-top-action .page-eyebrow,
+  [data-band='primary'] .cx-shell:has(.cxe-summary) .cx-top-action .page-subtitle {
+    display: none;
+  }
+
+  [data-band='primary'] .cx-shell:has(.cxe-summary) .cx-top-action h1 {
+    margin: 0;
+    font-size: clamp(22px, 3.8vh, 32px);
+  }
+
+  [data-band='primary'] .cxe-summary {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(8px, 1.6vh, 14px);
+  }
+
+  [data-band='primary'] .cxe-summary > * {
+    flex: none;
+  }
+
+  [data-band='primary'] .cxe-summary .cxe-summary-head {
+    flex-direction: row;
+    flex-wrap: wrap;
+    text-align: start;
+    gap: 4px 16px;
+    justify-content: flex-start;
+  }
+
+  [data-band='primary'] .cxe-summary .cxe-summary-fox {
+    width: clamp(48px, 9vh, 84px);
+    height: auto;
+    margin: 0;
+  }
+
+  [data-band='primary'] .cxe-summary .cxe-total {
+    margin: 0;
+    font-size: clamp(18px, 3.2vh, 24px);
+  }
+
+  [data-band='primary'] .cxe-summary .cxe-stat {
+    padding: clamp(6px, 1.4vh, 14px) 10px;
+  }
+
+  [data-band='primary'] .cxe-summary .cxe-stat strong {
+    font-size: clamp(22px, 4vh, 32px);
+  }
+
+  [data-band='primary'] .cxe-summary-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  [data-band='primary'] .cxe-summary > .cxt-note {
+    margin: 0;
+  }
+
+  [data-band='primary'] .cxe-summary-actions {
+    margin: 0;
+  }
+}
+
+/* Exam run: stop and skip are quiet outline buttons. */
+[data-band='primary'] .cxe-leave,
+[data-band='primary'] .cxe-skip {
+  background: transparent;
+  border: 1px solid #c7d7d1;
+  border-radius: 8px;
+  color: var(--cx-purple-dark);
+  padding: 6px 14px;
+  text-decoration: none;
+}
+
+[data-band='primary'] .cxe-leave:hover,
+[data-band='primary'] .cxe-skip:hover {
+  background: #eff4ec;
+}
+
+/* Auth: straight 10px controls, no pressed-key shadow, teal ticks. */
+[data-band='primary'] .account-tabs,
+[data-band='primary'] .account-tab,
+[data-band='primary'] .account-field input,
+[data-band='primary'] .account-consent,
+[data-band='primary'] .account-notice,
+[data-band='primary'] :is(.account-error, .account-message) {
+  border-radius: 10px;
+}
+
+[data-band='primary'] .account-tab.is-active {
+  box-shadow: none;
+}
+
+[data-band='primary'] .cx-auth-perks li::before {
+  background: #e9f0e9;
+  color: var(--cx-purple);
+}
+
+/* ------------------------------------------------------------ achievements */
+
+@media (min-width: 761px) {
+  /* The page itself never scrolls: the header stays put and the content region scrolls inside the window. */
+  [data-band='primary'] .cx-shell:has(.scb-stats) {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  [data-band='primary'] .cx-shell:has(.scb-stats) .cx-site-header {
+    min-height: 0;
+    flex: none;
+    padding-block: clamp(6px, 1.4vh, 16px) clamp(2px, 0.6vh, 8px);
+  }
+
+  [data-band='primary'] .cx-shell:has(.scb-stats) .cx-container {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  [data-band='primary'] .cx-shell:has(.scb-stats) .cx-top-action {
+    position: static;
+  }
+
+  [data-band='primary'] .scb-hero-mascot {
+    width: clamp(72px, 14vh, 130px);
+    height: auto;
+  }
+}

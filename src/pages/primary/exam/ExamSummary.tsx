@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { subjectToneForTopic } from '../../../topicsPicker/subjectTone';
-import { Panel } from '../../../components/primary/proto';
 import { Mascot } from '../../../components/primary/Mascot';
 import { MIN_ANSWERED_FOR_SUMMARY } from '../../../exam/examComposer';
 import { examActivityLabel, getExamActivity } from '../../../exam/examCatalog';
@@ -36,6 +35,8 @@ export function ExamSummary({ exam, answers, userId, onAgain, onEdit }: ExamSumm
   }, [exam, answers, userId]);
 
   const practice = summary.perActivity.filter((item) => item.weak || item.skipped > 0);
+  const [tab, setTab] = useState<'results' | 'practice'>('results');
+  const activeTab = tab === 'practice' && practice.length > 0 ? 'practice' : 'results';
 
   return (
     <div className="cxe-summary" data-testid="exam-summary">
@@ -66,8 +67,19 @@ export function ExamSummary({ exam, answers, userId, onAgain, onEdit }: ExamSumm
         </div>
       </div>
 
-      <h2 className="cxe-results-title">{t('primary.notebook.exam.summaryStats.topicsTitle')}</h2>
+      <div className="cxe-tabs cxe-summary-tabs" role="group" aria-label={t('primary.notebook.exam.summaryStats.topicsTitle')}>
+        <button type="button" className={`cxe-tab${activeTab === 'results' ? ' is-active' : ''}`} aria-pressed={activeTab === 'results'} data-testid="exam-tab-results" onClick={() => setTab('results')}>
+          {t('primary.notebook.exam.summaryStats.topicsTitle')}
+        </button>
+        {practice.length > 0 && (
+          <button type="button" className={`cxe-tab${activeTab === 'practice' ? ' is-active' : ''}`} aria-pressed={activeTab === 'practice'} data-testid="exam-tab-practice" onClick={() => setTab('practice')}>
+            {t('primary.exam.summary.practiceTitle')}
+          </button>
+        )}
+      </div>
 
+      <div className="cxe-summary-body">
+      {activeTab === 'results' && (
       <ul className="cxe-results" aria-label={t('primary.exam.summary.listLabel')}>
         {summary.perActivity.map((item) => {
           const activity = getExamActivity(item.activityId);
@@ -113,14 +125,10 @@ export function ExamSummary({ exam, answers, userId, onAgain, onEdit }: ExamSumm
           );
         })}
       </ul>
+      )}
 
-      <p className="cxt-note" role="status" data-testid="exam-recorded">
-        {recorded === null ? ' ' : recorded > 0 ? t('primary.exam.summary.recorded') : t('primary.exam.summary.notRecorded')}
-      </p>
-
-      {practice.length > 0 && (
-        <Panel className="cxe-practice">
-          <h2 className="cxt-h3">{t('primary.exam.summary.practiceTitle')}</h2>
+      {activeTab === 'practice' && (
+      <div className="cxe-practice">
           <ul className="cxe-practice-list">
             {practice.map((item) => {
               const activity = getExamActivity(item.activityId)!;
@@ -138,8 +146,13 @@ export function ExamSummary({ exam, answers, userId, onAgain, onEdit }: ExamSumm
               );
             })}
           </ul>
-        </Panel>
+      </div>
       )}
+      </div>
+
+      <p className="cxt-note" role="status" data-testid="exam-recorded">
+        {recorded === null ? ' ' : recorded > 0 ? t('primary.exam.summary.recorded') : t('primary.exam.summary.notRecorded')}
+      </p>
 
       <div className="cxe-summary-actions">
         <button type="button" className="btn btn-primary" data-testid="exam-again" onClick={onAgain}>

@@ -6,9 +6,9 @@ const PRIMARY_URL = `http://127.0.0.1:${Number(process.env.PW_PRIMARY_PORT ?? PO
 test.describe('primary home (/home) and profile (/profile)', () => {
   test.use({ baseURL: PRIMARY_URL });
 
-  test('no history: three equal cards, all live, no greeting without a nickname', async ({ page }) => {
+  test('no history: one main card and two quiet cards, all live, no greeting without a nickname', async ({ page }) => {
     await page.goto('/home');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('יש לך ראש למשחק');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('במה מתאמנים היום?');
     await expect(page.getByTestId('home-greeting')).toHaveCount(0);
     await expect(page.getByTestId('home-continue')).toHaveCount(0);
     await expect(page.getByTestId('home-exam-build')).toHaveAttribute('href', '/exam');
