@@ -79,7 +79,8 @@ export function Grade5Visual({ visual }: { visual: G5Visual }) {
 
 const SIGN_WORDS: Record<string, string> = { '<': 'less', '=': 'equal', '>': 'greater' };
 
-function OptionContent({ option, style }: { option: string; style: G5Payload['optionStyle'] }) {
+function OptionContent({ option, style, plain = false }: { option: string; style: G5Payload['optionStyle']; plain?: boolean }) {
+  const format = plain ? (text: string) => text : fmtText;
   const { t } = useTranslation();
   switch (style) {
     case 'compare':
@@ -90,7 +91,7 @@ function OptionContent({ option, style }: { option: string; style: G5Payload['op
         </span>
       );
     case 'order':
-      return <MathText className="g5-order-option">{fmtText(option)}</MathText>;
+      return <MathText className="g5-order-option">{format(option)}</MathText>;
     case 'roman':
       return <MathText className="g5-roman g5-roman-option">{option}</MathText>;
     case 'yesno':
@@ -98,7 +99,7 @@ function OptionContent({ option, style }: { option: string; style: G5Payload['op
     case 'kind':
       return <span className="g1-option-word is-large">{t(`grade5N.common.kind.${option}`)}</span>;
     default:
-      return <MathText>{fmtText(option)}</MathText>;
+      return <MathText>{format(option)}</MathText>;
   }
 }
 
@@ -154,16 +155,16 @@ function NumberEntry({ locked, onSubmit }: { locked: boolean; onSubmit: (value: 
 }
 
 /** Numbers of 1,000 and more get the thousands separator in a sentence. */
-function displayParams(params: Record<string, string | number>): Record<string, string | number> {
-  return Object.fromEntries(Object.entries(params).map(([key, value]) => [key, typeof value === 'number' && value >= 1000 ? fmt(value) : value]));
+function displayParams(params: Record<string, string | number>, plain = false): Record<string, string | number> {
+  return Object.fromEntries(Object.entries(params).map(([key, value]) => [key, !plain && typeof value === 'number' && value >= 1000 ? fmt(value) : value]));
 }
 
 /** One Grade 5 question: instruction, expression or picture, answer control and a short, kind hint after a miss. */
 export function Grade5QuestionView({ question, phase, lastAnswer, submit }: TrainingQuestionRenderProps<G5Payload>) {
   const { t } = useTranslation();
   const q = question.payload!;
-  const params = displayParams(resolveParams(t, q.promptParams));
-  const explainParams = displayParams(resolveParams(t, q.explainParams));
+  const params = displayParams(resolveParams(t, q.promptParams), q.plain);
+  const explainParams = displayParams(resolveParams(t, q.explainParams), q.plain);
   const locked = phase === 'feedback';
   const answered = (phase === 'feedback' || phase === 'retry') && lastAnswer !== null;
   const wasWrong = answered && !lastAnswer.isCorrect;
@@ -172,9 +173,14 @@ export function Grade5QuestionView({ question, phase, lastAnswer, submit }: Trai
   return (
     <section className={`g1-q g2-q g5-q g2-q-${q.optionStyle}`} data-testid="g5-question" data-response={q.response}>
       <p className="g1-prompt">{t(q.promptKey, params)}</p>
+      {q.askKey && (
+        <p className="g1-prompt g5-ask" data-testid="g5-ask">
+          {t(q.askKey, params)}
+        </p>
+      )}
       {q.math && (
         <div className="g1-math" data-testid="g5-math">
-          <MathText>{fmtText(q.math)}</MathText>
+          <MathText>{q.plain ? q.math : fmtText(q.math)}</MathText>
           {q.math2 && (
             <div className="g5-math2">
               <MathText>{fmtText(q.math2)}</MathText>
@@ -198,7 +204,7 @@ export function Grade5QuestionView({ question, phase, lastAnswer, submit }: Trai
             if (isPicked) classes.push(lastAnswer.isCorrect ? 'tr-option-correct' : 'tr-option-wrong');
             return (
               <button key={option} type="button" className={classes.join(' ')} data-testid={`tr-option-${option}`} disabled={locked} onClick={() => submit(option)}>
-                <OptionContent option={option} style={q.optionStyle} />
+                <OptionContent option={option} style={q.optionStyle} plain={q.plain} />
                 {isPicked && (
                   <span className="g1-option-mark" aria-hidden="true">
                     {lastAnswer.isCorrect ? '✓' : '✕'}

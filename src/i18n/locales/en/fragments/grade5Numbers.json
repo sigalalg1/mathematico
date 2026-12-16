@@ -557,47 +557,335 @@
         "to12pm": "In the afternoon we subtract 12 hours: {{hour12}}."
       }
     },
-    "words": {
-      "title": "Word problems",
-      "listIntro": "Read the problem slowly, decide on the steps and solve them one by one.",
+    "decimal": {
+      "title": "Place value in the decimal system",
+      "listIntro": "Every digit in a number is worth the value of its place: tens, hundreds, thousands up to millions. A number can be written as the sum of the values of its digits.",
       "skills": {
-        "g5Words": {
-          "gameName": "Multi-step problems",
-          "gameDescription": "2 + 3 steps",
-          "prompt": "Solve the problem",
+        "g5DecBuild": {
+          "gameName": "Expanded form",
+          "gameDescription": "3 × 1,000,000 + 2 × 100,000 = ?",
+          "prompt": "Writing the number from its parts",
           "difficulty": {
-            "basic": "Two-step problems with small numbers. Choose the answer.",
-            "intermediate": "Two or three steps, larger numbers. Type the answer.",
-            "hard": "Longer problems with large numbers. Type the answer."
+            "basic": "Numbers up to hundreds of thousands. Write the number or choose its expanded form.",
+            "intermediate": "Numbers up to millions. Type the number.",
+            "hard": "Numbers with zeros in the middle, up to millions. Type the number."
           },
-          "intro": "Read the problem slowly, decide on the steps and solve them one by one."
+          "intro": "Every digit in a number is worth the value of its place: tens, hundreds, thousands up to millions. A number can be written as the sum of the values of its digits."
+        },
+        "g5DecWhich": {
+          "gameName": "Which number",
+          "gameDescription": "2 = 2,000",
+          "prompt": "Finding the number with the right digit value",
+          "difficulty": {
+            "basic": "Five- and six-digit numbers. Choose the answer.",
+            "intermediate": "Numbers up to millions. Choose the answer.",
+            "hard": "Numbers up to millions with similar digits. Choose the answer."
+          },
+          "intro": "Every digit in a number is worth the value of its place: tens, hundreds, thousands up to millions. A number can be written as the sum of the values of its digits."
+        },
+        "g5DecChange": {
+          "gameName": "Changing a digit",
+          "gameDescription": "125,437 → 125,537",
+          "prompt": "Changing one digit in a number",
+          "difficulty": {
+            "basic": "Increase or decrease one digit by 1. Choose the answer.",
+            "intermediate": "Also replace a digit with another digit. Type the answer.",
+            "hard": "We ask by how much the number changed. Type the answer."
+          },
+          "intro": "Every digit in a number is worth the value of its place: tens, hundreds, thousands up to millions. A number can be written as the sum of the values of its digits."
         }
       },
-      "t": {
-        "tickets": "At a show, {{adults}} adult tickets were sold at {{adultPrice}} each and {{kids}} children tickets at {{kidPrice}} each. How much money was collected in all?",
-        "change": "Dana bought {{count}} notebooks at {{price}} each and paid {{paid}}. How much change did she get?",
-        "boxes": "There are {{total}} eggs. A box holds {{size}} eggs. How many boxes are needed to pack them all?",
-        "leftover": "{{total}} sweets were shared equally among {{kids}} children. How many were left over?",
-        "production": "A factory makes {{perDay}} items a day. After {{days}} days, {{sold}} items were sold. How many items are left?",
-        "savings": "Gil has {{have}}. He saves {{weekly}} each week. After how many weeks will he have {{price}} to buy a game?",
-        "average4": "Noam's average on four tests is {{mean}}. On three of them she got {{m1}}, {{m2}} and {{m3}}. What was the fourth grade?",
-        "average5": "Noam's average on five tests is {{mean}}. On four of them he got {{m1}}, {{m2}}, {{m3}} and {{m4}}. What was the fifth grade?",
-        "compare": "In shop A you buy {{n1}} pens at {{p1}} each, and in shop B {{n2}} pens at {{p2}} each. What is the difference between the two prices?",
-        "share": "The meal bill was {{cost}}, and a discount of {{discount}} was given. The rest was shared equally among {{people}} friends. How much did each pay?",
-        "pages": "A book has {{total}} pages. Yaron read {{perDay}} pages a day for {{daysDone}} days. How many more days will he need if he reads {{perLater}} pages a day?"
+      "q": {
+        "build": "Write the number.",
+        "expr": "Which expanded form matches the number?",
+        "which": "In which number is the digit {{digit}} worth {{value}}?",
+        "change": {
+          "up": "The digit in the {{place}} place is increased by 1.",
+          "down": "The digit in the {{place}} place is decreased by 1.",
+          "replace": "The digit in the {{place}} place is replaced by the digit {{digit}}."
+        },
+        "askNumber": "What is the new number?",
+        "askBigger": "By how much did the number grow?",
+        "askSmaller": "By how much did the number shrink?"
       },
       "x": {
-        "tickets": "First the adults, {{adults}} × {{adultPrice}}, then the children, and add: {{answer}}.",
-        "change": "First the total price, {{first}}, then {{paid}} minus {{first}}: {{answer}}.",
-        "boxes": "Dividing leaves a remainder, and the leftover eggs need one more box: {{answer}}.",
-        "leftover": "Divide {{total}} by {{kids}}. The remainder is {{answer}}.",
-        "production": "First everything made, {{perDay}} × {{days}}, then subtract what was sold: {{answer}}.",
-        "savings": "He still needs {{first}}. Divide by {{weekly}}: {{answer}} weeks.",
-        "average4": "The four grades add up to 4 × {{mean}}. Subtract the three known grades: {{answer}}.",
-        "average5": "The five grades add up to 5 × {{mean}}. Subtract the four known grades: {{answer}}.",
-        "compare": "Work out each total price, then subtract the smaller from the larger: {{answer}}.",
-        "share": "First {{cost}} minus {{discount}}, then divide by {{people}}: {{answer}}.",
-        "pages": "First how many pages are left ({{first}}), then divide by {{perLater}}: {{answer}}."
+        "build": "Add the values of the digits: {{value}}.",
+        "expr": "Each digit times the value of its place, and together they make {{value}}.",
+        "which": "In {{number}} the digit {{digit}} is worth {{value}}.",
+        "change": "The new number is {{next}}, and the difference is {{difference}}."
+      }
+    },
+    "colAddSub": {
+      "title": "Column addition and subtraction",
+      "listIntro": "Add and subtract column by column, starting with the ones. Carry when a column adds to more than 9, and regroup when subtracting.",
+      "skills": {
+        "g5ColAdd": {
+          "gameName": "Column addition",
+          "gameDescription": "3,196 + 2,634 + 401",
+          "prompt": "Adding large numbers",
+          "difficulty": {
+            "basic": "Two addends up to the thousands. Choose the answer.",
+            "intermediate": "Two or three addends. Type the answer.",
+            "hard": "Three addends with five and six digits. Type the answer."
+          },
+          "intro": "Add and subtract column by column, starting with the ones. Carry when a column adds to more than 9, and regroup when subtracting."
+        },
+        "g5ColSub": {
+          "gameName": "Column subtraction",
+          "gameDescription": "8,090 − 496",
+          "prompt": "Subtracting large numbers",
+          "difficulty": {
+            "basic": "Subtraction up to the thousands. Choose the answer.",
+            "intermediate": "Subtraction with zeros and regrouping. Type the answer.",
+            "hard": "Subtracting large numbers with zeros. Type the answer."
+          },
+          "intro": "Add and subtract column by column, starting with the ones. Carry when a column adds to more than 9, and regroup when subtracting."
+        },
+        "g5ColMissing": {
+          "gameName": "The missing number",
+          "gameDescription": "3,458 − ? = 3,379",
+          "prompt": "Finding a missing addend or minuend",
+          "difficulty": {
+            "basic": "A missing addend in small numbers. Choose the answer.",
+            "intermediate": "A missing addend, minuend or subtrahend. Type the answer.",
+            "hard": "Large numbers. Type the answer."
+          },
+          "intro": "Add and subtract column by column, starting with the ones. Carry when a column adds to more than 9, and regroup when subtracting."
+        }
+      },
+      "q": {
+        "add": "Add in columns.",
+        "sub": "Subtract in columns.",
+        "missing": "Find the missing number."
+      },
+      "x": {
+        "add": "Add column by column and carry when needed. The sum: {{sum}}.",
+        "sub": "Subtract column by column and regroup when needed. The difference: {{difference}}.",
+        "missing": {
+          "addend": "The missing addend is the sum minus the known addend: {{answer}}.",
+          "minuend": "The minuend is the result plus the subtrahend: {{answer}}.",
+          "subtrahend": "The subtrahend is the minuend minus the result: {{answer}}."
+        }
+      }
+    },
+    "colMul": {
+      "title": "Column multiplication",
+      "listIntro": "Multiply in columns: first by the ones, then by the tens, and add. We can estimate to check, and split a product into two easy ones.",
+      "skills": {
+        "g5ColMul": {
+          "gameName": "Column multiplication",
+          "gameDescription": "469 × 23",
+          "prompt": "Multiplying large numbers",
+          "difficulty": {
+            "basic": "Multiplying by one digit. Choose the answer.",
+            "intermediate": "Multiplying by two digits. Type the answer.",
+            "hard": "Multiplying larger numbers by two digits, also by whole tens. Type the answer."
+          },
+          "intro": "Multiply in columns: first by the ones, then by the tens, and add. We can estimate to check, and split a product into two easy ones."
+        },
+        "g5ColMulPick": {
+          "gameName": "Choose the product",
+          "gameDescription": "301 × 27",
+          "prompt": "Choosing the right product with an estimate",
+          "difficulty": {
+            "basic": "Multiplying by one digit. Choose the answer.",
+            "intermediate": "Multiplying by two digits. Choose the answer.",
+            "hard": "Multiplying larger numbers. Choose the answer."
+          },
+          "intro": "Multiply in columns: first by the ones, then by the tens, and add. We can estimate to check, and split a product into two easy ones."
+        },
+        "g5MulSplit": {
+          "gameName": "Splitting a product",
+          "gameDescription": "34 × 2 × 9 = 34 × 18",
+          "prompt": "Multiplying by two factors in a row",
+          "difficulty": {
+            "basic": "A two-digit number. Type the answer.",
+            "intermediate": "A three-digit number. Type the answer.",
+            "hard": "A larger number. Type the answer."
+          },
+          "intro": "Multiply in columns: first by the ones, then by the tens, and add. We can estimate to check, and split a product into two easy ones."
+        }
+      },
+      "q": {
+        "mul": "Multiply in columns.",
+        "pick": "Which product is right? It helps to estimate first.",
+        "split": "We multiply by two factors one after the other. Work it out."
+      },
+      "x": {
+        "mul": "Multiply by the ones, then by the tens, and add: {{product}}.",
+        "pick": "An estimate: about {{rough}}. The right product is {{product}}.",
+        "split": "Multiplying by two factors one after the other equals multiplying by their product, {{single}}: {{product}}."
+      }
+    },
+    "compare": {
+      "title": "Comparison problems",
+      "listIntro": "When it says \"more by\" we add or subtract, and when it says \"times as much\" we multiply or divide. Read slowly and decide which number is the base of the comparison.",
+      "skills": {
+        "g5CmpPairs": {
+          "gameName": "Which pair fits",
+          "gameDescription": "three times as much",
+          "prompt": "Finding the pair of numbers that fits the comparison",
+          "difficulty": {
+            "basic": "More by and times as much. Choose the answer.",
+            "intermediate": "Also less by and times fewer. Choose the answer.",
+            "hard": "Larger numbers. Choose the answer."
+          },
+          "intro": "When it says \"more by\" we add or subtract, and when it says \"times as much\" we multiply or divide. Read slowly and decide which number is the base of the comparison."
+        },
+        "g5CmpStory": {
+          "gameName": "Comparison stories",
+          "gameDescription": "The weight of a horse and a goat",
+          "prompt": "Solving a comparison problem",
+          "difficulty": {
+            "basic": "One-step problems. Choose the answer.",
+            "intermediate": "Also two-step problems. Type the answer.",
+            "hard": "Two-step problems with larger numbers. Type the answer."
+          },
+          "intro": "When it says \"more by\" we add or subtract, and when it says \"times as much\" we multiply or divide. Read slowly and decide which number is the base of the comparison."
+        }
+      },
+      "q": {
+        "pairs": {
+          "more": "Which pair fits: the first number is {{amount}} more than the second?",
+          "less": "Which pair fits: the first number is {{amount}} less than the second?",
+          "times": "Which pair fits: the first number is {{amount}} times the second?",
+          "timesLess": "Which pair fits: the first number is {{amount}} times smaller than the second?"
+        },
+        "ask": {
+          "horseGoat": "How much does the goat weigh, in kg?",
+          "dogSheep": "How much does the sheep weigh, in kg?",
+          "boxApples": "How many lemons are in the other crate?",
+          "feedWeek": "How many kg of food does the horse eat in a week?",
+          "gooseRabbit": "How much does the goose weigh, in kg?",
+          "trainBus": "How many seats are free in the bus?"
+        }
+      },
+      "x": {
+        "pairs": {
+          "more": "In the pair {{pair}} the first is {{amount}} more than the second.",
+          "less": "In the pair {{pair}} the first is {{amount}} less than the second.",
+          "times": "In the pair {{pair}} the first is {{amount}} times the second.",
+          "timesLess": "In the pair {{pair}} the first is {{amount}} times smaller than the second, so the second is {{amount}} times the first."
+        },
+        "story": {
+          "horseGoat": "The horse is {{k}} times as heavy, so divide: {{horse}} : {{k}} = {{answer}}.",
+          "dogSheep": "The sheep is {{diff}} heavier, so add: {{dog}} + {{diff}} = {{answer}}.",
+          "boxApples": "There are {{k}} times as many apples, so divide: {{apples}} : {{k}} = {{answer}}.",
+          "feedWeek": "First the daily portion: {{weight}} : {{k}}, then times 7: {{answer}}.",
+          "gooseRabbit": "The difference is ({{k}} − 1) equal parts. Divide to find the rabbit, then multiply by {{k}}: {{answer}}.",
+          "trainBus": "Seats in the bus: {{first}} : {{k}}, then minus {{diff}}: {{answer}}."
+        }
+      },
+      "s": {
+        "horseGoat": "A horse weighs {{horse}} kg, {{k}} times as much as a goat.",
+        "dogSheep": "A dog weighs {{dog}} kg. A sheep weighs {{diff}} kg more than the dog.",
+        "boxApples": "One crate holds {{apples}} apples, {{k}} times the number of lemons in another crate.",
+        "feedWeek": "A horse weighs {{weight}} kg. Its daily portion of food is {{k}} times smaller than its weight.",
+        "gooseRabbit": "A goose weighs {{k}} times as much as a rabbit. The difference between their weights is {{diff}} kg.",
+        "trainBus": "A train has {{first}} seats, {{k}} times the number of seats in a bus. In the bus, {{diff}} seats are taken."
+      }
+    },
+    "words": {
+      "title": "Word problems",
+      "listIntro": "Read the problem slowly, ask an inner question, solve it, and only then answer the question of the problem.",
+      "skills": {
+        "g5WordsReview": {
+          "gameName": "Review: years, minutes and \"times\"",
+          "gameDescription": "opened in 1925, 40 years later",
+          "prompt": "Solving a one-step problem",
+          "difficulty": {
+            "basic": "Short one-step problems. Choose the answer.",
+            "intermediate": "Larger numbers. Type the answer.",
+            "hard": "Distant years and larger numbers. Type the answer."
+          },
+          "intro": "Read the problem slowly, ask an inner question, solve it, and only then answer the question of the problem."
+        },
+        "g5WordsTwoStep": {
+          "gameName": "Two-step problems",
+          "gameDescription": "3 boxes of 84",
+          "prompt": "Solving a two-step problem",
+          "difficulty": {
+            "basic": "An inner question and a final question. Choose the answer.",
+            "intermediate": "Sometimes the inner question is asked. Type the answer.",
+            "hard": "Larger numbers. Type the answer."
+          },
+          "intro": "Read the problem slowly, ask an inner question, solve it, and only then answer the question of the problem."
+        },
+        "g5WordsMulti": {
+          "gameName": "Multi-step problems",
+          "gameDescription": "6 × 13 + 5 × 20",
+          "prompt": "Solving a multi-step problem",
+          "difficulty": {
+            "basic": "Problems with two or three steps. Choose the answer.",
+            "intermediate": "Larger numbers. Type the answer.",
+            "hard": "Longer problems and larger numbers. Type the answer."
+          },
+          "intro": "Read the problem slowly, ask an inner question, solve it, and only then answer the question of the problem."
+        }
+      },
+      "s": {
+        "yearOpened": "A museum opened in {{year}}. {{gap}} years later a new wing opened in it.",
+        "minutesTrip": "The trip took {{hours}} hours and {{minutes}} minutes.",
+        "longerTrack": "Track A is {{a}} km long. Track B is {{k}} times as long.",
+        "yearsSpan": "A building was built in {{from}} and torn down in {{to}}.",
+        "boxesLeft": "There are {{total}} pencils. {{boxes}} boxes were packed, {{each}} pencils in each.",
+        "pensBoxes": "There are {{total}} pens, and {{broken}} of them are broken. The working pens were shared equally among {{boxes}} boxes.",
+        "ticketsTwo": "{{n}} tickets were bought, each for {{price}} shekels, and another {{fee}} shekels were paid for delivery.",
+        "feedWeekTwo": "Every day the horse gets {{perDay}} kg of fodder.",
+        "paintCans": "{{cans}} cans of paint were bought, each for {{price}} shekels, and {{paid}} shekels were paid.",
+        "shelfRows": "A shelf has {{rows}} rows of books, {{each}} books in each row. {{taken}} books were taken off the shelf.",
+        "lemonCandies": "{{all}} packages of sweets were packed, and {{mint}} of them are mint. Each package weighs {{w}} grams.",
+        "saplings": "{{a}} rows of {{x}} saplings were planted, and another {{b}} rows of {{y}} saplings.",
+        "parkArea": "A park covers {{total}} square metres. The lawn takes {{lawn}} and the paths {{paths}}. The rest was divided into {{parts}} equal playgrounds.",
+        "twoShops": "{{a}} notebooks were bought at {{pa}} shekels each, and {{b}} books at {{pb}} shekels each. {{paid}} shekels were paid.",
+        "busTrips": "A bus made {{trips}} trips. In every trip it has {{seats}} seats, and {{empty}} of them stay empty."
+      },
+      "q": {
+        "yearOpened": "In which year did the wing open?",
+        "minutesTrip": "How many minutes did the trip take?",
+        "longerTrack": "How long is track B, in km?",
+        "yearsSpan": "For how many years did the building stand?",
+        "boxesLeft": "How many pencils were not packed?",
+        "pensBoxes": "How many pens are in each box?",
+        "ticketsTwo": "How much was paid in all?",
+        "feedWeekTwo": "How many kg of fodder will the horse get in {{weeks}} weeks?",
+        "paintCans": "How much change was given?",
+        "shelfRows": "How many books are left on the shelf?",
+        "lemonCandies": "What is the weight of the packages that are not mint, in grams?",
+        "saplings": "How many saplings were planted in all?",
+        "parkArea": "What is the area of each playground, in square metres?",
+        "twoShops": "How much change was given?",
+        "busTrips": "How many seats were taken in all the trips together?"
+      },
+      "x": {
+        "yearOpened": "Add: {{year}} + {{gap}} = {{answer}}.",
+        "minutesTrip": "An hour is 60 minutes: {{hours}} × 60, plus {{minutes}} = {{answer}}.",
+        "longerTrack": "It is {{k}} times as long, so multiply: {{a}} × {{k}} = {{answer}}.",
+        "yearsSpan": "Subtract: {{to}} − {{from}} = {{answer}}.",
+        "boxesLeft": "{{inner}} pencils were packed. {{total}} − {{inner}} = {{answer}} were not packed.",
+        "pensBoxes": "Working pens: {{total}} − {{broken}} = {{inner}}. Divide by {{boxes}}: {{answer}}.",
+        "ticketsTwo": "The tickets: {{n}} × {{price}} = {{inner}}. Plus {{fee}}: {{answer}}.",
+        "feedWeekTwo": "In a week: {{perDay}} × 7 = {{inner}}. In {{weeks}} weeks: {{answer}}.",
+        "paintCans": "The cans cost {{inner}}. {{paid}} − {{inner}} = {{answer}}.",
+        "shelfRows": "At the start: {{rows}} × {{each}} = {{inner}}. After taking {{taken}}: {{answer}}.",
+        "lemonCandies": "Packages that are not mint: {{all}} − {{mint}} = {{inner}}. Their weight: {{inner}} × {{w}} = {{answer}}.",
+        "saplings": "The first rows: {{a}} × {{x}} = {{inner}}. The second rows: {{b}} × {{y}}. In all: {{answer}}.",
+        "parkArea": "All the playgrounds: {{total}} − {{lawn}} − {{paths}} = {{inner}}. Divide by {{parts}}: {{answer}}.",
+        "twoShops": "The purchase: {{a}} × {{pa}} + {{b}} × {{pb}} = {{inner}}. The change: {{paid}} − {{inner}} = {{answer}}.",
+        "busTrips": "In one trip: {{seats}} − {{empty}} = {{inner}}. In all the trips: {{inner}} × {{trips}} = {{answer}}."
+      },
+      "iq": {
+        "boxesLeft": "How many pencils were packed in the boxes?",
+        "pensBoxes": "How many working pens are there?",
+        "ticketsTwo": "How much did the tickets cost by themselves?",
+        "feedWeekTwo": "How many kg of fodder will the horse get in one week?",
+        "paintCans": "How much did the cans cost?",
+        "shelfRows": "How many books were on the shelf at the start?",
+        "lemonCandies": "How many packages are not mint?",
+        "saplings": "How many saplings are in the first rows?",
+        "parkArea": "What is the area of all the playgrounds together?",
+        "twoShops": "How much did the whole purchase cost?",
+        "busTrips": "How many seats are taken in one trip?"
       }
     }
   },
@@ -634,9 +922,25 @@
       "name": "Time calculations",
       "description": "Duration, time after minutes, and the 24-hour clock"
     },
+    "grade5DecimalStructure": {
+      "name": "Place value in the decimal system",
+      "description": "Place value, expanded form and changing a digit"
+    },
+    "grade5ColAddSub": {
+      "name": "Column addition and subtraction",
+      "description": "Large numbers and missing addends or minuends"
+    },
+    "grade5ColMultiply": {
+      "name": "Column multiplication",
+      "description": "Multiplying by one and two digits, estimating and splitting a product"
+    },
+    "grade5CompareProblems": {
+      "name": "Comparison problems",
+      "description": "Times as many, more by, and two-step problems"
+    },
     "grade5WordProblems": {
       "name": "Word problems",
-      "description": "Problems with several steps"
+      "description": "Review, two-step and multi-step problems"
     }
   }
 }

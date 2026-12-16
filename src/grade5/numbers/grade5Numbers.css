@@ -24,7 +24,18 @@
 
 [data-band='primary'] .g5-q .g1-option {
   min-width: 0;
-  font-size: clamp(20px, 5.6vw, 30px);
+  max-width: 100%;
+  padding-inline: 10px;
+  font-size: clamp(18px, 5vw, 28px);
+  overflow-wrap: anywhere;
+}
+
+[data-band='primary'] .g5-q .tr-options {
+  max-width: 100%;
+}
+
+[data-band='primary'] .g5-ask {
+  margin-top: 0;
 }
 
 [data-band='primary'] .g5-q .g1-option .math-text {
@@ -41,7 +52,8 @@
   display: block;
   max-width: 100%;
   font-size: clamp(17px, 5vw, 28px);
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
   text-align: center;
 }
 
@@ -170,4 +182,20 @@
 
 [data-band='primary'] .g5-q.g2-q-roman .g5-roman-option {
   font-size: clamp(16px, 4.6vw, 28px);
+}
+
+/* Long expanded forms (3 x 1,000,000 + 2 x 100,000 + ...) wrap instead of scrolling sideways. */
+[data-band='primary'] .g5-q .g1-math {
+  max-width: 100%;
+}
+
+[data-band='primary'] .g5-q .g1-math .math-text {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+[data-band='primary'] .g5-order-option,
+[data-band='primary'] .g5-q .g1-math .math-text {
+  direction: ltr;
+  unicode-bidi: isolate;
 }

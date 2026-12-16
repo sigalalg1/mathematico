@@ -35,7 +35,20 @@ const ACTIVITIES: Array<{ topic: string; id: string }> = [
   { topic: 'time-calculations', id: 'g5TimeDuration' },
   { topic: 'time-calculations', id: 'g5TimeAfter' },
   { topic: 'time-calculations', id: 'g5Clock24' },
-  { topic: 'word-problems', id: 'g5Words' },
+  { topic: 'decimal-structure', id: 'g5DecBuild' },
+  { topic: 'decimal-structure', id: 'g5DecWhich' },
+  { topic: 'decimal-structure', id: 'g5DecChange' },
+  { topic: 'column-add-subtract', id: 'g5ColAdd' },
+  { topic: 'column-add-subtract', id: 'g5ColSub' },
+  { topic: 'column-add-subtract', id: 'g5ColMissing' },
+  { topic: 'column-multiplication', id: 'g5ColMul' },
+  { topic: 'column-multiplication', id: 'g5ColMulPick' },
+  { topic: 'column-multiplication', id: 'g5MulSplit' },
+  { topic: 'comparison-problems', id: 'g5CmpPairs' },
+  { topic: 'comparison-problems', id: 'g5CmpStory' },
+  { topic: 'word-problems', id: 'g5WordsReview' },
+  { topic: 'word-problems', id: 'g5WordsTwoStep' },
+  { topic: 'word-problems', id: 'g5WordsMulti' },
 ];
 
 /** Tries each option in turn: a wrong pick returns to the same question for a retry, a right one moves on. */
@@ -62,9 +75,9 @@ async function solveByChoosing(page: Page, question: number, total: number) {
 test.describe('Grade 5 natural numbers (primary build)', () => {
   test.use({ baseURL: PRIMARY_URL });
 
-  test('Grade 5 lists the nine topics', async ({ page }) => {
+  test('Grade 5 lists the thirteen topics', async ({ page }) => {
     await page.goto('/grade/5');
-    for (const topic of ['long-division', 'multiply-divide-10-100-1000', 'order-of-operations', 'primes-factors', 'average-median', 'big-numbers', 'roman-numerals', 'time-calculations', 'word-problems']) {
+    for (const topic of ['decimal-structure', 'column-add-subtract', 'column-multiplication', 'comparison-problems', 'long-division', 'multiply-divide-10-100-1000', 'order-of-operations', 'primes-factors', 'average-median', 'big-numbers', 'roman-numerals', 'time-calculations', 'word-problems']) {
       await expect(page.locator(`a[href="/grade/5/${topic}"]`)).toBeVisible();
     }
   });

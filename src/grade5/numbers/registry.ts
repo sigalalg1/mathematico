@@ -1,6 +1,7 @@
 import type { Game, Topic } from '../../types';
 import type { TrainingActivityDefinition } from '../../types/training';
 import { averageActivities } from './average';
+import { addSubActivities, colMulActivities, compareProblemActivities, decimalActivities } from './book13';
 import { bigActivities } from './bigNumbers';
 import { divisionActivities } from './division';
 import { orderActivities } from './order';
@@ -33,6 +34,42 @@ export interface Grade5NumbersTopicDefinition {
 const GRADE = 5;
 
 export const GRADE5_NUMBERS_TOPICS: Grade5NumbersTopicDefinition[] = [
+  {
+    source: 'book 13 pp. 110-113 (printed)',
+    topic: { id: 'grade5DecimalStructure', gradeId: GRADE, enabled: true, path: '/grade/5/decimal-structure' },
+    titleKey: 'grade5N.decimal.title',
+    introKey: 'grade5N.decimal.listIntro',
+    activities: decimalActivities,
+    icons: ['3·10⁶', '2', '±1'],
+    motif: '10⁶',
+  },
+  {
+    source: 'book 13 pp. 121-123 (printed)',
+    topic: { id: 'grade5ColAddSub', gradeId: GRADE, enabled: true, path: '/grade/5/column-add-subtract' },
+    titleKey: 'grade5N.colAddSub.title',
+    introKey: 'grade5N.colAddSub.listIntro',
+    activities: addSubActivities,
+    icons: ['+', '−', '?'],
+    motif: '+ −',
+  },
+  {
+    source: 'book 13 pp. 139-141 (printed)',
+    topic: { id: 'grade5ColMultiply', gradeId: GRADE, enabled: true, path: '/grade/5/column-multiplication' },
+    titleKey: 'grade5N.colMul.title',
+    introKey: 'grade5N.colMul.listIntro',
+    activities: colMulActivities,
+    icons: ['×', '≈', '×·×'],
+    motif: '×',
+  },
+  {
+    source: 'book 13 pp. 165-166 (printed)',
+    topic: { id: 'grade5CompareProblems', gradeId: GRADE, enabled: true, path: '/grade/5/comparison-problems' },
+    titleKey: 'grade5N.compare.title',
+    introKey: 'grade5N.compare.listIntro',
+    activities: compareProblemActivities,
+    icons: ['(a,b)', '×k'],
+    motif: '⇄',
+  },
   {
     source: 'book 15 pp. 26-45',
     topic: { id: 'grade5LongDivision', gradeId: GRADE, enabled: true, path: '/grade/5/long-division' },
@@ -106,12 +143,12 @@ export const GRADE5_NUMBERS_TOPICS: Grade5NumbersTopicDefinition[] = [
     motif: '◔',
   },
   {
-    source: 'product choice (no single book page range)',
+    source: 'book 13 pp. 170-199 (printed): review, two-step and multi-step problems',
     topic: { id: 'grade5WordProblems', gradeId: GRADE, enabled: true, path: '/grade/5/word-problems' },
     titleKey: 'grade5N.words.title',
     introKey: 'grade5N.words.listIntro',
     activities: wordActivities,
-    icons: ['✎'],
+    icons: ['A', '2', '3+'],
     motif: '✎',
   },
 ];

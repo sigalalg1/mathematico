@@ -11,7 +11,11 @@ import { AVERAGE_BUILDERS, assertSoundMean, assertSoundMedian, assertSoundMissin
 import { BIG_BUILDERS, assertSoundCompare, assertSoundEstimate, assertSoundPlace, assertSoundRound, generateCompare, generateEstimate, generatePlace, generateRound, groupPattern, roundLeading, roundTo } from '../bigNumbers';
 import { ROMAN_BUILDERS, assertSoundRomanCalc, assertSoundRomanSeq, fromRoman, generateRomanCalc, generateRomanSeq, toRoman } from '../roman';
 import { TIME_BUILDERS, assertSoundAfter, assertSoundClock, assertSoundDuration, fmtTime, generateAfter, generateClock, generateDuration, parseTime } from '../time';
-import { WORD_BUILDERS, checkWord, generateWord } from '../words';
+import { WORD_BUILDERS, checkWord, generateWord, type WordSpec } from '../words';
+import {
+  ADDSUB_BUILDERS, COMPARE_BUILDERS, DECIMAL_BUILDERS, MUL_BUILDERS, assertSoundAdd, assertSoundAddMissing, assertSoundBuild, assertSoundChange, assertSoundMul, assertSoundPairs, assertSoundSplit,
+  assertSoundSub, assertSoundWhich, checkCompareStory, generateAdd, generateAddMissing, generateBuild, generateChange, generateCompareStory, generateMul, generatePairs, generateSplit, generateSub, generateWhich,
+} from '../book13';
 
 const LEVELS: G5Difficulty[] = ['basic', 'intermediate', 'hard'];
 
@@ -25,6 +29,10 @@ const ALL_BUILDERS: Record<string, G5Builder> = {
   ...ROMAN_BUILDERS,
   ...TIME_BUILDERS,
   ...WORD_BUILDERS,
+  ...DECIMAL_BUILDERS,
+  ...ADDSUB_BUILDERS,
+  ...MUL_BUILDERS,
+  ...COMPARE_BUILDERS,
 };
 
 function session(build: G5Builder, level: G5Difficulty, seed: number, count = 25): TrainingQuestion<G5Payload>[] {
@@ -38,7 +46,7 @@ function eachSpec<T>(generate: (random: () => number) => T, check: (spec: T) => 
 
 describe('every Grade 5 numbers builder', () => {
   it('returns the asked count, unique ids, the answer among 2-4 distinct options and a graded answer', () => {
-    expect(Object.keys(ALL_BUILDERS)).toHaveLength(31);
+    expect(Object.keys(ALL_BUILDERS)).toHaveLength(44);
     for (const [id, build] of Object.entries(ALL_BUILDERS)) {
       for (const level of LEVELS) {
         for (const seed of [1, 7, 2024]) {
@@ -298,13 +306,59 @@ describe('time', () => {
 });
 
 describe('word problems', () => {
-  it('the answer matches an independent recomputation from the printed numbers, in whole numbers', () => {
+  const chapters: WordSpec['chapter'][] = ['review', 'two', 'multi'];
+  it('the answer and the inner answer match an independent recomputation from the printed numbers, in whole numbers', () => {
+    for (const chapter of chapters) {
+      for (const level of LEVELS) {
+        eachSpec(
+          (random) => generateWord(chapter, level, random),
+          (spec) => {
+            const check = checkWord(spec);
+            expect(check.answer).toBe(spec.answer);
+            expect(check.inner).toBe(spec.inner);
+            expect(spec.chapter).toBe(chapter);
+            expect(Number.isInteger(spec.answer) && spec.answer >= 1).toBe(true);
+            if (spec.inner !== undefined) expect(Number.isInteger(spec.inner) && spec.inner >= 1).toBe(true);
+          },
+          400,
+        );
+      }
+    }
+  });
+});
+
+describe('book 13 decimal structure', () => {
+  it('builds, finds and changes digits soundly', () => {
     for (const level of LEVELS) {
+      eachSpec((random) => generateBuild(level, random), assertSoundBuild);
+      eachSpec((random) => generateWhich(level, random), assertSoundWhich);
+      eachSpec((random) => generateChange(level, random), assertSoundChange);
+    }
+  });
+});
+
+describe('book 13 column operations', () => {
+  it('adds, subtracts, finds missing numbers and multiplies soundly', () => {
+    for (const level of LEVELS) {
+      eachSpec((random) => generateAdd(level, random), assertSoundAdd);
+      eachSpec((random) => generateSub(level, random), assertSoundSub);
+      eachSpec((random) => generateAddMissing(level, random), assertSoundAddMissing);
+      eachSpec((random) => generateMul(level, random), assertSoundMul);
+      eachSpec((random) => generateSplit(level, random), assertSoundSplit);
+    }
+  });
+});
+
+describe('book 13 comparison problems', () => {
+  it('exactly one pair fits, and every story answer is recomputed from the printed numbers', () => {
+    for (const level of LEVELS) {
+      eachSpec((random) => generatePairs(level, random), assertSoundPairs);
       eachSpec(
-        (random) => generateWord(level, random),
-        (spec) => {
-          expect(checkWord(spec)).toBe(spec.answer);
-          expect(Number.isInteger(spec.answer) && spec.answer >= 1).toBe(true);
+        (random) => generateCompareStory(level, random),
+        (story) => {
+          expect(checkCompareStory(story)).toBe(story.answer);
+          expect(Number.isInteger(story.answer) && story.answer >= 1).toBe(true);
+          expect(story.slips.every((slip) => slip !== story.answer)).toBe(true);
         },
         400,
       );

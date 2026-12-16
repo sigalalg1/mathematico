@@ -21,7 +21,7 @@ function leaves(value: Json, prefix = ''): string[] {
 const ROOT = path.resolve(__dirname, '../../..');
 const read = (language: 'he' | 'en'): Json => JSON.parse(readFileSync(path.join(ROOT, `i18n/locales/${language}/fragments/grade5Numbers.json`), 'utf8')) as Json;
 
-const TOPIC_IDS = ['grade5LongDivision', 'grade5Times10', 'grade5OrderOps', 'grade5Primes', 'grade5Average', 'grade5BigNumbers', 'grade5Roman', 'grade5TimeCalc', 'grade5WordProblems'];
+const TOPIC_IDS = ['grade5DecimalStructure', 'grade5ColAddSub', 'grade5ColMultiply', 'grade5CompareProblems', 'grade5LongDivision', 'grade5Times10', 'grade5OrderOps', 'grade5Primes', 'grade5Average', 'grade5BigNumbers', 'grade5Roman', 'grade5TimeCalc', 'grade5WordProblems'];
 
 describe('Grade 5 numbers is registered', () => {
   it('adds nine grade-5 topics, each with playable activities and its own route under /grade/5/', () => {
@@ -34,11 +34,11 @@ describe('Grade 5 numbers is registered', () => {
       expect(topic.path!.startsWith('/grade/5/')).toBe(true);
       expect(TOPIC_GAMES[topic.id]).toHaveLength(activities.length);
     }
-    expect(new Set(GRADE5_NUMBERS_TOPICS.map((entry) => entry.topic.path)).size).toBe(9);
+    expect(new Set(GRADE5_NUMBERS_TOPICS.map((entry) => entry.topic.path)).size).toBe(13);
   });
 
   it('has 31 activities with unique g5 ids and paths, registered with training, licensing and the topic picker', () => {
-    expect(grade5NumbersActivities).toHaveLength(31);
+    expect(grade5NumbersActivities).toHaveLength(44);
     const ids = grade5NumbersActivities.map((activity) => activity.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const id of ids) expect(id.startsWith('g5')).toBe(true);
@@ -117,7 +117,7 @@ describe('Grade 5 numbers copy', () => {
       }
     }
     for (const key of ['correct', 'wrong', 'tryAgain', 'yes', 'no', 'kind.prime', 'kind.composite', 'kind.neither', 'sign.less', 'sign.equal', 'sign.greater']) needed.add(`grade5N.common.${key}`);
-    expect(needed.size).toBeGreaterThan(150);
+    expect(needed.size).toBeGreaterThan(200);
     for (const language of ['he', 'en'] as const) {
       const t = i18n.getFixedT(language);
       for (const key of needed) expect(t(key), `${language}:${key}`).not.toBe(key);

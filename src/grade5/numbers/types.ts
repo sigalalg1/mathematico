@@ -29,6 +29,10 @@ export interface G5Payload {
   visual: G5Visual;
   response: 'choice' | 'entry';
   optionStyle: G5OptionStyle;
+  /** A second instruction line under the story (the question of a word problem). */
+  askKey?: string;
+  /** Numbers are years: no thousands separator in the expression, the options or the sentences. */
+  plain?: boolean;
   explainKey: string;
   explainParams?: Record<string, string | number>;
 }
