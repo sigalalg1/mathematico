@@ -91,3 +91,19 @@ Assets (`public/brand/primary/`): `cheshbonix-mark.svg` (the mark alone, for oth
 - Mascot: final illustration to replace `Mascot.tsx` / `MascotHero` (placeholder: original orange rounded-square SVG with teal shoes, drawn in code). Extra poses for phase B/C: celebrating (summary), encouraging/try again, thinking, sleeping (empty state).
 - PWA icons: `public/brand/primary/mathletica-icon-192.png`, `-512.png` and `apple-touch-icon.png` are still the old artwork (tab icon is the new SVG).
 - Manifest colours: primary `themeColor`/`backgroundColor` are now the cream `#FBF7F0` in `bandConfig.ts`; now the new paper `#FBF8F1`; confirm when the final palette is signed off.
+
+## Fox brand (round 3)
+
+- **Logo:** the fox head (headband, plus sign) plus live Rubik text, `CheshbonixLogo` / `CheshbonixMark`. The same drawing
+  is `public/brand/primary/cheshbonix-mark.svg` and `cheshbonix-favicon.svg` (tab icon). The prototype's outlined
+  wordmark is kept as `cheshbonix-fox-logo-outlined.svg` (for print or sharing; the app uses live text so it follows the
+  UI language).
+- **PWA icons:** `mathletica-icon-192.png`, `mathletica-icon-512.png`, `apple-touch-icon.png` in `public/brand/primary/`
+  are the fox head on the cream background (regenerated with the repo's Playwright Chromium, padding 13%).
+- **Mascot:** `Mascot` / `MascotHero` render `public/brand/primary/cheshbonix-fox.png`, the prototype's refined fox with
+  the stray speckle pixels removed (small isolated components and off-palette fringe pixels dropped, cropped, 640px
+  wide). The home court scene embeds the same image. There is one pose; the `pose` prop is kept for existing call sites.
+- **No purple:** the pastel "lavender" token, balloon shooter art and the fractions guide are teal inside the primary band.
+- **Window fit:** home, single-exercise screens, account and profile use height-aware sizing (`clamp()` with `vh`,
+  compact top bar under `max-height: 800px`, and `useFitToWindow`, a CSS `zoom` of at most 45% reduction, for custom
+  grade scenes). Lists (topics, exam composer, results) and legal text scroll.

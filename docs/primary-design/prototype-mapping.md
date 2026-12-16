@@ -214,3 +214,11 @@ the "ההישגים שלי" tab opens `/activity` until the results page lands.
 Landing page: `/` and `/home` render the same `PrimaryHomePage` (the old welcome screen is no longer routed). On desktop
 and tablet (>= 761px wide) the home is height-aware (`100dvh`, `clamp()` with `vh`, the court scene shrinks), so it needs
 no page scroll from 650px of height. Practice screens use the same idea under `@media (max-height: 900px)`.
+
+## Fox prototype (round 3)
+
+Source: `cheshbonix-fox-brand-prototype`. Same structure as the colorful notebook v2 above; what changed is the brand:
+the fox head logo and tab icon, the fox in the court scene and on the summary screen (120px, 72px on short windows),
+and the fox on empty states, lessons and the sign-in screen (via `Mascot`). Where the prototype scrolls (home at laptop
+heights, practice, account) the app does not: see "Window fit" in design-system.md. Honest differences: no hint button or
+pause, no child profiles, the profile button reads "הפרופיל שלי".

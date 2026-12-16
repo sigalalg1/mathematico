@@ -1,9 +1,10 @@
-import type { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { useRef, type ReactNode } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { BrandHomeLink } from '../BrandHomeLink';
 import { InstallAppAction } from '../InstallAppAction';
 import { LanguageSwitcher } from '../LanguageSwitcher';
 import { PrimaryHeaderNav, PrimaryUserChip } from './PrimaryHeaderNav';
+import { useFitToWindow } from './useFitToWindow';
 
 export interface PrimaryPageLayoutProps {
   title: string;
@@ -42,6 +43,10 @@ export function PrimaryPageLayout({
   home = false,
   children,
 }: PrimaryPageLayoutProps) {
+  const mainRef = useRef<HTMLElement>(null);
+  const { pathname } = useLocation();
+  // Single-exercise pages and the short account screens never need page scroll on a laptop window.
+  useFitToWindow(mainRef, variant === 'game' || pathname === '/account' || pathname === '/profile' || pathname === '/reset-password');
   return (
     <div className={`cx-shell${variant === 'game' ? ' is-game' : ''}`} data-subject={subject}>
       <header className="cx-site-header">
@@ -53,7 +58,7 @@ export function PrimaryPageLayout({
           <PrimaryUserChip />
         </div>
       </header>
-      <main className="cx-container">
+      <main className="cx-container" ref={mainRef}>
         {home ? (
           children
         ) : (

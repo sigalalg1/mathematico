@@ -32,9 +32,10 @@ describe('primary design copy', () => {
 });
 
 describe('mascot and logo', () => {
-  it('mascot is decorative unless given a title, and is an svg (never an emoji)', () => {
+  it('mascot is the fox image, decorative unless given a title (never an emoji)', () => {
     const { container, rerender } = render(<Mascot />);
-    expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelector('img')).toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelector('img')).toHaveAttribute('src', '/brand/primary/cheshbonix-fox.png');
     rerender(<Mascot title="דמות" />);
     expect(screen.getByRole('img', { name: 'דמות' })).toBeInTheDocument();
   });
@@ -50,8 +51,8 @@ describe('mascot and logo', () => {
       const lockup = container.querySelector('.cx-logo-lockup');
       expect(lockup).toHaveAttribute('aria-label', 'חשבוניקס');
       expect(lockup?.querySelector('svg.cx-logo-mark')).toHaveAttribute('aria-hidden', 'true');
-      expect(lockup?.querySelector('svg path[fill="#B8D736"]')).not.toBeNull();
-      expect(lockup?.querySelector('svg g[fill="#39736E"]')).not.toBeNull();
+      expect(lockup?.querySelector('svg path[fill="#F4AB60"]')).not.toBeNull();
+      expect(lockup?.querySelector('svg path[fill="#8BBFB2"], svg path[stroke="#8BBFB2"]')).not.toBeNull();
       expect(container.querySelector('.cx-logo-word')).toHaveTextContent('חשבוניקס');
       expect(container.querySelector('img')).toBeNull();
       expect(container.querySelector('.cx-logo')).toHaveClass(`cx-logo-${size}`);

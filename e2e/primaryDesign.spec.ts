@@ -30,7 +30,7 @@ test.describe('primary colorful notebook design', () => {
     await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute('href', '/brand/primary/cheshbonix-favicon.svg');
     const svg = await page.request.get('/brand/primary/cheshbonix-mark.svg');
     expect(svg.ok()).toBe(true);
-    expect(await svg.text()).toContain('#B8D736');
+    expect(await svg.text()).toContain('#F4AB60');
     await page.locator('.language-switcher').first().click();
     await expect(page.locator('.cx-logo-lockup').first()).toHaveAttribute('aria-label', 'Cheshbonix');
     await expect(page.locator('.cx-logo-word').first()).toHaveText('Cheshbonix');

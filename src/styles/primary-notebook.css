@@ -1320,3 +1320,175 @@
 [data-band='primary'] .mb-popper-handle {
   fill: #255d58;
 }
+
+[data-band='primary'] .cx-mini-link-spacer {
+  visibility: hidden;
+}
+
+.cx-fox {
+  display: block;
+  object-fit: contain;
+  height: auto;
+}
+
+/* ---------------------- short desktop / tablet windows: compact top bar, account and profile */
+
+@media (min-width: 761px) and (max-height: 800px) {
+  [data-band='primary'] .cx-top-action {
+    padding: 4px 0 clamp(6px, 1.4vh, 14px);
+    margin-bottom: clamp(6px, 1.6vh, 18px);
+  }
+
+  [data-band='primary'] .cx-top-action .cx-back-button {
+    min-height: 30px;
+  }
+
+  [data-band='primary'] .cx-top-action .page-eyebrow {
+    display: none;
+  }
+
+  [data-band='primary'] .cx-top-action .page-title {
+    font-size: clamp(24px, 4.2vh, 36px);
+    margin-block: 0;
+  }
+
+  [data-band='primary'] .cx-shell .account-notice {
+    margin: 0 auto clamp(6px, 1.4vh, 16px);
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+
+  [data-band='primary'] .cx-shell .cx-auth {
+    gap: clamp(10px, 2vh, 24px);
+  }
+
+  [data-band='primary'] .cx-shell .cx-auth-hero {
+    padding: clamp(10px, 2vh, 24px);
+  }
+
+  [data-band='primary'] .cx-shell .cx-auth-mascot {
+    width: auto;
+    height: clamp(60px, 15vh, 170px);
+  }
+
+  [data-band='primary'] .cx-shell .cx-auth-form .account-panel {
+    padding: clamp(10px, 2vh, 24px) clamp(14px, 2vw, 24px);
+    gap: clamp(6px, 1.2vh, 14px);
+  }
+
+  [data-band='primary'] .cx-shell .account-form {
+    gap: clamp(6px, 1.2vh, 14px);
+  }
+
+  [data-band='primary'] .cx-shell .account-field input {
+    min-height: clamp(40px, 6vh, 48px);
+  }
+
+  [data-band='primary'] .cx-shell .account-tab,
+  [data-band='primary'] .cx-shell .cx-auth-form .btn {
+    min-height: 44px;
+  }
+
+  [data-band='primary'] .cx-profile {
+    gap: clamp(6px, 1.6vh, 18px);
+  }
+
+  [data-band='primary'] .cx-profile-card {
+    padding: clamp(10px, 2vh, 24px);
+  }
+
+  [data-band='primary'] .cx-profile-card form {
+    gap: clamp(6px, 1.2vh, 14px);
+  }
+}
+
+@media (min-width: 761px) and (max-height: 760px) {
+  [data-band='primary'] .cx-shell .account-tab {
+    min-height: 40px;
+  }
+
+  [data-band='primary'] .cx-shell .account-field {
+    gap: 3px;
+  }
+
+  [data-band='primary'] .cx-shell .account-forgot-link {
+    min-height: 30px;
+    padding-block: 2px;
+  }
+
+  [data-band='primary'] .cx-shell .cx-auth-form .btn-primary {
+    min-height: 44px;
+    padding-block: 6px;
+  }
+
+  [data-band='primary'] .cx-shell .account-guest-note {
+    margin-block: 0;
+    font-size: 13px;
+  }
+
+  [data-band='primary'] .cx-container > .legal-links {
+    margin: 4px 0 0;
+  }
+}
+
+@media (min-width: 761px) and (max-height: 760px) {
+  [data-band='primary'] .cx-shell .account-field input {
+    min-height: 40px !important;
+    padding-block: 4px;
+  }
+
+  [data-band='primary'] .cx-shell .account-forgot-link {
+    min-height: 28px !important;
+    margin-block: -4px;
+  }
+
+  [data-band='primary'] .cx-shell .cx-auth-form {
+    padding-block: 12px;
+  }
+
+  [data-band='primary'] .cx-shell .account-notice {
+    padding-block: 4px;
+  }
+}
+
+/* ------------------------------- game scenes shrink with the window (desktop, tablet) */
+
+@media (min-width: 761px) and (max-height: 820px) {
+  [data-band='primary'] .cx-shell .mb-scene {
+    min-height: calc(100dvh - 130px);
+  }
+
+  [data-band='primary'] .cx-shell .mb-play {
+    min-height: clamp(200px, 36vh, 365px);
+  }
+
+  [data-band='primary'] .cx-shell .mb-question {
+    padding-block: 6px;
+  }
+}
+
+@media (min-width: 761px) and (max-height: 820px) {
+  [data-band='primary'] .cx-shell .basketball-shell .tr-play {
+    min-height: min(690px, calc(100dvh - 175px));
+  }
+}
+
+[data-band='primary'] .cxe-summary-fox {
+  width: 120px;
+  height: 125px;
+  margin: 0 auto 4px;
+}
+
+@media (max-width: 760px) {
+  [data-band='primary'] .cxe-summary-fox {
+    width: 96px;
+    height: 100px;
+  }
+}
+
+@media (min-width: 761px) and (max-height: 760px) {
+  [data-band='primary'] .cxe-summary-fox {
+    width: 72px;
+    height: 76px;
+  }
+}

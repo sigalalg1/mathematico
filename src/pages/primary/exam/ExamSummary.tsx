@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { subjectToneForTopic } from '../../../topicsPicker/subjectTone';
 import { Panel } from '../../../components/primary/proto';
-import { NotebookIcon } from '../../../components/primary/NotebookIcon';
+import { Mascot } from '../../../components/primary/Mascot';
 import { MIN_ANSWERED_FOR_SUMMARY } from '../../../exam/examComposer';
 import { examActivityLabel, getExamActivity } from '../../../exam/examCatalog';
 import { recordExamResults } from '../../../exam/examRecording';
@@ -40,9 +40,7 @@ export function ExamSummary({ exam, answers, userId, onAgain, onEdit }: ExamSumm
   return (
     <div className="cxe-summary" data-testid="exam-summary">
       <div className="cxe-summary-head">
-        <span className="cxe-summary-flag" aria-hidden="true">
-          <NotebookIcon name="flag" size={56} />
-        </span>
+        <Mascot className="cxe-summary-fox" pose="celebrate" />
         <p className="cxe-total" data-testid="exam-total">
           {summary.answered > 0 ? t('primary.exam.summary.total', { answered: summary.answered, correct: summary.correct }) : t('primary.exam.summary.totalNone')}
         </p>

@@ -143,7 +143,7 @@ export function PrimaryHomePage() {
                 {t('primary.notebook.home.exam.quick')}
               </Link>
             ) : (
-              <span className="cx-mini-link-spacer" aria-hidden="true" />
+              <span className="cx-mini-link cx-mini-link-spacer" aria-hidden="true">{'\u00a0'}</span>
             )}
           </HomeCard>
 

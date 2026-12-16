@@ -6,7 +6,7 @@
   display: inline-flex;
   align-items: center;
   line-height: 1;
-  --cx-logo-h: 44px;
+  --cx-logo-h: 48px;
 }
 
 [data-band='primary'] .cx-logo-sm {
@@ -31,7 +31,7 @@
   flex: none;
   height: 100%;
   width: auto;
-  aspect-ratio: 66 / 54;
+  aspect-ratio: 1;
 }
 
 [data-band='primary'] .cx-logo-word {
