@@ -12,7 +12,9 @@ export type SoundName =
   | 'footballSave'
   | 'footballPost'
   | 'footballGoal'
-  | 'whistle';
+  | 'whistle'
+  | 'correct'
+  | 'wrong';
 
 let sharedContext: AudioContext | null = null;
 
@@ -159,6 +161,16 @@ export function playSoundEffect(name: SoundName): void {
         tone(ctx, { freq: 520, start: now, duration: 0.12, type: 'square', gain: 0.07 });
         tone(ctx, { freq: 720, start: now + 0.08, duration: 0.18, type: 'sine', gain: 0.13 });
         tone(ctx, { freq: 920, start: now + 0.17, duration: 0.24, type: 'sine', gain: 0.1 });
+        break;
+      // Answer feedback for children: a bright, rising two-note "ding-ding" (G5 then C6).
+      case 'correct':
+        tone(ctx, { freq: 783.99, start: now, duration: 0.14, type: 'sine', gain: 0.12 });
+        tone(ctx, { freq: 1046.5, start: now + 0.09, duration: 0.24, type: 'sine', gain: 0.12 });
+        break;
+      // A soft, low, falling "uh-oh" (G4 then E4, sine only): gentle, never buzzy or loud.
+      case 'wrong':
+        tone(ctx, { freq: 392, start: now, duration: 0.16, type: 'sine', gain: 0.09 });
+        tone(ctx, { freq: 311.13, start: now + 0.13, duration: 0.26, type: 'sine', gain: 0.08 });
         break;
       case 'whistle':
         tone(ctx, { freq: 1400, start: now, duration: 0.12, type: 'sine', gain: 0.08 });
