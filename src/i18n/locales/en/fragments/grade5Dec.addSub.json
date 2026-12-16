@@ -1,0 +1,106 @@
+{
+  "grade5Dec": {
+    "addSub": {
+      "title": "Adding and subtracting decimals",
+      "listIntro": "Add and subtract tenths and hundredths: in your head, with a missing number, in columns and in stories about money and measures.",
+      "skills": {
+        "g5DecAddSub": {
+          "gameName": "Add and subtract in your head",
+          "intro": "Add tenths to tenths and hundredths to hundredths. A picture can help.",
+          "gameDescription": "1.6 − 0.3, 1.27 + 0.7",
+          "prompt": "Calculate",
+          "difficulty": {
+            "basic": "Tenths, with a picture of the squares.",
+            "intermediate": "Hundredths, and a whole number with a decimal. Type the answer.",
+            "hard": "Bigger numbers and sums that cross a whole number. Type the answer."
+          }
+        },
+        "g5DecMissing": {
+          "gameName": "Find the missing number",
+          "intro": "Find the number that is missing in an addition or a subtraction.",
+          "gameDescription": "0.4 + ? = 0.59",
+          "prompt": "What is the missing number?",
+          "difficulty": {
+            "basic": "A tenths number is missing, choose the answer.",
+            "intermediate": "A hundredths number is missing. Type the answer.",
+            "hard": "Missing between tenths and hundredths, and in bigger numbers. Type the answer."
+          }
+        },
+        "g5DecVertical": {
+          "gameName": "Add and subtract in a column",
+          "intro": "Write the numbers with the decimal points under each other, and work from the smallest place to the biggest.",
+          "gameDescription": "Keep the points under each other",
+          "prompt": "Calculate in a column",
+          "difficulty": {
+            "basic": "No regrouping, choose the answer.",
+            "intermediate": "With regrouping (the marks help). Type the answer.",
+            "hard": "Numbers with a different count of digits after the point, and subtracting from a whole number. Type the answer."
+          }
+        },
+        "g5DecStory": {
+          "gameName": "Money and measures",
+          "intro": "In a story you decide whether to add or subtract, and then you calculate.",
+          "gameDescription": "Change, height, weight and amount",
+          "prompt": "Solve the story",
+          "difficulty": {
+            "basic": "Prices and measures with tenths. Choose the answer.",
+            "intermediate": "Prices and measures with hundredths. Type the answer.",
+            "hard": "Change from fifty or a hundred, and two-step stories. Type the answer."
+          }
+        }
+      },
+      "prompt": {
+        "calc": "Calculate.",
+        "missing": "Which number is missing?",
+        "vertical": "Calculate in a column. The points are under each other."
+      },
+      "explain": {
+        "add": "Add tenths to tenths and hundredths to hundredths. When you reach 10 or more, move it to the next place.",
+        "sub": "Subtract tenths from tenths and hundredths from hundredths. If you cannot, break one tenth into 10 hundredths.",
+        "missing": "Use the opposite operation: the missing part is found by subtracting or adding.",
+        "verticalAdd": "Start from the smallest place. Put the point under the point, and when a column makes 10 or more, carry 1.",
+        "verticalSub": "Start from the smallest place. Put the point under the point, and if you cannot subtract, borrow 1 from the column on the left.",
+        "story": "Read again: do you need to add or subtract? Then calculate."
+      },
+      "unit": {
+        "shekel": "₪",
+        "m": "m",
+        "kg": "kg",
+        "l": "L"
+      },
+      "story": {
+        "moneyTotal": "Dana bought a notebook for {{v1}} shekels and a pen for {{v2}} shekels. How much did she pay in all?",
+        "moneyChange": "Noam paid with a {{v1}} shekel note for something that costs {{v2}} shekels. How much change did he get?",
+        "moneyChange2": "Uri bought a book for {{v1}} shekels and a game for {{v2}} shekels, and paid with a {{v3}} shekel note. How much change did he get?",
+        "heightTaller": "Gai is {{v1}} m tall. Vered is {{v2}} m taller. How tall is Vered?",
+        "heightDiff": "Eyal is {{v1}} m tall and Yotam is {{v2}} m tall. What is the difference between their heights?",
+        "weightTotal": "A bag holds {{v1}} kg of apples and {{v2}} kg of pears. How many kg are in the bag?",
+        "pourLeft": "A bottle holds {{v1}} L. {{v2}} L were poured out. How much is left?",
+        "jumpMore": "In her first jump Noga jumped {{v2}} m and in her second {{v1}} m. By how much is the second jump longer?"
+      }
+    },
+    "lessons": {
+      "line-up-the-points": {
+        "tileTitle": "Lesson: points under points",
+        "steps": {
+          "align": {
+            "title": "Write in a column",
+            "body": "Write the decimal point under the decimal point, and ones under ones."
+          },
+          "carry": {
+            "title": "Add from the right",
+            "body": "6 hundredths and 9 hundredths are 15 hundredths. Write 5 and carry 1 to the tenths."
+          },
+          "done": {
+            "title": "On to the next column",
+            "body": "4 tenths, 3 tenths and 1 more are 8 tenths. And 1 whole plus 0 is 1 whole. The result: 1.85."
+          },
+          "zeros": {
+            "title": "A whole number",
+            "body": "When digits are missing after the point, imagine zeros: 30 is 30.0."
+          }
+        }
+      }
+    }
+  }
+}

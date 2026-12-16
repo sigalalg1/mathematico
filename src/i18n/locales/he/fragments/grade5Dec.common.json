@@ -1,0 +1,52 @@
+{
+  "topics": {
+    "grade5DecimalNumbers": {
+      "name": "מספרים עשרוניים",
+      "description": "עשיריות, מאיות ואלפיות, ערך המקום, השוואה וישר המספרים"
+    },
+    "grade5DecimalAddSub": {
+      "name": "חיבור וחיסור מספרים עשרוניים",
+      "description": "בראש, מספר חסר, במאונך וסיפורי כסף ומידות"
+    },
+    "grade5DecimalConvert": {
+      "name": "שברים, עשרוניים ועיגול",
+      "description": "הפיכת שבר למספר עשרוני, ועיגול לשלם ולעשירית"
+    },
+    "grade5Percent": {
+      "name": "אחוזים",
+      "description": "אחוז כחלק מ-100, אחוזים נפוצים ואחוז מכמות"
+    }
+  },
+  "grade5Dec": {
+    "common": {
+      "backToTopics": "כל הנושאים",
+      "completed": "הושלם",
+      "lessonDescription": "שיעור קצר עם תמונות",
+      "entryLabel": "כתבו את התשובה",
+      "check": "בדיקה",
+      "entryInvalid": "כתבו מספר, אפשר עם נקודה עשרונית.",
+      "choices": "תשובות אפשריות",
+      "correct": "נכון! כל הכבוד!",
+      "wrong": "כמעט.",
+      "tryAgain": "נסו שוב.",
+      "sign": {
+        "less": "קטן מ",
+        "equal": "שווה ל",
+        "greater": "גדול מ"
+      },
+      "visual": {
+        "grid": "ריבוע של מאה משבצות: צבועים {{shaded}} מתוך {{of}}, ועוד {{whole}} ריבועים מלאים",
+        "table": "טבלת מקומות: {{digits}}",
+        "line": "ישר מספרים מ-{{lo}} עד {{hi}}",
+        "vertical": "חישוב במאונך: {{top}} {{op}} {{bottom}}",
+        "bar": "כלי מלא חלקית"
+      },
+      "lesson": {
+        "progress": "שלב {{current}} מתוך {{total}}",
+        "back": "אחורה",
+        "next": "הבא",
+        "done": "סיימנו"
+      }
+    }
+  }
+}

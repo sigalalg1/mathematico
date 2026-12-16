@@ -1,0 +1,105 @@
+{
+  "grade5Dec": {
+    "percent": {
+      "title": "Percent",
+      "listIntro": "A percent is a part of 100: pictures, fractions and decimals, common percents and a percent of a quantity.",
+      "skills": {
+        "g5PercentMeaning": {
+          "gameName": "Percent and pictures",
+          "intro": "A square of one hundred is 100%. Each square is one percent, and 25 squares are 25%.",
+          "gameDescription": "How many percent are shaded?",
+          "prompt": "Percent in a picture",
+          "difficulty": {
+            "basic": "10%, 25%, 50% and a few more. Choose the answer.",
+            "intermediate": "Any percent up to 99. Choose the answer.",
+            "hard": "Also more than 100%, and you can type the answer."
+          }
+        },
+        "g5PercentConvert": {
+          "gameName": "Percent, fraction and decimal",
+          "intro": "A percent, a fraction with denominator 100 and a decimal are three names for the same part.",
+          "gameDescription": "31 out of 100 = 31% = 0.31",
+          "prompt": "Change the form",
+          "difficulty": {
+            "basic": "From hundredths to percent and back.",
+            "intermediate": "Percents and decimals: 0.3 is 30%.",
+            "hard": "Percents over 100%: 450% is 4.5. Type the answer."
+          }
+        },
+        "g5PercentCommon": {
+          "gameName": "Common percents",
+          "intro": "Common percents are simple parts: 50% is a half, 25% a quarter, 10% a tenth.",
+          "gameDescription": "50% = a half, 25% = a quarter",
+          "prompt": "Common percents",
+          "difficulty": {
+            "basic": "A partly filled jug, and simple fractions (half, quarter, tenth).",
+            "intermediate": "Fractions with denominators 5 and 10, and percents.",
+            "hard": "Fractions with denominators 20, 25 and 50. Type the answer."
+          }
+        },
+        "g5PercentOf": {
+          "gameName": "A percent of a quantity",
+          "intro": "Find a percent of a quantity using a fraction: 50% is a half, 25% a quarter, 10% a tenth.",
+          "gameDescription": "25% of 40 students",
+          "prompt": "A percent of a quantity",
+          "difficulty": {
+            "basic": "50%, 25%, 10% and 100% of round numbers. Choose the answer.",
+            "intermediate": "More percents such as 20%, 75% and 5%. Type the answer.",
+            "hard": "Any percent, and also \"what percent is it\". Type the answer."
+          }
+        }
+      },
+      "prompt": {
+        "gridToPercent": "What percent of the square is shaded?",
+        "gridToFraction": "Which fraction shows the shaded part?",
+        "fracToPct": "Write it as a percent.",
+        "decToPct": "Write it as a percent.",
+        "pctToFrac": "Which fraction equals the percent?",
+        "pctToDec": "Write it as a decimal.",
+        "bar": "What percent of the jug is full?",
+        "pctToFrac2": "Which simple fraction equals the percent?",
+        "fracToPct2": "Write the fraction as a percent.",
+        "of": "Work out {{p}}% of {{n}}.",
+        "whatPercent": "{{part}} out of {{n}}. What percent is that?"
+      },
+      "story": {
+        "students": "A class has {{n}} students. {{p}}% of them wore a hat. How many students wore a hat?",
+        "money": "Dan has {{n}} shekels. He saved {{p}}% of them. How many shekels did he save?",
+        "stickers": "Maya has a collection of {{n}} stickers. {{p}}% of them show animals. How many animal stickers are there?",
+        "pages": "A book has {{n}} pages. Rotem read {{p}}% of them. How many pages did she read?",
+        "cookies": "{{n}} cookies were baked. {{p}}% of them were eaten. How many cookies were eaten?"
+      },
+      "explain": {
+        "grid": "The square has 100 squares, and each is 1%. Count the shaded squares.",
+        "convert": "A percent is a part of 100: 1% is 0.01. Times 100 moves the point two places to the right.",
+        "bar": "The jug is split into ten parts. Each part is 10%.",
+        "common": "Turn the fraction into one with the denominator 100: that is the number of percent.",
+        "of": "Find 1% first (divide by 100), or use a known fraction: 50% is a half, 25% a quarter, 10% a tenth.",
+        "whatPercent": "Write a fraction with the denominator 100: how many hundredths of the quantity is it?"
+      }
+    },
+    "lessons": {
+      "part-of-100": {
+        "tileTitle": "Lesson: a percent is a part of 100",
+        "steps": {
+          "hundred": {
+            "title": "25 out of 100",
+            "body": "25 squares out of 100 are 25%. We can also write 25 hundredths, or 0.25."
+          },
+          "half": {
+            "title": "Common percents",
+            "body": "The jug is half full: 50%, a half. A quarter is 25% and a tenth is 10%."
+          },
+          "of": {
+            "title": "A percent of a quantity",
+            "body": "25% is a quarter. A quarter of 40 is 10. So 25% of 40 is 10."
+          },
+          "over": {
+            "title": "More than 100%",
+            "body": "A whole square and half a square: 100% plus 50% is 150%, or 1.5."
+          }
+        }
+      }
+    }
+  }
+}

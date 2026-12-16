@@ -1,0 +1,52 @@
+{
+  "topics": {
+    "grade5DecimalNumbers": {
+      "name": "Decimal numbers",
+      "description": "Tenths, hundredths, thousandths, place value, comparing and the number line"
+    },
+    "grade5DecimalAddSub": {
+      "name": "Adding and subtracting decimals",
+      "description": "In your head, missing numbers, in columns, and money and measures stories"
+    },
+    "grade5DecimalConvert": {
+      "name": "Fractions, decimals and rounding",
+      "description": "Fractions into decimals, and rounding to a whole number and a tenth"
+    },
+    "grade5Percent": {
+      "name": "Percent",
+      "description": "A percent as a part of 100, common percents and a percent of a quantity"
+    }
+  },
+  "grade5Dec": {
+    "common": {
+      "backToTopics": "All topics",
+      "completed": "Done",
+      "lessonDescription": "A short lesson with pictures",
+      "entryLabel": "Write the answer",
+      "check": "Check",
+      "entryInvalid": "Write a number; a decimal point is fine.",
+      "choices": "Possible answers",
+      "correct": "Right! Well done!",
+      "wrong": "Almost.",
+      "tryAgain": "Try again.",
+      "sign": {
+        "less": "less than",
+        "equal": "equal to",
+        "greater": "greater than"
+      },
+      "visual": {
+        "grid": "Hundred square: {{shaded}} of {{of}} shaded, plus {{whole}} full squares",
+        "table": "Place-value table: {{digits}}",
+        "line": "Number line from {{lo}} to {{hi}}",
+        "vertical": "Column calculation: {{top}} {{op}} {{bottom}}",
+        "bar": "A jug filled part way"
+      },
+      "lesson": {
+        "progress": "Step {{current}} of {{total}}",
+        "back": "Back",
+        "next": "Next",
+        "done": "Done"
+      }
+    }
+  }
+}
