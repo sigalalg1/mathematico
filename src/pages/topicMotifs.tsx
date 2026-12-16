@@ -9,6 +9,7 @@ import { grade3bTopicMotifs } from '../grade3/b/registry';
 import { grade3cTopicMotifs } from '../grade3/c/registry';
 import { grade3ATopicMotifs } from '../grade3/a/registry';
 import { grade5FractionsTopicMotifs } from '../grade5/fractions/registry';
+import { grade5NumbersTopicMotifs } from '../grade5/numbers/registry';
 
 /**
  * Each topic is represented by its own mathematical notation rather than a
@@ -40,4 +41,5 @@ export const TOPIC_MOTIF: Record<string, ReactNode> = {
   ...grade3cTopicMotifs,
   ...grade3ATopicMotifs,
   ...grade5FractionsTopicMotifs,
+  ...grade5NumbersTopicMotifs,
 };
