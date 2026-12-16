@@ -1,0 +1,51 @@
+{
+  "grade2books57": {
+    "mult": {
+      "title": "Starting multiplication",
+      "listIntro": "Spotting equal groups and an array of rows and columns.",
+      "container": {
+        "car": "car",
+        "shelf": "shelf",
+        "box": "box"
+      },
+      "equalGroups": {
+        "gameName": "Equal groups",
+        "gameDescription": "Is there the same number in every group?",
+        "intro": "In multiplication every group has the same number. Check the groups.",
+        "prompt": "Check whether every group has the same number of dots.",
+        "difficulty": {
+          "basic": "Groups of 2 to 4",
+          "intermediate": "A small difference between groups",
+          "hard": "Fix the picture, write the answer"
+        },
+        "promptYesNo": "Is there the same number of dots in every {{c}}?",
+        "promptPick": "Which picture fits the rule: the same number of dots in every {{c}}?",
+        "promptFix": "Every {{c}} should have the same number of dots, but one is different. How many dots should each {{c}} have?",
+        "explain": {
+          "yesNo": "Count the dots in each group and compare.",
+          "pick": "Check each picture on its own: are all the groups equal?",
+          "fix": "The number most groups have is the right one."
+        }
+      },
+      "array": {
+        "gameName": "Rows and columns",
+        "gameDescription": "Multiplication in an array: two exercises for one array",
+        "intro": "In a rectangular array you can count rows times the number in a row, or columns times the number in a column.",
+        "prompt": "Work it out from the picture of rows and columns.",
+        "difficulty": {
+          "basic": "Find the total",
+          "intermediate": "Find how many in a row",
+          "hard": "Two exercises for the same array"
+        },
+        "promptTotal": "There are {{rows}} rows with {{cols}} dots in each row. How many dots in all?",
+        "promptPerRow": "There are {{rows}} rows and {{total}} dots in all. How many dots in each row?",
+        "promptSecond": "The same array, another exercise. What is the missing number?",
+        "explain": {
+          "total": "Multiplication: the number of rows times the dots in a row.",
+          "perRow": "Look for the number that times the number of rows gives the total.",
+          "second": "Counting by columns, multiply the number of columns by the number of rows."
+        }
+      }
+    }
+  }
+}

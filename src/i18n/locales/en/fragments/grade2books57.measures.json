@@ -1,0 +1,182 @@
+{
+  "grade2books57": {
+    "measures": {
+      "title": "Measuring length and time",
+      "listIntro": "The ruler, lines, the clock, the 24-hour clock and parts of the day.",
+      "dayPart": {
+        "morning": "in the morning",
+        "noon": "at noon",
+        "afternoon": "in the afternoon",
+        "evening": "in the evening",
+        "night": "at night"
+      },
+      "event": {
+        "breakfast": "Breakfast",
+        "school": "School",
+        "lunch": "Lunch",
+        "homework": "Homework",
+        "dinner": "Dinner",
+        "sleep": "Sleep"
+      },
+      "duration": {
+        "half": "half an hour",
+        "h1": "1 hour",
+        "h2": "2 hours",
+        "hN": "{{n}} hours",
+        "h1half": "1 and a half hours",
+        "h2half": "2 and a half hours",
+        "hNhalf": "{{n}} and a half hours"
+      },
+      "dayTime": "{{time}} {{part}}",
+      "rulerOffset": {
+        "gameName": "A ruler that does not start at 0",
+        "gameDescription": "Measuring between two marks",
+        "intro": "When the segment does not start at 0, the length is the difference between the two marks.",
+        "prompt": "How long is the segment in cm?",
+        "difficulty": {
+          "basic": "The segment starts at 0",
+          "intermediate": "The segment starts at another mark",
+          "hard": "A longer ruler, write the answer"
+        },
+        "explain": {
+          "zero": "The mark where the segment ends is the length.",
+          "offset": "Subtract the mark where it starts from the mark where it ends."
+        }
+      },
+      "lengthOrder": {
+        "gameName": "Ordering by length",
+        "gameDescription": "The longest, the shortest and more",
+        "intro": "Compare the lengths of the objects in the picture.",
+        "prompt": "Compare the lengths of the objects in the picture.",
+        "difficulty": {
+          "basic": "Three objects",
+          "intermediate": "Four objects",
+          "hard": "Second place in the order"
+        },
+        "longest": "Which object is the longest?",
+        "shortest": "Which object is the shortest?",
+        "secondLongest": "Which object is in second place, counting from the longest?",
+        "secondShortest": "Which object is in second place, counting from the shortest?",
+        "explain": "Put the objects in order in your head, from the shortest to the longest."
+      },
+      "segments": {
+        "gameName": "A line of several segments",
+        "gameDescription": "The length of a broken line",
+        "intro": "The length of the line is the sum of the lengths of all its segments.",
+        "prompt": "Find the missing number on the line.",
+        "difficulty": {
+          "basic": "Two segments",
+          "intermediate": "Three segments",
+          "hard": "A missing segment, write the answer"
+        },
+        "promptTotal": "How long is the whole line?",
+        "promptPart": "How long is the segment with the question mark?",
+        "explain": {
+          "total": "Add the lengths of all the segments.",
+          "part": "Subtract the segments you can see from the total length."
+        }
+      },
+      "drawSegment": {
+        "gameName": "A segment of a given length",
+        "gameDescription": "At which mark does the segment end?",
+        "intro": "To draw a segment of a given length, start at a mark and move that many centimetres.",
+        "prompt": "Which mark on the ruler fits the end of the segment?",
+        "difficulty": {
+          "basic": "The segment starts at 0",
+          "intermediate": "The segment starts at another mark",
+          "hard": "Find the start, write the answer"
+        },
+        "promptFromZero": "A segment {{length}} cm long starts at 0 on the ruler. At which mark does it end?",
+        "promptEnd": "A segment {{length}} cm long starts at the mark {{mark}}. At which mark does it end?",
+        "promptStart": "A segment {{length}} cm long ends at the mark {{mark}}. At which mark does it start?",
+        "explain": {
+          "end": "Add the length to the place where the segment starts.",
+          "start": "Subtract the length from the place where the segment ends."
+        }
+      },
+      "setHands": {
+        "gameName": "Setting the hands",
+        "gameDescription": "Which clock shows the time?",
+        "intro": "The short hand shows the hour and the long hand shows the minutes. At half past the short hand is halfway between two numbers.",
+        "prompt": "Which clock shows the time?",
+        "difficulty": {
+          "basic": "Whole hours",
+          "intermediate": "Half hours too",
+          "hard": "Quarter hours too"
+        },
+        "promptWhole": "Which clock shows {{h}} o'clock?",
+        "promptHalf": "Which clock shows half past {{h}}?",
+        "promptDigital": "Which clock shows {{time}}?",
+        "explain": {
+          "hands": "The short hand shows the hour and the long hand shows the minutes.",
+          "half": "At half past the long hand is on 6 and the short hand is halfway between two numbers."
+        }
+      },
+      "clock24": {
+        "gameName": "The 24-hour clock",
+        "gameDescription": "From 12 hours to 24 hours and back",
+        "intro": "After 12 noon the digital clock goes on: 13:00, 14:00 and so on. Add 12 to the hours after noon.",
+        "prompt": "Switch between an ordinary clock and a 24-hour clock.",
+        "difficulty": {
+          "basic": "Afternoon and evening",
+          "intermediate": "Morning and night too, and back again",
+          "hard": "From the digital clock to the hands"
+        },
+        "promptTo24": "How do you write {{time}} on a 24-hour digital clock?",
+        "promptFrom24": "What time is this on an ordinary clock?",
+        "promptFace": "Which clock shows the digital time?",
+        "explain": {
+          "to24": "After 12 noon, add 12 to the hour.",
+          "from24": "From 13 on, subtract 12.",
+          "face": "The hands do not tell morning from evening: subtract 12 if needed."
+        }
+      },
+      "dayParts": {
+        "gameName": "Parts of the day",
+        "gameDescription": "Morning, noon, afternoon, evening and night",
+        "intro": "The day has parts: morning, noon, afternoon, evening and night.",
+        "prompt": "Which part of the day is it?",
+        "difficulty": {
+          "basic": "Whole hours",
+          "intermediate": "Half hours too",
+          "hard": "Find the time"
+        },
+        "promptPart": "Which part of the day is this time?",
+        "promptWhich": "Which of the times is {{part}}?",
+        "explain": "Think what people do at such an hour: breakfast, lessons, sleep."
+      },
+      "elapsed": {
+        "gameName": "How many hours passed?",
+        "gameDescription": "How long, and what time later",
+        "intro": "To know how long has passed, count hours from the first time to the second.",
+        "prompt": "Work out how long it is, or the time.",
+        "difficulty": {
+          "basic": "Whole hours",
+          "intermediate": "Half hours too",
+          "hard": "And what the time will be"
+        },
+        "promptDuration": "How much time passed from the first time to the second?",
+        "promptLater": "What will the time be in {{d}}?",
+        "explain": {
+          "duration": "Count whole hours from the start, then half an hour if needed.",
+          "later": "Add the whole hours first, then the half hour."
+        }
+      },
+      "eventOrder": {
+        "gameName": "The order of events",
+        "gameDescription": "What happened first and what came later",
+        "intro": "When you know the time of each thing, you can put them in order.",
+        "prompt": "By the times, what came first and what came later?",
+        "difficulty": {
+          "basic": "Three events, with clocks",
+          "intermediate": "Four events",
+          "hard": "Five events"
+        },
+        "promptFirst": "Which event happened first?",
+        "promptLast": "Which event happened last?",
+        "promptAfter": "Which event happened right after {{event}}?",
+        "explain": "Compare the times: the smaller time happened first."
+      }
+    }
+  }
+}

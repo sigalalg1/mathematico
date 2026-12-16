@@ -20,6 +20,7 @@ import { grade1LateTopicGames, grade1LateTopics } from '../grade1Late/registry';
 import { grade2MeasuresTopicGames, grade2MeasuresTopics } from '../grade2/measures/registry';
 import { grade2bTopicGames, grade2bTopics } from '../grade2/b/registry';
 import { grade2Book8TopicGames, grade2Book8Topics } from '../grade2/book8/registry';
+import { grade2Books57TopicGames, grade2Books57Topics } from '../grade2/books57/registry';
 import { grade2ATopicGames, grade2ATopics } from '../grade2/a/registry';
 import { grade3bTopicGames, grade3bTopics } from '../grade3/b/registry';
 import { grade3cTopicGames, grade3cTopics } from '../grade3/c/registry';
@@ -122,6 +123,7 @@ export const topics: Topic[] = [
   ...grade2MeasuresTopics,
   ...grade2bTopics,
   ...grade2Book8Topics,
+  ...grade2Books57Topics,
   // Grade 2 base arithmetic B01-B04, B09, B10 (see src/grade2/a).
   ...grade2ATopics,
   ...grade3bTopics,
@@ -168,6 +170,7 @@ export const TOPIC_GAMES: Partial<Record<string, Game[]>> = {
   ...grade2MeasuresTopicGames,
   ...grade2bTopicGames,
   ...grade2Book8TopicGames,
+  ...grade2Books57TopicGames,
   ...grade2ATopicGames,
   ...grade3bTopicGames,
   ...grade3cTopicGames,

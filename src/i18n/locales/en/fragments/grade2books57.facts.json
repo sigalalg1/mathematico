@@ -1,0 +1,117 @@
+{
+  "grade2books57": {
+    "facts": {
+      "title": "Addition and subtraction to 20",
+      "listIntro": "Whole and parts, difference, through ten, the addition table and equal parts.",
+      "partWhole": {
+        "gameName": "Whole and parts",
+        "gameDescription": "Find the missing number in the diagram",
+        "intro": "The whole is all the parts together. Add parts, or subtract a part from the whole.",
+        "prompt": "Find the missing number in the whole and parts diagram.",
+        "difficulty": {
+          "basic": "Two parts, whole up to 15",
+          "intermediate": "Two parts, whole up to 20",
+          "hard": "Three parts, write the answer"
+        },
+        "explain": {
+          "whole": "The whole is all the parts together: add them.",
+          "part": "Subtract the parts you can see from the whole."
+        }
+      },
+      "diffTemplate": {
+        "gameName": "The difference",
+        "gameDescription": "Fill in a number in the difference diagram",
+        "intro": "The difference tells how much bigger one number is than the other.",
+        "prompt": "Find the missing number in the difference diagram.",
+        "difficulty": {
+          "basic": "Up to 20, find the difference",
+          "intermediate": "Up to 50, other missing numbers too",
+          "hard": "Up to 100, write the answer"
+        },
+        "explain": {
+          "diff": "The difference is the bigger number minus the smaller.",
+          "small": "The smaller number is the bigger minus the difference.",
+          "big": "The bigger number is the smaller plus the difference."
+        }
+      },
+      "subTerms": {
+        "gameName": "Minuend, subtrahend, difference",
+        "gameDescription": "The names of the numbers in a subtraction",
+        "intro": "A subtraction has a minuend (the number we take from), a subtrahend (the number we take away) and a difference (the result).",
+        "prompt": "Look at the subtraction and answer.",
+        "difficulty": {
+          "basic": "Names of the numbers",
+          "intermediate": "An exercise with a given difference",
+          "hard": "The smallest difference"
+        },
+        "promptName": "In the subtraction, what is the name of the number {{n}}?",
+        "promptDiff": "Which subtraction gives the difference {{n}}?",
+        "promptSmallest": "Between which two numbers is the difference the smallest?",
+        "explain": {
+          "name": "The minuend comes first, the subtrahend second, and the difference is the result.",
+          "diff": "Work out the difference in each exercise and check.",
+          "smallest": "The closer two numbers are, the smaller their difference."
+        }
+      },
+      "bridge": {
+        "gameName": "Through ten",
+        "gameDescription": "Adding and subtracting through 10",
+        "intro": "To add 9 + 6, first make 10, then add what is left.",
+        "prompt": "Solve through 10.",
+        "difficulty": {
+          "basic": "Counters and the jump to 10",
+          "intermediate": "Complete, add and split",
+          "hard": "Sums and subtraction, write the answer"
+        },
+        "promptTokens": "How many counters move from the frame of {{b}} to the frame of {{a}} to make ten?",
+        "promptLanding": "Which number do you reach with the first jump?",
+        "promptSum": "What is the result at the end of the jumps?",
+        "promptSplit": "What number is missing in the split through 10?",
+        "promptSubtract": "What is the result? Jump back to 10 and keep going.",
+        "explain": {
+          "tokens": "How many are missing to make ten in the first frame?",
+          "landing": "First jump to the next ten.",
+          "sum": "After the jump to 10, add what is left.",
+          "split": "One part completes the ten, and the rest comes after.",
+          "subtract": "Jump back to 10, then take away what is left."
+        }
+      },
+      "addTable": {
+        "gameName": "The addition table",
+        "gameDescription": "Find a missing number in the table or in related exercises",
+        "intro": "In the table the result sits in the row and column of the two addends.",
+        "prompt": "Fill in the missing number.",
+        "difficulty": {
+          "basic": "Find a cell of the table",
+          "intermediate": "A missing cell or heading",
+          "hard": "A heading, and a series of related exercises"
+        },
+        "promptCell": "What is the result in the cell with the question mark?",
+        "promptHeader": "Which number is missing in the heading?",
+        "promptRelated": "What is the result of the last exercise?",
+        "explain": {
+          "cell": "Add the number of the row to the number of the column.",
+          "header": "Look at the cells already filled in the same row or column.",
+          "related": "In each exercise one addend grows and the other shrinks by the same amount."
+        }
+      },
+      "halves": {
+        "gameName": "Two equal parts",
+        "gameDescription": "An even number is two equal numbers",
+        "intro": "An even number can be split into two equal parts.",
+        "prompt": "Split the number into two equal parts.",
+        "difficulty": {
+          "basic": "Whole up to 12",
+          "intermediate": "Whole up to 20",
+          "hard": "Can it or can it not be split"
+        },
+        "promptBoth": "What is each of the two equal parts?",
+        "promptYesNo": "Can {{n}} be split into two equal parts?",
+        "explain": {
+          "both": "Look for a number that gives the whole when added to itself.",
+          "yesNo": "An even number is the sum of two equal numbers. Check the ones digit."
+        }
+      }
+    }
+  }
+}

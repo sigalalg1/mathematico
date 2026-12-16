@@ -1,0 +1,390 @@
+/* Grade 2 books 5-7 activities: drawings. Primary band only, existing primary tokens. */
+
+[data-band='primary'] .b57-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+[data-band='primary'] .b57-option {
+  position: relative;
+  min-height: 56px;
+}
+
+[data-band='primary'] .b57-q-clock .b57-option {
+  min-height: 132px;
+  display: grid;
+  place-items: center;
+}
+
+[data-band='primary'] .b57-q-clock .g2m-clock {
+  max-width: 100%;
+  height: auto;
+}
+
+[data-band='primary'] .b57-word {
+  font-size: var(--text-lg);
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+}
+
+[data-band='primary'] .b57-letter {
+  font-size: 28px;
+  font-weight: 900;
+}
+
+[data-band='primary'] .b57-entry-unit {
+  font-size: var(--text-lg);
+  font-weight: 800;
+  color: var(--text-h);
+}
+
+/* ------------------------------------------------------- whole and parts, difference */
+
+[data-band='primary'] .b57-pw,
+[data-band='primary'] .b57-diff {
+  display: grid;
+  justify-items: center;
+  margin-inline: auto;
+}
+
+[data-band='primary'] .b57-pw-whole,
+[data-band='primary'] .b57-pw-part,
+[data-band='primary'] .b57-diff-cell {
+  display: grid;
+  place-items: center;
+  min-width: 68px;
+  min-height: 56px;
+  border-radius: var(--radius-md);
+  font-size: 30px;
+}
+
+[data-band='primary'] .b57-pw-lines,
+[data-band='primary'] .b57-diff-arc {
+  width: 100%;
+  height: 24px;
+  fill: none;
+  stroke: var(--cx-purple);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+[data-band='primary'] .b57-pw-lines line,
+[data-band='primary'] .b57-diff-arc path {
+  vector-effect: non-scaling-stroke;
+}
+
+[data-band='primary'] .b57-pw-parts {
+  display: grid;
+  width: 100%;
+  justify-items: center;
+  gap: var(--space-2);
+}
+
+[data-band='primary'] .b57-diff {
+  width: min(100%, 260px);
+}
+
+[data-band='primary'] .b57-diff-ends {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+
+[data-band='primary'] .b57-diff-mid {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+
+[data-band='primary'] .b57-diff-caption {
+  font-weight: 800;
+  color: var(--cx-purple-dark);
+}
+
+/* --------------------------------------------------------------------- ten frames */
+
+[data-band='primary'] .b57-frames {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+[data-band='primary'] .b57-frame-figure {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  margin: 0;
+}
+
+[data-band='primary'] .b57-frame-count {
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--text-h);
+}
+
+[data-band='primary'] .b57-frame {
+  display: grid;
+  grid-template-columns: repeat(5, 30px);
+  gap: 3px;
+  padding: 6px;
+  border: 3px solid var(--cx-purple-line);
+  border-radius: var(--radius-md);
+  background: #fff;
+}
+
+[data-band='primary'] .b57-slot {
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--cx-purple-line);
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+}
+
+[data-band='primary'] .b57-slot.is-full::after {
+  content: '';
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--cx-orange);
+}
+
+/* ----------------------------------------------------------- number lines and jumps */
+
+[data-band='primary'] .b57-arc {
+  fill: none;
+  stroke: var(--cx-purple);
+  stroke-width: 2.5;
+}
+
+[data-band='primary'] .b57-jump-label {
+  fill: var(--cx-purple-dark);
+  font-size: 17px;
+  font-weight: 900;
+}
+
+[data-band='primary'] .b57-point {
+  fill: var(--cx-purple);
+}
+
+[data-band='primary'] .b57-tick {
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+
+[data-band='primary'] .b57-tick.is-major {
+  stroke: var(--cx-orange);
+  stroke-width: 4;
+}
+
+[data-band='primary'] .b57-box {
+  fill: #fff;
+  stroke: var(--cx-purple);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+[data-band='primary'] .b57-marker-value {
+  fill: var(--cx-purple-dark);
+  font-weight: 900;
+}
+
+[data-band='primary'] .g2b-tick-label.is-unknown,
+[data-band='primary'] .b57-jump-label.is-unknown,
+[data-band='primary'] .b57-segment-label.is-unknown {
+  fill: var(--cx-purple-dark);
+  font-weight: 900;
+}
+
+/* ------------------------------------------------------------ groups and arrays */
+
+[data-band='primary'] .b57-groups {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+[data-band='primary'] .b57-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 56px;
+  max-width: 96px;
+  min-height: 52px;
+  padding: 8px;
+  border: 3px solid var(--cx-purple-line);
+  border-radius: var(--radius-md);
+  background: #fff;
+}
+
+[data-band='primary'] .b57-groups.is-car .b57-group {
+  border-radius: 18px 18px 8px 8px;
+  border-color: var(--cx-purple);
+}
+
+[data-band='primary'] .b57-groups.is-shelf .b57-group {
+  border-width: 0 0 6px;
+  border-radius: 0;
+  border-color: var(--cx-orange);
+  background: transparent;
+}
+
+[data-band='primary'] .b57-groups.is-box .b57-group {
+  border-style: dashed;
+}
+
+[data-band='primary'] .b57-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--cx-purple);
+}
+
+[data-band='primary'] .b57-dot.is-big {
+  width: 24px;
+  height: 24px;
+  background: var(--cx-orange);
+}
+
+[data-band='primary'] .b57-sets {
+  display: grid;
+  gap: var(--space-3);
+}
+
+[data-band='primary'] .b57-set {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+[data-band='primary'] .b57-set-letter {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--cx-purple-soft);
+  color: var(--cx-purple-dark);
+  font-weight: 900;
+}
+
+[data-band='primary'] .b57-sets .b57-groups {
+  justify-content: flex-start;
+  gap: var(--space-2);
+}
+
+[data-band='primary'] .b57-sets .b57-group {
+  min-width: 44px;
+  padding: 5px;
+}
+
+[data-band='primary'] .b57-sets .b57-dot {
+  width: 11px;
+  height: 11px;
+}
+
+[data-band='primary'] .b57-array {
+  display: inline-grid;
+  gap: 6px;
+  padding: var(--space-3);
+  margin-inline: auto;
+  border: 3px solid var(--cx-purple-line);
+  border-radius: var(--radius-md);
+  background: #fff;
+}
+
+/* --------------------------------------------------------------- paths and time */
+
+[data-band='primary'] .b57-segment {
+  stroke: var(--cx-purple);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+[data-band='primary'] .b57-segment-label {
+  fill: var(--text-h);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+[data-band='primary'] .b57-path-total {
+  margin: 0;
+  text-align: center;
+  font-size: var(--text-lg);
+  font-weight: 800;
+  color: var(--text-h);
+}
+
+[data-band='primary'] .b57-total-value {
+  color: var(--cx-purple-dark);
+  font-weight: 900;
+}
+
+[data-band='primary'] .b57-digital {
+  display: inline-block;
+  min-width: 96px;
+  padding: 6px 14px;
+  border-radius: var(--radius-md);
+  background: var(--text-h);
+  color: #fff;
+  text-align: center;
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-band='primary'] .b57-digital.is-unknown {
+  background: var(--cx-purple-soft);
+  color: var(--cx-purple-dark);
+  border: 2px dashed var(--cx-purple);
+}
+
+[data-band='primary'] .b57-pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+[data-band='primary'] .b57-pair-arrow {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--cx-purple-dark);
+}
+
+[data-band='primary'] .b57-events {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-band='primary'] .b57-event {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid var(--cx-purple-line);
+  border-radius: var(--radius-md);
+  background: #fff;
+}
+
+[data-band='primary'] .b57-event-name {
+  font-size: var(--text-lg);
+  font-weight: 800;
+  color: var(--text-h);
+}
+
+[data-band='primary'] .b57-event .b57-digital {
+  font-size: 26px;
+  min-width: 84px;
+}

@@ -1,0 +1,68 @@
+{
+  "topics": {
+    "grade2Books57Facts": {
+      "name": "Addition and subtraction to 20: more practice",
+      "description": "Whole and parts, difference, through ten, the addition table and equal parts"
+    },
+    "grade2Books57Numbers": {
+      "name": "Numbers to 100 and to 1,000: more practice",
+      "description": "Between tens, placing on a line, the extended hundred board and ordering"
+    },
+    "grade2Books57Ops": {
+      "name": "Addition and subtraction: jumps and splitting",
+      "description": "The empty number line, tens and ones apart, and 100 minus a number"
+    },
+    "grade2Books57Mult": {
+      "name": "Starting multiplication: equal groups",
+      "description": "Spotting equal groups and an array of rows and columns"
+    },
+    "grade2Books57Measures": {
+      "name": "Measuring length and time: more practice",
+      "description": "The ruler, lines, the clock, 24 hours and parts of the day"
+    }
+  },
+  "grade2books57": {
+    "common": {
+      "backToTopics": "Grade 2 topics",
+      "completed": "Completed",
+      "correct": "Correct! Well done",
+      "wrong": "Almost!",
+      "tryAgain": "Try again.",
+      "check": "Check",
+      "entryLabel": "Write the answer",
+      "entryInvalid": "Write a whole number, for example 12.",
+      "choices": "Answer choices",
+      "letters": {
+        "a": "A",
+        "b": "B",
+        "c": "C",
+        "d": "D"
+      },
+      "terms": {
+        "minuend": "Minuend",
+        "subtrahend": "Subtrahend",
+        "difference": "Difference",
+        "yes": "Yes",
+        "no": "No"
+      },
+      "interval": "Between {{a}} and {{b}}"
+    },
+    "visual": {
+      "partWhole": "A whole and its parts",
+      "difference": "The difference between two numbers",
+      "diffCaption": "difference",
+      "tenFrames": "Two ten frames: {{a}} counters and {{b}} counters",
+      "jumps": "An empty number line with jumps",
+      "ticks": "A number line from {{from}} to {{to}}",
+      "groups": "Groups with {{counts}} dots",
+      "groupSet": "{{letter}}: groups with {{counts}} dots",
+      "array": "{{rows}} rows with {{cols}} dots in each row",
+      "ruler": "A ruler from 0 to {{max}}",
+      "path": "A line made of several segments",
+      "total": "In all:",
+      "digital": "Digital clock: {{time}}",
+      "events": "Events with their times",
+      "digitalPair": "A start time and an end time"
+    }
+  }
+}

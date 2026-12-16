@@ -5,6 +5,7 @@ import { grade1LateRoutes } from '../grade1Late/routes';
 import { grade2MeasuresRoutes } from '../grade2/measures/routes';
 import { grade2bRoutes } from '../grade2/b/routes';
 import { grade2Book8Routes } from '../grade2/book8/routes';
+import { grade2Books57Routes } from '../grade2/books57/routes';
 import { grade2ARoutes } from '../grade2/a/routes';
 import { grade3bRoutes } from '../grade3/b/routes';
 import { grade3cRoutes } from '../grade3/c/routes';
@@ -164,6 +165,7 @@ export function primaryRoutes() {
     ...grade2MeasuresRoutes(),
     ...grade2bRoutes(),
     ...grade2Book8Routes(),
+    ...grade2Books57Routes(),
     ...grade2ARoutes(),
     ...grade3bRoutes(),
     ...grade3cRoutes(),

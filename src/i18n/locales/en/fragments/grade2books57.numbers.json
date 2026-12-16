@@ -1,0 +1,87 @@
+{
+  "grade2books57": {
+    "numbers": {
+      "title": "Numbers to 100 and to 1,000",
+      "listIntro": "Between tens, the number line, the extended hundred board and ordering.",
+      "betweenTens": {
+        "gameName": "Between which tens?",
+        "gameDescription": "Between which whole tens the number is",
+        "intro": "Every number that is not a whole ten lies between two whole tens.",
+        "prompt": "Find between which whole tens the number lies.",
+        "difficulty": {
+          "basic": "Up to 60, with a number line",
+          "intermediate": "Up to 100",
+          "hard": "The ten before or after, write the answer"
+        },
+        "promptInterval": "Between which whole tens is {{n}}?",
+        "promptAfter": "What is the whole ten after {{n}}?",
+        "promptBefore": "What is the whole ten before {{n}}?",
+        "explain": {
+          "interval": "Look at the tens digit of the number.",
+          "tenAfter": "The ten after is bigger than the number.",
+          "tenBefore": "The ten before is smaller than the number."
+        }
+      },
+      "placement": {
+        "gameName": "Where on the line?",
+        "gameDescription": "Placing a number on a line and the nearest ten",
+        "intro": "The number is about where the mark is on the line.",
+        "prompt": "Which number fits the marked place on the line?",
+        "difficulty": {
+          "basic": "A line from 0 to 100",
+          "intermediate": "A stretch of fifty",
+          "hard": "The nearest ten, write the answer"
+        },
+        "promptPlace": "Which number fits the place of the question mark, about?",
+        "promptNearest": "Which whole ten is {{n}} closer to?",
+        "explain": {
+          "place": "Check between which tens the mark is, and in which half of that stretch.",
+          "nearest": "Check whether the ones digit is smaller or bigger than 5."
+        }
+      },
+      "lineTicks": {
+        "gameName": "A number line with marks",
+        "gameDescription": "Fill in the missing number on the line",
+        "intro": "From two written numbers you can tell the size of the step between marks.",
+        "prompt": "Which number is missing where the question mark is?",
+        "difficulty": {
+          "basic": "Steps of 1",
+          "intermediate": "Steps of 2 or 5",
+          "hard": "Steps of 10, up to 1,000 too"
+        },
+        "explain": "Find the size of the step between two marks, then count on from a written number."
+      },
+      "boardBig": {
+        "gameName": "The extended hundred board",
+        "gameDescription": "A missing number on a board from 101 to 1,000",
+        "intro": "On the board each number is 1 more than the one before it, and each row grows by 10.",
+        "prompt": "Which number is missing in the part of the board?",
+        "difficulty": {
+          "basic": "From 101 to 200",
+          "intermediate": "Up to 500",
+          "hard": "Up to 1,000, write the answer"
+        },
+        "explain": "Left to right it goes up by 1, top to bottom it goes up by 10."
+      },
+      "order": {
+        "gameName": "Ordering numbers",
+        "gameDescription": "Smallest to biggest, and who comes before and after",
+        "intro": "To order numbers compare the hundreds digit first, then the tens and the ones.",
+        "prompt": "Order numbers, or find the number before and after.",
+        "difficulty": {
+          "basic": "To 100",
+          "intermediate": "To 200",
+          "hard": "To 1,000"
+        },
+        "promptUp": "Which numbers are in order from smallest to biggest?",
+        "promptDown": "Which numbers are in order from biggest to smallest?",
+        "promptBefore": "Which number comes right before {{n}}?",
+        "promptAfter": "Which number comes right after {{n}}?",
+        "explain": {
+          "order": "Compare the leftmost digit first.",
+          "neighbor": "The number before is 1 less, and the number after is 1 more."
+        }
+      }
+    }
+  }
+}

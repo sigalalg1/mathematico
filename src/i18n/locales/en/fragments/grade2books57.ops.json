@@ -1,0 +1,77 @@
+{
+  "grade2books57": {
+    "ops": {
+      "title": "Addition and subtraction: jumps and splitting",
+      "listIntro": "Jumps on an empty number line, tens and ones apart, and 100 minus a number.",
+      "subFrom100": {
+        "gameName": "100 minus a number",
+        "gameDescription": "Subtracting from 100",
+        "intro": "100 is 10 tens. To subtract, open one ten into ones.",
+        "prompt": "Work out the result.",
+        "difficulty": {
+          "basic": "100 minus a one-digit number or a whole ten",
+          "intermediate": "100 minus a two-digit number",
+          "hard": "A missing subtrahend too, write the answer"
+        },
+        "promptMissing": "Which number is taken from 100? Write it.",
+        "explain": {
+          "result": "Open a ten into ones: 100 becomes 9 tens and 10 ones.",
+          "missing": "100 minus the subtrahend is the difference: work out what is missing."
+        }
+      },
+      "jumpAdd": {
+        "gameName": "Jumps in addition",
+        "gameDescription": "The empty line: tens first, then ones",
+        "intro": "Add with jumps: jump the tens first, then complete the next ten.",
+        "prompt": "Find the missing number on the line of jumps.",
+        "difficulty": {
+          "basic": "No regrouping",
+          "intermediate": "With regrouping",
+          "hard": "Write the result"
+        },
+        "promptLanding": "Which number do you land on with this jump?",
+        "promptSum": "What is the result at the end of the jumps?",
+        "explain": "Each jump adds the number written on it."
+      },
+      "jumpSub": {
+        "gameName": "Jumps in subtraction",
+        "gameDescription": "Jumping back and completing",
+        "intro": "To subtract, jump back, or add on from the subtrahend up to the minuend.",
+        "prompt": "Find the missing number on the line of jumps.",
+        "difficulty": {
+          "basic": "Jumping back, no regrouping",
+          "intermediate": "Jumping back and completing",
+          "hard": "Completing, write the answer"
+        },
+        "promptBackLanding": "Which number do you land on with this jump?",
+        "promptBackResult": "What is the result at the end of the jumps?",
+        "promptComplement": "How big is the last jump?",
+        "promptDifference": "How big is the jump from the smaller number to the bigger?",
+        "explain": {
+          "back": "A jump back makes the number smaller.",
+          "complement": "Work out how much is missing from the last place to the final number.",
+          "difference": "The difference is how much to add to the smaller number to reach the bigger."
+        }
+      },
+      "splitAdd": {
+        "gameName": "Tens and ones apart",
+        "gameDescription": "Adding in your head: tens, then ones",
+        "intro": "You can add the tens and the ones apart, then add the two results.",
+        "prompt": "Add the tens and the ones apart.",
+        "difficulty": {
+          "basic": "No regrouping",
+          "intermediate": "With regrouping",
+          "hard": "Work it out yourself"
+        },
+        "promptTens": "What is the sum of the tens?",
+        "promptOnes": "What is the sum of the ones?",
+        "promptTotal": "What is the result of the exercise?",
+        "explain": {
+          "tens": "Add only the whole tens.",
+          "ones": "Add only the ones.",
+          "total": "Add the sum of the tens to the sum of the ones."
+        }
+      }
+    }
+  }
+}
