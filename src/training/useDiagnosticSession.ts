@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { giveAnswerFeedback, nextFeedbackInstanceId } from '../audio/answerFeedback';
 import type { PlaceValueQuestion } from '../types/placeValue';
 import {
   buildDiagnosticSlots,
@@ -40,10 +41,12 @@ export function useDiagnosticSession() {
   const [result, setResult] = useState<DiagnosticResult | null>(null);
 
   const question = questions[index];
+  const [feedbackId] = useState(nextFeedbackInstanceId);
 
   function submit(raw: string) {
     if (phase !== 'answering') return;
     const correct = question.validate(raw);
+    giveAnswerFeedback(correct, `decimal:${feedbackId}:${index}`);
     setLastRaw(raw);
     setLastCorrect(correct);
     setPhase('feedback');

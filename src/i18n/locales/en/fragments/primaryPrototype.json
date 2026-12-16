@@ -57,12 +57,21 @@
       "countLabel": "{{current}}/{{max}}",
       "accountLink": "Account details and password",
       "progressLink": "My progress",
+      "feedbackTitle": "Feedback after an answer",
       "fields": {
         "nickname": {
           "label": "What is your name? A nickname is fine too",
           "hint": "Up to {{max}} characters. You can leave it empty.",
           "placeholder": "For example: Noa",
           "privacy": "The nickname is only used to greet you on screen."
+        },
+        "soundEnabled": {
+          "label": "Sound",
+          "hint": "A short sound after each answer: a happy one when right, a soft one when not."
+        },
+        "vibrationEnabled": {
+          "label": "Vibration",
+          "hint": "A short buzz after each answer, on phones that can vibrate."
         }
       }
     }

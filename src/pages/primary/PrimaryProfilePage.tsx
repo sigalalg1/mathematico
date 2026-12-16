@@ -5,7 +5,12 @@ import { PageLayout } from '../../components/PageLayout';
 import { Panel } from '../../components/primary/proto';
 import { useAuth } from '../../auth/useAuth';
 import { useProfileSettings } from '../../profile/useProfileSettings';
-import { PROFILE_FIELDS, type ProfileSettings } from '../../profile/profileSettings';
+import { PROFILE_FIELDS, type ProfileSettings, type TextFieldDef, type ToggleFieldDef } from '../../profile/profileSettings';
+import { vibrateForAnswer } from '../../audio/answerFeedback';
+import { playSoundEffect } from '../../audio/soundEffects';
+
+const TEXT_FIELDS = PROFILE_FIELDS.filter((field): field is TextFieldDef => field.type === 'text');
+const TOGGLE_FIELDS = PROFILE_FIELDS.filter((field): field is ToggleFieldDef => field.type === 'toggle');
 
 type Status = 'idle' | 'saved' | 'failed';
 
@@ -23,13 +28,13 @@ export function PrimaryProfilePage() {
   const [status, setStatus] = useState<Status>('idle');
   const [saving, setSaving] = useState(false);
 
-  const valueOf = (key: keyof ProfileSettings) => draft[key] ?? settings[key];
+  const valueOf = (key: TextFieldDef['key']): string => draft[key] ?? settings[key];
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
     setSaving(true);
     const patch: Partial<ProfileSettings> = {};
-    for (const field of PROFILE_FIELDS) patch[field.key] = field.sanitize(valueOf(field.key));
+    for (const field of TEXT_FIELDS) patch[field.key] = field.sanitize(valueOf(field.key));
     const result = await save(patch);
     setSaving(false);
     if (result.ok) {
@@ -40,13 +45,22 @@ export function PrimaryProfilePage() {
     }
   }
 
+  /** A switch takes effect at once (no Save needed); turning one on gives a short preview, as it is a user gesture. */
+  async function onToggle(key: ToggleFieldDef['key'], value: boolean) {
+    const result = await save({ [key]: value });
+    setStatus(result.ok ? 'saved' : 'failed');
+    if (!result.ok || !value) return;
+    if (key === 'soundEnabled') playSoundEffect('correct');
+    else vibrateForAnswer(true);
+  }
+
   return (
     <PageLayout title={t('primary.profile.pageTitle')} subtitle={t('primary.profile.pageSubtitle')} backTo="/home" backLabel={t('primary.tabs.home')}>
       <div className="cx-profile" data-testid="profile-page">
         <Panel className="cx-profile-card">
           <h2>{t('primary.profile.cardTitle')}</h2>
           <form onSubmit={(event) => void onSubmit(event)} noValidate>
-            {PROFILE_FIELDS.map((field) => {
+            {TEXT_FIELDS.map((field) => {
               const id = `profile-${field.key}`;
               const value = valueOf(field.key);
               return (
@@ -79,6 +93,29 @@ export function PrimaryProfilePage() {
                 </div>
               );
             })}
+            <fieldset className="cx-field cx-toggle-group">
+              <legend className="cx-field-label">{t('primary.profile.feedbackTitle')}</legend>
+              {TOGGLE_FIELDS.map((field) => {
+                const id = `profile-${field.key}`;
+                return (
+                  <div className="cx-toggle-row" key={field.key}>
+                    <input
+                      id={id}
+                      type="checkbox"
+                      role="switch"
+                      checked={settings[field.key]}
+                      aria-describedby={`${id}-hint`}
+                      data-testid={id}
+                      onChange={(event) => void onToggle(field.key, event.target.checked)}
+                    />
+                    <label htmlFor={id}>{t(field.labelKey)}</label>
+                    <p className="cx-field-note" id={`${id}-hint`}>
+                      {t(field.hintKey)}
+                    </p>
+                  </div>
+                );
+              })}
+            </fieldset>
             <div className="cx-profile-actions">
               <button type="submit" className="btn btn-primary" disabled={saving} data-testid="profile-save">
                 {t('primary.profile.save')}
