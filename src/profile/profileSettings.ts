@@ -16,16 +16,20 @@ import type { SupabaseClient, User } from '@supabase/supabase-js';
 export interface ProfileSettings {
   /** What the app calls the learner on screen. Empty string = not set. */
   nickname: string;
+  /** Plays a short sound after each answer (primary app). Default on. */
+  soundEnabled: boolean;
+  /** Vibrates briefly after each answer, where the device supports it. Default on. */
+  vibrationEnabled: boolean;
 }
 
 export type ProfileFieldKey = keyof ProfileSettings;
 
-export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = { nickname: '' };
+export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = { nickname: '', soundEnabled: true, vibrationEnabled: true };
 
 export const NICKNAME_MAX_LENGTH = 20;
 
-export interface ProfileFieldDef {
-  key: ProfileFieldKey;
+export interface TextFieldDef {
+  key: 'nickname';
   type: 'text';
   maxLength: number;
   /** i18n keys, all under `primary.profile.fields.<key>`. */
@@ -35,6 +39,23 @@ export interface ProfileFieldDef {
   /** Short privacy note shown under the field. */
   privacyKey: string;
   sanitize: (raw: unknown) => string;
+}
+
+/** An on/off switch. Both feedback switches default to ON. */
+export interface ToggleFieldDef {
+  key: 'soundEnabled' | 'vibrationEnabled';
+  type: 'toggle';
+  /** i18n keys, under `primary.profile.fields.<key>`. */
+  labelKey: string;
+  hintKey: string;
+  sanitize: (raw: unknown) => boolean;
+}
+
+export type ProfileFieldDef = TextFieldDef | ToggleFieldDef;
+
+/** A stored toggle is only ever a real boolean; anything else (missing, corrupt) means the default: on. */
+export function sanitizeToggle(raw: unknown): boolean {
+  return typeof raw === 'boolean' ? raw : true;
 }
 
 /**
@@ -64,7 +85,21 @@ export const PROFILE_FIELDS: readonly ProfileFieldDef[] = [
     placeholderKey: 'primary.profile.fields.nickname.placeholder',
     privacyKey: 'primary.profile.fields.nickname.privacy',
     sanitize: sanitizeNickname,
-  },
+  } satisfies TextFieldDef,
+  {
+    key: 'soundEnabled',
+    type: 'toggle',
+    labelKey: 'primary.profile.fields.soundEnabled.label',
+    hintKey: 'primary.profile.fields.soundEnabled.hint',
+    sanitize: sanitizeToggle,
+  } satisfies ToggleFieldDef,
+  {
+    key: 'vibrationEnabled',
+    type: 'toggle',
+    labelKey: 'primary.profile.fields.vibrationEnabled.label',
+    hintKey: 'primary.profile.fields.vibrationEnabled.hint',
+    sanitize: sanitizeToggle,
+  } satisfies ToggleFieldDef,
 ];
 
 /** Applies each field's sanitizer to whatever was read from storage or typed. */
@@ -72,7 +107,7 @@ export function normalizeProfileSettings(raw: unknown): ProfileSettings {
   const source = raw !== null && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
   const result: ProfileSettings = { ...DEFAULT_PROFILE_SETTINGS };
   for (const field of PROFILE_FIELDS) {
-    result[field.key] = field.sanitize(source[field.key]);
+    (result as unknown as Record<string, unknown>)[field.key] = field.sanitize(source[field.key]);
   }
   return result;
 }
@@ -93,7 +128,7 @@ export function readGuestProfile(storage: Pick<Storage, 'getItem'> = localStorag
 }
 
 /** Returns false when the device refused the write (private mode, quota). */
-export function writeGuestProfile(settings: ProfileSettings, storage: Pick<Storage, 'setItem'> = localStorage): boolean {
+export function writeGuestProfile(settings: Partial<ProfileSettings>, storage: Pick<Storage, 'setItem'> = localStorage): boolean {
   try {
     storage.setItem(GUEST_PROFILE_STORAGE_KEY, JSON.stringify(normalizeProfileSettings(settings)));
   } catch {

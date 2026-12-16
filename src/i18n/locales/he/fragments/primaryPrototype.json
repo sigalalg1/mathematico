@@ -57,12 +57,21 @@
       "countLabel": "{{current}}/{{max}}",
       "accountLink": "פרטי החשבון והסיסמה",
       "progressLink": "ההתקדמות שלי",
+      "feedbackTitle": "משוב אחרי תשובה",
       "fields": {
         "nickname": {
           "label": "איך קוראים לך? אפשר גם כינוי",
           "hint": "עד {{max}} תווים. אפשר להשאיר ריק.",
           "placeholder": "למשל: נועה",
           "privacy": "הכינוי משמש רק כדי לברך אותך על המסך."
+        },
+        "soundEnabled": {
+          "label": "צליל",
+          "hint": "צליל קצר אחרי כל תשובה: שמח כשנכון ועדין כשלא."
+        },
+        "vibrationEnabled": {
+          "label": "רטט",
+          "hint": "רטט קצר אחרי כל תשובה, בטלפונים שיכולים לרטוט."
         }
       }
     }
