@@ -1,6 +1,6 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { PersonIcon } from '../icons';
+import { PersonIcon, TrophyIcon } from '../icons';
 import { useProfileSettings } from '../../profile/useProfileSettings';
 
 /**
@@ -47,6 +47,16 @@ export function PrimaryUserChip() {
         {initial ? initial : <PersonIcon />}
       </span>
       <span className="cx-user-name">{nickname || t('primary.chip.guestName')}</span>
+    </NavLink>
+  );
+}
+
+/** Trophy button next to the profile chip: opens the achievements (progress) screen. */
+export function PrimaryTrophyLink() {
+  const { t } = useTranslation();
+  return (
+    <NavLink className="cx-trophy-link" to="/activity" aria-label={t('primary.tabs.achievements')} title={t('primary.tabs.achievements')} data-testid="trophy-link">
+      <TrophyIcon />
     </NavLink>
   );
 }
