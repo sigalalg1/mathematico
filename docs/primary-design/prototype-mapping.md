@@ -237,10 +237,10 @@ Source: `cheshbonix-calm-prototype.html`, diffed against `cheshbonix-updated-fox
 | --- | --- | --- |
 | Header / nav | Three tabs, trophy with label, English text link, quiet profile pill | Same; the fourth tab (achievements) removed, trophy shows its label (icon only on phones) |
 | Home | Greeting, "במה מתאמנים היום?", one large tinted card with the fox, two small cards | Same structure (`cx-calm-main`, `cx-calm-card`); court scene retired; card text hidden on short windows; the resume strip and the saved-list link are kept |
-| Topics | Vertical category list plus a paged result panel | Existing picker (topic cards plus a side panel of activities) flattened to the calm lines and one colour family; no pagination (page scrolls) |
-| Exam composer | Subject tabs, paged checkbox list, "your selection" panel | Existing grouped list plus side panel, flattened; no subject tabs or paging |
+| Topics | Vertical category list plus a paged result panel | Same layout: the grade's real topics as a vertical list, the activities of the chosen topic in a wide panel, search and grade chips above. No paging: the activity panel and the topic list scroll inside their own regions; the page never scrolls on desktop or tablet |
+| Exam composer | Subject tabs, paged checkbox list, "your selection" panel | Topic tabs (All plus the topics of the listed grades, built from the real catalogue), the checkbox list in its own scroll region, the selection panel beside it; no paging; page never scrolls on desktop or tablet |
 | Exam run / practice | Narrow centred panel, 5px progress bar, orange top border kept | Narrow panel, 5px teal progress bar, flat question card (orange top border dropped, deliberately) |
-| Summary | Heading with small fox, three plain stat cards, tabbed rows | Fox, three plain stat cards (one ink), result list; no tabs |
-| Achievements | Three stat cards and a paged history | Results page untouched apart from tokens (flat stat cards, one ink) |
+| Summary | Heading with small fox, three plain stat cards, tabbed rows | Same: compact heading with the fox, three stat cards, two tabs (how each topic went / practise more), rows in their own scroll region; no page scroll |
+| Achievements | Three stat cards and a paged history | Results page markup untouched (tokens and calm.css only): flat stat cards; the content region scrolls inside a fixed-height shell, no tabs or paging |
 | Account / profile / auth | Not in the prototype | Same calm tokens; profile keeps the sound and vibration switches |
-| 404 / empty states | Orange trophy empty state | Plain bordered box, 14px radius |
+| 404 / empty states | Orange trophy empty state | There is no 404 screen in the primary build: unknown paths redirect to the home screen, and another app's grade (e.g. /grade/7) shows a short notice page. Empty states are plain bordered boxes, 14px radius |

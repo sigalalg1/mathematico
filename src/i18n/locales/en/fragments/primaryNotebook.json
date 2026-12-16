@@ -71,7 +71,9 @@
           "correct": "Correct answers",
           "skipped": "Questions skipped",
           "topicsTitle": "How did each topic go?"
-        }
+        },
+        "tabAll": "All",
+        "tabsLabel": "Filter by topic"
       },
       "practice": {
         "modePractice": "Practice on a topic",

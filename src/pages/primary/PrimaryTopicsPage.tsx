@@ -198,25 +198,25 @@ function TopicsPicker({ userId }: { userId: string | null }) {
       <p className="cx-defaults-note" data-testid="topics-defaults-note">
         {t(choice ? 'primary.notebook.topics.defaultsNote' : 'primary.notebook.topics.chooseNote')}
       </p>
+      <div className="cxt-calm">
+        <FilterBar>
+          <SearchField
+            id="topics-search"
+            value={query}
+            onChange={setQuery}
+            label={t('primary.topicsPicker.searchLabel')}
+            placeholder={t('primary.topicsPicker.searchPlaceholder')}
+          />
+          <FilterPills
+            label={t('primary.topicsPicker.gradeFilter')}
+            caption={t('primary.notebook.gradeCaption')}
+            options={gradeOptions}
+            selected={[gradeId]}
+            onToggle={chooseGrade}
+          />
+        </FilterBar>
       <div className="cx-workspace cxt-workspace" data-testid="topics-picker">
         <section aria-label={t('primary.topicsPicker.sectionLabel')}>
-          <FilterBar>
-            <SearchField
-              id="topics-search"
-              value={query}
-              onChange={setQuery}
-              label={t('primary.topicsPicker.searchLabel')}
-              placeholder={t('primary.topicsPicker.searchPlaceholder')}
-            />
-            <FilterPills
-              label={t('primary.topicsPicker.gradeFilter')}
-              caption={t('primary.notebook.gradeCaption')}
-              options={gradeOptions}
-              selected={[gradeId]}
-              onToggle={chooseGrade}
-            />
-          </FilterBar>
-
           <p className="cxt-sr" role="status" data-testid="topics-count">
             {visible.length === 0 ? t('primary.topicsPicker.empty') : t('primary.topicsPicker.resultCount', { count: visible.length })}
           </p>
@@ -301,6 +301,7 @@ function TopicsPicker({ userId }: { userId: string | null }) {
           <p className="cxt-note">{t('primary.topicsPicker.stopNote')}</p>
           <p className="cxt-note">{t('primary.notebook.topics.rememberNote')}</p>
         </SidePanel>
+      </div>
       </div>
     </PageLayout>
   );

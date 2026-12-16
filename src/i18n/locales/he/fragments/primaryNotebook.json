@@ -71,7 +71,9 @@
           "correct": "תשובות נכונות",
           "skipped": "שאלות שדילגתם עליהן",
           "topicsTitle": "איך הלך בכל נושא?"
-        }
+        },
+        "tabAll": "הכול",
+        "tabsLabel": "סינון לפי נושא"
       },
       "practice": {
         "modePractice": "תרגול בנושא מסוים",
