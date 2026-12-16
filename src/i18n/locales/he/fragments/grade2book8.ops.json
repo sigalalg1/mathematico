@@ -197,15 +197,15 @@
       },
       "story": {
         "text": {
-          "remaining": "בסל היו {{start}} {{item}}. הוציאו מהסל {{n}} {{item}}. כמה {{item}} נשארו בסל?",
-          "added": "בסל היו {{start}} {{item}}. הוסיפו לסל {{n}} {{item}}. כמה {{item}} יש עכשיו בסל?",
-          "addedUnknown": "בסל היו {{start}} {{item}}. הוסיפו עוד {{item}} ועכשיו יש בסל {{end}}. כמה {{item}} הוסיפו?",
-          "removedUnknown": "בסל היו {{start}} {{item}}. הוציאו מהסל כמה {{item}} ונשארו {{end}}. כמה {{item}} הוציאו?",
+          "remaining": "על המגש היו {{start}} {{item}}. הורידו מהמגש {{n}} {{item}}. כמה {{item}} נשארו על המגש?",
+          "added": "על המגש היו {{start}} {{item}}. הניחו על המגש {{n}} {{item}}. כמה {{item}} יש עכשיו על המגש?",
+          "addedUnknown": "על המגש היו {{start}} {{item}}. הניחו עוד {{item}} ועכשיו יש על המגש {{end}}. כמה {{item}} הניחו?",
+          "removedUnknown": "על המגש היו {{start}} {{item}}. הורידו מהמגש כמה {{item}} ונשארו {{end}}. כמה {{item}} הורידו?",
           "difference": "בקופסה הראשונה יש {{a}} {{item}} ובקופסה השנייה {{b}} {{item}}. בכמה {{item}} יש יותר בקופסה הראשונה?",
           "groupsTotal": "יש {{groups}} {{containers}}. בכל {{container}} יש {{size}} {{item}}. כמה {{item}} יש בסך הכול?",
           "groupsShare": "חילקו {{total}} {{item}} שווה בשווה ל-{{groups}} {{containers}}. כמה {{item}} יש בכל {{container}}?",
-          "twoStep": "בסל היו {{start}} {{item}}. הוציאו מהסל {{a}} {{item}} ואחר כך הוסיפו {{b}} {{item}}. כמה {{item}} יש עכשיו בסל?",
-          "groupsPlus": "יש {{groups}} {{containers}}. בכל {{container}} יש {{size}} {{item}}. הוסיפו עוד {{extra}} {{item}}. כמה {{item}} יש עכשיו?"
+          "twoStep": "על המגש היו {{start}} {{item}}. הורידו מהמגש {{a}} {{item}} ואחר כך הניחו {{b}} {{item}}. כמה {{item}} יש עכשיו על המגש?",
+          "groupsPlus": "יש {{groups}} {{containers}}. בכל {{container}} יש {{size}} {{item}}. הניחו עוד {{extra}} {{item}}. כמה {{item}} יש עכשיו?"
         },
         "explain": {
           "remaining": "כשמוציאים, מחסרים.",

@@ -4,7 +4,7 @@ import { builderFor, createG5Activity, entryQuestion, makeQuestion, numericQuest
 import type { G5Difficulty } from './types';
 
 /**
- * Book 14 chapters A-D: equal fractions (A), expansion (B), reduction (C), expansion and reduction together (D).
+ * Equal fractions, expansion, reduction, expansion and reduction together.
  * Expanding multiplies the numerator and the denominator by the same number, reducing divides both; the value of the
  * fraction does not change.
  */

@@ -3,7 +3,7 @@ import { fmtUnits, gcd, UNITS } from './dec';
 import type { G5Difficulty } from './types';
 
 /**
- * Book 15 A (printed pp. 60-69, fractions and decimals when the denominator is not 10, 100 or 1,000): a fraction is
+ * Fractions and decimals when the denominator is not 10, 100 or 1,000: a fraction is
  * changed into tenths, hundredths or thousandths and written as a decimal, and a decimal is written as a fraction.
  * basic: halves, quarters, fifths; intermediate: twentieths, 25ths, 50ths and mixed numbers; hard: eighths, 40ths,
  * 200ths (needs verification: the exact denominators the book reaches).

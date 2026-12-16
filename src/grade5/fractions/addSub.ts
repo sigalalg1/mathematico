@@ -5,7 +5,7 @@ import { builderFor, createG5Activity, entryQuestion, textChoiceQuestion, wrongF
 import type { G5Difficulty } from './types';
 
 /**
- * Book 14 chapter F: adding and subtracting fractions and mixed numbers whose denominators differ. The method the
+ * Adding and subtracting fractions and mixed numbers whose denominators differ. The method the
  * book teaches: expand both to a common denominator, then add or subtract the numerators. Results are graded by
  * value, so any equal fraction is accepted (the book does not ask for lowest terms in this chapter).
  */

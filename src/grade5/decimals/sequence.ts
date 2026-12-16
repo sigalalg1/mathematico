@@ -2,7 +2,7 @@ import { builderFor, createG5Activity, decimalQuestion, entryFrom, pick, randomI
 import { fmtExact, fmtUnits, UNITS } from './dec';
 
 /**
- * Book 14 p. 207: jumping along the decimals in steps of 0.1, 0.01 and 0.001, up or down, across a whole number.
+ * Jumping along the decimals in steps of 0.1, 0.01 and 0.001, up or down, across a whole number.
  * basic: step 0.1 upward; intermediate: 0.1 and 0.01, up or down; hard: also 0.001 and "what is the step".
  */
 

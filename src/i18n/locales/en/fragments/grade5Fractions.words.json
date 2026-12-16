@@ -22,14 +22,14 @@
           }
         },
         "g5WordsWeights": {
-          "gameName": "Weights and boxes",
-          "intro": "Several boxes, each holding a fraction of a kilogram: what do they weigh together?",
+          "gameName": "Weights and recipes",
+          "intro": "Several baking trays, each needing a fraction of a kilogram: how much is needed in all?",
           "gameDescription": "Adding the same fraction again and again",
           "prompt": "How many kg?",
           "difficulty": {
-            "basic": "Several boxes of one kind, less than 1 kg.",
-            "intermediate": "Two kinds of fruit, and \"is it more than...\". You type the answer.",
-            "hard": "More boxes, denominators up to 12."
+            "basic": "Several trays of one recipe, less than 1 kg.",
+            "intermediate": "Two recipes, and \"is it enough...\". You type the answer.",
+            "hard": "More trays, denominators up to 12."
           }
         },
         "g5WordsQuantity": {
@@ -69,19 +69,19 @@
       "explain": {
         "parts": "The operation is adding or subtracting fractions: find a common denominator.",
         "left": "First work out how much is already done, then subtract from the whole. The whole is 1.",
-        "weights": "Add the same fraction as many times as there are boxes, then add the two weights with a common denominator.",
+        "weights": "Add the same fraction as many times as there are trays, then add the two weights with a common denominator.",
         "quantity": "Divide the quantity by the denominator to find one part, then multiply by the numerator."
       },
-      "fruit": {
-        "apricots": "dried apricots",
-        "dates": "dates",
-        "figs": "dried figs",
-        "plums": "dried plums"
+      "goods": {
+        "rice": "rice",
+        "flour": "flour",
+        "sugar": "sugar",
+        "lentils": "lentils"
       },
       "weights": {
-        "boxes": "A shop sells {{fa}} in boxes. Each box holds {{a}} kg. {{ca}} boxes were bought. How many kg were bought?",
-        "twoKinds": "A shop sells {{fa}} and {{fb}} in boxes. Each box of {{fa}} holds {{a}} kg and each box of {{fb}} holds {{b}} kg. Amir bought {{ca}} boxes of {{fa}} and {{cb}} of {{fb}}. How many kg did he buy in all?",
-        "moreThan": "A shop sells {{fa}} and {{fb}} in boxes. Each box of {{fa}} holds {{a}} kg and each box of {{fb}} holds {{b}} kg. Amir bought {{ca}} boxes of {{fa}} and {{cb}} of {{fb}}. Did he buy more than {{limit}} kg?"
+        "boxes": "A bakery makes cakes. Each tray needs {{a}} kg of {{fa}}. The bakery bakes {{ca}} trays. How many kg of {{fa}} are needed in all?",
+        "twoKinds": "One recipe needs {{a}} kg of {{fa}} and another recipe needs {{b}} kg of {{fb}}. The first is made {{ca}} times and the second {{cb}} times. How many kg of ingredients are needed in all?",
+        "enough": "One recipe needs {{a}} kg of {{fa}} and another recipe needs {{b}} kg of {{fb}}. The first is made {{ca}} times and the second {{cb}} times. Is {{limit}} kg of ingredients enough?"
       },
       "quantity": {
         "part": {

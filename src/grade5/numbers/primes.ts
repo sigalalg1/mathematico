@@ -2,7 +2,7 @@ import { TIMES, builderFor, createG5Activity, entryOr, numericQuestion, pick, ra
 import type { G5Difficulty } from './types';
 
 /**
- * Book 15 chapter C, "factoring into primes" (p. 39 and the practice that follows): a prime has exactly two factors
+ * Factoring into primes: a prime has exactly two factors
  * (1 and itself), a composite more than two, and 1 is neither. Numbers are written as products of primes.
  */
 

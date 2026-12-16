@@ -3,7 +3,7 @@ import type { G5Difficulty, G5Payload } from './types';
 import type { TrainingQuestion } from '../../types/training';
 
 /**
- * Book 15 chapter C (pp. 26-45): long division in the column layout by a one-digit and a two-digit divisor, with a
+ * Long division in the column layout by a one-digit and a two-digit divisor, with a
  * remainder that is always smaller than the divisor, and the check by multiplication (quotient x divisor + remainder).
  */
 

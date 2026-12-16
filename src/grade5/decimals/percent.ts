@@ -3,7 +3,7 @@ import { fmtExact, fmtUnits, gcd, parseDecimal, placesOf, UNITS } from './dec';
 import type { G5Difficulty } from './types';
 
 /**
- * Book 15, percent (printed pp. 97-112): a percent is a part of 100. Hundred-square pictures and jugs lead to "31 out
+ * Percent: a percent is a part of 100. Hundred-square pictures and jugs lead to "31 out
  * of 100 = 31% = 0.31", the common percents (10%, 20%, 25%, 50%, 75%, 100%) are tied to simple fractions, and a
  * percent of a quantity is found through them (25% of 40 students). Over 100% appears in the book (113%, 450%).
  */

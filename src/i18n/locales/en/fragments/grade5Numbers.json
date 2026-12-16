@@ -92,7 +92,7 @@
       "skills": {
         "g5Mul10": {
           "gameName": "Multiply by 10, 100, 1,000",
-          "gameDescription": "4,090 × 100",
+          "gameDescription": "7,060 × 100",
           "prompt": "Multiplying by ten, a hundred, a thousand",
           "difficulty": {
             "basic": "Multiply by 10 and 100. Choose the answer.",
@@ -103,7 +103,7 @@
         },
         "g5Div10": {
           "gameName": "Divide by 10, 100, 1,000",
-          "gameDescription": "305,000 : 100",
+          "gameDescription": "81,000 : 100",
           "prompt": "Dividing by ten, a hundred, a thousand",
           "difficulty": {
             "basic": "Divide by 10 and 100. Choose the answer.",
@@ -114,7 +114,7 @@
         },
         "g5MulWhole": {
           "gameName": "Multiply by whole tens and hundreds",
-          "gameDescription": "300 × 40",
+          "gameDescription": "500 × 60",
           "prompt": "Multiplying by tens and hundreds",
           "difficulty": {
             "basic": "3 × 4, then add the zeros. Choose the answer.",
@@ -125,7 +125,7 @@
         },
         "g5DivEquiv": {
           "gameName": "Division with zeros",
-          "gameDescription": "3,400 : 34 = 100",
+          "gameDescription": "5,600 : 56 = 100",
           "prompt": "Quotients that are linked",
           "difficulty": {
             "basic": "One zero is added. Choose the answer.",
@@ -160,7 +160,7 @@
       "skills": {
         "g5OrderEval": {
           "gameName": "Solve the exercise",
-          "gameDescription": "2,750,000 − 250,000 × 4",
+          "gameDescription": "2,480,000 − 130,000 × 5",
           "prompt": "Solve in the right order",
           "difficulty": {
             "basic": "Two operations, no brackets. Choose the answer.",
@@ -182,7 +182,7 @@
         },
         "g5OrderSigns": {
           "gameName": "Fill in the signs",
-          "gameDescription": "60,000 ? 30,000 ? 10,000",
+          "gameDescription": "80,000 ? 20,000 ? 40,000",
           "prompt": "Filling in the operation signs",
           "difficulty": {
             "basic": "Small numbers, no division.",
@@ -360,7 +360,7 @@
         },
         "g5BigCompare": {
           "gameName": "Comparing large numbers",
-          "gameDescription": "23,245,012 ? 23,045,012",
+          "gameDescription": "41,306,520 ? 41,036,520",
           "prompt": "Comparing large numbers",
           "difficulty": {
             "basic": "Six or seven digits: the sign, or the largest.",
@@ -444,7 +444,7 @@
       "skills": {
         "g5RomanRead": {
           "gameName": "Reading Roman numerals",
-          "gameDescription": "XIV = 14",
+          "gameDescription": "XVI = 16",
           "prompt": "Reading a Roman numeral",
           "difficulty": {
             "basic": "Numbers up to 39. Choose the answer.",
@@ -455,7 +455,7 @@
         },
         "g5RomanWrite": {
           "gameName": "Writing Roman numerals",
-          "gameDescription": "14 = XIV",
+          "gameDescription": "16 = XVI",
           "prompt": "Writing in Roman numerals",
           "difficulty": {
             "basic": "Numbers up to 39.",
@@ -466,7 +466,7 @@
         },
         "g5RomanCalc": {
           "gameName": "Roman calculations",
-          "gameDescription": "IX + XII",
+          "gameDescription": "VII + XIV",
           "prompt": "Calculating with Roman numerals",
           "difficulty": {
             "basic": "Adding and subtracting up to 39.",
@@ -506,7 +506,7 @@
       "skills": {
         "g5TimeDuration": {
           "gameName": "How long it took",
-          "gameDescription": "08:15 → 09:58",
+          "gameDescription": "07:25 → 10:12",
           "prompt": "Working out a duration",
           "difficulty": {
             "basic": "Within about an hour and a half. Choose the answer.",
@@ -791,7 +791,7 @@
       "skills": {
         "g5WordsReview": {
           "gameName": "Review: years, minutes and \"times\"",
-          "gameDescription": "opened in 1925, 40 years later",
+          "gameDescription": "built in 1960, 35 years later",
           "prompt": "Solving a one-step problem",
           "difficulty": {
             "basic": "Short one-step problems. Choose the answer.",
@@ -802,7 +802,7 @@
         },
         "g5WordsTwoStep": {
           "gameName": "Two-step problems",
-          "gameDescription": "3 boxes of 84",
+          "gameDescription": "7 packs of 4 notebooks",
           "prompt": "Solving a two-step problem",
           "difficulty": {
             "basic": "An inner question and a final question. Choose the answer.",
@@ -813,7 +813,7 @@
         },
         "g5WordsMulti": {
           "gameName": "Multi-step problems",
-          "gameDescription": "6 × 13 + 5 × 20",
+          "gameDescription": "8 × 15 + 3 × 40",
           "prompt": "Solving a multi-step problem",
           "difficulty": {
             "basic": "Problems with two or three steps. Choose the answer.",

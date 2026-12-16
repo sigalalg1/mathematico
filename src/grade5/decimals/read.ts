@@ -3,7 +3,7 @@ import { fmtUnits, fractionText, UNITS } from './dec';
 import type { G5Difficulty } from './types';
 
 /**
- * Book 14 A, C, E (printed pp. 129-211): tenths, hundredths and thousandths. A shaded picture, a fraction with a
+ * Tenths, hundredths and thousandths. A shaded picture, a fraction with a
  * denominator of 10, 100 or 1,000 (also as a mixed number) and the decimal are three names of one number.
  * basic: tenths; intermediate: hundredths and mixed numbers; hard: thousandths, typed answers.
  */

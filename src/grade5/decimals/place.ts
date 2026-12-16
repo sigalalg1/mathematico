@@ -3,7 +3,7 @@ import { fmtExact, fmtUnits, parseDecimal, UNITS } from './dec';
 import type { G5Difficulty } from './types';
 
 /**
- * Book 14 A, C, E and book 15 A (printed pp. 128-135, 170-171, 199-206): the place-value table of the decimal
+ * The place-value table of the decimal
  * structure (10, 1, tenths, hundredths, thousandths), the value of a digit, expanded form, how many tenths a number
  * holds and multiplying or dividing by 10, 100, 1,000 (the digits move across the point).
  */

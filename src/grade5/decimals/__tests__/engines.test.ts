@@ -203,8 +203,8 @@ describe('Grade 5 decimals are exact and sound', () => {
         expect(q.payload!.response).toBe(level === 'basic' ? 'choice' : 'entry');
       }
     }
-    // 1.46 + 0.39: only the hundredths column carries
-    const work = columnWork(1460, 390, '+', '1.85');
+    // 3.68 + 0.27: only the hundredths column carries
+    const work = columnWork(3680, 270, '+', '3.95');
     expect(work.carry.filter(Boolean)).toHaveLength(1);
     expect(regroupCount(columnWork(30000, 10900, '−', '19.1'))).toBeGreaterThan(0);
     expect(generateVertical('hard', seededRandom(3)).result).toBeGreaterThan(0);

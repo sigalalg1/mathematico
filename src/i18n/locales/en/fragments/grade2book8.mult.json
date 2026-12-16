@@ -17,7 +17,7 @@
         },
         "b8Template": {
           "gameName": "Multiplication and division template",
-          "gameDescription": "Packs, in each pack, in all",
+          "gameDescription": "Bags, items per bag, all the items",
           "intro": "From the template you write two multiplications and two divisions.",
           "prompt": "The template and its equations",
           "difficulty": {
@@ -95,15 +95,15 @@
       },
       "template": {
         "promptFit": "Which equation fits the template?",
-        "explainFit": "Packs times in each pack is the total. In a division the total comes first.",
+        "explainFit": "The number of bags times the items per bag gives all the items. In a division, all the items come first.",
         "promptMissing": "Which number is missing in the template?",
-        "explainMissing": "Packs times in each pack equals the total. You can also divide.",
+        "explainMissing": "Bags times items per bag equals all the items. You can also divide.",
         "promptWrite": {
           "mult": "Write a multiplication that fits the template, with the result.",
           "div": "Write a division that fits the template, with the result."
         },
         "explainWrite": {
-          "mult": "Multiply the number of packs by how many in each pack.",
+          "mult": "Multiply the number of bags by the items per bag.",
           "div": "The total comes first, and you divide by one of the other numbers."
         }
       },

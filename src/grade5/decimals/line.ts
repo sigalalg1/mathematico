@@ -3,7 +3,7 @@ import { fmtUnits, UNITS } from './dec';
 import type { LineMarker } from './types';
 
 /**
- * Book 14 pp. 128-211 and book 15 p. 71: decimals on the number line. A line of ten equal steps between two
+ * Decimals on the number line. A line of ten equal steps between two
  * neighbouring numbers is read (basic: tenths between two whole numbers; intermediate: hundredths between two
  * tenths; hard: thousandths between two hundredths). The marker sits at its true place.
  */

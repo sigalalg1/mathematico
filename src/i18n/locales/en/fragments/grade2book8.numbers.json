@@ -71,9 +71,9 @@
           }
         },
         "b8Riddle": {
-          "gameName": "Number riddle to 50",
-          "gameDescription": "Multiples, greater than and less than",
-          "intro": "Find a number between 1 and 50 from clues.",
+          "gameName": "Number riddle to 60",
+          "gameDescription": "Multiples, odd or even, the last digit",
+          "intro": "Find a number between 1 and 60 from clues.",
           "prompt": "Which number fits?",
           "difficulty": {
             "basic": "One clue: a multiple",
@@ -89,6 +89,9 @@
         "bothEven": "Both digits are even.",
         "same": "Both digits are the same.",
         "sumTen": "The digits add up to 10.",
+        "odd": "The number is odd.",
+        "even": "The number is even.",
+        "endsIn": "The last digit of the number is {{n}}.",
         "multOf": "The number is a multiple of {{n}}.",
         "gt": "The number is greater than {{n}}.",
         "lt": "The number is less than {{n}}."
@@ -102,8 +105,8 @@
       },
       "riddle": {
         "prompt": {
-          "pick": "Which number between 1 and 50 fits all the clues?",
-          "write": "Write a number between 1 and 50 that fits all the clues."
+          "pick": "Which number between 1 and 60 fits all the clues?",
+          "write": "Write a number between 1 and 60 that fits all the clues."
         },
         "explain": "A multiple of a number is in its times table."
       },
