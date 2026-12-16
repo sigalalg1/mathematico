@@ -1,5 +1,7 @@
 # Scoreboard (לוח תוצאות), primary band
 
+> Extended by `results-page.md` (effort, streak, per-topic levels, parents section). The remarks below on "no streak, no per-topic grouping, per-activity bars" describe the earlier basic version.
+
 Route `/activity`, primary build only (`import.meta.env.VITE_BAND === 'primary'` in `ActivityPage`). The full app and the middle band keep the original page. Owner decision: only plain, stored numbers. No mastery, confidence, badges or recommendations.
 
 Code: `src/scoreboard/aggregate.ts` (pure, unit tested), `src/pages/primary/PrimaryScoreboard.tsx`, `src/styles/primary-scoreboard.css` (loaded from `main.tsx` in a primary build), copy in `locales/{he,en}/fragments/primaryScoreboard.json`. Tracking, storage and schema are unchanged.

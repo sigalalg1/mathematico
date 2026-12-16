@@ -1,12 +1,14 @@
 {
   "scoreboard": {
-    "title": "My scoreboard",
-    "subtitle": "Here is what was saved from your practice",
+    "title": "My progress",
+    "subtitle": "Here is how much I practised and where I stand",
     "cards": {
-      "timeTotal": "Total practice time",
-      "timeWeek": "Practice time this week",
+      "timeTotal": "Time in timed challenges",
+      "timeWeek": "Timed-challenge time this week",
       "accuracy": "Correct answers",
+      "accuracySample": "out of {{count}} exercises",
       "days": "Days I practised this week",
+      "streak": "Days in a row",
       "exercises": "Exercises solved",
       "sessions": "Sessions completed"
     },
@@ -16,27 +18,85 @@
       "seconds": "{{seconds}} s",
       "none": "—"
     },
-    "timeNote": "Time is only measured in timed challenges. Regular practice does not save time, so it is not counted here.",
+    "timeNote": "Time is measured only in timed challenges. Regular practice does not store time, so it is not counted here.",
     "last": "Last session: {{name}}, {{date}}",
-    "progress": {
-      "title": "My accuracy by activity",
-      "subtitle": "The bar shows the share of correct answers among all exercises I solved in the activity.",
-      "rowMeta": "{{correct}} correct out of {{total}}",
-      "barLabel": "{{name}}: {{percent}}% correct answers",
-      "noAnswers": "No exercises yet"
+    "effort": {
+      "title": "How much I practised",
+      "weekTitle": "My week",
+      "weekSummary": "This week I practised on {{count}} of 7 days.",
+      "dayPracticed": "{{day}}: practised",
+      "dayEmpty": "{{day}}: did not practise",
+      "dayFuture": "{{day}}: not yet",
+      "today": "Today",
+      "highlight": {
+        "streak": "Wow, {{streak}} days in a row! Great persistence.",
+        "manyDays": "A great week: I practised on {{days}} days and solved {{exercises}} exercises.",
+        "someDays": "Nice! I practised on {{days}} days this week.",
+        "oneDay": "A good start: I already practised this week. A little more is easy.",
+        "none": "I have not practised yet this week. One short session is enough to start."
+      }
+    },
+    "standing": {
+      "title": "Where I stand",
+      "how": "How is this worked out?",
+      "howBody": "For each topic I look at up to my last {{sessions}} sessions in it. A level needs at least {{minSessions}} sessions and {{minAnswered}} exercises. {{strong}}% correct or more: knows it well. {{onTheWay}}% up to {{strongBelow}}%: on the way. Less than that: getting to know it. If a topic was not practised for {{stale}} days, it is suggested again. This is a picture of the sessions saved here, not a test and not a grade.",
+      "levels": {
+        "notEnough": "Not enough data yet",
+        "learning": "Getting to know it",
+        "onTheWay": "On the way",
+        "strong": "Knows it well"
+      },
+      "meter": "Level: {{level}}",
+      "gradeSummary": "I practised {{practiced}} topics, {{withLevel}} of them already have enough data for a level.",
+      "gradeSummaryOf": "I practised {{practiced}} of {{total}} topics, {{withLevel}} of them already have enough data for a level.",
+      "sample": "last {{count}} exercises",
+      "notEnoughHint": "A little more practice and a level will appear",
+      "staleTag": "Not practised for a while",
+      "practice": "Practise",
+      "practiceLabel": "Practise: {{topic}}",
+      "strongestTitle": "My strongest topics",
+      "strongestEmpty": "After enough sessions, the topics I know well will appear here.",
+      "revisitTitle": "Worth practising again",
+      "revisitBody": "Topics worth a little more practice, or that it has been a while since. No problem, this is part of learning.",
+      "revisitEmpty": "No special topic to come back to right now. You can pick a new topic.",
+      "gradeTopics": "Topics in the grade",
+      "unmapped": "{{count}} sessions could not be matched to a topic, so they are not in the levels."
+    },
+    "parents": {
+      "title": "For parents",
+      "open": "Show the summary for parents",
+      "summaryNone": "There is not enough data for a summary yet. After a few sessions one will appear here.",
+      "summary": "This week: practised on {{days}} days ({{exercises}} exercises). Overall {{sessions}} sessions and {{total}} exercises are saved. Of the topics with enough data: {{strong}} at knows it well, {{onTheWay}} on the way, {{learning}} just starting.",
+      "summaryNoLevels": "This week: practised on {{days}} days ({{exercises}} exercises). Overall {{sessions}} sessions and {{total}} exercises are saved. No topic has enough data yet to estimate a level.",
+      "tableCaption": "Details by topic",
+      "col": {
+        "topic": "Topic",
+        "answered": "Exercises (all time)",
+        "accuracy": "Accuracy in latest sessions",
+        "level": "Level",
+        "last": "Last practised"
+      },
+      "accuracyCell": "{{percent}}% of {{count}}",
+      "limits": "What is and is not here: only completed sessions on this device or the signed-in account are counted. Time is stored only for timed challenges. Exams are stored as regular sessions per topic, so there is no separate exam summary. History on a device is limited to the latest 200 sessions."
     },
     "next": {
-      "title": "Ready to keep going?",
+      "title": "Ready to continue?",
       "body": "A little more practice",
       "cta": "Keep practising",
-      "pick": "Choose a topic"
+      "pick": "Pick a topic"
     },
     "history": "See recent sessions",
-    "scope": "Only completed sessions on this device or in the signed-in account are counted.",
+    "scope": "Only completed sessions are counted, on this device or the signed-in account.",
     "empty": {
       "title": "No results yet",
-      "body": "After your first session you will see your time, correct answers and exercises solved here.",
+      "body": "After the first session, the days I practised, the exercises I solved and the topics I know will appear here.",
       "cta": "Start practising"
-    }
+    },
+    "error": {
+      "title": "We could not load the progress",
+      "body": "Something went wrong while loading. Your sessions were not deleted. You can try again.",
+      "retry": "Try again"
+    },
+    "loading": "Loading progress..."
   }
 }

@@ -32,6 +32,8 @@ export function ActivityPage() {
   const [sessions, setSessions] = useState<GameSession[]>([]);
   const [trainingResults, setTrainingResults] = useState<TrainingSessionResult[]>([]);
   const [loaded, setLoaded] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [showAllRecent, setShowAllRecent] = useState(false);
 
   useEffect(() => {
@@ -44,13 +46,16 @@ export function ActivityPage() {
         setSessions(history);
         setTrainingResults(results);
       })
+      .catch(() => {
+        if (!cancelled) setLoadFailed(true);
+      })
       .finally(() => {
         if (!cancelled) setLoaded(true);
       });
     return () => {
       cancelled = true;
     };
-  }, [user?.id, isInitializing]);
+  }, [user?.id, isInitializing, attempt]);
 
   // Personal-challenge results (see `TrainingActivityScreen`, only challenge
   // mode ever reaches this store) are aggregated into one card per distinct
@@ -64,9 +69,20 @@ export function ActivityPage() {
 
   return (
     <PageLayout title={isPrimary ? t('scoreboard.title') : t('activity.title')} backTo="/" backLabel={t('app.title')}>
+      {!loaded && isPrimary && <p role="status" className="scb-loading">{t('scoreboard.loading')}</p>}
       {loaded && !hasAnyActivity && !isPrimary && <p className="activity-empty">{t('activity.empty')}</p>}
       {loaded && !hasAnyActivity && isPrimary && (
-        <PrimaryScoreboard sessions={sessions} trainingResults={trainingResults} hasActivity={false} />
+        <PrimaryScoreboard
+          sessions={sessions}
+          trainingResults={trainingResults}
+          hasActivity={false}
+          error={loadFailed}
+          onRetry={() => {
+            setLoaded(false);
+            setLoadFailed(false);
+            setAttempt((value) => value + 1);
+          }}
+        />
       )}
 
       {loaded && hasAnyActivity && (
