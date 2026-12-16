@@ -1,0 +1,109 @@
+{
+  "topics": {
+    "grade1BooksLength": {
+      "name": "Measuring length",
+      "description": "Compare lengths, measure in units and in cm"
+    }
+  },
+  "grade1Books": {
+    "length": {
+      "title": "Measuring length",
+      "listIntro": "Compare lengths and measure in units and in centimetres.",
+      "skills": {
+        "g1bLenCompare": {
+          "gameName": "Which is longer?",
+          "gameDescription": "Compare the lengths of strips",
+          "intro": "Put the strips together at one end and see which is longer.",
+          "prompt": "Compare lengths",
+          "difficulty": {
+            "basic": "Two strips that start at the same place.",
+            "intermediate": "The strips are moved, and some are equal.",
+            "hard": "Three tilted strips: the longest and the shortest."
+          }
+        },
+        "g1bLenIndirect": {
+          "gameName": "Compare with a ribbon",
+          "gameDescription": "Measure with a ribbon or a stick",
+          "intro": "When we cannot put them together, we use a ribbon to compare.",
+          "prompt": "Compare with a ribbon",
+          "difficulty": {
+            "basic": "The ribbon shows which strip is longer.",
+            "intermediate": "Even a difference of one.",
+            "hard": "Also: does the stick fit between the posts?"
+          }
+        },
+        "g1bLenUnits": {
+          "gameName": "Measure in units",
+          "gameDescription": "Paper clips, cubes and steps",
+          "intro": "Count how many units lie along the strip.",
+          "prompt": "Measure in units",
+          "difficulty": {
+            "basic": "Count the units along one strip.",
+            "intermediate": "Compare two strips measured with the same unit.",
+            "hard": "How many more units in the longer strip."
+          }
+        },
+        "g1bLenCm": {
+          "gameName": "Read the ruler",
+          "gameDescription": "How many cm long is the crayon?",
+          "intro": "Look at the ruler and read the length in centimetres.",
+          "prompt": "Read the ruler",
+          "difficulty": {
+            "basic": "A crayon starting at 0, ruler to 10.",
+            "intermediate": "A ruler to 15.",
+            "hard": "The crayon does not start at 0."
+          }
+        },
+        "g1bRulerMark": {
+          "gameName": "Move the flag on the ruler",
+          "gameDescription": "Mark a length on the ruler",
+          "intro": "Move the flag to the right mark on the ruler.",
+          "prompt": "Mark on the ruler",
+          "difficulty": {
+            "basic": "Mark a number of cm up to 10.",
+            "intermediate": "A ruler to 15.",
+            "hard": "Mark where the crayon ends when it does not start at 0."
+          }
+        }
+      },
+      "prompt": {
+        "longer": "Which strip is longer?",
+        "shorter": "Which strip is shorter?",
+        "longest": "Which strip is the longest?",
+        "shortest": "Which strip is the shortest?",
+        "via": "The ribbon measures both strips. Which strip is longer?",
+        "fit": "Does the stick fit between the posts?",
+        "countUnits": "How many {{unit}} are along the strip?",
+        "howManyMore": "How many more {{unit}} are in the longer strip?",
+        "readCm": "How many cm long is the crayon?",
+        "markCm": "Move the flag to {{n}} cm.",
+        "markEnd": "The crayon starts at {{from}} and is {{n}} cm long. Where does it end?"
+      },
+      "explain": {
+        "alignEnd": "Imagine putting the strips together at one end.",
+        "viaStrip": "The ribbon is as long as strip A. Check if it is longer or shorter than strip B.",
+        "fit": "Check if the stick is shorter than the gap.",
+        "countUnits": "Count each unit once, with no gaps.",
+        "sameUnit": "Count how many units are in each strip.",
+        "cmFromZero": "The left end is on 0. Read where the other end is.",
+        "cmFromMark": "Count how many cm are between the two ends.",
+        "markCm": "Count the cm from 0 to the flag.",
+        "markEnd": "Start at the number where the crayon starts, and count on more cm."
+      },
+      "unit": {
+        "clip": "paper clips",
+        "cube": "cubes",
+        "step": "steps"
+      },
+      "alt": {
+        "bars": "Strips to compare",
+        "via": "Two strips and a ribbon",
+        "fit": "A stick and a gap between two posts",
+        "units": "A strip measured in units",
+        "ruler": "A ruler in centimetres"
+      },
+      "lower": "Less",
+      "raise": "More"
+    }
+  }
+}

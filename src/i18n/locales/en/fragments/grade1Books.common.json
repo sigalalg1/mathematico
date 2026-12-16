@@ -1,0 +1,71 @@
+{
+  "grade1Books": {
+    "common": {
+      "backToTopics": "Grade 1 topics",
+      "completed": "Done",
+      "check": "Check",
+      "choices": "Answer choices",
+      "correct": "Right! Well done",
+      "wrong": "Almost!",
+      "tryAgain": "Try again."
+    },
+    "words": {
+      "a": "A",
+      "b": "B",
+      "c": "C",
+      "equal": "Equal",
+      "yes": "Yes",
+      "no": "No",
+      "above": "Above",
+      "below": "Below",
+      "beside": "Beside",
+      "left": "On the left",
+      "right": "On the right",
+      "start": "Start",
+      "ribbon": "Ribbon",
+      "before": "Early",
+      "ontime": "On time",
+      "after": "Late",
+      "dl0": "Su",
+      "dl1": "Mo",
+      "dl2": "Tu",
+      "dl3": "We",
+      "dl4": "Th",
+      "dl5": "Fr",
+      "dl6": "Sa",
+      "d0": "Sunday",
+      "d1": "Monday",
+      "d2": "Tuesday",
+      "d3": "Wednesday",
+      "d4": "Thursday",
+      "d5": "Friday",
+      "d6": "Saturday",
+      "m0": "January",
+      "m1": "February",
+      "m2": "March",
+      "m3": "April",
+      "m4": "May",
+      "m5": "June",
+      "m6": "July",
+      "m7": "August",
+      "m8": "September",
+      "m9": "October",
+      "m10": "November",
+      "m11": "December"
+    },
+    "shapes": {
+      "circle": "circle",
+      "square": "square",
+      "triangle": "triangle",
+      "star": "star",
+      "diamond": "diamond",
+      "heart": "heart"
+    },
+    "dir": {
+      "up": "up",
+      "down": "down",
+      "left": "left",
+      "right": "right"
+    }
+  }
+}
