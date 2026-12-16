@@ -152,4 +152,21 @@ test.describe('Grade 5 natural numbers (primary build)', () => {
       }
     }
   });
+
+  // The page has no seed parameter: every load draws a new question, so many loads stand in for many seeds.
+  test('no sideways scrolling across many generated questions of the number-heavy activities', async ({ page }) => {
+    test.setTimeout(900_000);
+    await page.setViewportSize({ width: 390, height: 844 });
+    const heavy = ACTIVITIES.filter(({ id }) => /^g5(Dec|Big|ColAdd|ColSub|ColMissing|ColMul|MulSplit|Mul10|Div10|Estimate|Order|Roman|Cmp|Words)/.test(id));
+    for (const { topic, id } of heavy) {
+      for (const level of ['basic', 'intermediate', 'hard']) {
+        for (let attempt = 0; attempt < 15; attempt += 1) {
+          await page.goto(`/grade/5/${topic}/${id}?difficulty=${level}&count=5&start=1`);
+          await expect(page.getByTestId('g5-question')).toBeVisible();
+          const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+          expect(overflow, `${id} ${level} #${attempt}`).toBeLessThanOrEqual(0);
+        }
+      }
+    }
+  });
 });
