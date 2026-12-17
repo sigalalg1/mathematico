@@ -39,3 +39,13 @@
 .sr-right .sr-tag { color: #1f6f43; font-weight: 700; }
 .sr-right .sr-val { color: #1f6f43; font-weight: 800; background: #e6f4ea; padding: 0 8px; border-radius: 8px; }
 .sr-region { max-height: 38vh; overflow: auto; overscroll-behavior: contain; margin: 8px 0; }
+.sr-toggle { margin-top: 6px; font-size: 0.9rem; background: none; border: 0; padding: 2px 0; cursor: pointer; }
+.sr-full {
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px dashed var(--calm-line, #dbe1db);
+  border-radius: 10px;
+  background: #fafcfa;
+  max-height: 46vh;
+  overflow: auto;
+}

@@ -121,6 +121,9 @@ export interface TrainingActivityDefinition<TPayload = never> {
 export interface TrainingAnswerRecord {
   questionId: string;
   prompt: string;
+  /** The question's `payload.promptKey` / `promptParams` when it has them; absent on older records. */
+  promptKey?: string;
+  promptParams?: Record<string, unknown>;
   answer: string;
   correctAnswer: string;
   isCorrect: boolean;

@@ -99,7 +99,9 @@
         "listLabel": "Questions I got wrong",
         "yours": "My answer:",
         "skippedTag": "Skipped",
-        "correct": "Correct answer:"
+        "correct": "Correct answer:",
+        "showFull": "Show the full question",
+        "hideFull": "Hide"
       },
       "foldAll": "Hide all",
       "unfoldAll": "Show all",
