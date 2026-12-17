@@ -159,6 +159,14 @@ describe('ActivityPage — recent activity', () => {
     renderWithProviders(<ActivityPage />, ['/activity']);
     expect(await screen.findByText(t('multiplicationTables.gameName'))).toBeInTheDocument();
   });
+
+  it('shows the name, not the raw id, of a practice run saved under a training activity id', async () => {
+    seedLegacySession('g3DivisYesNo', 4, 5);
+    renderWithProviders(<ActivityPage />, ['/activity']);
+    await screen.findByText(t('activity.recent.title'));
+    expect(screen.queryByText('g3DivisYesNo')).not.toBeInTheDocument();
+    expect(document.querySelector('.activity-row-game')?.textContent).toMatch(/[֐-׿]/);
+  });
 });
 
 describe('ActivityPage — Hebrew RTL and English LTR', () => {
