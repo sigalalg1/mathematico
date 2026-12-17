@@ -58,7 +58,7 @@
         "skip": "Skip",
         "skipHint": "You can skip. The question counts as skipped, not as a mistake.",
         "skippedAnnounce": "Question skipped.",
-        "leave": "Leave the test",
+        "leave": "Stop and go back",
         "next": "Next question",
         "finish": "To the test summary",
         "correct": "Right! Well done",
