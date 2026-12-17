@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { playSoundEffect, setSoundMuted } from '../soundEffects';
+import { FOX_DANCE_NOTES, playSoundEffect, setSoundMuted } from '../soundEffects';
 
 /**
  * A minimal fake Web Audio graph that records every oscillator's starting
@@ -89,5 +89,22 @@ describe('global mute (the profile sound switch)', () => {
     setSoundMuted(false);
     playSoundEffect('hit');
     expect(capturedFrequencies.length).toBeGreaterThan(0);
+  });
+});
+
+describe('foxDance tune', () => {
+  afterEach(() => setSoundMuted(false));
+
+  it('does nothing while muted', () => {
+    setSoundMuted(true);
+    playSoundEffect('foxDance');
+    expect(capturedFrequencies).toHaveLength(0);
+  });
+
+  it('plays its whole melody when sound is on, and never throws without Web Audio', () => {
+    playSoundEffect('foxDance');
+    expect(capturedFrequencies.length).toBeGreaterThanOrEqual(FOX_DANCE_NOTES.length);
+    vi.unstubAllGlobals();
+    expect(() => playSoundEffect('foxDance')).not.toThrow();
   });
 });

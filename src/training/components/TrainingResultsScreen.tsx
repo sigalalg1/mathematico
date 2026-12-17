@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { getActiveBand } from '../../bands/bands';
-import { Mascot } from '../../components/primary/Mascot';
+import { FoxDance } from '../../components/primary/FoxDance';
 import { MathText } from '../../components/MathText';
 import { MistakesReview } from '../../components/primary/MistakesReview';
 import { reviewItemsFromPractice } from '../../components/primary/summaryReview';
@@ -91,9 +91,7 @@ export function TrainingResultsScreen({
 
   return (
     <div className="tr-results" data-testid="tr-results">
-      {isPrimary && (
-        <Mascot pose="celebrate" className="tr-results-mascot" title={t('primary.practice.mascotAlt')} />
-      )}
+      {isPrimary && <FoxDance className="tr-results-mascot" />}
       <h2 className="tr-results-title">
         {isPrimary
           ? t(isChallenge ? 'primary.practice.resultsChallenge' : 'primary.practice.resultsPractice')
