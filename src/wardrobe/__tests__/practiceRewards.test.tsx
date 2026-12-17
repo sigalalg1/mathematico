@@ -3,7 +3,7 @@ import { cleanup, screen } from '@testing-library/react';
 import { renderWithProviders, resetLanguage } from '../../test/testUtils';
 import { setActiveBandOverride } from '../../bands/bands';
 import { TrainingResultsScreen } from '../../training/components/TrainingResultsScreen';
-import { readFox } from '../foxStore';
+import { balanceOf, readFox } from '../foxStore';
 import type { TrainingSessionResult } from '../../types/training';
 
 beforeEach(() => {
@@ -35,22 +35,44 @@ function renderResults(r: TrainingSessionResult) {
 }
 
 describe('practice summary rewards', () => {
-  it('counts a practice with 5 answered questions once, wrong answers included, and announces the unlock', () => {
+  it('counts a practice with 5 answered questions once, wrong answers included, and shows what it earned', () => {
     renderResults(result('s1', 2, 3));
+    // 5 answered * 2 + 2 correct * 3 = 16
     expect(readFox('guest').count).toBe(1);
-    expect(screen.getByTestId('fox-unlock').textContent).toContain('כדורגל');
-    expect(screen.getByTestId('summary-fox-progress').textContent).toContain('עוד אימון אחד');
+    expect(balanceOf(readFox('guest'))).toBe(1016);
+    expect(screen.getByTestId('summary-tokens-earned').textContent).toBe('הרווחת 16 אסימונים');
+    expect(screen.getByTestId('summary-tokens-balance').textContent).toContain('1016 אסימונים');
+    expect(screen.queryByTestId('summary-tokens-cap')).toBeNull();
     cleanup();
-    // the same summary again (re-render, reload): no second count, no second notice
+    // the same summary again (re-render, reload): no second payment, no second earn line, balance unchanged
     renderResults(result('s1', 2, 3));
     expect(readFox('guest').count).toBe(1);
-    expect(screen.queryByTestId('fox-unlock')).toBeNull();
+    expect(balanceOf(readFox('guest'))).toBe(1016);
+    expect(screen.queryByTestId('summary-tokens-earned')).toBeNull();
+    expect(screen.getByTestId('summary-tokens-balance').textContent).toContain('1016 אסימונים');
   });
 
-  it('does not count fewer than 5 answered questions', () => {
+  it('says calmly that the daily limit was reached and still counts the practice', () => {
+    renderResults(result('a', 5, 0)); // 25
+    cleanup();
+    renderResults(result('b', 5, 0));
+    cleanup();
+    renderResults(result('c', 5, 0));
+    cleanup();
+    renderResults(result('d', 5, 0)); // 100 today
+    cleanup();
+    renderResults(result('e', 5, 0));
+    expect(readFox('guest').count).toBe(5);
+    expect(balanceOf(readFox('guest'))).toBe(1100);
+    expect(screen.queryByTestId('summary-tokens-earned')).toBeNull();
+    expect(screen.getByTestId('summary-tokens-cap').textContent).toContain('מכסת האסימונים להיום');
+  });
+
+  it('does not count fewer than 5 answered questions and pays nothing', () => {
     renderResults(result('s2', 2, 2));
     expect(readFox('guest').count).toBe(0);
-    expect(screen.queryByTestId('fox-unlock')).toBeNull();
+    expect(balanceOf(readFox('guest'))).toBe(1000);
+    expect(screen.queryByTestId('summary-tokens-earned')).toBeNull();
   });
 
   it('plays the chosen celebration dance instead of a random one', () => {

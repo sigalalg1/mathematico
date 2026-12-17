@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useFox } from '../../wardrobe/useFox';
-import { practicesToNext } from '../../wardrobe/foxStore';
+import { balanceOf } from '../../wardrobe/foxStore';
 import '../../wardrobe/wardrobe.css';
 import { useTranslation } from 'react-i18next';
 import { PageLayout } from '../../components/PageLayout';
@@ -35,7 +35,7 @@ export function PrimaryHomePage() {
   const userId = user?.id ?? null;
   const { nickname } = useProfileSettings();
   const fox = useFox();
-  const toNext = practicesToNext(fox.state);
+  const tokens = balanceOf(fox.state);
   const lastSession = useLastSession();
   const lastGame = lastSession ? findGame(lastSession.gameId) : undefined;
   const hasHistory = Boolean(lastSession && lastGame?.path);
@@ -129,11 +129,9 @@ export function PrimaryHomePage() {
               <Link className="cx-fox-link" to="/activity?tab=fox" aria-label={t('myFox.homeLink')} data-testid="home-fox-link">
                 <Mascot />
               </Link>
-              {toNext !== null && (
-                <p className="cx-fox-next" data-testid="home-fox-next">
-                  {t(toNext === 1 ? 'myFox.nextRewardOne' : 'myFox.nextReward', { count: toNext })}
-                </p>
-              )}
+              <p className="cx-fox-next" data-testid="home-fox-next">
+                {t('myFox.balanceLabel', { tokens: t('myFox.tokens', { count: tokens }) })}
+              </p>
             </div>
           </article>
 

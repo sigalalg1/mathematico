@@ -4,7 +4,9 @@
  * touching any other file. The placement of each accessory on the fox lives in ./placement.ts (one module);
  * the names (he/en) are in the i18n fragment `myFox.json` under `myFox.items.<id>`.
  *
- * `unlockAt` = how many qualifying practices unlock the item (0 = available from the start).
+ * `unlockAt` = the OLD gate: how many qualifying practices unlocked the item (0 = available from the start). Items are now
+ * bought with tokens (prices in ./tokensConfig.ts); the field and its helpers are kept so the gate could be flipped back, and
+ * the migration from the old state (v1) uses them to keep everything a child already had.
  * `animation` = path of a ready-made "this is how the fox uses the item" animation. Every accessory has an animated webp
  * (8 frames, ANIM_FRAME_MS each, under ./anim/); `still` is its first frame (shown instead when the child prefers reduced
  * motion). An accessory without `animation` keeps the "show me" button disabled (see MyFoxScreen). The four dances are
@@ -25,7 +27,7 @@ export interface WardrobeItem {
   slot: WardrobeSlot;
   /** Transparent webp of the accessory (the dances use their first sprite frame as the thumbnail). */
   image: string;
-  /** Qualifying practices needed; 0 = open from the start. */
+  /** Old gate (no longer used to unlock): qualifying practices needed; 0 = open from the start. */
   unlockAt: number;
   /** Optional ready-made animation of the fox using this item (an animated webp for accessories, a sprite strip for dances). */
   animation?: string;
