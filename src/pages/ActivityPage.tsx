@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import { MyFoxScreen } from '../wardrobe/MyFoxScreen';
 import { PageLayout } from '../components/PageLayout';
 import { PrimaryScoreboard } from './primary/PrimaryScoreboard';
 import { MathText } from '../components/MathText';
@@ -33,6 +34,7 @@ export function ActivityPage() {
   const [trainingResults, setTrainingResults] = useState<TrainingSessionResult[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [showAllRecent, setShowAllRecent] = useState(false);
+  const [params, setParams] = useSearchParams();
 
   useEffect(() => {
     if (isInitializing) return;
@@ -61,15 +63,41 @@ export function ActivityPage() {
   /** Build-time constant: the scoreboard layout exists only in the primary app. */
   const isPrimary = import.meta.env.VITE_BAND === 'primary';
   const hasAnyActivity = sessions.length > 0 || trainingResults.length > 0;
+  // Primary only: two tabs, "my progress" (the existing content) and "my fox" (/activity?tab=fox).
+  const foxTab = isPrimary && params.get('tab') === 'fox';
+  const selectTab = (tab: 'progress' | 'fox') => {
+    const next = new URLSearchParams(params);
+    if (tab === 'fox') next.set('tab', 'fox');
+    else next.delete('tab');
+    setParams(next, { replace: true });
+  };
 
   return (
-    <PageLayout title={isPrimary ? t('scoreboard.title') : t('activity.title')} backTo="/" backLabel={t('app.title')}>
-      {loaded && !hasAnyActivity && !isPrimary && <p className="activity-empty">{t('activity.empty')}</p>}
-      {loaded && !hasAnyActivity && isPrimary && (
+    <PageLayout title={foxTab ? t('myFox.title') : isPrimary ? t('scoreboard.title') : t('activity.title')} backTo="/" backLabel={t('app.title')}>
+      {isPrimary && (
+        <div className="myfox-tabs" role="tablist" aria-label={t('myFox.tabsLabel')}>
+          {(['progress', 'fox'] as const).map((tab) => (
+            <button
+              key={tab}
+              type="button"
+              role="tab"
+              aria-selected={(tab === 'fox') === foxTab}
+              className={`myfox-tab${(tab === 'fox') === foxTab ? ' is-active' : ''}`}
+              onClick={() => selectTab(tab)}
+              data-testid={`activity-tab-${tab}`}
+            >
+              {t(`myFox.tabs.${tab}`)}
+            </button>
+          ))}
+        </div>
+      )}
+      {foxTab && <MyFoxScreen />}
+      {!foxTab && loaded && !hasAnyActivity && !isPrimary && <p className="activity-empty">{t('activity.empty')}</p>}
+      {!foxTab && loaded && !hasAnyActivity && isPrimary && (
         <PrimaryScoreboard sessions={sessions} trainingResults={trainingResults} hasActivity={false} />
       )}
 
-      {loaded && hasAnyActivity && (
+      {!foxTab && loaded && hasAnyActivity && (
         <div className={`activity-page${isPrimary ? ' activity-page-primary' : ''}`}>
           {isPrimary ? (
             <PrimaryScoreboard sessions={sessions} trainingResults={trainingResults} hasActivity />

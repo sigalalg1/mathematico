@@ -1,0 +1,612 @@
+/*
+ * "השועל שלי" (primary band). The screen never scrolls: the shell is exactly the window tall, the fox panel and the
+ * paginated item panel share what is left. Calm, flat, one accent (the teal action colour).
+ */
+
+/* ---------------------------------------------------------- tabs (shared with the progress tab) */
+
+.myfox-tabs {
+  display: flex;
+  gap: 8px;
+  padding-block: 8px;
+  flex: none;
+}
+
+.myfox-tab {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--calm-line, #dbe1db);
+  border-radius: 11px;
+  background: transparent;
+  color: var(--calm-muted, #5f6f6a);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.myfox-tab.is-active {
+  background: var(--calm-tint, #eff4ec);
+  border-color: var(--cx-purple, #1f6f66);
+  color: var(--cx-purple-dark, #174f49);
+  box-shadow: inset 0 -3px 0 var(--cx-purple, #1f6f66);
+}
+
+.myfox-tab:focus-visible,
+.fox-view-tab:focus-visible,
+.fox-cat:focus-visible,
+.fox-cell:focus-visible,
+.fox-pager-btn:focus-visible,
+.fox-clear:focus-visible,
+.fox-fox-link:focus-visible {
+  outline: 3px solid var(--cx-purple, #1f6f66);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------- shell: exactly the window tall */
+
+[data-band='primary'] .cx-shell:has(.fox-wardrobe) {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+[data-band='primary'] .cx-shell:has(.fox-wardrobe) .cx-site-header {
+  flex: none;
+  min-height: 0;
+  padding-block: clamp(4px, 1vh, 14px) 2px;
+}
+
+[data-band='primary'] .cx-shell:has(.fox-wardrobe) .cx-container {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: clamp(6px, 1.2vh, 16px);
+}
+
+[data-band='primary'] .cx-shell:has(.fox-wardrobe) .cx-top-action {
+  position: static;
+  flex: none;
+  padding-block: 0 4px;
+  margin-bottom: 0;
+}
+
+[data-band='primary'] .cx-shell:has(.fox-wardrobe) .cx-top-action .page-subtitle,
+[data-band='primary'] .cx-shell:has(.fox-wardrobe) .cx-top-action .page-eyebrow {
+  display: none;
+}
+
+[data-band='primary'] .cx-shell:has(.fox-wardrobe) .cx-top-action h1 {
+  margin: 0;
+  font-size: clamp(20px, 3.4vh, 30px);
+}
+
+[data-band='primary'] .cx-shell:has(.fox-wardrobe) .cx-top-action .cx-back-button {
+  min-height: 28px;
+}
+
+/* ------------------------------------------------------------------------------------------ layout */
+
+.fox-wardrobe {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.2vh, 12px);
+}
+
+.fox-views {
+  display: none;
+}
+
+.fox-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(12px, 2.4vw, 32px);
+}
+
+.fox-panel {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 1vh, 10px);
+}
+
+.fox-panel-stage {
+  align-items: center;
+}
+
+.fox-stage-area {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fox-stage-box {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* The stage is the biggest box of its aspect ratio that fits the area (cq units), so it scales as one piece. */
+.fox-stage {
+  position: relative;
+  height: min(100cqh, calc(100cqw / var(--fox-aspect, 0.77)));
+  max-width: 100%;
+}
+
+.fox-stage > img,
+.fox-stage-dance {
+  position: absolute;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.fox-stage-base {
+  object-fit: contain;
+}
+
+.fox-stage-item {
+  height: auto;
+}
+
+.fox-stage-dance {
+  inset: 0;
+  margin: auto;
+  height: 100%;
+  aspect-ratio: 227 / 300;
+  background-repeat: no-repeat;
+  background-size: 800% 100%;
+  background-position: 0 0;
+}
+
+.fox-stage-dance.is-animated {
+  animation: fox-stage-frames 0.8s steps(8) infinite;
+}
+
+@keyframes fox-stage-frames {
+  to {
+    background-position: 114.2857% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fox-stage-dance.is-animated {
+    animation: none;
+  }
+}
+
+.fox-caption {
+  flex: none;
+  margin: 0;
+  min-height: 2.4em;
+  max-width: 34ch;
+  text-align: center;
+  color: var(--calm-muted, #5f6f6a);
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.fox-show {
+  flex: none;
+  min-width: 200px;
+  min-height: 44px;
+}
+
+/* ----------------------------------------------------------------------------------------- items */
+
+.fox-cats {
+  flex: none;
+  display: flex;
+  gap: 6px;
+}
+
+.fox-cat {
+  flex: 1;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid var(--calm-line, #dbe1db);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--calm-muted, #5f6f6a);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fox-cat.is-active {
+  background: var(--calm-tint, #eff4ec);
+  border-color: var(--cx-purple, #1f6f66);
+  color: var(--cx-purple-dark, #174f49);
+  box-shadow: inset 0 -3px 0 var(--cx-purple, #1f6f66);
+}
+
+.fox-grid {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: clamp(6px, 1.2vh, 12px);
+}
+
+.fox-grid > li {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+}
+
+.fox-cell {
+  position: relative;
+  flex: 1;
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 4px;
+  border: 2px solid var(--calm-line, #dbe1db);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--cx-ink, #1b2b27);
+  font: inherit;
+  cursor: pointer;
+}
+
+.fox-cell:hover:not(.is-locked) {
+  border-color: var(--cx-purple, #1f6f66);
+}
+
+.fox-cell.is-worn {
+  border-color: var(--cx-purple, #1f6f66);
+  border-width: 3px;
+  background: var(--calm-tint, #eff4ec);
+}
+
+.fox-cell-art {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cx-purple-dark, #174f49);
+}
+
+.fox-cell-art img {
+  max-width: 88%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.fox-thumb-dance {
+  height: 100%;
+  aspect-ratio: 227 / 300;
+  background-repeat: no-repeat;
+  background-size: 800% 100%;
+  background-position: 0 0;
+}
+
+.fox-cell-name {
+  flex: none;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.fox-cell.is-locked {
+  background: #f4f5f1;
+  cursor: help;
+}
+
+.fox-cell.is-locked .fox-cell-art,
+.fox-cell.is-locked .fox-cell-name {
+  opacity: 0.4;
+  filter: grayscale(0.6);
+}
+
+.fox-cell-lock {
+  position: absolute;
+  inset-inline-start: 4px;
+  inset-block-start: 4px;
+  inset-inline-end: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #4d5a56;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.fox-cell-lock svg {
+  flex: none;
+}
+
+.fox-cell-check {
+  position: absolute;
+  inset-block-start: 5px;
+  inset-inline-end: 5px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cx-purple, #1f6f66);
+  color: #fff;
+}
+
+.fox-cell-new {
+  position: absolute;
+  inset-block-start: 5px;
+  inset-inline-start: 5px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--calm-peach, #fff0df);
+  border: 1px solid var(--calm-orange, #f4ab60);
+  color: var(--calm-orange-ink, #89501f);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.fox-note {
+  flex: none;
+  margin: 0;
+  min-height: 2.5em;
+  color: var(--calm-muted, #5f6f6a);
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.fox-pager {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fox-pager-btn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--calm-line, #dbe1db);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--cx-purple-dark, #174f49);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.fox-pager-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.fox-pager-label {
+  min-width: 5.5em;
+  text-align: center;
+  color: var(--calm-muted, #5f6f6a);
+  font-size: 14px;
+}
+
+.fox-clear {
+  margin-inline-start: auto;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--calm-line, #dbe1db);
+  border-radius: 11px;
+  background: transparent;
+  color: var(--cx-purple-dark, #174f49);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fox-clear:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.fox-footer {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fox-saved {
+  flex: 1;
+  margin: 0;
+  min-height: 1.4em;
+  color: var(--cx-purple-dark, #174f49);
+  font-weight: 700;
+}
+
+.fox-saved.is-failed {
+  color: #8a4b12;
+}
+
+.fox-save {
+  min-height: 44px;
+  min-width: 160px;
+}
+
+/* ------------------------------------------------------------------------------------- narrow screens */
+
+@media (max-width: 760px) {
+  .fox-views {
+    flex: none;
+    display: flex;
+    gap: 6px;
+  }
+
+  .fox-view-tab {
+    flex: 1;
+    min-height: 44px;
+    border: 1px solid var(--calm-line, #dbe1db);
+    border-radius: 11px;
+    background: #fff;
+    color: var(--calm-muted, #5f6f6a);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .fox-view-tab.is-active {
+    background: var(--calm-tint, #eff4ec);
+    border-color: var(--cx-purple, #1f6f66);
+    color: var(--cx-purple-dark, #174f49);
+    box-shadow: inset 0 -3px 0 var(--cx-purple, #1f6f66);
+  }
+
+  .fox-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fox-wardrobe[data-view='items'] .fox-panel-stage,
+  .fox-wardrobe[data-view='fox'] .fox-panel-items {
+    display: none;
+  }
+
+  .fox-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .fox-footer {
+    padding-bottom: 2px;
+  }
+
+  .fox-save {
+    min-width: 0;
+    flex: none;
+  }
+}
+
+/* Short windows: keep every control, give the grid what is left. */
+@media (max-height: 640px) {
+  .fox-note {
+    min-height: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ home: the fox is a link, a quiet line under it */
+
+[data-band='primary'] .cx-calm-art {
+  flex-direction: column;
+  gap: 4px;
+}
+
+[data-band='primary'] .cx-fox-link {
+  flex: 1;
+  min-height: 0;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+}
+
+[data-band='primary'] .cx-fox-link:focus-visible {
+  outline: 3px solid var(--cx-purple, #1f6f66);
+  outline-offset: 2px;
+}
+
+[data-band='primary'] .cx-fox-next {
+  flex: none;
+  margin: 0;
+  max-width: 22ch;
+  text-align: center;
+  color: var(--calm-muted, #5f6f6a);
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+/* ---------------------------------------------------------------- practice summary: progress line + unlock notice */
+
+.tr-fox-progress {
+  margin: 0;
+  text-align: center;
+  color: var(--calm-muted, #5f6f6a);
+  font-size: 14px;
+}
+
+.fox-unlock-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(27, 43, 39, 0.35);
+}
+
+.fox-unlock {
+  width: min(420px, 100%);
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  padding: 20px 20px 18px;
+  border: 1px solid var(--calm-line, #dbe1db);
+  border-top: 4px solid var(--calm-orange, #f4ab60);
+  border-radius: 16px;
+  background: #fff;
+  text-align: center;
+}
+
+.fox-unlock-art {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.fox-unlock-art img {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+}
+
+.fox-unlock-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.fox-unlock-names {
+  margin: 0;
+  color: var(--calm-muted, #5f6f6a);
+  font-size: 14px;
+}
+
+.fox-unlock-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.fox-unlock-actions .btn {
+  min-height: 44px;
+}
