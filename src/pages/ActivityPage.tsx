@@ -8,7 +8,7 @@ import { toneForIndex } from '../components/activityTones';
 import { useAuth } from '../auth/useAuth';
 import { getActivityHistory } from '../tracking/activityTracker';
 import { getAllTrainingResults } from '../tracking/trainingTracker';
-import { findGame } from '../data/games';
+import { findGame, gameNameKey } from '../data/games';
 import { getTrainingActivity } from '../training/registry';
 import { buildTrainingRecords, summarizeTrainingResults, type TrainingRecordCard, type TrainingSummary } from '../training/records';
 import { accuracyPercent, secondsPerQuestion } from '../training/metrics';
@@ -23,7 +23,7 @@ const RECENT_EXPANDED = 20;
 function useGameName(gameId: string): string {
   const { t } = useTranslation();
   const game = findGame(gameId);
-  return game ? t(game.nameKey) : gameId;
+  return game ? t(gameNameKey(game)) : gameId;
 }
 
 export function ActivityPage() {

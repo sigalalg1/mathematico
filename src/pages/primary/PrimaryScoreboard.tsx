@@ -5,7 +5,7 @@ import type { TFunction } from 'i18next';
 import { MascotHero, Mascot } from '../../components/primary/Mascot';
 import { ArrowIcon } from '../../components/primary/PrimaryIcons';
 import { MathText } from '../../components/MathText';
-import { decimalPlaceValueGames, findGame } from '../../data/games';
+import { decimalPlaceValueGames, findGame, gameNameKey } from '../../data/games';
 import { getTrainingActivity } from '../../training/registry';
 import { accuracyPercent } from '../../training/metrics';
 import { buildScoreboard, splitDuration } from '../../scoreboard/aggregate';
@@ -38,7 +38,7 @@ export function PrimaryScoreboard({ sessions, trainingResults, hasActivity }: Pr
   const gameOf = (gameId: string) => findGame(gameId) ?? decimalPlaceValueGames.find((game) => game.id === gameId);
   const nameOf = (gameId: string) => {
     const game = gameOf(gameId);
-    if (game) return t(game.nameKey);
+    if (game) return t(gameNameKey(game));
     const training = getTrainingActivity(gameId);
     return training ? t(`${training.i18nPrefix}.gameName`) : gameId;
   };

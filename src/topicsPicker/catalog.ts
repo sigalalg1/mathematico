@@ -2,6 +2,7 @@ import type { Game, Topic } from '../types';
 import type { TrainingCapabilities } from '../types/training';
 import { getGrades } from '../data/grades';
 import { TOPIC_GAMES, getTopicsForGrade } from '../data/topics';
+import { gameNameKey } from '../data/games';
 import { getTrainingActivity } from '../training/registry';
 import { GRADE1_A04_A07_PATHS } from '../grade1/a04a07/registry';
 import { numbersTo20Activity } from '../grade1/a04a07/numbersTo20';
@@ -84,7 +85,7 @@ function activitiesOf(topic: Topic): PickerActivity[] {
   if (!topic.enabled) return [];
   const games = TOPIC_GAMES[topic.id];
   if (games !== undefined) {
-    return playableGames(games).map((game) => activityFor(topic, game.id, game.path as string, game.nameKey, game.id));
+    return playableGames(games).map((game) => activityFor(topic, game.id, game.path as string, gameNameKey(game), game.id));
   }
   if (!topic.path) return [];
   const single = SINGLE_ACTIVITY_TOPICS[topic.id];

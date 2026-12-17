@@ -22,6 +22,8 @@ export interface Game {
   enabled: boolean;
   path?: string;
   nameKey: string;
+  /** Name to show where the activity stands alone (topic picker, last activity), when nameKey is only a label inside a hub. */
+  displayNameKey?: string;
   descriptionKey: string;
   icon: string;
   /** Licensing: forces this activity to stay free regardless of its position in the topic. */
