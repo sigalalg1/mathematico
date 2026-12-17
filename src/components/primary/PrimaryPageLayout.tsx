@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { BrandHomeLink } from '../BrandHomeLink';
 import { InstallAppAction } from '../InstallAppAction';
 import { LanguageSwitcher } from '../LanguageSwitcher';
-import { PrimaryHeaderNav, PrimaryTrophyLink, PrimaryUserChip } from './PrimaryHeaderNav';
+import { PrimaryHeaderNav, PrimarySignInLink, PrimaryTrophyLink, PrimaryUserChip } from './PrimaryHeaderNav';
 import { useFitToWindow } from './useFitToWindow';
 
 export interface PrimaryPageLayoutProps {
@@ -56,6 +56,7 @@ export function PrimaryPageLayout({
           <InstallAppAction />
           <LanguageSwitcher />
           <PrimaryTrophyLink />
+          <PrimarySignInLink />
           <PrimaryUserChip />
         </div>
       </header>
