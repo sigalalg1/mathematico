@@ -122,6 +122,10 @@
 }
 
 [data-band='primary'] .scb-row {
+  border-top: 1px solid var(--border);
+}
+
+[data-band='primary'] .scb-row-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
@@ -130,7 +134,26 @@
     'meta meta';
   gap: var(--space-1) var(--space-3);
   padding: var(--space-3) 0;
-  border-top: 1px solid var(--border);
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* A row that opens its activity in practice-by-topic: the whole row is the link. */
+[data-band='primary'] .scb-row-link {
+  padding-inline: var(--space-2);
+  margin-inline: calc(-1 * var(--space-2));
+  border-radius: var(--radius-md, 12px);
+  transition: background-color 0.15s ease;
+}
+
+[data-band='primary'] .scb-row-link:hover {
+  background: var(--cx-purple-soft, rgba(124, 92, 214, 0.08));
+}
+
+[data-band='primary'] .scb-row-link:focus-visible {
+  outline: 3px solid var(--cx-purple-dark);
+  outline-offset: 2px;
 }
 
 [data-band='primary'] .scb-row:first-child {

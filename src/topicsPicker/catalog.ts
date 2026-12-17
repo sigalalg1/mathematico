@@ -140,6 +140,25 @@ export function locateActivity(activityId: string): { gradeId: number; topicId: 
   return undefined;
 }
 
+/** Query parameter of /topics that opens the picker on one activity (grade, topic and activity selected). */
+export const TOPICS_ACTIVITY_PARAM = 'activity';
+
+/** `/topics?activity=<id>` for an activity that is in the picker; undefined for any other game id. */
+export function topicsPathForActivity(activityId: string): string | undefined {
+  return locateActivity(activityId) ? `/topics?${TOPICS_ACTIVITY_PARAM}=${encodeURIComponent(activityId)}` : undefined;
+}
+
+/** Resolves a requested activity id (from the URL) to its grade and real choice; undefined when unknown. */
+export function resolveRequestedActivity(
+  activityId: string | null | undefined,
+): { gradeId: number; topic: PickerTopic; activity: PickerActivity } | undefined {
+  if (!activityId) return undefined;
+  const located = locateActivity(activityId);
+  if (!located) return undefined;
+  const choice = findPickerChoice(located.gradeId, located.topicId, activityId);
+  return choice ? { gradeId: located.gradeId, ...choice } : undefined;
+}
+
 /** A count the activity really supports: the wanted one when allowed, otherwise the default. null when it has no count control. */
 export function resolveCount(activity: PickerActivity, wanted: number | null | undefined): number | null {
   if (activity.counts.length === 0) return null;
