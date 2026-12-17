@@ -1053,25 +1053,25 @@
 
 @media (min-width: 761px) {
   /* The page itself never scrolls: the header stays put and the content region scrolls inside the window. */
-  [data-band='primary'] .cx-shell:has(.scb-stats) {
+  [data-band='primary'] .cx-shell:has(:is(.scb-stats, .scb-empty)) {
     height: 100dvh;
     min-height: 0;
     overflow: hidden;
   }
 
-  [data-band='primary'] .cx-shell:has(.scb-stats) .cx-site-header {
+  [data-band='primary'] .cx-shell:has(:is(.scb-stats, .scb-empty)) .cx-site-header {
     min-height: 0;
     flex: none;
     padding-block: clamp(6px, 1.4vh, 16px) clamp(2px, 0.6vh, 8px);
   }
 
-  [data-band='primary'] .cx-shell:has(.scb-stats) .cx-container {
+  [data-band='primary'] .cx-shell:has(:is(.scb-stats, .scb-empty)) .cx-container {
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
   }
 
-  [data-band='primary'] .cx-shell:has(.scb-stats) .cx-top-action {
+  [data-band='primary'] .cx-shell:has(:is(.scb-stats, .scb-empty)) .cx-top-action {
     position: static;
   }
 

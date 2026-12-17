@@ -1,0 +1,239 @@
+import { expect, test, type Page } from './fixtures';
+import { seededSession } from '../src/grade1/a04a07/common';
+import { NUMBERS_TO_20_CONFIG } from '../src/grade1/a04a07/numbersTo20';
+
+const PORT = Number(process.env.PW_PORT ?? 4173);
+const PRIMARY_URL = `http://127.0.0.1:${Number(process.env.PW_PRIMARY_PORT ?? PORT + 20)}`;
+const PINNED_SEED = Math.floor(0.5 * 0xffffffff);
+const KEY = 'mathematico-fox:v1:guest';
+const SHOTS = process.env.FOX_SHOTS_DIR;
+
+const ITEM_COUNT = 20; // 16 accessories + 4 dances (the "random" dance cell is extra)
+
+async function seed(page: Page, state: object) {
+  await page.addInitScript(
+    ([key, value]) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, value);
+    },
+    [KEY, JSON.stringify({ v: 1, ...state })],
+  );
+}
+
+async function foxState(page: Page) {
+  return page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), KEY);
+}
+
+/** Nothing scrolls and nothing is clipped: the page, the content region and every control are inside the window. */
+async function expectFits(page: Page) {
+  const m = await page.evaluate(() => {
+    const doc = document.scrollingElement!;
+    const container = document.querySelector('.cx-container')!;
+    const outside: string[] = [];
+    for (const el of document.querySelectorAll('.fox-wardrobe button, .fox-wardrobe .fox-stage, .myfox-tabs button')) {
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 && r.height === 0) continue; // the other view on a narrow screen
+      if (r.top < -0.5 || r.left < -0.5 || r.bottom > window.innerHeight + 0.5 || r.right > window.innerWidth + 0.5) outside.push(el.getAttribute('data-testid') ?? el.textContent ?? '?');
+    }
+    return { docOver: doc.scrollHeight - window.innerHeight, docWide: doc.scrollWidth - window.innerWidth, contOver: container.scrollHeight - container.clientHeight, outside };
+  });
+  expect(m.docOver).toBeLessThanOrEqual(1);
+  expect(m.docWide).toBeLessThanOrEqual(1);
+  expect(m.contOver).toBeLessThanOrEqual(1);
+  expect(m.outside).toEqual([]);
+}
+
+async function walkEveryItem(page: Page, narrow: boolean) {
+  const seen = new Set<string>();
+  for (const cat of ['sport', 'style', 'music', 'dance']) {
+    await page.getByTestId(`fox-cat-${cat}`).click();
+    for (let guard = 0; guard < 6; guard++) {
+      for (const cell of await page.getByTestId(/^fox-item-/).all()) {
+        const id = (await cell.getAttribute('data-testid'))!.replace('fox-item-', '');
+        await expect(cell).toBeVisible();
+        const box = (await cell.boundingBox())!;
+        expect(box.width).toBeGreaterThanOrEqual(44);
+        expect(box.height).toBeGreaterThanOrEqual(44);
+        seen.add(id);
+      }
+      await expectFits(page);
+      if (await page.getByTestId('fox-next').isDisabled()) break;
+      await page.getByTestId('fox-next').click();
+    }
+  }
+  seen.delete('random');
+  expect(seen.size).toBe(ITEM_COUNT);
+  if (narrow) {
+    await page.getByTestId('fox-view-fox').click();
+    await expectFits(page);
+  }
+}
+
+async function finishPractice(page: Page, count: number) {
+  await page.addInitScript(() => {
+    Math.random = () => 0.5;
+  });
+  await page.goto(`/grade/1/numbers-to-20?count=${count}&start=1`);
+  for (const q of seededSession(NUMBERS_TO_20_CONFIG, 'basic', count, PINNED_SEED)) {
+    await expect(page.getByTestId('g1-question')).toBeVisible();
+    await page.getByTestId(`tr-option-${q.answer}`).click();
+    await expect(page.getByTestId('g1-feedback')).toHaveAttribute('data-outcome', 'correct');
+  }
+  await expect(page.getByTestId('tr-results')).toBeVisible();
+}
+
+test.describe('primary: my fox (wardrobe, rewards)', () => {
+  test.use({ baseURL: PRIMARY_URL });
+
+  for (const [name, size] of [['desktop 1280x720', { width: 1280, height: 720 }], ['phone 390x844', { width: 390, height: 844 }]] as const) {
+    test(`every item is reachable without scroll or clipping (${name})`, async ({ page }) => {
+      await page.setViewportSize(size);
+      await seed(page, { count: 100, look: { face: 'sunglasses', head: 'headband-blue', hand: 'soccer-ball', body: 'purple-shirt' } });
+      await page.goto('/activity?tab=fox');
+      await expect(page.getByTestId('my-fox')).toBeVisible();
+      await expectFits(page);
+      await walkEveryItem(page, size.width < 700);
+      if (SHOTS) {
+        if (size.width < 700) await page.getByTestId('fox-view-items').click();
+        await page.getByTestId('fox-cat-style').click();
+        await page.screenshot({ path: `${SHOTS}/myfox-wardrobe-${size.width}.png` });
+        if (size.width < 700) {
+          await page.getByTestId('fox-view-fox').click();
+          await page.screenshot({ path: `${SHOTS}/myfox-wardrobe-${size.width}-fox.png` });
+        }
+      }
+    });
+  }
+
+  test('the preview stays calibrated when it is resized', async ({ page }) => {
+    await seed(page, { count: 100, look: { face: 'sunglasses', head: 'cap', hand: 'basketball' } });
+    const rel = async () =>
+      page.evaluate(() => {
+        const stage = document.querySelector('.fox-stage')!.getBoundingClientRect();
+        return ['sunglasses', 'cap', 'basketball'].map((id) => {
+          const r = document.querySelector(`[data-item="${id}"]`)!.getBoundingClientRect();
+          return [(r.left + r.width / 2 - stage.left) / stage.width, (r.top + r.height / 2 - stage.top) / stage.height, r.width / stage.width];
+        });
+      });
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto('/activity?tab=fox');
+    const big = await rel();
+    await page.setViewportSize({ width: 1000, height: 600 });
+    const small = await rel();
+    for (const [i, row] of big.entries()) for (const [j, v] of row.entries()) expect(small[i][j]).toBeCloseTo(v, 2);
+  });
+
+  test('the look and the dance persist after a reload; a locked item cannot be selected', async ({ page }) => {
+    await seed(page, { count: 3 });
+    await page.goto('/activity?tab=fox');
+    await page.getByTestId('fox-cat-style').click();
+    await page.getByTestId('fox-item-cap').click();
+    await page.getByTestId('fox-item-sunglasses').click();
+    // locked: the flower clip needs 25 practices
+    await page.getByTestId('fox-next').click();
+    const locked = page.getByTestId('fox-item-flower-clip');
+    await expect(locked).toHaveAttribute('data-locked', 'true');
+    await locked.click({ force: true }); // aria-disabled, not disabled: the child gets an explanation
+    await expect(page.getByTestId('fox-note')).toContainText('עוד 22 אימונים');
+    await expect(locked).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('[data-item="flower-clip"]')).toHaveCount(0);
+    await page.getByTestId('fox-cat-dance').click();
+    await page.getByTestId('fox-item-dance-temple').click();
+    await page.getByTestId('fox-save').click();
+    await expect(page.getByTestId('fox-saved')).toHaveText('השועל שלך מוכן!');
+    await page.reload();
+    await expect(page.locator('[data-item="cap"]')).toHaveCount(1);
+    await expect(page.locator('[data-item="sunglasses"]')).toHaveCount(1);
+    await page.getByTestId('fox-cat-dance').click();
+    await expect(page.getByTestId('fox-item-dance-temple')).toHaveAttribute('aria-checked', 'true');
+    expect((await foxState(page)).dance).toBe('dance-temple');
+  });
+
+  test('show me plays the chosen dance and can be stopped; an accessory without animation disables it', async ({ page }) => {
+    await seed(page, { count: 100 });
+    await page.goto('/activity?tab=fox');
+    await page.getByTestId('fox-cat-dance').click();
+    await page.getByTestId('fox-item-dance-disco').click();
+    await page.getByTestId('fox-show').click();
+    await expect(page.getByTestId('fox-stage-dance')).toBeVisible();
+    await expect(page.getByTestId('fox-stage-dance').locator('.fox-stage-dance')).toHaveCSS('background-image', /fox-dance-disco\.webp/);
+    await page.getByTestId('fox-stop').click();
+    await expect(page.getByTestId('fox-stage-dance')).toHaveCount(0);
+    await page.getByTestId('fox-cat-sport').click();
+    await page.getByTestId('fox-item-soccer-ball').click();
+    await expect(page.getByTestId('fox-show')).toBeDisabled();
+    await expect(page.getByTestId('fox-caption')).toContainText('אין אנימציה');
+  });
+
+  test('a qualifying practice is counted once, announces the unlock, and survives reloads', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await finishPractice(page, 5);
+    expect((await foxState(page)).count).toBe(1);
+    await expect(page.getByTestId('fox-unlock')).toContainText('כדורגל');
+    await expect(page.getByTestId('summary-fox-progress')).toContainText('עוד אימון אחד');
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/myfox-unlock-1280.png` });
+    await page.getByTestId('fox-unlock-later').click();
+    await expect(page.getByTestId('fox-unlock')).toHaveCount(0);
+    await page.reload();
+    expect((await foxState(page)).count).toBe(1);
+    // the item is new until viewed, then no longer
+    await page.goto('/activity?tab=fox');
+    await expect(page.getByTestId('fox-item-soccer-ball')).toContainText('חדש');
+    await page.reload();
+    await expect(page.getByTestId('fox-item-soccer-ball')).not.toContainText('חדש');
+    expect((await foxState(page)).count).toBe(1);
+    // existing achievements keep working next to the fox tab
+    await page.getByTestId('activity-tab-progress').click();
+    await expect(page.getByTestId('scoreboard')).toBeVisible();
+  });
+
+  test('the unlock notice takes the child to the fox and fits on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await finishPractice(page, 5);
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/myfox-unlock-390.png` });
+    await page.getByTestId('fox-unlock-go').click();
+    await expect(page).toHaveURL(/\/activity\?tab=fox$/);
+    await expect(page.getByTestId('my-fox')).toBeVisible();
+  });
+
+  test('an abandoned practice (fewer than 5 answered questions) is not counted', async ({ page }) => {
+    await page.addInitScript(() => {
+      Math.random = () => 0.5;
+    });
+    await page.goto('/grade/1/numbers-to-20?count=5&start=1');
+    for (const q of seededSession(NUMBERS_TO_20_CONFIG, 'basic', 5, PINNED_SEED).slice(0, 3)) {
+      await expect(page.getByTestId('g1-question')).toBeVisible();
+      await page.getByTestId(`tr-option-${q.answer}`).click();
+      await expect(page.getByTestId('g1-feedback')).toHaveAttribute('data-outcome', 'correct');
+    }
+    await page.goto('/home');
+    expect((await foxState(page)).count ?? 0).toBe(0);
+  });
+
+  test('home: a quiet next-reward line under the fox, the fox opens "my fox", no page scroll', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await seed(page, { count: 5 });
+    await page.goto('/home');
+    await expect(page.getByTestId('home-fox-next')).toContainText('עוד 2 אימונים ונפתח פריט חדש');
+    expect(await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight + 1)).toBe(true);
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/myfox-home-1280.png` });
+    await page.getByTestId('home-fox-link').click();
+    await expect(page).toHaveURL(/\/activity\?tab=fox$/);
+    await expect(page.getByTestId('my-fox')).toBeVisible();
+  });
+
+  test('home hides the line when everything is open', async ({ page }) => {
+    await seed(page, { count: 100 });
+    await page.goto('/home');
+    await expect(page.getByTestId('home-fox-next')).toHaveCount(0);
+  });
+
+  test('the achievements page opens on the progress tab and the trophy still leads there', async ({ page }) => {
+    await page.goto('/home');
+    await page.getByTestId('trophy-link').click();
+    await expect(page).toHaveURL(/\/activity$/);
+    await expect(page.getByTestId('activity-tab-progress')).toHaveAttribute('aria-selected', 'true');
+    await page.getByTestId('activity-tab-fox').click();
+    await expect(page).toHaveURL(/tab=fox/);
+    await expect(page.getByTestId('my-fox')).toBeVisible();
+  });
+});
