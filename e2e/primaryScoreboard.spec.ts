@@ -10,7 +10,7 @@ test.describe('primary scoreboard (/activity)', () => {
     await page.goto('/activity');
     await expect(page.getByTestId('scoreboard-empty')).toBeVisible();
     await page.getByRole('link', { name: 'מתחילים להתאמן' }).click();
-    await expect(page).toHaveURL(/\/start$/);
+    await expect(page).toHaveURL(/\/topics$/);
   });
 
   test('seeded data shows real figures', async ({ page }) => {
