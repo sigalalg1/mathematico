@@ -70,4 +70,9 @@ describe('placement', () => {
     const h = parseFloat(box.height) / 100;
     expect(w / h).toBeCloseTo(BASE_ASPECT.width / BASE_ASPECT.height, 3);
   });
+
+  it('squashes headphones and shirt vertically through the placement module only', () => {
+    expect(placementStyle(PLACEMENTS.headphones).transform).toContain('scale(1, 0.5)');
+    expect(placementStyle(PLACEMENTS.sunglasses).transform).toContain('scale(1, 1)');
+  });
 });
