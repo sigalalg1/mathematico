@@ -112,3 +112,10 @@
   font-weight: 600;
   overflow-wrap: anywhere;
 }
+
+/* On a wide screen the page content is centred, so a narrower open panel stays in the free margin. */
+@media (min-width: 900px) {
+  .tm-body {
+    width: 252px;
+  }
+}
