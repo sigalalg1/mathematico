@@ -714,3 +714,57 @@
     transform: none;
   }
 }
+
+/* ------------------------------------------- visible sign in (header) + account card (/profile) */
+
+[data-band='primary'] .cx-signin-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: var(--space-3);
+  border-radius: 11px;
+  color: var(--cx-purple-dark);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+[data-band='primary'] .cx-signin-link:hover {
+  background: var(--cx-purple-soft);
+}
+
+@media (max-width: 480px) {
+  [data-band='primary'] .cx-signin-link {
+    padding-inline: var(--space-2);
+  }
+}
+
+[data-band='primary'] .cx-account-card h2 {
+  margin: 0 0 var(--space-2);
+  font-size: 20px;
+}
+
+[data-band='primary'] .cx-account-line {
+  margin: 0;
+  color: var(--cx-ink);
+  overflow-wrap: anywhere;
+}
+
+[data-band='primary'] .cx-account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+[data-band='primary'] .cx-account-actions .btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
