@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FoxDanceStage, FoxStage } from './FoxStage';
+import { FoxAnimStage, FoxDanceStage, FoxStage } from './FoxStage';
 import { useFox } from './useFox';
 import { isItemOpen, practicesToNext } from './foxStore';
 import {
+  ANIM_PLAY_MS,
   RANDOM_DANCE,
   WARDROBE_CATEGORIES,
   danceIndex,
@@ -91,7 +92,9 @@ export function MyFoxScreen() {
   const [target, setTarget] = useState<string | null>(null);
   const [lockedMessage, setLockedMessage] = useState<string | null>(null);
   const [status, setStatus] = useState<'idle' | 'saved' | 'failed'>('idle');
-  const [playing, setPlaying] = useState<{ sprite: string; kind: 'item' | 'dance'; name: string } | null>(null);
+  const [playing, setPlaying] = useState<{ sprite: string; still?: string; kind: 'item' | 'dance'; name: string } | null>(null);
+  // The animation of the chosen item could not be loaded: say so instead of leaving a broken picture.
+  const [animFailed, setAnimFailed] = useState(false);
   // Items that were new when the screen opened keep their "new" mark during this visit.
   const [freshThisVisit] = useState(() => new Set(fox.state.fresh));
   const timer = useRef<number | null>(null);
@@ -101,6 +104,10 @@ export function MyFoxScreen() {
     timer.current = null;
     setPlaying(null);
   }, []);
+  const animationFailed = useCallback(() => {
+    stopPlaying();
+    setAnimFailed(true);
+  }, [stopPlaying]);
   useEffect(() => () => {
     if (timer.current !== null) window.clearTimeout(timer.current);
   }, []);
@@ -139,6 +146,7 @@ export function MyFoxScreen() {
       return;
     }
     setLockedMessage(null);
+    setAnimFailed(false);
     stopPlaying();
     if (!cell.item) {
       setDance(RANDOM_DANCE);
@@ -167,11 +175,14 @@ export function MyFoxScreen() {
 
   const showMe = () => {
     stopPlaying();
+    setAnimFailed(false);
     let sprite: string;
+    let still: string | undefined;
     let kind: 'item' | 'dance' = 'dance';
     let name: string;
     if (targetItem && targetItem.slot !== 'dance' && targetItem.animation) {
       sprite = targetItem.animation;
+      still = targetItem.still;
       kind = 'item';
       name = nameOf(targetItem.id);
     } else {
@@ -185,11 +196,11 @@ export function MyFoxScreen() {
       name = nameOf(`dance-${['celebrate', 'clap', 'disco', 'temple'][index]}`);
     }
     setView('fox');
-    setPlaying({ sprite, kind, name });
+    setPlaying({ sprite, still, kind, name });
     timer.current = window.setTimeout(() => {
       timer.current = null;
       setPlaying(null);
-    }, PLAY_MS);
+    }, kind === 'item' ? ANIM_PLAY_MS : PLAY_MS);
   };
 
   const save = () => {
@@ -209,7 +220,7 @@ export function MyFoxScreen() {
     ? playing.kind === 'item'
       ? t('myFox.caption')
       : t('myFox.danceCaption', { name: playing.name })
-    : !canShow
+    : !canShow || animFailed
       ? t('myFox.noAnimation')
       : '';
 
@@ -226,7 +237,9 @@ export function MyFoxScreen() {
       <div className="fox-main">
         <div className="fox-panel fox-panel-stage" data-panel="fox">
           <div className="fox-stage-area">
-            {playing ? (
+            {playing && playing.kind === 'item' ? (
+              <FoxAnimStage src={playing.sprite} still={playing.still ?? playing.sprite} animate={!reducedMotion()} label={caption} onError={animationFailed} />
+            ) : playing ? (
               <FoxDanceStage sprite={playing.sprite} animate={!reducedMotion()} label={caption} />
             ) : (
               <FoxStage look={look} label={stageLabel} />

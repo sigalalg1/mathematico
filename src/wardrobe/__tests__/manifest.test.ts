@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { FOX_DANCE_SPRITES } from '../../components/primary/foxVariants';
@@ -14,6 +14,7 @@ describe('wardrobe manifest', () => {
     for (const item of WARDROBE_ITEMS) {
       expect(existsSync(join(PUBLIC, item.image)), item.id).toBe(true);
       if (item.animation) expect(existsSync(join(PUBLIC, item.animation)), item.id).toBe(true);
+      if (item.still) expect(existsSync(join(PUBLIC, item.still)), item.id).toBe(true);
       expect(Number.isInteger(item.unlockAt) && item.unlockAt >= 0).toBe(true);
     }
   });
@@ -23,12 +24,25 @@ describe('wardrobe manifest', () => {
     expect(danceItems().map((d) => d.animation)).toEqual([...FOX_DANCE_SPRITES]);
   });
 
-  it('gives every wearable item a slot of the look and a placement; accessories have no animation yet', () => {
+  it('gives every wearable item a slot of the look and a placement; every accessory has an animation and a still', () => {
     for (const item of WARDROBE_ITEMS.filter((i) => i.slot !== 'dance')) {
       expect(LOOK_SLOTS).toContain(item.slot);
       expect(PLACEMENTS[item.id], item.id).toBeDefined();
-      expect(item.animation).toBeUndefined();
+      expect(item.animation, item.id).toBe(`/brand/primary/wardrobe/anim/item-${item.id}.webp`);
+      expect(item.still, item.id).toBe(`/brand/primary/wardrobe/anim/item-${item.id}-still.webp`);
     }
+  });
+
+  it('keeps the new animation payload small (each file under 250 KB, all under 3 MB)', () => {
+    let total = 0;
+    for (const item of WARDROBE_ITEMS.filter((i) => i.slot !== 'dance')) {
+      for (const path of [item.animation!, item.still!]) {
+        const size = statSync(join(PUBLIC, path)).size;
+        expect(size, path).toBeLessThan(250 * 1024);
+        total += size;
+      }
+    }
+    expect(total).toBeLessThan(3 * 1024 * 1024);
   });
 
   it('opens the dances and two style items from the start, the rest by target', () => {

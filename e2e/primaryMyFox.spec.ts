@@ -148,7 +148,131 @@ test.describe('primary: my fox (wardrobe, rewards)', () => {
     expect((await foxState(page)).dance).toBe('dance-temple');
   });
 
-  test('show me plays the chosen dance and can be stopped; an accessory without animation disables it', async ({ page }) => {
+  test('show me plays the item animation (lazy, caption, one at a time), stop works and the look comes back', async ({ page }) => {
+    await seed(page, { count: 100 });
+    const animRequests: string[] = [];
+    page.on('request', (r) => {
+      if (r.url().includes('/wardrobe/anim/')) animRequests.push(new URL(r.url()).pathname);
+    });
+    await page.goto('/activity?tab=fox');
+    await expect(page.getByTestId('fox-stage')).toBeVisible();
+    await page.getByTestId('fox-item-soccer-ball').click();
+    await expect(page.getByTestId('fox-show')).toBeEnabled();
+    expect(animRequests).toEqual([]); // nothing is preloaded
+    await page.getByTestId('fox-show').click();
+    await expect(page.getByTestId('fox-stage-anim')).toBeVisible();
+    await expect(page.getByTestId('fox-stage-anim')).toHaveAttribute('data-animated', 'true');
+    await expect(page.getByTestId('fox-stage')).toHaveCount(0);
+    await expect(page.getByTestId('fox-caption')).toHaveText('כך השועל משתמש בפריט');
+    await expect.poll(() => page.getByTestId('fox-anim-img').evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBe(320);
+    expect(animRequests).toEqual(['/brand/primary/wardrobe/anim/item-soccer-ball.webp']);
+    await page.getByTestId('fox-stop').click();
+    await expect(page.getByTestId('fox-stage-anim')).toHaveCount(0);
+    await expect(page.locator('[data-item="soccer-ball"]')).toHaveCount(1);
+    // another item: still only one animation on screen at a time
+    await page.getByTestId('fox-item-basketball').click();
+    await page.getByTestId('fox-show').click();
+    await expect(page.getByTestId('fox-stage-anim')).toHaveCount(1);
+    await expect(page.getByTestId('fox-anim-img')).toHaveAttribute('src', /item-basketball\.webp$/);
+    // it ends by itself after three loops (about 3.8 s) and goes back to the preview
+    await expect(page.getByTestId('fox-stage-anim')).toHaveCount(0, { timeout: 8000 });
+    await expect(page.getByTestId('fox-show')).toBeEnabled();
+  });
+
+  test('every accessory has a served animation and still', async ({ page }) => {
+    await seed(page, { count: 100 });
+    await page.goto('/activity?tab=fox');
+    const ids: string[] = [];
+    for (const cat of ['sport', 'style', 'music']) {
+      await page.getByTestId(`fox-cat-${cat}`).click();
+      for (let guard = 0; guard < 4; guard++) {
+        for (const cell of await page.getByTestId(/^fox-item-/).all()) ids.push((await cell.getAttribute('data-testid'))!.replace('fox-item-', ''));
+        if (await page.getByTestId('fox-next').isDisabled()) break;
+        await page.getByTestId('fox-next').click();
+      }
+    }
+    expect(ids).toHaveLength(16);
+    for (const id of ids) {
+      for (const suffix of ['', '-still']) {
+        const res = await page.request.get(`/brand/primary/wardrobe/anim/item-${id}${suffix}.webp`);
+        expect(res.status(), id + suffix).toBe(200);
+        expect(res.headers()['content-type']).toContain('image/webp');
+      }
+    }
+  });
+
+  test('reduced motion shows the still picture with the caption, no animation', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await seed(page, { count: 100 });
+    await page.goto('/activity?tab=fox');
+    await page.getByTestId('fox-item-tennis-racket').click();
+    await page.getByTestId('fox-show').click();
+    await expect(page.getByTestId('fox-stage-anim')).toHaveAttribute('data-animated', 'false');
+    await expect(page.getByTestId('fox-anim-img')).toHaveAttribute('src', /item-tennis-racket-still\.webp$/);
+    await expect(page.getByTestId('fox-caption')).toHaveText('כך השועל משתמש בפריט');
+    await page.getByTestId('fox-stop').click();
+    await expect(page.getByTestId('fox-stage-anim')).toHaveCount(0);
+  });
+
+  test.describe('missing media', () => {
+    test.use({ serviceWorkers: 'block' }); // so page.route sees the image request
+
+    test('the animation fails to load: the fox goes back and says so, and the button works again', async ({ page }) => {
+      await seed(page, { count: 100 });
+      await page.route(/\/wardrobe\/anim\//, (route) => route.fulfill({ status: 404, body: 'missing' }));
+      await page.goto('/activity?tab=fox');
+      await page.getByTestId('fox-item-soccer-ball').click();
+      await page.getByTestId('fox-show').click();
+      await expect(page.getByTestId('fox-stage-anim')).toHaveCount(0);
+      await expect(page.getByTestId('fox-stage')).toBeVisible();
+      await expect(page.getByTestId('fox-caption')).toContainText('אין אנימציה');
+      await expect(page.getByTestId('fox-show')).toBeEnabled();
+    });
+  });
+
+  for (const [name, size] of [['desktop 1280x720', { width: 1280, height: 720 }], ['phone 390x844', { width: 390, height: 844 }]] as const) {
+    test(`the item and dance demos fit without scroll or layout shift (${name})`, async ({ page }) => {
+      await page.setViewportSize(size);
+      await seed(page, { count: 100 });
+      await page.goto('/activity?tab=fox');
+      const narrow = size.width < 700;
+      const area = async () => page.locator('.fox-stage-area').boundingBox();
+      if (narrow) await page.getByTestId('fox-view-fox').click();
+      const before = await area();
+      await expectFits(page);
+      const shots: [string, string][] = [
+        ['sport', 'tennis-racket'],
+        ['style', 'sunglasses'],
+        ['music', 'ukulele'],
+        ['style', 'headband-blue'],
+      ];
+      for (const [cat, id] of shots) {
+        if (narrow) await page.getByTestId('fox-view-items').click();
+        await page.getByTestId(`fox-cat-${cat}`).click();
+        await page.getByTestId(`fox-item-${id}`).click();
+        if (narrow) await page.getByTestId('fox-view-fox').click();
+        await page.getByTestId('fox-show').click();
+        await expect(page.getByTestId('fox-stage-anim')).toBeVisible();
+        await expect.poll(() => page.getByTestId('fox-anim-img').evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBe(320);
+        await expectFits(page);
+        expect(await area()).toEqual(before);
+        if (SHOTS) await page.screenshot({ path: `${SHOTS}/foxanim-${id}-${size.width}.png` });
+        await page.getByTestId('fox-stop').click();
+        await expect(page.getByTestId('fox-stage')).toBeVisible();
+        expect(await area()).toEqual(before);
+      }
+      if (narrow) await page.getByTestId('fox-view-items').click();
+      await page.getByTestId('fox-cat-dance').click();
+      await page.getByTestId('fox-item-dance-disco').click();
+      if (narrow) await page.getByTestId('fox-view-fox').click();
+      await page.getByTestId('fox-show').click();
+      await expect(page.getByTestId('fox-stage-dance')).toBeVisible();
+      await expectFits(page);
+      if (SHOTS) await page.screenshot({ path: `${SHOTS}/foxanim-dance-disco-${size.width}.png` });
+    });
+  }
+
+  test('show me plays the chosen dance and can be stopped', async ({ page }) => {
     await seed(page, { count: 100 });
     await page.goto('/activity?tab=fox');
     await page.getByTestId('fox-cat-dance').click();
@@ -158,10 +282,6 @@ test.describe('primary: my fox (wardrobe, rewards)', () => {
     await expect(page.getByTestId('fox-stage-dance').locator('.fox-stage-dance')).toHaveCSS('background-image', /fox-dance-disco\.webp/);
     await page.getByTestId('fox-stop').click();
     await expect(page.getByTestId('fox-stage-dance')).toHaveCount(0);
-    await page.getByTestId('fox-cat-sport').click();
-    await page.getByTestId('fox-item-soccer-ball').click();
-    await expect(page.getByTestId('fox-show')).toBeDisabled();
-    await expect(page.getByTestId('fox-caption')).toContainText('אין אנימציה');
   });
 
   test('a qualifying practice is counted once, announces the unlock, and survives reloads', async ({ page }) => {
