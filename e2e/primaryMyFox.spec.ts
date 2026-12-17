@@ -90,7 +90,7 @@ async function finishPractice(page: Page, count: number) {
 test.describe('primary: my fox (wardrobe, rewards)', () => {
   test.use({ baseURL: PRIMARY_URL });
 
-  for (const [name, size] of [['desktop 1280x720', { width: 1280, height: 720 }], ['phone 390x844', { width: 390, height: 844 }]] as const) {
+  for (const [name, size] of [['desktop 1280x720', { width: 1280, height: 720 }], ['desktop 1440x900', { width: 1440, height: 900 }], ['desktop 1512x1280', { width: 1512, height: 1280 }], ['phone 390x844', { width: 390, height: 844 }]] as const) {
     test(`every item is reachable without scroll or clipping (${name})`, async ({ page }) => {
       await page.setViewportSize(size);
       await seed(page, { owned: ALL, look: { face: 'sunglasses', head: 'headband-blue', hand: 'soccer-ball', body: 'purple-shirt' } });
@@ -137,8 +137,8 @@ test.describe('primary: my fox (wardrobe, rewards)', () => {
     await page.getByTestId('fox-cat-dance').click();
     await page.getByTestId('fox-item-dance-temple').click();
     await page.getByTestId('fox-save').click();
-    await expect(page.getByTestId('fox-saved')).toHaveText('השועל שלך מוכן!');
-    await page.reload();
+    await expect(page).toHaveURL(/\/home$/); // opened directly: saving goes home
+    await page.goto('/activity?tab=fox');
     await expect(page.locator('[data-item="cap"]')).toHaveCount(1);
     await expect(page.locator('[data-item="sunglasses"]')).toHaveCount(1);
     await page.getByTestId('fox-cat-dance').click();
@@ -166,7 +166,8 @@ test.describe('primary: my fox (wardrobe, rewards)', () => {
       await expect(page.getByTestId('fox-item-basketball')).toHaveAttribute('data-owned', 'true');
       await expectFits(page);
       await page.getByTestId('fox-save').click();
-      await page.reload();
+      await expect(page).toHaveURL(/\/home$/);
+      await page.goto('/activity?tab=fox');
       await expect(page.getByTestId('fox-balance')).toHaveText('920 אסימונים');
       await expect(page.locator('[data-item="basketball"]')).toHaveCount(1);
       await expect(page.getByTestId('fox-item-basketball')).toHaveAttribute('data-owned', 'true');
@@ -390,6 +391,27 @@ test.describe('primary: my fox (wardrobe, rewards)', () => {
     await page.getByTestId('home-fox-link').click();
     await expect(page).toHaveURL(/\/activity\?tab=fox$/);
     await expect(page.getByTestId('my-fox')).toBeVisible();
+  });
+
+  test('save returns to the page the user came from, or home when opened directly', async ({ page }) => {
+    await seed(page, { owned: ['cap'] });
+    await page.goto('/home');
+    await page.getByTestId('home-fox-link').click();
+    await expect(page).toHaveURL(/\/activity\?tab=fox$/);
+    await page.getByTestId('fox-cat-style').click();
+    await page.getByTestId('fox-item-cap').click();
+    await page.getByTestId('fox-save').click();
+    await expect(page).toHaveURL(/\/home$/);
+    expect((await foxState(page)).look).toEqual({ head: 'cap' });
+    // reached from another in-app page (the achievements page), not only home
+    await page.goto('/activity');
+    await page.getByTestId('activity-tab-fox').click();
+    await page.getByTestId('fox-save').click();
+    await expect(page).toHaveURL(/\/home$/); // the tab switch replaced the entry: there is no earlier in-app page
+    // direct open
+    await page.goto('/activity?tab=fox');
+    await page.getByTestId('fox-save').click();
+    await expect(page).toHaveURL(/\/home$/);
   });
 
   test('the achievements page opens on the progress tab and the trophy still leads there', async ({ page }) => {
