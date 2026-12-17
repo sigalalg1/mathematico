@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { PercentRing } from '../PercentRing';
 import { MistakesReview } from '../MistakesReview';
-import { percentCorrect, reviewItemsFromPractice } from '../summaryReview';
+import { looksInternal, percentCorrect, resolveReviewPrompt, reviewItemsFromPractice } from '../summaryReview';
 
 describe('summary review', () => {
   it('computes the rounded percent', () => {
@@ -25,5 +25,43 @@ describe('summary review', () => {
     render(<MistakesReview items={items} />);
     expect(screen.getByTestId('review-correct').textContent).toContain('6');
     expect(screen.getByTestId('review-mine').textContent).toContain('7');
+  });
+
+  describe('resolveReviewPrompt', () => {
+    const dict: Record<string, string> = { 'k.pairs': 'מצאו זוג שבו {{amount}} פעמים', 'k.unit': 'אורך {{u}}', 'unit.cm': 'ס״מ' };
+    const t = (key: string, params?: Record<string, unknown>) => (dict[key] ?? key).replace(/\{\{(\w+)\}\}/g, (_, name: string) => String(params?.[name]));
+    const exists = (key: string) => key in dict;
+
+    it('shows the translated promptKey with its params when the raw prompt is internal', () => {
+      expect(resolveReviewPrompt({ prompt: 'times 5', promptKey: 'k.pairs', promptParams: { amount: 5 } }, t, exists)).toBe('מצאו זוג שבו 5 פעמים');
+    });
+
+    it('translates "i18n:" param values', () => {
+      expect(resolveReviewPrompt({ prompt: 'unit book', promptKey: 'k.unit', promptParams: { u: 'i18n:unit.cm' } }, t, exists)).toBe('אורך ס״מ');
+    });
+
+    it('falls back to the raw prompt without a key, with a missing key, or when the prompt is already plain math', () => {
+      expect(resolveReviewPrompt({ prompt: 'times 5' }, t, exists)).toBe('times 5');
+      expect(resolveReviewPrompt({ prompt: 'times 5', promptKey: 'k.missing' }, t, exists)).toBe('times 5');
+      expect(resolveReviewPrompt({ prompt: '20 + 30 = ?', promptKey: 'k.pairs', promptParams: { amount: 1 } }, t, exists)).toBe('20 + 30 = ?');
+      expect(resolveReviewPrompt({ prompt: 'XVI − VI', promptKey: 'k.pairs' }, t, exists)).toBe('XVI − VI');
+    });
+
+    it('tells internal strings from readable ones', () => {
+      expect(looksInternal('times 5')).toBe(true);
+      expect(looksInternal('grade5N.compare.q.pairs.times')).toBe(true);
+      expect(looksInternal('7 × 8')).toBe(false);
+      expect(looksInternal('3 cm')).toBe(false);
+      expect(looksInternal('מה המספר?')).toBe(false);
+    });
+
+    it('carries promptKey from a practice record, and old records without it still work', () => {
+      const items = reviewItemsFromPractice([
+        { questionId: 'a', prompt: 'times 5', promptKey: 'k.pairs', promptParams: { amount: 5 }, answer: '(1, 2)', correctAnswer: '(3, 15)', isCorrect: false, elapsedMs: 1 },
+        { questionId: 'b', prompt: 'old', answer: 'x', correctAnswer: 'y', isCorrect: false, elapsedMs: 1 },
+      ]);
+      expect(items[0].promptKey).toBe('k.pairs');
+      expect(items[1].promptKey).toBeUndefined();
+    });
   });
 });

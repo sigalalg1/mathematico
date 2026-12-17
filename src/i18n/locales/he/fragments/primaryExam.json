@@ -99,7 +99,9 @@
         "listLabel": "השאלות שטעיתי בהן",
         "yours": "התשובה שלי:",
         "skippedTag": "דילגתי",
-        "correct": "התשובה הנכונה:"
+        "correct": "התשובה הנכונה:",
+        "showFull": "הצג את השאלה המלאה",
+        "hideFull": "הסתר"
       },
       "foldAll": "הסתר הכל",
       "unfoldAll": "הצג הכל",

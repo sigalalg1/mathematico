@@ -9,6 +9,7 @@ import type {
 } from '../types/training';
 import { computeSessionResult, longestStreakOf } from './metrics';
 import { systemTrainingClock, type TrainingClock } from './clock';
+import { promptMeta } from './promptMeta';
 import { createActiveTimeTracker } from './activeTime';
 import { giveAnswerFeedback, nextFeedbackInstanceId } from '../audio/answerFeedback';
 
@@ -183,6 +184,7 @@ export function useTrainingSession<TPayload = never>({
         {
           questionId: question.id,
           prompt: question.prompt,
+          ...promptMeta(question.payload),
           answer: value,
           correctAnswer: question.answer,
           isCorrect,
