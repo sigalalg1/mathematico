@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { FoxAnimStage, FoxDanceStage, FoxStage } from './FoxStage';
 import { useFox } from './useFox';
 import { balanceOf, isOwned } from './foxStore';
@@ -84,6 +85,8 @@ export function MyFoxScreen() {
   const { t, i18n } = useTranslation();
   const rtl = i18n.dir() === 'rtl';
   const fox = useFox();
+  const navigate = useNavigate();
+  const location = useLocation();
   const narrow = useMediaQuery('(max-width: 760px)');
   const pageSize = narrow ? 6 : 8;
 
@@ -219,6 +222,12 @@ export function MyFoxScreen() {
     setLook(ownedLook);
     const ok = fox.saveChoices(ownedLook, isOwned(fox.state, dance) ? dance : RANDOM_DANCE);
     setStatus(ok ? 'saved' : 'failed');
+    if (!ok) return;
+    // Saving closes the screen: back to where the user came from, or home when opened directly (no in-app history entry).
+    // The tab switch on /activity replaces the entry (new key), so the router's own history index is checked too.
+    const idx = (window.history.state as { idx?: number } | null)?.idx;
+    if (location.key !== 'default' && (idx === undefined || idx > 0)) navigate(-1);
+    else navigate('/home');
   };
 
   const wornNames = Object.values(look).map(nameOf);

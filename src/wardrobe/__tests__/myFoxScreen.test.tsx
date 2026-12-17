@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, screen } from '@testing-library/react';
+import { Link, Route, Routes, useLocation } from 'react-router-dom';
 import { renderWithProviders, resetLanguage } from '../../test/testUtils';
 import { MyFoxScreen } from '../MyFoxScreen';
 import { balanceOf, foxStorageKey, readFox } from '../foxStore';
@@ -248,5 +249,38 @@ describe('MyFoxScreen', () => {
     expect(screen.getByTestId('fox-item-soccer-ball')).toHaveAttribute('data-owned', 'true');
     expect(screen.getByTestId('fox-item-soccer-ball')).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByTestId('fox-balance').textContent).toBe('1000 אסימונים');
+  });
+  describe('save returns to the previous page', () => {
+    function Where() {
+      return <p data-testid="where">{useLocation().pathname}</p>;
+    }
+    function App() {
+      return (
+        <>
+          <Where />
+          <Routes>
+            <Route path="/exam" element={<Link to="/fox" data-testid="to-fox">fox</Link>} />
+            <Route path="/home" element={<p>home</p>} />
+            <Route path="/fox" element={<MyFoxScreen />} />
+          </Routes>
+        </>
+      );
+    }
+
+    it('goes back to the page the user came from', () => {
+      seed(ALL);
+      renderWithProviders(<App />, ['/exam']);
+      fireEvent.click(screen.getByTestId('to-fox'));
+      expect(screen.getByTestId('where').textContent).toBe('/fox');
+      fireEvent.click(screen.getByTestId('fox-save'));
+      expect(screen.getByTestId('where').textContent).toBe('/exam');
+    });
+
+    it('goes home when opened directly', () => {
+      seed(ALL);
+      renderWithProviders(<App />, ['/fox']);
+      fireEvent.click(screen.getByTestId('fox-save'));
+      expect(screen.getByTestId('where').textContent).toBe('/home');
+    });
   });
 });
