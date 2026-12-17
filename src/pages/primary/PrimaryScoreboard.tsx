@@ -50,7 +50,7 @@ export function PrimaryScoreboard({ sessions, trainingResults, hasActivity }: Pr
         <Mascot className="scb-empty-mascot" pose="happy" />
         <h2 className="scb-empty-title">{t('scoreboard.empty.title')}</h2>
         <p className="scb-empty-body">{t('scoreboard.empty.body')}</p>
-        <Link className="btn btn-primary" to="/start">
+        <Link className="btn btn-primary" to="/topics">
           {t('scoreboard.empty.cta')}
           <ArrowIcon className="scb-arrow" />
         </Link>
@@ -155,7 +155,7 @@ export function PrimaryScoreboard({ sessions, trainingResults, hasActivity }: Pr
           </h3>
           <p className="scb-card-sub">{t('scoreboard.next.body')}</p>
           <Mascot className="scb-next-mascot" pose="flag" />
-          <Link className="btn btn-primary scb-next-cta" to={continuePath ?? '/start'}>
+          <Link className="btn btn-primary scb-next-cta" to={continuePath ?? '/topics'}>
             {t(continuePath ? 'scoreboard.next.cta' : 'scoreboard.next.pick')}
             <ArrowIcon className="scb-arrow" />
           </Link>
