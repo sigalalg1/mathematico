@@ -25,7 +25,7 @@
       "summaryWithCount": "Your choice: {{topic}} · {{activity}} · {{count}} questions",
       "lockedNote": "This activity is part of the full version. You will see what is included after you start.",
       "start": "Start practising",
-      "moreSettings": "More settings (difficulty and more)",
+      "difficultyCaption": "Level",
       "stopNote": "You can stop and pick another topic at any time.",
       "examHint": "Want to mix several topics?",
       "examLink": "Exam preparation"
