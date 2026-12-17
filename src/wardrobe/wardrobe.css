@@ -282,6 +282,7 @@
   flex: 1;
   min-height: 0;
   width: 100%;
+  container-type: size;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -295,7 +296,8 @@
 }
 
 .fox-thumb-dance {
-  height: 100%;
+  /* The first frame of the sprite strip, as large as fits the cell without ever leaving its frame. */
+  width: min(100cqw, calc(100cqh * 227 / 300));
   aspect-ratio: 227 / 300;
   background-repeat: no-repeat;
   background-size: 800% 100%;
