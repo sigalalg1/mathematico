@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { getActiveBand } from '../../bands/bands';
-import { FoxDance } from '../../components/primary/FoxDance';
+import { FoxDanceReplay } from '../../components/primary/FoxDance';
 import { MathText } from '../../components/MathText';
 import { useFox } from '../../wardrobe/useFox';
 import { balanceOf, type PracticeOutcome } from '../../wardrobe/foxStore';
@@ -108,7 +108,7 @@ export function TrainingResultsScreen({
 
   return (
     <div className="tr-results" data-testid="tr-results">
-      {isPrimary && <FoxDance className="tr-results-mascot" variant={chosenDance >= 0 ? chosenDance : undefined} />}
+      {isPrimary && <FoxDanceReplay className="tr-results-mascot" variant={chosenDance >= 0 ? chosenDance : undefined} />}
       <h2 className="tr-results-title">
         {isPrimary
           ? t(isChallenge ? 'primary.practice.resultsChallenge' : 'primary.practice.resultsPractice')
