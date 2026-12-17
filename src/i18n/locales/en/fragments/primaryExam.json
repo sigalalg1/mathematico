@@ -55,7 +55,7 @@
         "modeImmediate": "Instant feedback",
         "deferredHint": "During the test you do not see if an answer is right. The summary comes at the end.",
         "answerSaved": "Answer saved.",
-        "skip": "I have not learned this yet",
+        "skip": "Skip",
         "skipHint": "You can skip. The question counts as skipped, not as a mistake.",
         "skippedAnnounce": "Question skipped.",
         "leave": "Stop and go back",
@@ -101,8 +101,8 @@
         "skippedTag": "Skipped",
         "correct": "Correct answer:"
       },
-      "foldAll": "Fold all",
-      "unfoldAll": "Unfold all",
+      "foldAll": "Hide all",
+      "unfoldAll": "Show all",
       "foldPicked": "{{picked}} of {{total}} picked"
     }
   }

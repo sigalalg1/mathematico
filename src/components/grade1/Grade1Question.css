@@ -50,7 +50,9 @@
 }
 
 [data-band='primary'] .g1-frame {
-  width: min(150px, 42vw);
+  /* The ten-frame is five cells wide: a narrower box would cut its border through the cells. */
+  width: max-content;
+  max-width: 100%;
   height: auto;
 }
 

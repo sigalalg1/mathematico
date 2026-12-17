@@ -45,7 +45,7 @@ test.describe('primary practice by topic (/topics)', () => {
     await expect(page.getByTestId('tr-results')).toBeVisible();
   });
 
-  test('a count and activity chosen here reach the real activity page; more settings opens the setup screen', async ({ page }) => {
+  test('a count and activity chosen here reach the real activity page; there is no extra settings screen', async ({ page }) => {
     await page.goto('/topics');
     await page.getByRole('button', { name: "כיתה ד'", exact: true }).click();
     await page.getByRole('searchbox').fill('כדורסל');
@@ -53,11 +53,27 @@ test.describe('primary practice by topic (/topics)', () => {
     await expect(page.getByRole('radio', { name: /כדורסל/ })).toBeChecked();
     await page.getByTestId('topics-options-toggle').click();
     await page.getByRole('group', { name: 'כמה שאלות?' }).getByRole('button', { name: '20' }).click();
-    await page.getByTestId('topics-more-settings').click();
-    await expect(page).toHaveURL(/\/grade\/4\/multiplication\/basketball-monkey\?count=20$/);
-    // The existing setup screen opens with the count preselected and still offers every other setting.
-    await expect(page.getByTestId('tr-count-20')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByTestId('tr-start')).toBeVisible();
+    await expect(page.getByTestId('topics-more-settings')).toHaveCount(0);
+    await page.getByTestId('topics-start').click();
+    await expect(page).toHaveURL(/\/grade\/4\/multiplication\/basketball-monkey\?count=20(&difficulty=\w+)?&start=1$/);
+    await expect(page.getByTestId('tr-start')).toHaveCount(0);
+  });
+
+  test('the difficulty chosen inline starts the practice at that level, with no setup screen', async ({ page }) => {
+    await page.goto('/topics');
+    await page.getByRole('button', { name: "כיתה ד'", exact: true }).click();
+    await page.getByTestId('topic-card-geometry4').click();
+    await page.getByTestId('topics-options-toggle').click();
+    const levels = page.getByRole('group', { name: 'רמת קושי' }).getByRole('button');
+    await expect(levels).toHaveCount(3);
+    await levels.nth(2).click();
+    await expect(levels.nth(2)).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByTestId('topics-start')).toHaveAttribute('href', /difficulty=advanced/);
+    await page.getByTestId('topics-start').click();
+    await expect(page).toHaveURL(/difficulty=advanced/);
+    await expect(page.getByTestId('geo4-question')).toBeVisible();
+    await expect(page.getByTestId('tr-start')).toHaveCount(0);
+    await expect(page.getByTestId('tr-difficulty-advanced')).toHaveCount(0);
   });
 
   test('an activity with its own length starts at its page; the existing grade page keeps working', async ({ page }) => {

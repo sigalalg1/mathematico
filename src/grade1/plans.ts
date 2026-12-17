@@ -48,7 +48,8 @@ export function framesOf(payload: G1Payload): FramePlan[] | null {
             payload.op === '+'
               ? run([['a', payload.start], ['b', payload.change]])
               : run([['a', payload.start - payload.change], ['cross', payload.change]]),
-          bordered: true,
+          // The colours already show the join or the take-away; no frame is needed around the story counters.
+          bordered: false,
         },
       ];
     case 'parts': {

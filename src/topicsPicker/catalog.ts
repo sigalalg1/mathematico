@@ -2,6 +2,7 @@ import type { Game, Topic } from '../types';
 import type { TrainingCapabilities } from '../types/training';
 import { getGrades } from '../data/grades';
 import { TOPIC_GAMES, getTopicsForGrade } from '../data/topics';
+import { gameNameKey } from '../data/games';
 import { getTrainingActivity } from '../training/registry';
 import { GRADE1_A04_A07_PATHS } from '../grade1/a04a07/registry';
 import { numbersTo20Activity } from '../grade1/a04a07/numbersTo20';
@@ -34,6 +35,10 @@ export interface PickerActivity {
   defaultCount: number | null;
   /** The activity runs on the shared training engine, so the existing setup screen offers difficulty and more. */
   hasSetup: boolean;
+  /** Difficulty levels the activity offers (same ids/labels as the setup screen); empty when it has none. */
+  difficulties: { id: string; labelKey: string }[];
+  /** The difficulty the engine starts with; null when `difficulties` is empty. */
+  defaultDifficultyId: string | null;
 }
 
 export interface PickerTopic {
@@ -73,6 +78,8 @@ function activityFor(topic: Topic, id: string, path: string, nameKey: string, tr
     counts: capabilities ? [...capabilities.questionCounts] : [],
     defaultCount: capabilities ? defaultCountFor(capabilities) : null,
     hasSetup: capabilities !== undefined,
+    difficulties: capabilities ? capabilities.difficulties.map((option) => ({ id: option.id, labelKey: option.labelKey })) : [],
+    defaultDifficultyId: capabilities?.defaultDifficultyId ?? null,
   };
 }
 
@@ -84,7 +91,7 @@ function activitiesOf(topic: Topic): PickerActivity[] {
   if (!topic.enabled) return [];
   const games = TOPIC_GAMES[topic.id];
   if (games !== undefined) {
-    return playableGames(games).map((game) => activityFor(topic, game.id, game.path as string, game.nameKey, game.id));
+    return playableGames(games).map((game) => activityFor(topic, game.id, game.path as string, gameNameKey(game), game.id));
   }
   if (!topic.path) return [];
   const single = SINGLE_ACTIVITY_TOPICS[topic.id];
@@ -142,12 +149,20 @@ export function resolveCount(activity: PickerActivity, wanted: number | null | u
 /**
  * Where "start" goes. Training-engine activities start at once with the chosen count (`start=1`, the same
  * query contract the record links use); the others open their own practice page, which has its own length.
+ * `difficultyId` (a level the activity really offers) is passed as `difficulty`.
  * `withSetup` opens the existing setup screen instead (count preselected, nothing started).
  */
-export function buildStartPath(activity: PickerActivity, count: number | null, options: { withSetup?: boolean } = {}): string {
+export function buildStartPath(
+  activity: PickerActivity,
+  count: number | null,
+  options: { withSetup?: boolean; difficultyId?: string | null } = {},
+): string {
   if (!activity.hasSetup) return activity.path;
   const params = new URLSearchParams();
   if (count !== null) params.set('count', String(count));
+  if (options.difficultyId && activity.difficulties.some((option) => option.id === options.difficultyId)) {
+    params.set('difficulty', options.difficultyId);
+  }
   if (!options.withSetup) params.set('start', '1');
   const query = params.toString();
   return query ? `${activity.path}?${query}` : activity.path;

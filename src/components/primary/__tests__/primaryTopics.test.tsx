@@ -87,7 +87,8 @@ describe('primary topics picker', () => {
     fireEvent.click(screen.getByRole('button', { name: '20' }));
     expect(screen.getByTestId('topics-start')).toHaveAttribute('href', '/grade/4/multiplication/multiplication-tables?count=20&start=1');
     expect(screen.getByTestId('topics-summary')).toHaveTextContent('20 שאלות');
-    expect(screen.getByTestId('topics-more-settings')).toHaveAttribute('href', '/grade/4/multiplication/multiplication-tables?count=20');
+    // No separate setup screen any more: there is no "more settings" link.
+    expect(screen.queryByTestId('topics-more-settings')).not.toBeInTheDocument();
 
     // An activity that sets its own length: no count control, plain route.
     fireEvent.click(radios[1]);

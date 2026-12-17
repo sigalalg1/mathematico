@@ -6,7 +6,7 @@ import { LegalLinks } from '../../components/LegalLinks';
 import { Mascot } from '../../components/primary/Mascot';
 import { ContinueCard } from '../../components/primary/proto';
 import { useAuth } from '../../auth/useAuth';
-import { findGame } from '../../data/games';
+import { findGame, gameNameKey } from '../../data/games';
 import { useProfileSettings } from '../../profile/useProfileSettings';
 import { readSavedList, restoreSavedList } from '../../exam/examComposer';
 import { getExamGrades } from '../../exam/examCatalog';
@@ -184,7 +184,7 @@ export function PrimaryHomePage() {
           <ContinueCard
             testId="home-continue"
             title={t('primary.home.continueTitle')}
-            body={`${t(lastGame.nameKey)} · ${t('app.lastResult', { correct: lastSession.correctCount, total: lastSession.questionsCount })}`}
+            body={`${t(gameNameKey(lastGame))} · ${t('app.lastResult', { correct: lastSession.correctCount, total: lastSession.questionsCount })}`}
             actionLabel={t('primary.home.continueAction')}
             to={lastGame.path}
           />
