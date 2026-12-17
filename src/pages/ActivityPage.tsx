@@ -24,7 +24,10 @@ const RECENT_EXPANDED = 20;
 function useGameName(gameId: string): string {
   const { t } = useTranslation();
   const game = findGame(gameId);
-  return game ? t(gameNameKey(game)) : gameId;
+  if (game) return t(gameNameKey(game));
+  // A practice run on the shared training engine is saved under its activity id (e.g. g3DivisYesNo), not a game id.
+  const training = getTrainingActivity(gameId);
+  return training ? t(`${training.i18nPrefix}.gameName`) : gameId;
 }
 
 export function ActivityPage() {

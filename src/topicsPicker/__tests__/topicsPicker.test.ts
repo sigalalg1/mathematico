@@ -9,6 +9,8 @@ import {
   getPickerTopics,
   locateActivity,
   resolveCount,
+  resolveRequestedActivity,
+  topicsPathForActivity,
   type PickerActivity,
 } from '../catalog';
 import { lastChoicesKey, readLastChoices, writeLastChoices } from '../lastChoices';
@@ -103,6 +105,23 @@ describe('topic -> activity mapping', () => {
     expect(findPickerChoice(4, 'multiplication', 'nope')?.activity.id).toBe('multiplicationTables');
     expect(findPickerChoice(4, 'nope', null)).toBeUndefined();
     expect(findPickerChoice(2, 'multiplication', null)).toBeUndefined();
+  });
+});
+
+describe('activity deep link', () => {
+  it('builds and resolves ?activity=<id> to grade, topic and activity', () => {
+    expect(topicsPathForActivity('basketballMonkey')).toBe('/topics?activity=basketballMonkey');
+    const resolved = resolveRequestedActivity('basketballMonkey');
+    expect(resolved?.gradeId).toBe(4);
+    expect(resolved?.topic.id).toBe('multiplication');
+    expect(resolved?.activity.id).toBe('basketballMonkey');
+  });
+
+  it('ignores unknown, empty or missing ids', () => {
+    expect(resolveRequestedActivity('nope')).toBeUndefined();
+    expect(resolveRequestedActivity('')).toBeUndefined();
+    expect(resolveRequestedActivity(null)).toBeUndefined();
+    expect(topicsPathForActivity('nope')).toBeUndefined();
   });
 });
 

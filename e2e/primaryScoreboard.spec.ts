@@ -10,7 +10,7 @@ test.describe('primary scoreboard (/activity)', () => {
     await page.goto('/activity');
     await expect(page.getByTestId('scoreboard-empty')).toBeVisible();
     await page.getByRole('link', { name: 'מתחילים להתאמן' }).click();
-    await expect(page).toHaveURL(/\/start$/);
+    await expect(page).toHaveURL(/\/topics$/);
   });
 
   test('seeded data shows real figures', async ({ page }) => {
@@ -51,5 +51,40 @@ test.describe('primary scoreboard (/activity)', () => {
     await expect(page.getByTestId('scoreboard-exercises')).toContainText('20');
     await expect(page.getByTestId('scoreboard-sessions')).toContainText('2');
     await expect(page.getByTestId('scoreboard-timeTotal')).toContainText('1 דק׳');
+  });
+
+  test('an activity row opens /topics with its grade, topic and activity selected', async ({ page }) => {
+    const iso = new Date(Date.now() - 1_800_000).toISOString();
+    await page.addInitScript(
+      (sessions) => localStorage.setItem('mathematico-guest-activity', sessions),
+      JSON.stringify([
+        { id: 's1', userId: null, gameId: 'basketballMonkey', startedAt: iso, completedAt: iso, questionsCount: 10, correctCount: 6, mistakes: [] },
+      ]),
+    );
+    await page.goto('/activity');
+    const link = page.getByTestId('scoreboard-row-link');
+    await expect(link).toHaveCount(1);
+    expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await link.click();
+    await expect(page).toHaveURL(/\/topics\?activity=basketballMonkey$/);
+    await expect(page.getByTestId('topic-card-multiplication')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByTestId('topics-activities').locator('input[type=radio]:checked')).toHaveValue('basketballMonkey');
+    await expect(page.getByTestId('topics-start')).toBeVisible();
+    await expect(page.getByRole('button', { name: "כיתה ד'", exact: true })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('linked rows do not overflow horizontally at 360px', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    const iso = new Date(Date.now() - 1_800_000).toISOString();
+    await page.addInitScript(
+      (sessions) => localStorage.setItem('mathematico-guest-activity', sessions),
+      JSON.stringify([
+        { id: 's1', userId: null, gameId: 'basketballMonkey', startedAt: iso, completedAt: iso, questionsCount: 10, correctCount: 6, mistakes: [] },
+      ]),
+    );
+    await page.goto('/activity');
+    await expect(page.getByTestId('scoreboard-row-link')).toBeVisible();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
   });
 });

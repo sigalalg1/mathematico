@@ -6,6 +6,7 @@ import { MascotHero, Mascot } from '../../components/primary/Mascot';
 import { ArrowIcon } from '../../components/primary/PrimaryIcons';
 import { MathText } from '../../components/MathText';
 import { decimalPlaceValueGames, findGame, gameNameKey } from '../../data/games';
+import { topicsPathForActivity } from '../../topicsPicker/catalog';
 import { getTrainingActivity } from '../../training/registry';
 import { accuracyPercent } from '../../training/metrics';
 import { buildScoreboard, splitDuration } from '../../scoreboard/aggregate';
@@ -49,7 +50,7 @@ export function PrimaryScoreboard({ sessions, trainingResults, hasActivity }: Pr
         <Mascot className="scb-empty-mascot" pose="happy" />
         <h2 className="scb-empty-title">{t('scoreboard.empty.title')}</h2>
         <p className="scb-empty-body">{t('scoreboard.empty.body')}</p>
-        <Link className="btn btn-primary" to="/start">
+        <Link className="btn btn-primary" to="/topics">
           {t('scoreboard.empty.cta')}
           <ArrowIcon className="scb-arrow" />
         </Link>
@@ -114,8 +115,9 @@ export function PrimaryScoreboard({ sessions, trainingResults, hasActivity }: Pr
             {board.perActivity.map((row) => {
               const percent = row.accuracy === null ? 0 : accuracyPercent(row.accuracy);
               const name = nameOf(row.gameId);
-              return (
-                <li className="scb-row" key={row.gameId}>
+              const topicsPath = topicsPathForActivity(row.gameId);
+              const body = (
+                <>
                   <span className="scb-row-name">{name}</span>
                   <span
                     className="scb-bar cx-progress"
@@ -130,6 +132,17 @@ export function PrimaryScoreboard({ sessions, trainingResults, hasActivity }: Pr
                   <span className="scb-row-meta">
                     {t('scoreboard.progress.rowMeta', { correct: row.correct, total: row.answered })}
                   </span>
+                </>
+              );
+              return (
+                <li className="scb-row" key={row.gameId}>
+                  {topicsPath ? (
+                    <Link className="scb-row-body scb-row-link" to={topicsPath} data-testid="scoreboard-row-link">
+                      {body}
+                    </Link>
+                  ) : (
+                    <div className="scb-row-body">{body}</div>
+                  )}
                 </li>
               );
             })}
@@ -142,7 +155,7 @@ export function PrimaryScoreboard({ sessions, trainingResults, hasActivity }: Pr
           </h3>
           <p className="scb-card-sub">{t('scoreboard.next.body')}</p>
           <Mascot className="scb-next-mascot" pose="flag" />
-          <Link className="btn btn-primary scb-next-cta" to={continuePath ?? '/start'}>
+          <Link className="btn btn-primary scb-next-cta" to={continuePath ?? '/topics'}>
             {t(continuePath ? 'scoreboard.next.cta' : 'scoreboard.next.pick')}
             <ArrowIcon className="scb-arrow" />
           </Link>

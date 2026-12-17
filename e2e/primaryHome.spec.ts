@@ -45,9 +45,8 @@ test.describe('primary home (/home) and profile (/profile)', () => {
     await expect(page.getByTestId('profile-nickname-privacy')).toBeVisible();
     await page.getByTestId('profile-nickname').fill('  נועה  ');
     await page.getByTestId('profile-save').click();
-    await expect(page.getByTestId('profile-status')).toContainText('נשמר');
+    await expect(page).toHaveURL(/\/home$/);
     await expect(page.getByTestId('user-chip')).toHaveAccessibleName('הפרופיל שלי: נועה');
-    await page.getByTestId('nav-home').click();
     await expect(page.getByTestId('home-greeting')).toContainText('היי נועה, טוב שבאת');
     // Persists across a reload (guest: this device).
     await page.reload();
@@ -58,9 +57,26 @@ test.describe('primary home (/home) and profile (/profile)', () => {
     await page.goto('/profile');
     await page.getByTestId('profile-nickname').fill('<img src=x onerror=window.__xss=1>');
     await page.getByTestId('profile-save').click();
+    await expect(page).toHaveURL(/\/home$/);
     await page.goto('/home');
     await expect(page.locator('[data-testid="home-greeting"] img')).toHaveCount(0);
     expect(await page.evaluate(() => (window as unknown as { __xss?: number }).__xss)).toBeUndefined();
+  });
+
+  test('saving from a page opened through the user chip returns to that page', async ({ page }) => {
+    await page.goto('/grade/4');
+    await page.getByTestId('user-chip').click();
+    await expect(page).toHaveURL(/\/profile$/);
+    await page.getByTestId('profile-nickname').fill('דנה');
+    await page.getByTestId('profile-save').click();
+    await expect(page).toHaveURL(/\/grade\/4$/);
+    await expect(page.getByTestId('user-chip')).toHaveAccessibleName('הפרופיל שלי: דנה');
+  });
+
+  test('saving on a directly opened profile page lands on home', async ({ page }) => {
+    await page.goto('/profile');
+    await page.getByTestId('profile-save').click();
+    await expect(page).toHaveURL(/\/home$/);
   });
 
   test.describe('phone (390px)', () => {
