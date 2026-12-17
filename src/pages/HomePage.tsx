@@ -6,7 +6,7 @@ import { Card } from '../components/Card';
 import { TrainingGlyphs } from '../components/TrainingGlyphs';
 import { LegalLinks } from '../components/LegalLinks';
 import { getGrades } from '../data/grades';
-import { findGame } from '../data/games';
+import { findGame, gameNameKey } from '../data/games';
 import { getActiveBand } from '../bands/bands';
 import { useLastSession } from './useLastSession';
 import { RouteFallback } from '../routes/RouteFallback';
@@ -55,7 +55,7 @@ function FullHomePage() {
             <div className="row-list">
               <Card
                 layout="row"
-                title={t(lastGame.nameKey)}
+                title={t(gameNameKey(lastGame))}
                 description={t('app.lastResult', {
                   correct: lastSession.correctCount,
                   total: lastSession.questionsCount,

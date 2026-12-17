@@ -864,7 +864,12 @@ export const allGames: Game[] = [
 ];
 
 export function findGame(gameId: string): Game | undefined {
-  return allGames.find((game) => game.id === gameId);
+  return allGames.find((game) => game.id === gameId) ?? geometry4Games.find((game) => game.id === gameId);
+}
+
+/** The name of a game when it is listed by itself (not under its own hub heading). */
+export function gameNameKey(game: Pick<Game, 'nameKey' | 'displayNameKey'>): string {
+  return game.displayNameKey ?? game.nameKey;
 }
 
 const GEOMETRY4_PATH = '/grade/4/geometry';
@@ -909,6 +914,7 @@ export const geometry4Games: Game[] = GEOMETRY4_UNITS.flatMap((unit) => [
     enabled: true,
     path: `${GEOMETRY4_PATH}/${unit.slug}`,
     nameKey: `geometry4.${unit.id}.practiceName`,
+    displayNameKey: `geometry4.${unit.id}.gameName`,
     descriptionKey: `geometry4.${unit.id}.practiceDescription`,
     icon: unit.icon,
   },

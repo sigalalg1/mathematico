@@ -141,6 +141,12 @@ describe('search', () => {
   });
 
   it('matches every word, in any order; an empty query matches all', () => {
+    // Full and defective spelling find each other.
+    expect(matchesQuery('גיאומטריה', 'גאומטריה')).toBe(true);
+    expect(matchesQuery('גאומטריה', 'גיאומטריה')).toBe(true);
+    expect(matchesQuery('גאומטרה', 'גיאומטריה')).toBe(true);
+    expect(matchesQuery('חילוק', 'חלוק עם שארית')).toBe(true);
+    expect(matchesQuery('גיאומטריה', 'חשבון')).toBe(false);
     expect(matchesQuery('', 'כל דבר')).toBe(true);
     expect(matchesQuery('   ', 'כל דבר')).toBe(true);
     expect(matchesQuery('שארית  חילוק', 'חילוק עם שארית')).toBe(true);
