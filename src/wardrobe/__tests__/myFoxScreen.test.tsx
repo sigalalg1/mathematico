@@ -1,8 +1,9 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { fireEvent, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, fireEvent, screen } from '@testing-library/react';
 import { renderWithProviders, resetLanguage } from '../../test/testUtils';
 import { MyFoxScreen } from '../MyFoxScreen';
 import { foxStorageKey, readFox } from '../foxStore';
+import { ANIM_PLAY_MS, findItem } from '../manifest';
 
 beforeEach(() => localStorage.clear());
 afterEach(async () => {
@@ -71,13 +72,10 @@ describe('MyFoxScreen', () => {
     expect(readFox('user:other').look).toEqual({});
   });
 
-  it('has the random dance as the default and a show-me that is off for accessories without an animation', () => {
+  it('has the random dance as the default; show-me plays a dance and can be stopped', () => {
     seed({ count: 100 });
     renderWithProviders(<MyFoxScreen />);
     expect(screen.getByTestId('fox-show')).toBeEnabled();
-    fireEvent.click(screen.getByTestId('fox-item-soccer-ball'));
-    expect(screen.getByTestId('fox-show')).toBeDisabled();
-    expect(screen.getByTestId('fox-caption').textContent).toContain('אין אנימציה');
     fireEvent.click(screen.getByTestId('fox-cat-dance'));
     expect(screen.getByTestId('fox-item-random')).toHaveAttribute('aria-checked', 'true');
     fireEvent.click(screen.getByTestId('fox-item-dance-clap'));
@@ -86,6 +84,94 @@ describe('MyFoxScreen', () => {
     expect(screen.getByTestId('fox-stage-dance')).toBeInTheDocument();
     fireEvent.click(screen.getByTestId('fox-stop'));
     expect(screen.queryByTestId('fox-stage-dance')).toBeNull();
+  });
+
+  it('plays the item animation in place of the dress-up fox, with the caption, then stops on its own', () => {
+    vi.useFakeTimers();
+    try {
+      seed({ count: 100, look: { face: 'sunglasses' } });
+      renderWithProviders(<MyFoxScreen />);
+      fireEvent.click(screen.getByTestId('fox-item-soccer-ball'));
+      expect(screen.getByTestId('fox-show')).toBeEnabled();
+      // nothing is fetched before the child asks
+      expect(document.querySelector('img[src*="/anim/"]')).toBeNull();
+      fireEvent.click(screen.getByTestId('fox-show'));
+      expect(screen.queryByTestId('fox-stage')).toBeNull();
+      const img = screen.getByTestId('fox-anim-img') as HTMLImageElement;
+      expect(img.getAttribute('src')).toBe('/brand/primary/wardrobe/anim/item-soccer-ball.webp');
+      expect(screen.getByTestId('fox-stage-anim')).toHaveAttribute('data-animated', 'true');
+      expect(screen.getByTestId('fox-caption').textContent).toBe('כך השועל משתמש בפריט');
+      act(() => {
+        vi.advanceTimersByTime(ANIM_PLAY_MS + 50);
+      });
+      expect(screen.queryByTestId('fox-stage-anim')).toBeNull();
+      // back to the previewed look (the ball and the sunglasses)
+      expect(screen.getByTestId('fox-stage').querySelector('[data-item="soccer-ball"]')).not.toBeNull();
+      expect(screen.getByTestId('fox-stage').querySelector('[data-item="sunglasses"]')).not.toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('stop returns to the dress-up fox at once', () => {
+    seed({ count: 100 });
+    renderWithProviders(<MyFoxScreen />);
+    fireEvent.click(screen.getByTestId('fox-item-tennis-racket'));
+    fireEvent.click(screen.getByTestId('fox-show'));
+    expect(screen.getByTestId('fox-stage-anim')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('fox-stop'));
+    expect(screen.queryByTestId('fox-stage-anim')).toBeNull();
+    expect(screen.getByTestId('fox-stage').querySelector('[data-item="tennis-racket"]')).not.toBeNull();
+    expect(screen.getByTestId('fox-show')).toBeEnabled();
+  });
+
+  it('shows the still, not the animation, when the child prefers reduced motion', () => {
+    const original = window.matchMedia;
+    window.matchMedia = ((query: string) => ({
+      matches: query.includes('prefers-reduced-motion'),
+      media: query,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    })) as unknown as typeof window.matchMedia;
+    try {
+      seed({ count: 100 });
+      renderWithProviders(<MyFoxScreen />);
+      fireEvent.click(screen.getByTestId('fox-item-basketball'));
+      fireEvent.click(screen.getByTestId('fox-show'));
+      expect(screen.getByTestId('fox-stage-anim')).toHaveAttribute('data-animated', 'false');
+      expect(screen.getByTestId('fox-anim-img').getAttribute('src')).toBe('/brand/primary/wardrobe/anim/item-basketball-still.webp');
+      expect(screen.getByTestId('fox-caption').textContent).toBe('כך השועל משתמש בפריט');
+    } finally {
+      window.matchMedia = original;
+    }
+  });
+
+  it('goes back to the dress-up fox with a note when the animation cannot be loaded', () => {
+    seed({ count: 100 });
+    renderWithProviders(<MyFoxScreen />);
+    fireEvent.click(screen.getByTestId('fox-item-soccer-ball'));
+    fireEvent.click(screen.getByTestId('fox-show'));
+    fireEvent.error(screen.getByTestId('fox-anim-img'));
+    expect(screen.queryByTestId('fox-stage-anim')).toBeNull();
+    expect(screen.getByTestId('fox-caption').textContent).toContain('אין אנימציה');
+  });
+
+  it('keeps show-me disabled for an accessory without media', () => {
+    seed({ count: 100 });
+    const item = findItem('soccer-ball')! as { animation?: string; still?: string };
+    const saved = { animation: item.animation, still: item.still };
+    delete item.animation;
+    delete item.still;
+    try {
+      renderWithProviders(<MyFoxScreen />);
+      fireEvent.click(screen.getByTestId('fox-item-soccer-ball'));
+      expect(screen.getByTestId('fox-show')).toBeDisabled();
+      expect(screen.getByTestId('fox-caption').textContent).toContain('אין אנימציה');
+      fireEvent.click(screen.getByTestId('fox-item-basketball'));
+      expect(screen.getByTestId('fox-show')).toBeEnabled();
+    } finally {
+      Object.assign(item, saved);
+    }
   });
 
   it('clears the new mark in storage once the items were seen', () => {

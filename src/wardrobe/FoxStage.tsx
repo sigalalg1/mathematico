@@ -58,3 +58,18 @@ export function FoxDanceStage({ sprite, animate, label }: { sprite: string; anim
     </div>
   );
 }
+
+/**
+ * The ready-made "fox uses the item" picture (animated webp, square) in the same stage area as the dress-up fox. It is only
+ * mounted while it is shown, so nothing is fetched before the child asks. With reduced motion the still is shown instead.
+ * A load failure is reported so the screen can go back to the dress-up fox.
+ */
+export function FoxAnimStage({ src, still, animate, label, onError }: { src: string; still: string; animate: boolean; label: string; onError: () => void }) {
+  return (
+    <div className="fox-stage-box">
+      <div className="fox-stage fox-stage-anim" role="img" aria-label={label} data-testid="fox-stage-anim" data-animated={animate ? 'true' : 'false'} style={{ aspectRatio: '1' }}>
+        <img className="fox-anim-img" src={animate ? src : still} alt="" draggable={false} onError={onError} data-testid="fox-anim-img" />
+      </div>
+    </div>
+  );
+}
