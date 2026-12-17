@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { PageLayout } from '../../components/PageLayout';
 import { Panel } from '../../components/primary/proto';
@@ -24,6 +24,8 @@ export function PrimaryProfilePage() {
   const { t } = useTranslation();
   const { user } = useAuth();
   const { settings, save } = useProfileSettings();
+  const navigate = useNavigate();
+  const location = useLocation();
   const [draft, setDraft] = useState<Partial<ProfileSettings>>({});
   const [status, setStatus] = useState<Status>('idle');
   const [saving, setSaving] = useState(false);
@@ -40,6 +42,9 @@ export function PrimaryProfilePage() {
     if (result.ok) {
       setDraft({});
       setStatus('saved');
+      // Saving closes the page: back to where the user came from, or home when opened directly (no in-app history entry).
+      if (location.key !== 'default') navigate(-1);
+      else navigate('/home');
     } else {
       setStatus('failed');
     }

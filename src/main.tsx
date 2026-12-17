@@ -12,8 +12,10 @@ import App from './App.tsx'
 import { applyBandToDocument } from './bands/applyBand'
 import { AnswerFeedbackPrefsSync } from './audio/AnswerFeedbackPrefsSync'
 import { registerServiceWorker } from './pwa/registerServiceWorker'
+import { reloadOnStaleChunk } from './pwa/reloadOnStaleChunk'
 
 applyBandToDocument()
+reloadOnStaleChunk()
 
 // The חשבוניקס theme (grades 1-6) is only part of a VITE_BAND=primary build; every rule in it is scoped to [data-band='primary'].
 if (import.meta.env.VITE_BAND === 'primary') {

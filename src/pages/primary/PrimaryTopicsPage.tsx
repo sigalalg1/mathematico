@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { PageLayout } from '../../components/PageLayout';
 import { FilterBar, FilterPills, SearchField, SidePanel } from '../../components/primary/proto';
@@ -15,6 +15,8 @@ import {
   getPickerTopics,
   locateActivity,
   resolveCount,
+  resolveRequestedActivity,
+  TOPICS_ACTIVITY_PARAM,
   type PickerActivity,
   type PickerTopic,
 } from '../../topicsPicker/catalog';
@@ -44,10 +46,21 @@ function TopicsPicker({ userId }: { userId: string | null }) {
   const grades = useMemo(() => getPickerGrades(), []);
 
   const stored = useMemo(() => readLastChoices(userId), [userId]);
+  // `?activity=<id>` (e.g. from an achievements row) is read once on mount and wins over the remembered choice.
+  // It is not written as "last" until the user changes something or starts.
+  const [searchParams] = useSearchParams();
+  const requested = useMemo(
+    () => resolveRequestedActivity(searchParams.get(TOPICS_ACTIVITY_PARAM)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only the first render's URL counts
+    [],
+  );
   const storedGrade = stored && grades.includes(stored.gradeId) ? stored.gradeId : null;
-  const initialChoice = stored && storedGrade !== null ? findPickerChoice(storedGrade, stored.topicId, stored.activityId) : undefined;
+  const storedChoice = stored && storedGrade !== null ? findPickerChoice(storedGrade, stored.topicId, stored.activityId) : undefined;
+  const requestedValid = requested !== undefined && grades.includes(requested.gradeId);
+  const initialGrade = requestedValid ? requested.gradeId : storedGrade;
+  const initialChoice = requestedValid ? requested : storedChoice;
 
-  const [gradeChoice, setGradeChoice] = useState<number | null>(storedGrade);
+  const [gradeChoice, setGradeChoice] = useState<number | null>(initialGrade);
   const [topicId, setTopicId] = useState<string | null>(initialChoice?.topic.id ?? null);
   const [activityId, setActivityId] = useState<string | null>(initialChoice?.activity.id ?? null);
   const [wantedCount, setWantedCount] = useState<number | null>(stored?.count ?? null);

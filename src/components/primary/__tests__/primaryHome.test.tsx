@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { renderWithProviders, resetLanguage, routeReady } from '../../../test/testUtils';
 import { setActiveBandOverride } from '../../../bands/bands';
@@ -100,17 +101,45 @@ describe('primary navigation', () => {
   });
 });
 
+function Where() {
+  return <div data-testid="where">{useLocation().pathname}</div>;
+}
+
+function profileRoutes() {
+  return (
+    <>
+      <Routes>
+        <Route path="/profile" element={<PrimaryProfilePage />} />
+        <Route path="*" element={null} />
+      </Routes>
+      <Where />
+    </>
+  );
+}
+
 describe('profile page', () => {
-  it('saves a sanitized nickname on this device and shows the privacy note', async () => {
-    renderWithProviders(<PrimaryProfilePage />, ['/profile']);
+  it('saves a sanitized nickname on this device, shows the privacy note, and closes to /home when opened directly', async () => {
+    renderWithProviders(profileRoutes(), ['/profile']);
     expect(screen.getByTestId('profile-nickname-privacy')).toHaveTextContent('משמש רק כדי לברך אותך על המסך');
     const input = screen.getByTestId('profile-nickname');
     expect(input).toHaveAttribute('maxlength', '20');
     fireEvent.change(input, { target: { value: '  <b>דנה</b>  ' } });
     fireEvent.click(screen.getByTestId('profile-save'));
-    await waitFor(() => expect(screen.getByTestId('profile-status')).toHaveTextContent('נשמר'));
+    await waitFor(() => expect(screen.getByTestId('where')).toHaveTextContent('/home'));
     expect(JSON.parse(localStorage.getItem('mathematico-guest-profile') ?? '{}')).toEqual({ nickname: 'b דנה /b', soundEnabled: true, vibrationEnabled: true });
-    expect(screen.getByTestId('profile-nickname')).toHaveValue('b דנה /b');
     await routeReady();
+  });
+
+  it('saving goes back to the previous in-app page', async () => {
+    renderWithProviders(profileRoutes(), ['/grade/4', '/profile']);
+    fireEvent.click(screen.getByTestId('profile-save'));
+    await waitFor(() => expect(screen.getByTestId('where')).toHaveTextContent('/grade/4'));
+  });
+
+  it('a toggle saves at once and stays on the page', async () => {
+    renderWithProviders(profileRoutes(), ['/home', '/profile']);
+    fireEvent.click(screen.getByTestId('profile-soundEnabled'));
+    await waitFor(() => expect(screen.getByTestId('profile-status')).toHaveTextContent('נשמר'));
+    expect(screen.getByTestId('where')).toHaveTextContent('/profile');
   });
 });
