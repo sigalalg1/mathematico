@@ -18,8 +18,8 @@ test.describe('primary practice by topic (/topics)', () => {
     await page.goto('/topics');
     await expect(page.getByRole('heading', { level: 1, name: 'במה מתמקדים היום?' })).toBeVisible();
     await expect(page.getByRole('button', { name: "כיתה א'", exact: true })).toHaveAttribute('aria-pressed', 'true');
-    // Grade 6 is the grade without content yet (Grade 5 now has its decimals and percent topics).
-    await expect(page.getByRole('button', { name: "כיתה ו'", exact: true })).toBeDisabled();
+    // Every grade of the primary band has content now (Grade 6 starts with its fractions topics).
+    await expect(page.getByRole('button', { name: "כיתה ו'", exact: true })).toBeEnabled();
     await expect(page.getByTestId('topics-start-disabled')).toBeDisabled();
 
     await page.getByRole('searchbox').fill('מספרים  עד 20');

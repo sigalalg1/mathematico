@@ -16,6 +16,7 @@ import { isChallengeEligible, resolveConfiguration } from '../configuration';
 import { useTrainingRecords } from '../useTrainingRecords';
 import { useTrainingSession } from '../useTrainingSession';
 import type { TrainingClock } from '../clock';
+import { useTestModePracticeRun } from '../../testmode/hooks';
 import { TrainingPlayScreen, type TrainingQuestionRenderProps } from './TrainingPlayScreen';
 import { TrainingResultsScreen } from './TrainingResultsScreen';
 import { TrainingSetupScreen } from './TrainingSetupScreen';
@@ -221,6 +222,7 @@ function TrainingRun<TPayload>({
   onChangeSettings,
 }: TrainingRunProps<TPayload>) {
   const session = useTrainingSession({ activity, configuration, mode, clock });
+  useTestModePracticeRun(session); // test mode only (?test=1): lets the panel finish the practice
   const isChallenge = mode === 'challenge';
   const { personalBest, save } = useTrainingRecords(
     configuration,

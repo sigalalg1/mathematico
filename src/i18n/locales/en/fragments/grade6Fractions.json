@@ -1,0 +1,224 @@
+{
+  "topics": {
+    "grade6FractionQuotient": {
+      "name": "A fraction as a quotient",
+      "description": "Dividing whole numbers gives a fraction, and a fraction is the result of a division"
+    },
+    "grade6FractionTimesWhole": {
+      "name": "A fraction times a whole number",
+      "description": "A fraction times a whole number, a mixed number times a whole number, and simplifying"
+    }
+  },
+  "grade6Fractions": {
+    "quotient": {
+      "title": "A fraction as a quotient",
+      "listIntro": "When whole numbers are shared equally, every share is a fraction: a ÷ b is written with a on top and b below.",
+      "skills": {
+        "g6QuotShare": {
+          "gameName": "Sharing strips equally",
+          "intro": "Several equal strips are shared among some children, and you write how much each child gets.",
+          "gameDescription": "How much does each get",
+          "prompt": "Equal sharing",
+          "difficulty": {
+            "basic": "Three to six children, fewer strips than children, with a picture. Pick an answer.",
+            "intermediate": "Up to nine children, and also more strips than children. Write a fraction or a mixed number.",
+            "hard": "Up to twelve children and up to five times as many strips. Write the answer, no picture."
+          }
+        },
+        "g6QuotWrite": {
+          "gameName": "Division and fraction",
+          "intro": "A division of whole numbers equals a fraction, and a fraction equals the numerator divided by the denominator.",
+          "gameDescription": "From a division to a fraction and back",
+          "prompt": "Division and fraction",
+          "difficulty": {
+            "basic": "Numbers up to 9, the result is less than 1.",
+            "intermediate": "The result can be more than 1, up to twice as much.",
+            "hard": "Up to four times as much, dividing by up to 15, and fractions that can be simplified."
+          }
+        },
+        "g6QuotMixed": {
+          "gameName": "From a quotient to a mixed number",
+          "intro": "When the number divided is larger than the divisor, the result is more than 1 and can be written as a mixed number.",
+          "gameDescription": "How many wholes and what is left",
+          "prompt": "Mixed number",
+          "difficulty": {
+            "basic": "Dividing by up to 5, the result up to four times as much.",
+            "intermediate": "Dividing by up to 9, the result up to six times as much.",
+            "hard": "Dividing by up to 12, the result up to eight times as much, with the fraction in lowest terms."
+          }
+        },
+        "g6QuotCompare": {
+          "gameName": "Who gets more",
+          "intro": "Compare two results of division without working them out all the way.",
+          "gameDescription": "Compare results of division",
+          "prompt": "Compare",
+          "difficulty": {
+            "basic": "The same divisor or the same number divided, results below 1.",
+            "intermediate": "Different divisors, and results above 1 too.",
+            "hard": "Close results, and two results that are equal."
+          }
+        },
+        "g6QuotStory": {
+          "gameName": "Sharing stories",
+          "intro": "In a story every share equals the result of the division, and you write it as a fraction.",
+          "gameDescription": "Sharing juice, flour and cord",
+          "prompt": "Sharing stories",
+          "difficulty": {
+            "basic": "Fewer than the number of parts. Pick an answer.",
+            "intermediate": "More than the number of parts. Write a fraction or a mixed number.",
+            "hard": "Also several parts together: first find one part, then how many parts are taken."
+          }
+        }
+      },
+      "prompt": {
+        "share": "{{k}} identical strips are shared equally among {{m}} children. How many strips does each child get? Write part of a strip, or a mixed number.",
+        "toFraction": "Which fraction equals the result of the division?",
+        "toDivision": "Which division equals the fraction?",
+        "toMixed": "Write the result of the division as a mixed number.",
+        "toMixedSimplest": "Write the result of the division as a mixed number, with its fraction in lowest terms.",
+        "between": "Between which two consecutive whole numbers is the result of the division? Pick the smaller one.",
+        "compare": "Which sign fits? Remember: dividing a whole number by a whole number gives a fraction.",
+        "story": {
+          "juice": "{{k}} litres of juice are poured equally into {{m}} jugs. How many litres are in each jug?",
+          "flour": "{{k}} kg of flour is shared equally among {{m}} bags. How many kg of flour are in each bag?",
+          "cord": "A cord {{k}} metres long is cut into {{m}} pieces of equal length. How long is each piece, in metres?"
+        },
+        "story2": {
+          "juice": "{{k}} litres of juice are poured equally into {{m}} jugs. How many litres are in {{t}} jugs together?",
+          "flour": "{{k}} kg of flour is shared equally among {{m}} bags. How many kg of flour are in {{t}} bags together?",
+          "cord": "A cord {{k}} metres long is cut into {{m}} pieces of equal length. What is the length of {{t}} pieces together, in metres?"
+        }
+      },
+      "explain": {
+        "share": "Equal sharing is written as a fraction: the numerator is the number of strips and the denominator is the number of children.",
+        "toFraction": "In the quotient the number divided goes on top (the numerator) and the divisor below (the denominator), in that order.",
+        "toDivision": "The fraction bar is a division sign: the numerator is divided by the denominator, in that order.",
+        "toMixed": "Divide the numerator by the denominator: the number of whole times is the whole part, and the remainder is the numerator of the fraction.",
+        "between": "Check between which two multiples of the divisor the number divided lies.",
+        "compare": "You can work out how much each one gets, or bring both results to the same denominator.",
+        "story": "When things are shared equally, each share is a fraction: the amount on top and the number of parts below.",
+        "story2": "First find how much is in one part, then multiply by the number of parts you take."
+      }
+    },
+    "timesWhole": {
+      "title": "A fraction times a whole number",
+      "listIntro": "Multiply the numerator by the whole number and keep the denominator. Then simplify, and if the result is above 1, write it as a mixed number too.",
+      "skills": {
+        "g6FwUnit": {
+          "gameName": "Jumps of a unit fraction",
+          "intro": "Several jumps of one part: multiply the number of jumps by the unit fraction.",
+          "gameDescription": "How many jumps of one part",
+          "prompt": "Jumps of a unit fraction",
+          "difficulty": {
+            "basic": "Denominators up to 8, fewer jumps than the denominator, with a picture. Pick an answer.",
+            "intermediate": "Denominators up to 10 and up to 12 jumps, a result above 1 too. Write the answer.",
+            "hard": "Denominators up to 12 and up to 20 jumps, and the answer in lowest terms."
+          }
+        },
+        "g6FwCompute": {
+          "gameName": "A fraction times a whole number",
+          "intro": "Multiply the numerator by the whole number and keep the denominator.",
+          "gameDescription": "Numerator times a whole number",
+          "prompt": "Fraction times a whole number",
+          "difficulty": {
+            "basic": "Denominators up to 6 and a whole number up to 6. Pick an answer.",
+            "intermediate": "Denominators up to 10 and a whole number up to 12. Write the answer.",
+            "hard": "Denominators up to 12 and a whole number up to 25, and the answer in lowest terms."
+          }
+        },
+        "g6FwMixed": {
+          "gameName": "A mixed number times a whole number",
+          "intro": "Multiply the whole part and the fraction part, or turn it into a fraction above 1.",
+          "gameDescription": "Mixed times whole",
+          "prompt": "Mixed number times a whole number",
+          "difficulty": {
+            "basic": "Denominators up to 4 and a whole number up to 5.",
+            "intermediate": "Denominators up to 8 and a whole number up to 9.",
+            "hard": "Denominators up to 12, wholes up to 9 and a multiplier up to 15, and the answer in lowest terms."
+          }
+        },
+        "g6FwCancel": {
+          "gameName": "Simplify before multiplying",
+          "intro": "When the whole number and the denominator divide by the same number, you can simplify before multiplying.",
+          "gameDescription": "Simplify before multiplying",
+          "prompt": "Simplify before multiplying",
+          "difficulty": {
+            "basic": "Denominators divisible by 2 or 3, and an answer in lowest terms.",
+            "intermediate": "Denominators up to 25, and in some questions you find the missing whole number.",
+            "hard": "Common factors up to 6, and in half the questions you find the missing number."
+          }
+        },
+        "g6FwStory": {
+          "gameName": "Fraction multiplication stories",
+          "intro": "In a story the same fractional amount is needed each time, and you multiply by the number of times.",
+          "gameDescription": "Flour, paint and ribbon",
+          "prompt": "Multiplication stories",
+          "difficulty": {
+            "basic": "A simple fraction and up to six times. Pick an answer.",
+            "intermediate": "Denominators up to 10 and up to 12 times. Write the answer.",
+            "hard": "The amount each time is a mixed number, and the answer is in lowest terms."
+          }
+        }
+      },
+      "prompt": {
+        "unit": "Calculate. You can think of equal jumps of a unit fraction.",
+        "unitSimplest": "Calculate and write the answer in lowest terms.",
+        "compute": "Find the product.",
+        "computeSimplest": "Calculate and write the answer in lowest terms, a fraction or a mixed number.",
+        "mixed": "Find the product, and write it as a mixed number or a fraction.",
+        "mixedSimplest": "Calculate and write the answer in lowest terms.",
+        "cancel": "Calculate. It pays to simplify before you multiply. Write the answer in lowest terms.",
+        "missing": "Which whole number is missing to make the equation true?",
+        "story": {
+          "flour": "Baking each tray takes {{f}} kg of flour. How many kg of flour do {{n}} trays take?",
+          "paint": "Painting each fence takes {{f}} litres of paint. How many litres do {{n}} fences take?",
+          "ribbon": "Each wreath needs a ribbon {{f}} metres long. How many metres of ribbon do {{n}} wreaths need?"
+        }
+      },
+      "explain": {
+        "unit": "Several jumps of the same unit fraction: multiply only the numerator by the number of jumps, and keep the denominator.",
+        "compute": "Multiply the numerator by the whole number and keep the denominator. Then you can simplify.",
+        "mixed": "You can multiply the whole part and the fraction part separately and add, or turn the mixed number into a fraction above 1.",
+        "cancel": "If the whole number and the denominator divide by the same number, divide both by it before multiplying.",
+        "missing": "The denominator has to disappear: work out which whole number times the numerator gives a multiple of the denominator.",
+        "story": "The same amount is needed each time, so multiply it by the number of times. Multiply the numerator and keep the denominator."
+      }
+    },
+    "lessons": {
+      "share-as-fraction": {
+        "tileTitle": "A fraction as a quotient",
+        "steps": {
+          "share": {
+            "title": "Sharing strips equally",
+            "body": "Three equal strips are shared among five children. Each child gets one fifth of every strip, three fifths in all. So 3 ÷ 5 is three fifths."
+          },
+          "more": {
+            "title": "More strips than children",
+            "body": "Nine strips among four children: each child gets nine quarters, a fraction above 1. The numerator is the number divided and the denominator is the divisor."
+          },
+          "mixed": {
+            "title": "Writing it as a mixed number",
+            "body": "Four goes into nine twice, with one left over. So each child gets two whole strips and a quarter."
+          }
+        }
+      },
+      "fraction-times-whole": {
+        "tileTitle": "A fraction times a whole number",
+        "steps": {
+          "jumps": {
+            "title": "Jumps of a unit fraction",
+            "body": "Three jumps of one eighth: multiply the numerator by three and keep the denominator. You get three eighths."
+          },
+          "multiply": {
+            "title": "A fraction times a whole number",
+            "body": "Multiply the numerator by the whole number and keep the denominator. When the result is above 1, write it as a mixed number too."
+          },
+          "cancel": {
+            "title": "Simplify before you multiply",
+            "body": "Six and nine both divide by three. Divide both by three before multiplying, and the calculation gets shorter."
+          }
+        }
+      }
+    }
+  }
+}

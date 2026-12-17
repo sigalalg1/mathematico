@@ -12,6 +12,7 @@ import { RouteFallback } from './routes/RouteFallback';
 import { primaryRoutes } from './routes/primaryRoutes';
 import { middleRoutes } from './routes/middleRoutes';
 import { sharedRoutes } from './routes/sharedRoutes';
+import { TestModeHost } from './testmode/TestModeHost';
 
 /*
  * `import.meta.env.VITE_BAND` is replaced at build time, so in a band build the
@@ -32,6 +33,8 @@ function App() {
   return (
     <>
       <DevEnvironmentBanner />
+      {/* Owner-only test panel (?test=1), primary band only; renders nothing otherwise. */}
+      {band === 'primary' && <TestModeHost />}
       <Suspense fallback={<RouteFallback />}>
         <Routes>
           {/* Licensing: gates registered activity paths; a no-op while VITE_LICENSING is off. */}

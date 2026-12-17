@@ -112,4 +112,50 @@ test.describe('primary home (/home) and profile (/profile)', () => {
       await expect(page.getByTestId('home-parents-link')).toBeInViewport();
     });
   }
+  test.describe('visible sign in and account card (#147)', () => {
+    // Accounts exist only in builds with Supabase env vars; the unconfigured build must show nothing new in the header.
+    async function accountsConfigured(page: import('@playwright/test').Page): Promise<boolean> {
+      await page.goto('/profile');
+      await page.waitForSelector('[data-testid="profile-page"]');
+      return (await page.getByTestId('profile-account-unavailable').count()) === 0;
+    }
+
+    for (const [width, height] of [[1280, 720], [390, 844], [360, 740]]) {
+      test(`guest: header link (if accounts exist), account card, no overflow or page scroll at ${width}x${height}`, async ({ page }) => {
+        await page.setViewportSize({ width, height });
+        const configured = await accountsConfigured(page);
+        await expect(page.getByRole('heading', { name: 'חשבון' })).toBeVisible();
+        if (configured) {
+          await expect(page.getByText('אתם מתאמנים כאורחים במכשיר הזה')).toBeVisible();
+          await expect(page.getByTestId('profile-signin')).toHaveAttribute('href', '/account');
+          await expect(page.getByTestId('profile-signup')).toHaveAttribute('href', '/account?mode=signUp');
+          // Desktop pages are scaled to fit the window (useFitToWindow), so 44px is asserted on phones only.
+          if (width < 1024) for (const id of ['profile-signin', 'profile-signup']) expect((await page.getByTestId(id).boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+        } else {
+          await expect(page.getByTestId('header-signin')).toHaveCount(0);
+        }
+        for (const path of ['/home', '/profile', '/topics']) {
+          await page.goto(path);
+          await page.waitForSelector('h1');
+          if (configured) {
+            const link = page.getByTestId('header-signin');
+            await expect(link).toBeVisible();
+            await expect(link).toHaveAttribute('href', '/account');
+            const box = await link.boundingBox();
+            if (width < 1024) expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+            await expect(page.getByTestId('user-chip')).toBeVisible();
+          }
+          const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+          expect(overflow).toBeLessThanOrEqual(1);
+        }
+        if (width >= 1024) {
+          await page.goto('/profile');
+          await page.waitForSelector('h1');
+          await expect
+            .poll(() => page.evaluate(() => (document.scrollingElement?.scrollHeight ?? 0) - window.innerHeight))
+            .toBeLessThanOrEqual(1);
+        }
+      });
+    }
+  });
 });

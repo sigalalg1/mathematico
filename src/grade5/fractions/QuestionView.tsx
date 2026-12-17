@@ -13,6 +13,7 @@ import { Bar } from './visuals/Bar';
 import { FracText } from './visuals/FracText';
 import { renderFracText } from './visuals/renderFracText';
 import { Jug } from './visuals/Jug';
+import { Strips } from './visuals/Strips';
 import './grade5Fractions.css';
 
 export function Grade5Visual({ visual }: { visual: G5Visual }) {
@@ -28,6 +29,8 @@ export function Grade5Visual({ visual }: { visual: G5Visual }) {
       );
     case 'arrows':
       return <ArrowEq left={visual.left} right={visual.right} op={visual.op} factor={visual.factor} />;
+    case 'strips':
+      return <Strips wholes={visual.wholes} parts={visual.parts} />;
     case 'jug':
       return <Jug parts={visual.parts} level={visual.level} />;
     case 'jugPair':

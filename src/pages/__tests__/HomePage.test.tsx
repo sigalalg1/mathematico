@@ -20,7 +20,7 @@ describe('HomePage grade selection', () => {
     const disabledIds = grades.filter((g) => !g.enabled).map((g) => g.id);
 
     expect(enabledIds.length).toBeGreaterThan(0);
-    expect(disabledIds.length).toBeGreaterThan(0);
+    // Every known grade has content now, so no placeholder can appear (the loop below holds for any future empty grade).
     // Exactly one card per grade with real content — no disabled placeholders.
     expect(gradeLinks).toHaveLength(enabledIds.length);
     for (const id of enabledIds) {

@@ -4,9 +4,13 @@
  * touching any other file. The placement of each accessory on the fox lives in ./placement.ts (one module);
  * the names (he/en) are in the i18n fragment `myFox.json` under `myFox.items.<id>`.
  *
- * `unlockAt` = how many qualifying practices unlock the item (0 = available from the start).
- * `animation` = path of a ready-made "this is how the fox uses the item" animation (sprite strip). Accessories have
- * none yet: the "show me" button stays disabled for them (see MyFoxScreen). The four dances are sprite strips.
+ * `unlockAt` = the OLD gate: how many qualifying practices unlocked the item (0 = available from the start). Items are now
+ * bought with tokens (prices in ./tokensConfig.ts); the field and its helpers are kept so the gate could be flipped back, and
+ * the migration from the old state (v1) uses them to keep everything a child already had.
+ * `animation` = path of a ready-made "this is how the fox uses the item" animation. Every accessory has an animated webp
+ * (8 frames, ANIM_FRAME_MS each, under ./anim/); `still` is its first frame (shown instead when the child prefers reduced
+ * motion). An accessory without `animation` keeps the "show me" button disabled (see MyFoxScreen). The four dances are
+ * sprite strips (the owner's dance GIFs are the same eight poses, so the sprites stay).
  */
 
 export type WardrobeCategory = 'sport' | 'style' | 'music' | 'dance';
@@ -23,37 +27,47 @@ export interface WardrobeItem {
   slot: WardrobeSlot;
   /** Transparent webp of the accessory (the dances use their first sprite frame as the thumbnail). */
   image: string;
-  /** Qualifying practices needed; 0 = open from the start. */
+  /** Old gate (no longer used to unlock): qualifying practices needed; 0 = open from the start. */
   unlockAt: number;
-  /** Optional ready-made animation of the fox using this item (a sprite strip of 8 frames). */
+  /** Optional ready-made animation of the fox using this item (an animated webp for accessories, a sprite strip for dances). */
   animation?: string;
+  /** First frame of the animation as a still image (poster / reduced motion). Accessories only. */
+  still?: string;
 }
+
+/** Each accessory animation has 8 frames of this length, and is shown for this many loops before the stage goes back. */
+export const ANIM_FRAME_MS = 160;
+export const ANIM_FRAMES = 8;
+export const ANIM_LOOPS = 3;
+export const ANIM_PLAY_MS = ANIM_FRAME_MS * ANIM_FRAMES * ANIM_LOOPS;
+
 
 export const WARDROBE_DIR = '/brand/primary/wardrobe';
 export const FOX_BASE_IMAGE = `${WARDROBE_DIR}/fox-base.webp`;
 
 const img = (name: string) => `${WARDROBE_DIR}/${name}.webp`;
+const anim = (id: string) => ({ animation: `${WARDROBE_DIR}/anim/item-${id}.webp`, still: `${WARDROBE_DIR}/anim/item-${id}-still.webp` });
 
 export const WARDROBE_ITEMS: readonly WardrobeItem[] = [
   // sport
-  { id: 'soccer-ball', category: 'sport', slot: 'hand', image: img('soccer-ball'), unlockAt: 1 },
-  { id: 'basketball', category: 'sport', slot: 'hand', image: img('basketball'), unlockAt: 2 },
-  { id: 'tennis-racket', category: 'sport', slot: 'hand', image: img('tennis-racket'), unlockAt: 7 },
-  { id: 'skateboard', category: 'sport', slot: 'feet', image: img('skateboard'), unlockAt: 30 },
+  { id: 'soccer-ball', category: 'sport', slot: 'hand', image: img('soccer-ball'), unlockAt: 1, ...anim('soccer-ball') },
+  { id: 'basketball', category: 'sport', slot: 'hand', image: img('basketball'), unlockAt: 2, ...anim('basketball') },
+  { id: 'tennis-racket', category: 'sport', slot: 'hand', image: img('tennis-racket'), unlockAt: 7, ...anim('tennis-racket') },
+  { id: 'skateboard', category: 'sport', slot: 'feet', image: img('skateboard'), unlockAt: 30, ...anim('skateboard') },
   // style
-  { id: 'sunglasses', category: 'style', slot: 'face', image: img('sunglasses'), unlockAt: 0 },
-  { id: 'cap', category: 'style', slot: 'head', image: img('cap'), unlockAt: 0 },
-  { id: 'hair-bow', category: 'style', slot: 'clip', image: img('hair-bow'), unlockAt: 3 },
-  { id: 'wavy-hair', category: 'style', slot: 'head', image: img('wavy-hair'), unlockAt: 9 },
-  { id: 'purple-shirt', category: 'style', slot: 'body', image: img('purple-shirt'), unlockAt: 13 },
-  { id: 'headband-blue', category: 'style', slot: 'head', image: img('headband-blue'), unlockAt: 4 },
-  { id: 'headband-purple', category: 'style', slot: 'head', image: img('headband-purple'), unlockAt: 21 },
-  { id: 'headband-yellow', category: 'style', slot: 'head', image: img('headband-yellow'), unlockAt: 11 },
-  { id: 'flower-clip', category: 'style', slot: 'clip', image: img('flower-clip'), unlockAt: 25 },
+  { id: 'sunglasses', category: 'style', slot: 'face', image: img('sunglasses'), unlockAt: 0, ...anim('sunglasses') },
+  { id: 'cap', category: 'style', slot: 'head', image: img('cap'), unlockAt: 0, ...anim('cap') },
+  { id: 'hair-bow', category: 'style', slot: 'clip', image: img('hair-bow'), unlockAt: 3, ...anim('hair-bow') },
+  { id: 'wavy-hair', category: 'style', slot: 'head', image: img('wavy-hair'), unlockAt: 9, ...anim('wavy-hair') },
+  { id: 'purple-shirt', category: 'style', slot: 'body', image: img('purple-shirt'), unlockAt: 13, ...anim('purple-shirt') },
+  { id: 'headband-blue', category: 'style', slot: 'head', image: img('headband-blue'), unlockAt: 4, ...anim('headband-blue') },
+  { id: 'headband-purple', category: 'style', slot: 'head', image: img('headband-purple'), unlockAt: 21, ...anim('headband-purple') },
+  { id: 'headband-yellow', category: 'style', slot: 'head', image: img('headband-yellow'), unlockAt: 11, ...anim('headband-yellow') },
+  { id: 'flower-clip', category: 'style', slot: 'clip', image: img('flower-clip'), unlockAt: 25, ...anim('flower-clip') },
   // music
-  { id: 'headphones', category: 'music', slot: 'head', image: img('headphones'), unlockAt: 5 },
-  { id: 'ukulele', category: 'music', slot: 'hand', image: img('ukulele'), unlockAt: 15 },
-  { id: 'microphone', category: 'music', slot: 'hand', image: img('microphone'), unlockAt: 18 },
+  { id: 'headphones', category: 'music', slot: 'head', image: img('headphones'), unlockAt: 5, ...anim('headphones') },
+  { id: 'ukulele', category: 'music', slot: 'hand', image: img('ukulele'), unlockAt: 15, ...anim('ukulele') },
+  { id: 'microphone', category: 'music', slot: 'hand', image: img('microphone'), unlockAt: 18, ...anim('microphone') },
   // celebration dances (the same four sprite strips as the practice-summary fox, see components/primary/foxVariants.ts)
   { id: 'dance-celebrate', category: 'dance', slot: 'dance', image: '/brand/primary/fox-dance.webp', unlockAt: 0, animation: '/brand/primary/fox-dance.webp' },
   { id: 'dance-clap', category: 'dance', slot: 'dance', image: '/brand/primary/fox-dance-clap.webp', unlockAt: 0, animation: '/brand/primary/fox-dance-clap.webp' },

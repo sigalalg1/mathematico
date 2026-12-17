@@ -2,12 +2,11 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { getActiveBand } from '../../bands/bands';
-import { FoxDance } from '../../components/primary/FoxDance';
+import { FoxDanceReplay } from '../../components/primary/FoxDance';
 import { MathText } from '../../components/MathText';
 import { useFox } from '../../wardrobe/useFox';
-import { practicesToNext } from '../../wardrobe/foxStore';
+import { balanceOf, type PracticeOutcome } from '../../wardrobe/foxStore';
 import { RANDOM_DANCE, danceIndex } from '../../wardrobe/manifest';
-import { UnlockNotice } from '../../wardrobe/UnlockNotice';
 import { MistakesReview } from '../../components/primary/MistakesReview';
 import { reviewItemsFromPractice } from '../../components/primary/summaryReview';
 import type {
@@ -70,17 +69,17 @@ export function TrainingResultsScreen({
   const isChallenge = mode === 'challenge';
   const isPrimary = getActiveBand() === 'primary';
   const fox = useFox();
-  const [unlocked, setUnlocked] = useState<string[]>([]);
+  const [earnedNow, setEarnedNow] = useState<PracticeOutcome | null>(null);
   const { recordPractice } = fox;
   // A practice that reached this screen with at least 5 answered questions counts once (per session id) towards the
   // fox's rewards. Only the primary app has the fox; mastery and stored results are not touched.
   useEffect(() => {
     if (!isPrimary) return;
-    const outcome = recordPractice(result.id, result.correctCount + result.incorrectCount);
+    const outcome = recordPractice(result.id, result.correctCount + result.incorrectCount, result.correctCount);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the outcome only exists once the practice has been counted
-    if (outcome.newlyUnlocked.length > 0) setUnlocked(outcome.newlyUnlocked);
+    if (outcome.counted) setEarnedNow(outcome);
   }, [isPrimary, recordPractice, result.id, result.correctCount, result.incorrectCount]);
-  const nextIn = practicesToNext(fox.state);
+  const balance = balanceOf(fox.state);
   // The child's chosen celebration dance replaces the random pick; "random" keeps today's behaviour.
   const chosenDance = fox.state.dance !== RANDOM_DANCE ? danceIndex(fox.state.dance) : -1;
   const praiseKey =
@@ -109,7 +108,7 @@ export function TrainingResultsScreen({
 
   return (
     <div className="tr-results" data-testid="tr-results">
-      {isPrimary && <FoxDance className="tr-results-mascot" variant={chosenDance >= 0 ? chosenDance : undefined} />}
+      {isPrimary && <FoxDanceReplay className="tr-results-mascot" variant={chosenDance >= 0 ? chosenDance : undefined} />}
       <h2 className="tr-results-title">
         {isPrimary
           ? t(isChallenge ? 'primary.practice.resultsChallenge' : 'primary.practice.resultsPractice')
@@ -152,11 +151,22 @@ export function TrainingResultsScreen({
       )}
 
       {isPrimary && (
-        <p className="tr-fox-progress" data-testid="summary-fox-progress">
-          {nextIn === null ? t('myFox.allOpen') : t(nextIn === 1 ? 'myFox.nextRewardOne' : 'myFox.nextReward', { count: nextIn })}
-        </p>
+        <div className="tr-fox-progress" data-testid="summary-fox-progress">
+          {earnedNow && earnedNow.earned > 0 && (
+            <p className="tr-fox-earned" role="status" data-testid="summary-tokens-earned">
+              {t('myFox.earned', { count: earnedNow.earned })}
+            </p>
+          )}
+          {earnedNow?.capped && (
+            <p className="tr-fox-cap" data-testid="summary-tokens-cap">
+              {t('myFox.capReached')}
+            </p>
+          )}
+          <p className="tr-fox-balance" data-testid="summary-tokens-balance">
+            {t('myFox.balanceLabel', { tokens: t('myFox.tokens', { count: balance }) })}
+          </p>
+        </div>
       )}
-      {isPrimary && unlocked.length > 0 && <UnlockNotice ids={unlocked} onClose={() => setUnlocked([])} />}
 
       {result.accuracy === 1 && !isPrimary && <p className="tr-perfect">{t('training.results.perfect', { total: result.totalQuestions })}</p>}
 

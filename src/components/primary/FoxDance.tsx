@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { playSoundEffect } from '../../audio/soundEffects';
 import { FOX_DANCE_SPRITES, pickFoxVariant, readLast, remember } from './foxVariants';
 import './foxDance.css';
@@ -45,5 +46,24 @@ export function FoxDance({ className, variant }: { className?: string; variant?:
       data-animated={reduced ? 'false' : 'true'}
       data-variant={chosen}
     />
+  );
+}
+
+/*
+ * The fox with a small "Dance again" button under it. Each press remounts the fox without a forced
+ * variant, so it draws a new dance (never the one just shown, since the last one is remembered),
+ * restarts the animation and plays the tune again. Under reduced motion the fox stays on its first
+ * frame, as in the first dance.
+ */
+export function FoxDanceReplay({ className, variant }: { className?: string; variant?: number }) {
+  const { t } = useTranslation();
+  const [round, setRound] = useState(0);
+  return (
+    <div className="cx-fox-replay">
+      <FoxDance key={round} className={className} variant={round === 0 ? variant : undefined} />
+      <button type="button" className="cx-fox-replay-btn" data-testid="fox-dance-again" onClick={() => setRound((r) => r + 1)}>
+        {t('primary.practice.danceAgain')}
+      </button>
+    </div>
   );
 }
