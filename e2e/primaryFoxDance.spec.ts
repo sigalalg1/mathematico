@@ -29,6 +29,62 @@ test.describe('primary practice summary: the dancing fox', () => {
     expect(sprite.ok()).toBe(true);
   });
 
+  for (const vp of [
+    { width: 1280, height: 720 },
+    { width: 390, height: 844 },
+  ]) {
+    test(`"Dance again" switches dance, is keyboard operable and fits at ${vp.width}x${vp.height}`, async ({ page }) => {
+      await page.setViewportSize(vp);
+      await page.addInitScript(() => {
+        Math.random = () => 0.5;
+      });
+      await page.goto('/grade/1/numbers-to-20?count=5&start=1');
+      for (const q of seededSession(NUMBERS_TO_20_CONFIG, 'basic', 5, PINNED_SEED)) {
+        await expect(page.getByTestId('g1-question')).toBeVisible();
+        await page.getByTestId(`tr-option-${q.answer}`).click();
+        await expect(page.getByTestId('g1-feedback')).toHaveAttribute('data-outcome', 'correct');
+      }
+      const fox = page.getByTestId('fox-dance');
+      const btn = page.getByTestId('fox-dance-again');
+      await expect(fox).toBeVisible();
+      await expect(btn).toBeVisible();
+      await expect(btn).toHaveText(/חזור על הריקוד|Dance again/);
+      // The first reward notice can open over the summary; close it so the button is reachable.
+      const later = page.getByTestId('fox-unlock-later');
+      if (await later.isVisible()) await later.click();
+      // Desktop must not page-scroll. The phone summary (stats, review, buttons) is taller than the
+      // viewport already without the button, so there we only require no sideways overflow and the
+      // button to sit above the fold.
+      const desktop = vp.width >= 1000;
+      const fits = () =>
+        page.evaluate(
+          (strict) =>
+            document.documentElement.scrollWidth <= window.innerWidth + 1 &&
+            (!strict || document.documentElement.scrollHeight <= window.innerHeight + 1),
+          desktop,
+        );
+      expect(await fits()).toBe(true);
+      const box = await btn.boundingBox();
+      expect(box!.y + box!.height).toBeLessThanOrEqual(vp.height);
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(vp.width);
+      let prev = await fox.getAttribute('data-variant');
+      // Keyboard: focus the button and press Enter, then Space.
+      await btn.focus();
+      for (const key of ['Enter', 'Space']) {
+        await page.keyboard.press(key);
+        const now = await fox.getAttribute('data-variant');
+        expect(now).not.toBe(prev);
+        prev = now;
+        expect(await fits()).toBe(true);
+      }
+      await btn.click();
+      expect(await fox.getAttribute('data-variant')).not.toBe(prev);
+      expect((await btn.boundingBox())?.height).toBeGreaterThanOrEqual(20);
+      expect(await fits()).toBe(true);
+    });
+  }
+
   const SPRITES = ['fox-dance', 'fox-dance-clap', 'fox-dance-disco', 'fox-dance-temple'];
   for (const [i, file] of SPRITES.entries()) {
     test(`dance ${i + 1} (${file}) loads and the summary still fits at 1280x720`, async ({ page }) => {
