@@ -1,0 +1,114 @@
+/* Test mode panel (issue #156). Everything is prefixed .tm- and fixed to the bottom-left corner, clear of the primary buttons. */
+.tm-panel {
+  position: fixed;
+  left: 8px;
+  bottom: 8px;
+  z-index: 60;
+  max-width: calc(100vw - 16px);
+  width: max-content;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--cx-ink, #233b39);
+  background: var(--cx-cream, #fbf8f1);
+  border: 2px dashed var(--cx-orange-dark, #d98e46);
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(35, 59, 57, 0.18);
+}
+
+.tm-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 12px;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.tm-toggle:focus-visible,
+.tm-action:focus-visible {
+  outline: 3px solid var(--cx-purple, #39736e);
+  outline-offset: 2px;
+}
+
+.tm-badge {
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--cx-orange-ink, #89501f);
+  background: var(--cx-orange-soft, #fff0df);
+  border: 1px solid var(--cx-orange-line, #edc8a0);
+  border-radius: 999px;
+}
+
+.tm-title {
+  font-weight: 700;
+}
+
+.tm-chevron {
+  margin-inline-start: auto;
+}
+
+.tm-body {
+  width: min(320px, calc(100vw - 16px));
+  max-height: min(60vh, 420px);
+  padding: 4px 12px 12px;
+  overflow-y: auto;
+}
+
+.tm-body[hidden] {
+  display: none;
+}
+
+.tm-note,
+.tm-hint {
+  margin: 4px 0 8px;
+  font-size: 12px;
+  color: var(--cx-ink-soft, #2f4845);
+}
+
+.tm-group {
+  margin-block: 8px;
+}
+
+.tm-group-title {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.tm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tm-action {
+  min-height: 44px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--cx-ink, #233b39);
+  background: var(--cx-purple-soft, #e8f1ec);
+  border: 1px solid var(--cx-purple-line, #c7dad4);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.tm-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tm-status {
+  min-height: 1.4em;
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,43 @@
+{
+  "testMode": {
+    "title": "Test mode",
+    "badge": "TEST",
+    "active": "Test mode is on in this tab. Actions only change the local state of the current profile.",
+    "groups": {
+      "exam": "Running exam",
+      "practice": "Running practice",
+      "fox": "Fox",
+      "tokens": "Tokens",
+      "info": "Info"
+    },
+    "hints": {
+      "exam": "Available only while an exam is running.",
+      "practice": "Available only while a practice is running.",
+      "fox": "Fox actions are available for the guest profile only (so nothing syncs to an account)."
+    },
+    "actions": {
+      "examCorrect": "Finish now: all correct",
+      "examSomeWrong": "Finish now: some wrong",
+      "examSkipped": "Finish now: all skipped",
+      "practiceCorrect": "Finish now: all correct",
+      "practiceSomeWrong": "Finish now: some wrong",
+      "foxUnlockAll": "Unlock all items",
+      "foxReset": "Reset the fox",
+      "foxUndo": "Undo last fox change",
+      "buildInfo": "Show version ids"
+    },
+    "result": {
+      "noExam": "No exam is running.",
+      "noPractice": "No practice is running.",
+      "examFinished": "Exam finished: {{filled}} of {{total}} questions filled in.",
+      "practiceFinished": "Practice finishing: {{filled}} of {{total}} questions being answered.",
+      "foxUnlocked": "{{count}} items unlocked.",
+      "foxAlreadyOpen": "All items are already open.",
+      "foxReset": "The fox was reset.",
+      "foxAlreadyEmpty": "The fox is already empty.",
+      "foxUndone": "The last fox change was undone.",
+      "nothingToUndo": "Nothing to undo.",
+      "buildInfo": "App: {{band}} · build mode: {{mode}} · env: {{env}} · file: {{entry}}"
+    }
+  }
+}

@@ -9,6 +9,7 @@ import { giveAnswerFeedback } from '../../../audio/answerFeedback';
 import { subjectToneForTopic } from '../../../topicsPicker/subjectTone';
 import { AUTO_ADVANCE_MS } from '../../../training/components/TrainingPlayScreen';
 import type { TrainingQuestionRenderProps } from '../../../training/components/TrainingPlayScreen';
+import { useTestModeExamRun } from '../../../testmode/hooks';
 import '../../../training/components/TrainingActivity.css';
 
 interface ExamRunProps {
@@ -72,6 +73,7 @@ export function ExamRun({ exam, onFinish, onLeave }: ExamRunProps) {
   const [leaving, setLeaving] = useState(false);
   const leaveButtonRef = useRef<HTMLButtonElement>(null);
   const handledRef = useRef(-1);
+  useTestModeExamRun(exam, answers, onFinish); // test mode only (?test=1): lets the panel finish the exam
 
   // Closing the tab or reloading drops the exam, so the browser's own confirmation is asked for.
   useEffect(() => {
