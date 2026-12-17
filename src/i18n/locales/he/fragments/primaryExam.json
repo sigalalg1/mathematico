@@ -101,8 +101,8 @@
         "skippedTag": "דילגתי",
         "correct": "התשובה הנכונה:"
       },
-      "foldAll": "סוגרים הכול",
-      "unfoldAll": "פותחים הכול",
+      "foldAll": "הסתר הכל",
+      "unfoldAll": "הצג הכל",
       "foldPicked": "{{picked}} מתוך {{total}} נבחרו"
     }
   }
