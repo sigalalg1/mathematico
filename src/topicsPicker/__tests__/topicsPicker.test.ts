@@ -109,8 +109,9 @@ describe('topic -> activity mapping', () => {
 describe('count and start path', () => {
   const trained: PickerActivity = {
     id: 'a', topicId: 't', path: '/grade/4/x', nameKey: 'k', counts: [5, 10, 20], defaultCount: 10, hasSetup: true,
+    difficulties: [{ id: 'basic', labelKey: 'a' }, { id: 'hard', labelKey: 'b' }], defaultDifficultyId: 'basic',
   };
-  const plain: PickerActivity = { ...trained, counts: [], defaultCount: null, hasSetup: false };
+  const plain: PickerActivity = { ...trained, counts: [], defaultCount: null, hasSetup: false, difficulties: [], defaultDifficultyId: null };
 
   it('keeps an allowed count and falls back otherwise', () => {
     expect(resolveCount(trained, 20)).toBe(20);
@@ -121,6 +122,8 @@ describe('count and start path', () => {
 
   it('starts a training activity straight away with the chosen count, or opens the setup screen', () => {
     expect(buildStartPath(trained, 20)).toBe('/grade/4/x?count=20&start=1');
+    expect(buildStartPath(trained, 20, { difficultyId: 'hard' })).toBe('/grade/4/x?count=20&difficulty=hard&start=1');
+    expect(buildStartPath(trained, 20, { difficultyId: 'nope' })).toBe('/grade/4/x?count=20&start=1');
     expect(buildStartPath(trained, 20, { withSetup: true })).toBe('/grade/4/x?count=20');
   });
 
@@ -162,7 +165,7 @@ describe('last choices', () => {
   it('round-trips per user, separately from the guest', () => {
     writeLastChoices(null, { gradeId: 4, topicId: 'multiplication', activityId: 'basketballMonkey', count: 20 });
     writeLastChoices('u1', { gradeId: 2, topicId: null, activityId: null, count: null });
-    expect(readLastChoices(null)).toEqual({ gradeId: 4, topicId: 'multiplication', activityId: 'basketballMonkey', count: 20 });
+    expect(readLastChoices(null)).toEqual({ gradeId: 4, topicId: 'multiplication', activityId: 'basketballMonkey', count: 20, difficulties: {} });
     expect(readLastChoices('u1')?.gradeId).toBe(2);
     expect(readLastChoices('u2')).toBeNull();
     expect(lastChoicesKey(null)).not.toBe(lastChoicesKey('u1'));
@@ -174,6 +177,6 @@ describe('last choices', () => {
     localStorage.setItem(lastChoicesKey(null), JSON.stringify({ gradeId: 'x' }));
     expect(readLastChoices(null)).toBeNull();
     localStorage.setItem(lastChoicesKey(null), JSON.stringify({ gradeId: 3, topicId: 5, count: 'a' }));
-    expect(readLastChoices(null)).toEqual({ gradeId: 3, topicId: null, activityId: null, count: null });
+    expect(readLastChoices(null)).toEqual({ gradeId: 3, topicId: null, activityId: null, count: null, difficulties: {} });
   });
 });

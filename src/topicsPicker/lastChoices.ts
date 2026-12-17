@@ -8,6 +8,8 @@ export interface LastChoices {
   topicId: string | null;
   activityId: string | null;
   count: number | null;
+  /** Last explicitly chosen difficulty per activity id. */
+  difficulties?: Record<string, string>;
 }
 
 const KEY_PREFIX = 'mathematico-topic-picker';
@@ -24,7 +26,14 @@ export function readLastChoices(userId: string | null | undefined): LastChoices 
     if (value === null || typeof value !== 'object') return null;
     const record = value as Record<string, unknown>;
     if (typeof record.gradeId !== 'number' || !Number.isInteger(record.gradeId)) return null;
+    const difficulties: Record<string, string> = {};
+    if (record.difficulties !== null && typeof record.difficulties === 'object') {
+      for (const [key, val] of Object.entries(record.difficulties as Record<string, unknown>)) {
+        if (typeof val === 'string') difficulties[key] = val;
+      }
+    }
     return {
+      difficulties,
       gradeId: record.gradeId,
       topicId: typeof record.topicId === 'string' ? record.topicId : null,
       activityId: typeof record.activityId === 'string' ? record.activityId : null,
