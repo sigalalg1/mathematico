@@ -1,0 +1,28 @@
+/* Dancing fox sprite: 8 frames in one row (227x300 each). The box has a fixed size, so nothing shifts. */
+
+[data-band='primary'] .cx-fox-dance {
+  width: 129px;
+  height: 170px;
+  flex: none;
+  background-repeat: no-repeat;
+  background-size: 800% 100%;
+  background-position: 0 0;
+  pointer-events: none;
+}
+
+/* 4 loops of 8 frames at 10 fps (3.2 s), then it settles on the first, standing frame. */
+[data-band='primary'] .cx-fox-dance-animated {
+  animation: cx-fox-dance-frames 0.8s steps(8) 4;
+}
+
+@keyframes cx-fox-dance-frames {
+  to {
+    background-position: 114.2857% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-band='primary'] .cx-fox-dance-animated {
+    animation: none;
+  }
+}

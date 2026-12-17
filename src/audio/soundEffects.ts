@@ -14,7 +14,8 @@ export type SoundName =
   | 'footballGoal'
   | 'whistle'
   | 'correct'
-  | 'wrong';
+  | 'wrong'
+  | 'foxDance';
 
 let sharedContext: AudioContext | null = null;
 
@@ -92,6 +93,28 @@ function tone(ctx: AudioContext, { freq, freqEnd, start, duration, type = 'sine'
   oscillator.start(start);
   oscillator.stop(start + duration + 0.02);
 }
+
+/**
+ * The fox's dance tune (~2.6 s): a bouncy C-major pentatonic hop with a "boing" at the end.
+ * Each note is [frequency Hz, start in beats, length in beats]; one beat is 0.2 s.
+ */
+export const FOX_DANCE_BEAT_SECONDS = 0.2;
+export const FOX_DANCE_NOTES: ReadonlyArray<readonly [number, number, number]> = [
+  [783.99, 0, 0.8], // G5
+  [659.25, 1, 0.8], // E5
+  [783.99, 2, 0.8], // G5
+  [1046.5, 3, 1.4], // C6
+  [880, 5, 0.8], // A5
+  [783.99, 6, 0.8], // G5
+  [659.25, 7, 1.4], // E5
+  [698.46, 9, 0.8], // F5
+  [880, 10, 0.8], // A5
+  [783.99, 11, 0.8], // G5
+  [659.25, 12, 0.8], // E5
+  [587.33, 13, 0.8], // D5
+  [659.25, 14, 0.8], // E5
+  [523.25, 15, 1.2], // C5
+];
 
 let soundMuted = false;
 
@@ -180,6 +203,18 @@ export function playSoundEffect(name: SoundName): void {
         tone(ctx, { freq: 392, start: now, duration: 0.16, type: 'sine', gain: 0.09 });
         tone(ctx, { freq: 311.13, start: now + 0.13, duration: 0.26, type: 'sine', gain: 0.08 });
         break;
+      // The dancing fox's jingle: playful triangle-wave melody, soft bass on every other beat, a "boing" to finish.
+      case 'foxDance': {
+        const beat = FOX_DANCE_BEAT_SECONDS;
+        for (const [freq, startBeat, lengthBeats] of FOX_DANCE_NOTES) {
+          tone(ctx, { freq, start: now + startBeat * beat, duration: lengthBeats * beat, type: 'triangle', gain: 0.1 });
+        }
+        for (let b = 0; b < 16; b += 2) {
+          tone(ctx, { freq: b % 4 === 0 ? 261.63 : 196, start: now + b * beat, duration: beat * 1.2, type: 'sine', gain: 0.07 });
+        }
+        tone(ctx, { freq: 330, freqEnd: 880, start: now + 16.2 * beat, duration: 0.3, type: 'sine', gain: 0.09 });
+        break;
+      }
       case 'whistle':
         tone(ctx, { freq: 1400, start: now, duration: 0.12, type: 'sine', gain: 0.08 });
         tone(ctx, { freq: 1750, start: now + 0.1, duration: 0.18, type: 'sine', gain: 0.07 });
