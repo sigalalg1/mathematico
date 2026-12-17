@@ -12,9 +12,12 @@ import App from './App.tsx'
 import { applyBandToDocument } from './bands/applyBand'
 import { AnswerFeedbackPrefsSync } from './audio/AnswerFeedbackPrefsSync'
 import { registerServiceWorker } from './pwa/registerServiceWorker'
+import { applyTestParam } from './testmode/flag'
 import { reloadOnStaleChunk } from './pwa/reloadOnStaleChunk'
 
 applyBandToDocument()
+// Test mode (?test=1) is remembered for the tab before the first render, so a redirect cannot lose it.
+if (import.meta.env.VITE_BAND === 'primary') applyTestParam(window.location.search)
 reloadOnStaleChunk()
 
 // The חשבוניקס theme (grades 1-6) is only part of a VITE_BAND=primary build; every rule in it is scoped to [data-band='primary'].
