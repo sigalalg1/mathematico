@@ -117,8 +117,50 @@ test.describe('primary test mode (?test=1)', () => {
     await expect(page.getByTestId('fox-cat-sport')).toBeVisible();
     await page.getByTestId('testmode-fox-undo').click();
     await expect(status(page)).toContainText('בוטל');
-    const fox = await page.evaluate(() => JSON.parse(localStorage.getItem('mathematico-fox:v1:guest') ?? '{}') as { unlocked?: string[] });
-    expect(fox.unlocked ?? []).toEqual([]);
+    const fox = await page.evaluate(() => JSON.parse(localStorage.getItem('mathematico-fox:v1:guest') ?? '{}') as { owned?: string[] });
+    expect(fox.owned ?? []).toEqual([]);
+  });
+
+  test('tokens: set 20000 then buy an expensive item; add 100; reset the fox', async ({ page }) => {
+    await page.goto('/activity?tab=fox&test=1');
+    await open(page);
+    await page.getByTestId('testmode-tokens-set-20000').click();
+    await expect(status(page)).toContainText('היתרה הוצבה על 20000');
+    await expect(page.getByTestId('fox-balance')).toHaveText('20000 אסימונים');
+    await page.getByTestId('testmode-toggle').click(); // collapse: the open panel may sit over wardrobe cells
+    await page.getByTestId('fox-cat-sport').click();
+    await page.getByTestId('fox-item-skateboard').click();
+    await page.getByTestId('fox-buy').click();
+    await expect(page.getByTestId('fox-item-skateboard')).toHaveAttribute('data-owned', 'true');
+    await expect(page.getByTestId('fox-balance')).toHaveText('19600 אסימונים');
+    await open(page);
+    await page.getByTestId('testmode-tokens-add-100').click();
+    await expect(page.getByTestId('fox-balance')).toHaveText('19700 אסימונים');
+    await page.getByTestId('testmode-fox-reset').click();
+    await expect(page.getByTestId('fox-balance')).toHaveText('1000 אסימונים');
+    await page.getByTestId('testmode-fox-undo').click();
+    await expect(page.getByTestId('fox-balance')).toHaveText('19700 אסימונים');
+  });
+
+  test('tokens: reset daily cap lets a practice pay again', async ({ page }) => {
+    await page.addInitScript(() => {
+      const d = new Date();
+      const p = (n: number) => String(n).padStart(2, '0');
+      const day = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+      if (!localStorage.getItem('mathematico-fox:v1:guest')) {
+        localStorage.setItem('mathematico-fox:v1:guest', JSON.stringify({ v: 2, count: 0, earned: 1000, spent: 0, granted: true, day, dayEarned: 100, owned: [], look: {}, dance: 'random', counted: [] }));
+      }
+    });
+    await page.goto('/grade/1/numbers-to-20?count=5&start=1&test=1');
+    await expect(page.getByTestId('g1-question')).toBeVisible();
+    await open(page);
+    await page.getByTestId('testmode-tokens-reset-daily-cap').click();
+    await expect(status(page)).toContainText('אופסה');
+    await page.getByTestId('testmode-practice-finish-correct').click();
+    await expect(page.getByTestId('tr-results')).toBeVisible();
+    await expect
+      .poll(() => page.evaluate(() => { const f = JSON.parse(localStorage.getItem('mathematico-fox:v1:guest') ?? '{}'); return f.earned - f.spent; }))
+      .toBe(1025);
   });
 
   test('desktop 1280x720: the collapsed and the open panel do not cover the main exam button', async ({ page }) => {

@@ -13,7 +13,8 @@
     "hints": {
       "exam": "Available only while an exam is running.",
       "practice": "Available only while a practice is running.",
-      "fox": "Fox actions are available for the guest profile only (so nothing syncs to an account)."
+      "fox": "Fox actions are available for the guest profile only (so nothing syncs to an account).",
+      "tokens": "Token actions are available for the guest profile only (so nothing syncs to an account)."
     },
     "actions": {
       "examCorrect": "Finish now: all correct",
@@ -24,7 +25,11 @@
       "foxUnlockAll": "Unlock all items",
       "foxReset": "Reset the fox",
       "foxUndo": "Undo last fox change",
-      "buildInfo": "Show version ids"
+      "buildInfo": "Show version ids",
+      "tokensAdd": "Add 100 tokens",
+      "tokensSet1000": "Set balance to 1000",
+      "tokensSet20000": "Set balance to 20000",
+      "tokensResetCap": "Reset daily cap"
     },
     "result": {
       "noExam": "No exam is running.",
@@ -37,7 +42,12 @@
       "foxAlreadyEmpty": "The fox is already empty.",
       "foxUndone": "The last fox change was undone.",
       "nothingToUndo": "Nothing to undo.",
-      "buildInfo": "App: {{band}} · build mode: {{mode}} · env: {{env}} · file: {{entry}}"
+      "buildInfo": "App: {{band}} · build mode: {{mode}} · env: {{env}} · file: {{entry}}",
+      "tokensAdded": "Added {{amount}} tokens. Balance: {{balance}}.",
+      "tokensSet": "Balance set to {{balance}}.",
+      "tokensAlreadySet": "Balance is already {{balance}}.",
+      "capReset": "Daily cap reset (up to {{cap}} tokens from practice).",
+      "capAlready": "Nothing was paid today, so the cap is already clear."
     }
   }
 }

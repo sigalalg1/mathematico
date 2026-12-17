@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { TEST_ACTIONS, TEST_ACTION_GROUPS, buildInfo, type TestActionContext } from '../actions';
 import type { RunningHandles } from '../bridge';
-import { foxStorageKey, readFox } from '../../wardrobe/foxStore';
+import { applyPractice, balanceOf, foxStorageKey, readFox, recordPractice, writeFox } from '../../wardrobe/foxStore';
+import { TOKENS_CONFIG } from '../../wardrobe/tokensConfig';
 import { WARDROBE_ITEMS } from '../../wardrobe/manifest';
 
 const none: RunningHandles = { exam: null, practice: null };
@@ -43,25 +44,56 @@ describe('actions registry', () => {
     expect(get('fox-undo').available(ctx())).toBe(false);
 
     expect(get('fox-unlock-all').run(ctx()).messageKey).toBe('testMode.result.foxUnlocked');
-    const open = new Set([...readFox('guest').unlocked]);
-    for (const item of WARDROBE_ITEMS.filter((i) => i.unlockAt > 0)) expect(open.has(item.id)).toBe(true);
+    const open = new Set(readFox('guest').owned);
+    for (const item of WARDROBE_ITEMS) expect(open.has(item.id)).toBe(true);
     const after = localStorage.getItem(key);
     expect(get('fox-unlock-all').run(ctx()).messageKey).toBe('testMode.result.foxAlreadyOpen');
     expect(localStorage.getItem(key)).toBe(after);
 
     expect(get('fox-undo').available(ctx())).toBe(true);
     expect(get('fox-undo').run(ctx()).messageKey).toBe('testMode.result.foxUndone');
-    expect(readFox('guest').unlocked).toEqual([]);
+    expect(readFox('guest').owned).toEqual([]);
 
     get('fox-unlock-all').run(ctx());
     expect(get('fox-reset').run(ctx()).messageKey).toBe('testMode.result.foxReset');
-    expect(readFox('guest')).toMatchObject({ count: 0, unlocked: [] });
+    expect(readFox('guest')).toMatchObject({ count: 0, owned: [], spent: 0, earned: TOKENS_CONFIG.startingBalance });
     expect(get('fox-reset').run(ctx()).messageKey).toBe('testMode.result.foxAlreadyEmpty');
+  });
+
+  it('tokens: add 100, set 1000 / 20000 (idempotent), undo, guest only', () => {
+    expect(get('tokens-add-100').available(ctx({ isGuest: false }))).toBe(false);
+    const start = balanceOf(readFox('guest'));
+    expect(get('tokens-add-100').run(ctx())).toMatchObject({ messageKey: 'testMode.result.tokensAdded', values: { amount: 100, balance: start + 100 } });
+    expect(get('tokens-set-20000').run(ctx()).messageKey).toBe('testMode.result.tokensSet');
+    expect(balanceOf(readFox('guest'))).toBe(20000);
+    expect(get('tokens-set-20000').run(ctx()).messageKey).toBe('testMode.result.tokensAlreadySet');
+    expect(get('tokens-set-1000').run(ctx()).ok).toBe(true);
+    expect(balanceOf(readFox('guest'))).toBe(1000);
+    expect(get('fox-undo').run(ctx()).ok).toBe(true);
+    expect(balanceOf(readFox('guest'))).toBe(20000);
+  });
+
+  it('tokens: set balance keeps what was spent, so a purchase afterwards still works', () => {
+    writeFox('guest', { ...readFox('guest'), spent: 300 });
+    get('tokens-set-1000').run(ctx());
+    const state = readFox('guest');
+    expect(state.spent).toBe(300);
+    expect(balanceOf(state)).toBe(1000);
+  });
+
+  it('tokens: reset daily cap lets a practice pay again, idempotent', () => {
+    const today = '2026-01-02';
+    recordPractice('guest', 's1', 10, 10, today); // 50 tokens
+    writeFox('guest', { ...readFox('guest'), day: today, dayEarned: TOKENS_CONFIG.dailyCap });
+    expect(applyPractice(readFox('guest'), 's2', 10, 10, today).earned).toBe(0);
+    expect(get('tokens-reset-daily-cap').run(ctx()).messageKey).toBe('testMode.result.capReset');
+    expect(applyPractice(readFox('guest'), 's2', 10, 10, today).earned).toBe(50);
+    expect(get('tokens-reset-daily-cap').run(ctx()).messageKey).toBe('testMode.result.capAlready');
   });
 
   it('never touches the network', () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch');
-    for (const a of TEST_ACTIONS.filter((x) => x.group === 'fox' || x.group === 'info')) a.run(ctx());
+    for (const a of TEST_ACTIONS.filter((x) => x.group === 'fox' || x.group === 'tokens' || x.group === 'info')) a.run(ctx());
     expect(fetchSpy).not.toHaveBeenCalled();
     fetchSpy.mockRestore();
   });

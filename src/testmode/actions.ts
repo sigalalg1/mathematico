@@ -1,5 +1,5 @@
 import type { FinishOutcome, RunningHandles } from './bridge';
-import { hasFoxBackup, resetFoxState, undoFoxChange, unlockAllItems } from './foxAdapter';
+import { ADD_TOKENS_AMOUNT, SET_BALANCE_AMOUNTS, addTokens, dailyCap, hasFoxBackup, resetDailyCap, resetFoxState, setBalance, undoFoxChange, unlockAllItems } from './foxAdapter';
 
 /**
  * The test-mode actions, in ONE list. Each is { id, labelKey, available(), run() }; the panel renders whatever
@@ -8,10 +8,7 @@ import { hasFoxBackup, resetFoxState, undoFoxChange, unlockAllItems } from './fo
  * Rules every action follows: it changes only LOCAL state of the current profile/tab, never calls a server
  * write API itself, is idempotent (a second run changes nothing and says so) and is reversible where it can be.
  *
- * FOLLOW-UP (tokens, issue #146, not built here because the code does not exist yet): add entries such as
- * 'tokens-add-100' ("הוסף 100 אסימונים"), 'tokens-set-1000', 'tokens-set-20000' ("הצב 1000/20000") and
- * 'tokens-reset-daily-cap' ("אפס תקרה יומית") to `TOKEN_ACTIONS` below, with a small adapter next to
- * foxAdapter.ts that calls the tokens store. Also add their texts to the testMode fragment (he and en).
+ * Token actions live in `TOKEN_ACTIONS`; to add another, add one entry there (and its texts to the testMode fragment).
  */
 
 export type TestActionGroup = 'exam' | 'practice' | 'fox' | 'info' | 'tokens';
@@ -104,8 +101,35 @@ const FOX_ACTIONS: TestAction[] = [
   },
 ];
 
-/** Reserved for the tokens follow-up (see the note at the top). Empty until the tokens store exists. */
-const TOKEN_ACTIONS: TestAction[] = [];
+/** Tokens (#146). Local profile only; guest profile only, like the other fox actions. */
+const TOKEN_ACTIONS: TestAction[] = [
+  {
+    id: 'tokens-add-100',
+    group: 'tokens',
+    labelKey: 'testMode.actions.tokensAdd',
+    available: (ctx) => ctx.isGuest,
+    run: (ctx) => ({ ok: true, messageKey: 'testMode.result.tokensAdded', values: { amount: ADD_TOKENS_AMOUNT, balance: addTokens(ctx.scope, ADD_TOKENS_AMOUNT) } }),
+  },
+  ...SET_BALANCE_AMOUNTS.map(
+    (amount): TestAction => ({
+      id: `tokens-set-${amount}`,
+      group: 'tokens',
+      labelKey: `testMode.actions.tokensSet${amount}`,
+      available: (ctx) => ctx.isGuest,
+      run: (ctx) =>
+        setBalance(ctx.scope, amount)
+          ? { ok: true, messageKey: 'testMode.result.tokensSet', values: { balance: amount } }
+          : { ok: true, messageKey: 'testMode.result.tokensAlreadySet', values: { balance: amount } },
+    }),
+  ),
+  {
+    id: 'tokens-reset-daily-cap',
+    group: 'tokens',
+    labelKey: 'testMode.actions.tokensResetCap',
+    available: (ctx) => ctx.isGuest,
+    run: (ctx) => (resetDailyCap(ctx.scope) ? { ok: true, messageKey: 'testMode.result.capReset', values: { cap: dailyCap() } } : { ok: true, messageKey: 'testMode.result.capAlready' }),
+  },
+];
 
 const INFO_ACTIONS: TestAction[] = [
   {

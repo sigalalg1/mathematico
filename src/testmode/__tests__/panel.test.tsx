@@ -93,11 +93,13 @@ describe('TestModePanel', () => {
     fireEvent.click(screen.getByTestId('testmode-toggle'));
     fireEvent.click(screen.getByTestId('testmode-fox-unlock-all'));
     expect(screen.getByTestId('testmode-status')).toHaveTextContent(/נפתחו \d+ פריטים/);
-    expect(readFox('guest').unlocked.length).toBeGreaterThan(5);
+    expect(readFox('guest').owned.length).toBeGreaterThan(5);
     fireEvent.click(screen.getByTestId('testmode-fox-unlock-all'));
     expect(screen.getByTestId('testmode-status')).toHaveTextContent('כל הפריטים כבר פתוחים');
     fireEvent.click(screen.getByTestId('testmode-fox-undo'));
-    expect(readFox('guest').unlocked).toEqual([]);
+    expect(readFox('guest').owned).toEqual([]);
+    fireEvent.click(screen.getByTestId('testmode-tokens-set-20000'));
+    expect(screen.getByTestId('testmode-status')).toHaveTextContent('היתרה הוצבה על 20000');
     fireEvent.click(screen.getByTestId('testmode-info-build'));
     expect(screen.getByTestId('testmode-status')).toHaveTextContent('אפליקציה:');
     const { default: i18n } = await import('../../i18n');
