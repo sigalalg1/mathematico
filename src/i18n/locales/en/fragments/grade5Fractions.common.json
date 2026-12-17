@@ -30,6 +30,7 @@
         "d": "reduced by {{k}}"
       },
       "visual": {
+        "strips": "{{wholes}} equal strips, each cut into {{parts}} equal parts, with one part of every strip coloured",
         "bar": "A bar divided into {{parts}} equal parts, {{shaded}} of them coloured",
         "jug": "A one-litre jug marked in {{parts}} parts, filled up to {{level}}"
       },

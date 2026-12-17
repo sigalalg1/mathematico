@@ -14,6 +14,8 @@ export type G5Visual =
   | { kind: 'barPair'; a: { parts: number; shaded: number }; b: { parts: number; shaded: number } }
   /** `left = right` with expand/reduce arrows between them; a `?` is drawn as an empty box. */
   | { kind: 'arrows'; left: string; right: string; op: '×' | '÷'; factor: string }
+  /** `wholes` equal strips, each cut into `parts` cells with one cell per strip coloured: the share of one person when `wholes` strips are shared among `parts` people. */
+  | { kind: 'strips'; wholes: number; parts: number }
   /** A measuring jug marked in `parts` equal parts, filled up to `level` of them (one litre in all). */
   | { kind: 'jug'; parts: number; level: number }
   /** Two jugs side by side with the same scale or different scales (adding different fractions of a litre). */

@@ -1,6 +1,7 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { PersonIcon, TrophyIcon } from '../icons';
+import { useAuth } from '../../auth/useAuth';
 import { useProfileSettings } from '../../profile/useProfileSettings';
 
 /**
@@ -58,5 +59,17 @@ export function PrimaryTrophyLink() {
       <TrophyIcon />
       <span className="cx-trophy-label">{t('primary.tabs.achievements')}</span>
     </NavLink>
+  );
+}
+
+/** Visible "Sign in" link for guests (only when accounts exist); signed-in users get the chip alone, no extra header clutter. */
+export function PrimarySignInLink() {
+  const { t } = useTranslation();
+  const { user, isConfigured } = useAuth();
+  if (user || !isConfigured) return null;
+  return (
+    <Link className="cx-signin-link" to="/account" data-testid="header-signin">
+      {t('auth.signIn')}
+    </Link>
   );
 }

@@ -13,6 +13,7 @@ import { grade3ARoutes } from '../grade3/a/routes';
 import { grade5FractionsRoutes } from '../grade5/fractions/routes';
 import { grade5NumbersRoutes } from '../grade5/numbers/routes';
 import { grade5DecRoutes } from '../grade5/decimals/routes';
+import { grade6Routes } from '../grade6/routes';
 
 /** Grade 1-6 routes. Every page is lazy so the middle build never downloads (or, with VITE_BAND=middle, bundles) them. */
 export function primaryRoutes() {
@@ -173,5 +174,6 @@ export function primaryRoutes() {
     ...grade5FractionsRoutes(),
     ...grade5NumbersRoutes(),
     ...grade5DecRoutes(),
+    ...grade6Routes(),
   ];
 }

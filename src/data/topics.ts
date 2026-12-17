@@ -28,6 +28,7 @@ import { grade3ATopicGames, grade3ATopics } from '../grade3/a/registry';
 import { grade5FractionsTopicGames, grade5FractionsTopics } from '../grade5/fractions/registry';
 import { grade5NumbersTopicGames, grade5NumbersTopics } from '../grade5/numbers/registry';
 import { grade5DecTopicGames, grade5DecTopics } from '../grade5/decimals/registry';
+import { grade6TopicGames, grade6Topics } from '../grade6/registry';
 
 export const topics: Topic[] = [
   // Grade 1 arithmetic, KAN-10 part A01-A03 (own file: src/grade1/activities.ts).
@@ -133,6 +134,7 @@ export const topics: Topic[] = [
   ...grade5FractionsTopics,
   ...grade5NumbersTopics,
   ...grade5DecTopics,
+  ...grade6Topics,
 ];
 
 /** Topics of the grades the active app band serves (all topics when no band is active). */
@@ -178,6 +180,7 @@ export const TOPIC_GAMES: Partial<Record<string, Game[]>> = {
   ...grade5FractionsTopicGames,
   ...grade5NumbersTopicGames,
   ...grade5DecTopicGames,
+  ...grade6TopicGames,
 };
 
 function topicHasActivity(topic: Topic): boolean {

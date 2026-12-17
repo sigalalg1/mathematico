@@ -22,13 +22,15 @@ type Status = 'idle' | 'saved' | 'failed';
  */
 export function PrimaryProfilePage() {
   const { t } = useTranslation();
-  const { user } = useAuth();
+  const { user, isConfigured, signOut } = useAuth();
   const { settings, save } = useProfileSettings();
   const navigate = useNavigate();
   const location = useLocation();
   const [draft, setDraft] = useState<Partial<ProfileSettings>>({});
   const [status, setStatus] = useState<Status>('idle');
   const [saving, setSaving] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState(false);
 
   const valueOf = (key: TextFieldDef['key']): string => draft[key] ?? settings[key];
 
@@ -48,6 +50,15 @@ export function PrimaryProfilePage() {
     } else {
       setStatus('failed');
     }
+  }
+
+  async function onSignOut() {
+    setSignOutError(false);
+    setSigningOut(true);
+    const result = await signOut();
+    setSigningOut(false);
+    if (result.error) setSignOutError(true);
+    else navigate('/home');
   }
 
   /** A switch takes effect at once (no Save needed); turning one on gives a short preview, as it is a user gesture. */
@@ -139,6 +150,42 @@ export function PrimaryProfilePage() {
               {t(user ? 'primary.profile.storedAccount' : 'primary.profile.storedGuest')}
             </p>
           </form>
+        </Panel>
+        <Panel className="cx-account-card">
+          <h2>{t('primary.profile.accountCardTitle')}</h2>
+          {user ? (
+            <>
+              <p className="cx-account-line">
+                {t('primary.profile.accountSignedInAs')} <bdi dir="ltr" data-testid="profile-account-email">{user.email}</bdi>
+              </p>
+              <div className="cx-account-actions">
+                <button type="button" className="btn btn-secondary" disabled={signingOut} onClick={() => void onSignOut()} data-testid="profile-signout">
+                  {t('auth.signOut')}
+                </button>
+              </div>
+              {signOutError && (
+                <p className="cx-save-status is-error" role="alert" data-testid="profile-signout-error">
+                  {t('auth.unexpectedError')}
+                </p>
+              )}
+            </>
+          ) : isConfigured ? (
+            <>
+              <p className="cx-account-line">{t('primary.profile.accountGuest')}</p>
+              <div className="cx-account-actions">
+                <Link className="btn btn-primary" to="/account" data-testid="profile-signin">
+                  {t('auth.signIn')}
+                </Link>
+                <Link className="btn btn-secondary" to="/account?mode=signUp" data-testid="profile-signup">
+                  {t('auth.signUp')}
+                </Link>
+              </div>
+            </>
+          ) : (
+            <p className="cx-account-line" data-testid="profile-account-unavailable">
+              {t('auth.unavailable')}
+            </p>
+          )}
         </Panel>
         <p className="cx-home-foot">
           <Link className="cx-inline-link" to="/account">

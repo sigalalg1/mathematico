@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FoxDanceStage, FoxStage } from './FoxStage';
+import { FoxAnimStage, FoxDanceStage, FoxStage } from './FoxStage';
 import { useFox } from './useFox';
-import { isItemOpen, practicesToNext } from './foxStore';
+import { balanceOf, isOwned } from './foxStore';
+import { priceOf } from './tokensConfig';
 import {
+  ANIM_PLAY_MS,
   RANDOM_DANCE,
   WARDROBE_CATEGORIES,
   danceIndex,
@@ -51,11 +53,13 @@ interface Cell {
   worn: boolean;
 }
 
-function LockIcon() {
+/** The small token: a flat golden coin with a star (original artwork, no emoji). */
+export function TokenIcon({ size = 18 }: { size?: number }) {
   return (
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-      <rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor" />
-      <path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" focusable="false" className="fox-token-icon">
+      <circle cx="12" cy="12" r="10.5" fill="#f4c34f" stroke="#c98a1b" strokeWidth="1.5" />
+      <circle cx="12" cy="12" r="7.2" fill="none" stroke="#c98a1b" strokeWidth="1.2" />
+      <path d="M12 7.2l1.5 3.1 3.4.5-2.5 2.4.6 3.4-3-1.6-3 1.6.6-3.4-2.5-2.4 3.4-.5z" fill="#c98a1b" />
     </svg>
   );
 }
@@ -89,11 +93,12 @@ export function MyFoxScreen() {
   const [page, setPage] = useState(0);
   const [view, setView] = useState<'items' | 'fox'>('items');
   const [target, setTarget] = useState<string | null>(null);
-  const [lockedMessage, setLockedMessage] = useState<string | null>(null);
+  // Short, polite message under the grid: the try-on hint, the missing tokens, or the purchase result.
+  const [message, setMessage] = useState<string | null>(null);
   const [status, setStatus] = useState<'idle' | 'saved' | 'failed'>('idle');
-  const [playing, setPlaying] = useState<{ sprite: string; kind: 'item' | 'dance'; name: string } | null>(null);
-  // Items that were new when the screen opened keep their "new" mark during this visit.
-  const [freshThisVisit] = useState(() => new Set(fox.state.fresh));
+  const [playing, setPlaying] = useState<{ sprite: string; still?: string; kind: 'item' | 'dance'; name: string } | null>(null);
+  // The animation of the chosen item could not be loaded: say so instead of leaving a broken picture.
+  const [animFailed, setAnimFailed] = useState(false);
   const timer = useRef<number | null>(null);
 
   const stopPlaying = useCallback(() => {
@@ -101,6 +106,10 @@ export function MyFoxScreen() {
     timer.current = null;
     setPlaying(null);
   }, []);
+  const animationFailed = useCallback(() => {
+    stopPlaying();
+    setAnimFailed(true);
+  }, [stopPlaying]);
   useEffect(() => () => {
     if (timer.current !== null) window.clearTimeout(timer.current);
   }, []);
@@ -109,7 +118,7 @@ export function MyFoxScreen() {
     const list: Cell[] = itemsOfCategory(category).map((item) => ({
       id: item.id,
       item,
-      locked: !isItemOpen(fox.state, item.id),
+      locked: !isOwned(fox.state, item.id),
       worn: item.slot === 'dance' ? dance === item.id : look[item.slot] === item.id,
     }));
     if (category === 'dance') list.unshift({ id: RANDOM_DANCE, item: null, locked: false, worn: dance === RANDOM_DANCE });
@@ -120,44 +129,52 @@ export function MyFoxScreen() {
   const safePage = Math.min(page, pages - 1);
   const visible = items.slice(safePage * pageSize, safePage * pageSize + pageSize);
 
-  // Looking at new items clears their mark in storage (the mark stays on screen for this visit).
-  const visibleFresh = visible.filter((c) => c.item && fox.state.fresh.includes(c.id)).map((c) => c.id);
-  const viewedKey = visibleFresh.join('|');
-  const { markViewed } = fox;
-  useEffect(() => {
-    if (viewedKey) markViewed(viewedKey.split('|'));
-  }, [viewedKey, markViewed]);
-
   const nameOf = (id: string) => t(`myFox.items.${id}`);
-  const lockedWhen = (item: WardrobeItem) => t(item.unlockAt === 1 ? 'myFox.lockedOne' : 'myFox.lockedMany', { count: item.unlockAt });
+  const tokensText = (count: number) => t('myFox.tokens', { count });
+  const balance = balanceOf(fox.state);
 
   const onPick = (cell: Cell) => {
     setStatus('idle');
-    if (cell.locked && cell.item) {
-      const remaining = Math.max(1, cell.item.unlockAt - fox.state.count);
-      setLockedMessage(t(remaining === 1 ? 'myFox.lockedExplainOne' : 'myFox.lockedExplainMany', { name: nameOf(cell.id), remaining }));
-      return;
-    }
-    setLockedMessage(null);
+    setAnimFailed(false);
     stopPlaying();
     if (!cell.item) {
+      setMessage(null);
       setDance(RANDOM_DANCE);
       setTarget(null);
       return;
     }
-    if (cell.item.slot === 'dance') {
-      setDance(cell.item.id);
-      setTarget(cell.item.id);
+    const item = cell.item;
+    // An item that is not owned yet can be tried on (worn in the preview, never saved) and then bought.
+    setMessage(null);
+    if (item.slot === 'dance') {
+      if (!cell.locked) setDance(item.id);
+      setTarget(item.id);
       return;
     }
-    const slot = cell.item.slot;
+    const slot = item.slot;
+    const wasWorn = look[slot] === item.id;
     setLook((current) => {
       const next = { ...current };
-      if (next[slot] === cell.item!.id) delete next[slot];
-      else next[slot] = cell.item!.id;
+      if (next[slot] === item.id) delete next[slot];
+      else next[slot] = item.id;
       return next;
     });
-    setTarget(cell.item.id);
+    if (wasWorn && cell.locked) {
+      setTarget(null);
+      setMessage(null);
+    } else setTarget(item.id);
+  };
+
+  const buy = () => {
+    if (!targetItem) return;
+    const outcome = fox.buy(targetItem.id);
+    const name = nameOf(targetItem.id);
+    if (outcome.status === 'bought') {
+      // The bought item is wearable at once: a bought dance becomes the chosen dance.
+      if (targetItem.slot === 'dance') setDance(targetItem.id);
+      setMessage(t('myFox.bought', { name }));
+    } else if (outcome.status === 'owned') setMessage(t('myFox.alreadyOwned', { name }));
+    else if (outcome.status === 'poor') setMessage(t('myFox.missing', { count: outcome.missing }));
   };
 
   // What "show me" would play: the previewed item's animation, else the chosen dance (random when none is chosen).
@@ -167,11 +184,14 @@ export function MyFoxScreen() {
 
   const showMe = () => {
     stopPlaying();
+    setAnimFailed(false);
     let sprite: string;
+    let still: string | undefined;
     let kind: 'item' | 'dance' = 'dance';
     let name: string;
     if (targetItem && targetItem.slot !== 'dance' && targetItem.animation) {
       sprite = targetItem.animation;
+      still = targetItem.still;
       kind = 'item';
       name = nameOf(targetItem.id);
     } else {
@@ -185,36 +205,41 @@ export function MyFoxScreen() {
       name = nameOf(`dance-${['celebrate', 'clap', 'disco', 'temple'][index]}`);
     }
     setView('fox');
-    setPlaying({ sprite, kind, name });
+    setPlaying({ sprite, still, kind, name });
     timer.current = window.setTimeout(() => {
       timer.current = null;
       setPlaying(null);
-    }, PLAY_MS);
+    }, kind === 'item' ? ANIM_PLAY_MS : PLAY_MS);
   };
 
   const save = () => {
-    const ok = fox.saveChoices(look, dance);
+    // Only owned items are saved; an item that was just tried on stays out of the saved look.
+    const ownedLook: Record<string, string> = {};
+    for (const [slot, id] of Object.entries(look)) if (isOwned(fox.state, id)) ownedLook[slot] = id;
+    setLook(ownedLook);
+    const ok = fox.saveChoices(ownedLook, isOwned(fox.state, dance) ? dance : RANDOM_DANCE);
     setStatus(ok ? 'saved' : 'failed');
   };
 
   const wornNames = Object.values(look).map(nameOf);
   const stageLabel = wornNames.length ? t('myFox.stageLabelWith', { items: wornNames.join(', ') }) : t('myFox.stageLabel');
-  const remaining = practicesToNext(fox.state);
-  const progressLine = [
-    t('myFox.count', { count: fox.state.count }),
-    remaining === null ? t('myFox.allOpen') : t(remaining === 1 ? 'myFox.nextRewardOne' : 'myFox.nextReward', { count: remaining }),
-  ].join(' · ');
+  const targetUnowned = Boolean(targetItem && !isOwned(fox.state, targetItem.id));
+  const targetPrice = targetItem ? priceOf(targetItem.id) : 0;
+  const canAfford = balance >= targetPrice;
+  // The note under the grid: what just happened, else (for an item not yet owned) the try-on hint or what is missing.
+  const note = message ?? (targetItem && targetUnowned ? (canAfford ? t('myFox.tryOn', { name: nameOf(targetItem.id) }) : t('myFox.missing', { count: targetPrice - balance })) : '');
 
   const caption = playing
     ? playing.kind === 'item'
       ? t('myFox.caption')
       : t('myFox.danceCaption', { name: playing.name })
-    : !canShow
+    : !canShow || animFailed
       ? t('myFox.noAnimation')
       : '';
 
   return (
     <section className="fox-wardrobe" data-testid="my-fox" data-view={view}>
+      <div className="fox-topbar">
       <div className="fox-views" role="tablist" aria-label={t('myFox.viewsLabel')}>
         {(['items', 'fox'] as const).map((v) => (
           <button key={v} type="button" role="tab" id={`fox-view-${v}`} aria-selected={view === v} className={`fox-view-tab${view === v ? ' is-active' : ''}`} onClick={() => setView(v)} data-testid={`fox-view-${v}`}>
@@ -222,11 +247,18 @@ export function MyFoxScreen() {
           </button>
         ))}
       </div>
+        <p className="fox-balance" data-testid="fox-balance" aria-label={t('myFox.balanceAria', { tokens: tokensText(balance) })}>
+          <TokenIcon size={20} />
+          <span>{tokensText(balance)}</span>
+        </p>
+      </div>
 
       <div className="fox-main">
         <div className="fox-panel fox-panel-stage" data-panel="fox">
           <div className="fox-stage-area">
-            {playing ? (
+            {playing && playing.kind === 'item' ? (
+              <FoxAnimStage src={playing.sprite} still={playing.still ?? playing.sprite} animate={!reducedMotion()} label={caption} onError={animationFailed} />
+            ) : playing ? (
               <FoxDanceStage sprite={playing.sprite} animate={!reducedMotion()} label={caption} />
             ) : (
               <FoxStage look={look} label={stageLabel} />
@@ -258,7 +290,8 @@ export function MyFoxScreen() {
                 onClick={() => {
                   setCategory(c);
                   setPage(0);
-                  setLockedMessage(null);
+                  setMessage(null);
+                  if (targetItem && !isOwned(fox.state, targetItem.id)) setTarget(null);
                 }}
                 data-testid={`fox-cat-${c}`}
               >
@@ -271,8 +304,7 @@ export function MyFoxScreen() {
             {visible.map((cell) => {
               const isDance = category === 'dance';
               const name = cell.item ? nameOf(cell.id) : t('myFox.randomDance');
-              const isNew = Boolean(cell.item) && !cell.locked && freshThisVisit.has(cell.id);
-              const label = cell.locked && cell.item ? t('myFox.lockedAria', { name, when: lockedWhen(cell.item) }) : isNew ? `${name}, ${t('myFox.newBadge')}` : name;
+              const label = cell.locked && cell.item ? t('myFox.priceAria', { name, price: tokensText(priceOf(cell.id)) }) : name;
               return (
                 <li key={cell.id}>
                   <button
@@ -281,11 +313,11 @@ export function MyFoxScreen() {
                     role={isDance ? 'radio' : undefined}
                     aria-checked={isDance ? cell.worn : undefined}
                     aria-pressed={isDance ? undefined : cell.worn}
-                    aria-disabled={cell.locked || undefined}
                     aria-label={label}
                     onClick={() => onPick(cell)}
                     data-testid={`fox-item-${cell.id}`}
                     data-locked={cell.locked ? 'true' : 'false'}
+                    data-owned={cell.item && !cell.locked ? 'true' : 'false'}
                   >
                     <span className="fox-cell-art" aria-hidden="true">
                       {cell.item && cell.item.slot === 'dance' ? (
@@ -300,14 +332,9 @@ export function MyFoxScreen() {
                       {name}
                     </span>
                     {cell.locked && cell.item && (
-                      <span className="fox-cell-lock" aria-hidden="true">
-                        <LockIcon />
-                        <span>{lockedWhen(cell.item)}</span>
-                      </span>
-                    )}
-                    {isNew && (
-                      <span className="fox-cell-new" aria-hidden="true">
-                        {t('myFox.newBadge')}
+                      <span className="fox-cell-price" aria-hidden="true" data-testid={`fox-price-${cell.id}`}>
+                        <TokenIcon size={16} />
+                        <span>{priceOf(cell.id)}</span>
                       </span>
                     )}
                     {cell.worn && (
@@ -321,9 +348,17 @@ export function MyFoxScreen() {
             })}
           </ul>
 
-          <p className="fox-note" role="status" data-testid="fox-note">
-            {lockedMessage ?? progressLine}
-          </p>
+          <div className="fox-buy-row">
+            <p className="fox-note" role="status" aria-live="polite" data-testid="fox-note">
+              {note}
+            </p>
+            {targetItem && targetUnowned && (
+              <button type="button" className="btn btn-primary fox-buy" onClick={buy} disabled={!canAfford} data-testid="fox-buy">
+                <TokenIcon size={18} />
+                <span>{t('myFox.buy', { count: targetPrice })}</span>
+              </button>
+            )}
+          </div>
 
           <div className="fox-pager" role="group" aria-label={t('myFox.pagerLabel')}>
             <button type="button" className="fox-pager-btn" onClick={() => setPage(Math.max(0, safePage - 1))} disabled={safePage === 0} aria-label={t('myFox.prev')} data-testid="fox-prev">
@@ -342,6 +377,8 @@ export function MyFoxScreen() {
                 setLook({});
                 setStatus('idle');
                 stopPlaying();
+                if (targetItem && targetItem.slot !== 'dance' && !isOwned(fox.state, targetItem.id)) setTarget(null);
+                setMessage(null);
               }}
               disabled={Object.keys(look).length === 0}
               data-testid="fox-clear"

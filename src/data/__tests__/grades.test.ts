@@ -14,11 +14,14 @@ describe('grade visibility is derived from actual content, not a hardcoded list'
     expect(grades.map((g) => g.id)).toEqual([1, 2, 3, 4, 5, 6, 7]);
   });
 
-  it('hides a grade with no enabled topics at all (Grade 6 has none yet) and shows one that has real content (Grade 1)', () => {
-    expect(topics.some((topic) => topic.gradeId === 6)).toBe(false);
-    expect(gradeHasContent(6)).toBe(false);
+  it('shows a grade as soon as it has real content (Grade 6 now has its first fractions topics) and hides one with no topic at all', () => {
+    expect(topics.some((topic) => topic.gradeId === 6)).toBe(true);
+    expect(gradeHasContent(6)).toBe(true);
     expect(topics.some((topic) => topic.gradeId === 1)).toBe(true);
     expect(gradeHasContent(1)).toBe(true);
+    // a grade id with no topic is not enabled, however it is listed
+    expect(topics.some((topic) => topic.gradeId === 99)).toBe(false);
+    expect(gradeHasContent(99)).toBe(false);
   });
 
   it('hides a grade whose only topics are disabled placeholders (Grade 7 fractions/geometry/algebra are all disabled)', () => {
