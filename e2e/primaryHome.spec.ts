@@ -159,3 +159,59 @@ test.describe('primary home (/home) and profile (/profile)', () => {
     }
   });
 });
+
+test.describe('primary home on a phone (issue #167)', () => {
+  test.use({ baseURL: PRIMARY_URL });
+
+  const PHONES = [
+    [360, 740],
+    [390, 844],
+    [400, 1188],
+    [430, 932],
+  ] as const;
+
+  for (const [width, height] of PHONES) {
+    test(`cards are whole, readable and tappable at ${width}x${height}`, async ({ page }) => {
+      const at = new Date(Date.now() - 3_600_000).toISOString();
+      await page.addInitScript((sessions) => localStorage.setItem('mathematico-guest-activity', sessions), JSON.stringify([
+        { id: 's1', userId: null, gameId: 'multiplicationTables', startedAt: at, completedAt: at, questionsCount: 5, correctCount: 3, mistakes: [] },
+      ]));
+      await page.setViewportSize({ width, height });
+      await page.goto('/home');
+      await page.waitForSelector('h1');
+      await page.waitForTimeout(500);
+
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(overflow).toBeLessThanOrEqual(1);
+
+      for (const id of ['home-card-topic', 'home-card-personal', 'home-card-exam', 'home-continue']) {
+        const card = page.getByTestId(id);
+        await expect(card).toBeVisible();
+        const box = await card.boundingBox();
+        expect(box, id).not.toBeNull();
+        // Whole card inside the width, and tall enough to hold its content (nothing squashed or cut).
+        expect(box!.x, id).toBeGreaterThanOrEqual(-1);
+        expect(box!.x + box!.width, id).toBeLessThanOrEqual(width + 1);
+        expect(box!.height, id).toBeGreaterThan(90);
+        const clipped = await card.evaluate((el) => el.scrollHeight - el.clientHeight);
+        expect(clipped, id).toBeLessThanOrEqual(1);
+      }
+
+      for (const id of ['home-topic-start', 'home-personal-start', 'home-exam-build']) {
+        const box = await page.getByTestId(id).boundingBox();
+        expect(box!.height, id).toBeGreaterThanOrEqual(44);
+        expect(box!.width, id).toBeGreaterThan(width * 0.6);
+      }
+      const choose = await page.getByTestId('home-personal-choose').boundingBox();
+      expect(choose!.height).toBeGreaterThanOrEqual(44);
+
+      // The token line fits inside the main card on one or two lines.
+      const tokens = page.getByTestId('home-fox-next');
+      await expect(tokens).toContainText('אסימונים');
+      const tbox = await tokens.boundingBox();
+      expect(tbox!.x).toBeGreaterThanOrEqual(0);
+      expect(tbox!.x + tbox!.width).toBeLessThanOrEqual(width);
+      expect(await tokens.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+    });
+  }
+});

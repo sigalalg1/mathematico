@@ -332,23 +332,183 @@
   }
 }
 
+/* Phone: one scrolling column. Greeting, then one main call to action, then two quieter cards. Nothing is
+   height-fitted here (the desktop fit logic stays in the min-width: 761px rules). */
 @media (max-width: 760px) {
-  [data-band='primary'] .cx-calm-main {
-    grid-template-columns: minmax(0, 1fr) 96px;
-    gap: 10px;
+  [data-band='primary'] .cx-home {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-bottom: 8px;
+  }
+
+  [data-band='primary'] .cx-home .cx-home-heading {
+    margin-top: 8px;
+    display: grid;
+    gap: 4px;
+  }
+
+  [data-band='primary'] .cx-home .cx-home-heading h1 {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+
+  [data-band='primary'] .cx-home .cx-home-heading p {
+    font-size: 16px;
+  }
+
+  [data-band='primary'] .cx-home .cx-welcome-inline {
+    font-size: 15px;
+  }
+
+  [data-band='primary'] .cx-home .cx-calm-routes {
+    flex: none;
+    min-height: auto;
+    margin-top: 0;
+    gap: 14px;
+  }
+
+  [data-band='primary'] .cx-home .cx-calm-main {
+    flex: none;
+    max-height: none;
+    overflow: visible;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 20px 18px;
+  }
+
+  [data-band='primary'] .cx-home .cx-calm-copy {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: stretch;
+    gap: 8px;
+  }
+
+  [data-band='primary'] .cx-home .cx-calm-main h2 {
+    font-size: 26px;
+    line-height: 1.2;
+  }
+
+  [data-band='primary'] .cx-home .cx-calm-card h2 {
+    font-size: 21px;
+    line-height: 1.25;
+  }
+
+  [data-band='primary'] .cx-home .cx-calm-main .cx-home-card-body,
+  [data-band='primary'] .cx-home .cx-calm-card .cx-home-card-body {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  [data-band='primary'] .cx-home .cx-calm-main .cx-default-label,
+  [data-band='primary'] .cx-home .cx-calm-card .cx-default-label {
+    font-size: 14px;
+  }
+
+  /* The fox and the token line sit together under the text. */
+  [data-band='primary'] .cx-home .cx-calm-art {
+    order: 2;
+    align-self: auto;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+
+  [data-band='primary'] .cx-home .cx-calm-art .cx-fox-link {
+    flex: none;
+    width: 72px;
+    min-width: 44px;
+  }
+
+  [data-band='primary'] .cx-home .cx-calm-art .cx-fox {
+    width: 100%;
+    height: auto;
+    max-height: 80px;
+  }
+
+  [data-band='primary'] .cx-home .cx-fox-next {
+    max-width: none;
+    text-align: start;
+    font-size: 15px;
+  }
+
+  [data-band='primary'] .cx-home .cx-calm-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  /* Cards are a single column; the older mobile card rules put the body and label in a second column. */
+  [data-band='primary'] .cx-home .cx-calm-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
     padding: 18px;
   }
 
-  [data-band='primary'] .cx-calm-art {
-    align-self: end;
+  [data-band='primary'] .cx-home .cx-calm-copy > *,
+  [data-band='primary'] .cx-home .cx-calm-card > * {
+    grid-column: 1;
+    grid-row: auto;
   }
 
-  [data-band='primary'] .cx-calm-art .cx-fox {
-    height: auto;
+  [data-band='primary'] .cx-home .cx-calm-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    margin-top: 6px;
   }
 
-  [data-band='primary'] .cx-calm-row {
-    grid-template-columns: minmax(0, 1fr);
+  [data-band='primary'] .cx-home .cx-calm-main .btn,
+  [data-band='primary'] .cx-home .cx-calm-card .btn {
+    width: 100%;
+    min-height: 52px;
+    font-size: 18px;
+  }
+
+  [data-band='primary'] .cx-home .cx-mini-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    min-height: 44px;
+    margin: 0;
+    padding: 8px 12px;
+    font-size: 16px;
+  }
+
+  [data-band='primary'] .cx-home .cx-continue-card {
+    margin-top: 0;
+    padding: 18px;
+  }
+
+  [data-band='primary'] .cx-home .cx-continue-card .btn {
+    min-height: 52px;
+  }
+
+  [data-band='primary'] .cx-home .cx-home-bottom {
+    margin: 4px 0 0;
+    display: grid;
+    gap: 4px;
+    justify-items: center;
+  }
+
+  [data-band='primary'] .cx-home .cx-home-bottom strong {
+    font-size: 14px;
+  }
+
+  [data-band='primary'] .cx-home .cx-home-bottom p {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0 8px;
+    font-size: 15px;
+  }
+
+  [data-band='primary'] .cx-home .cx-home-bottom .legal-links {
+    margin-block-start: 0;
+    gap: 0 12px;
   }
 }
 
