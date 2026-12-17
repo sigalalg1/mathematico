@@ -41,7 +41,7 @@ describe('topics picker copy', () => {
 });
 
 describe('primary topics picker', () => {
-  it('opens on the first grade with content; grades without content are disabled pills', async () => {
+  it('opens on the first grade with content; every grade of the band (1-6) has content and an enabled pill', async () => {
     await renderPicker();
     const group = screen.getByRole('group', { name: 'סינון לפי כיתה' });
     const pills = within(group).getAllByRole('button');
@@ -49,7 +49,7 @@ describe('primary topics picker', () => {
     expect(pills[0]).toHaveAttribute('aria-pressed', 'true');
     expect(pills[3]).toBeEnabled();
     expect(pills[4]).toBeEnabled();
-    expect(pills[5]).toBeDisabled();
+    expect(pills[5]).toBeEnabled();
     expect(screen.getByTestId('topic-card-g1NumbersTo10')).toBeInTheDocument();
     // Nothing is chosen yet: the start button is disabled.
     expect(screen.getByTestId('topics-start-disabled')).toBeDisabled();
@@ -133,7 +133,7 @@ describe('primary topics picker', () => {
   });
 
   it('ignores a stored choice that no longer exists in the catalog', async () => {
-    localStorage.setItem(lastChoicesKey(null), JSON.stringify({ gradeId: 6, topicId: 'gone', activityId: 'gone', count: 99 }));
+    localStorage.setItem(lastChoicesKey(null), JSON.stringify({ gradeId: 9, topicId: 'gone', activityId: 'gone', count: 99 }));
     await renderPicker();
     expect(screen.getByRole('button', { name: "כיתה א'" })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByTestId('topics-start-disabled')).toBeDisabled();

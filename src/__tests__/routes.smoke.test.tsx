@@ -31,6 +31,10 @@ const STATIC_ROUTES = [
   '/grade/4/decimal-place-value',
   '/grade/4/decimal-place-value/diagnostic',
   '/grade/4/decimal-place-value/mock-exam',
+  '/grade/6',
+  '/grade/6/fraction-quotient',
+  '/grade/6/fraction-times-whole',
+  '/grade/6/fraction-quotient/learn/share-as-fraction',
   '/grade/7',
   '/grade/7/coordinate-system',
   '/grade/7/signed-numbers',
@@ -120,9 +124,9 @@ describe('routing smoke tests', () => {
     }
   });
 
-  it('redirects a grade with no content yet back to the home page', () => {
-    // Grade 6 is a known id with nothing behind it; grades 1-5 now have real units.
-    renderWithProviders(<App />, ['/grade/6']);
+  it('redirects a grade with no content back to the home page', () => {
+    // A grade id nothing is registered for (grades 1-7 all have units now).
+    renderWithProviders(<App />, ['/grade/9']);
     expect(screen.getByRole('heading', { level: 1, name: i18n.t('app.title') })).toBeInTheDocument();
   });
 

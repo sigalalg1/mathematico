@@ -87,6 +87,7 @@ import { grade3AActivities } from '../grade3/a/registry';
 import { grade5FractionsActivities } from '../grade5/fractions/registry';
 import { grade5NumbersActivities } from '../grade5/numbers/registry';
 import { grade5DecActivities } from '../grade5/decimals/registry';
+import { grade6Activities } from '../grade6/registry';
 
 /**
  * Every activity that opts into the training system. Adding a new one is a
@@ -129,6 +130,7 @@ const PRIMARY_ACTIVITIES: TrainingActivityDefinition<unknown>[] = [
   ...(grade5FractionsActivities as TrainingActivityDefinition<unknown>[]),
   ...(grade5NumbersActivities as TrainingActivityDefinition<unknown>[]),
   ...(grade5DecActivities as TrainingActivityDefinition<unknown>[]),
+  ...grade6Activities,
 ];
 
 /** Grade 7-9 activities (today: grade 7). */
