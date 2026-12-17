@@ -1,9 +1,13 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { getActiveBand } from '../../bands/bands';
 import { FoxDance } from '../../components/primary/FoxDance';
 import { MathText } from '../../components/MathText';
+import { useFox } from '../../wardrobe/useFox';
+import { practicesToNext } from '../../wardrobe/foxStore';
+import { RANDOM_DANCE, danceIndex } from '../../wardrobe/manifest';
+import { UnlockNotice } from '../../wardrobe/UnlockNotice';
 import { MistakesReview } from '../../components/primary/MistakesReview';
 import { reviewItemsFromPractice } from '../../components/primary/summaryReview';
 import type {
@@ -65,6 +69,20 @@ export function TrainingResultsScreen({
   const reviewItems = answers ? reviewItemsFromPractice(answers) : [];
   const isChallenge = mode === 'challenge';
   const isPrimary = getActiveBand() === 'primary';
+  const fox = useFox();
+  const [unlocked, setUnlocked] = useState<string[]>([]);
+  const { recordPractice } = fox;
+  // A practice that reached this screen with at least 5 answered questions counts once (per session id) towards the
+  // fox's rewards. Only the primary app has the fox; mastery and stored results are not touched.
+  useEffect(() => {
+    if (!isPrimary) return;
+    const outcome = recordPractice(result.id, result.correctCount + result.incorrectCount);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the outcome only exists once the practice has been counted
+    if (outcome.newlyUnlocked.length > 0) setUnlocked(outcome.newlyUnlocked);
+  }, [isPrimary, recordPractice, result.id, result.correctCount, result.incorrectCount]);
+  const nextIn = practicesToNext(fox.state);
+  // The child's chosen celebration dance replaces the random pick; "random" keeps today's behaviour.
+  const chosenDance = fox.state.dance !== RANDOM_DANCE ? danceIndex(fox.state.dance) : -1;
   const praiseKey =
     result.accuracy === 1 ? 'praisePerfect' : result.accuracy >= 0.7 ? 'praiseGood' : 'praiseTry';
 
@@ -91,7 +109,7 @@ export function TrainingResultsScreen({
 
   return (
     <div className="tr-results" data-testid="tr-results">
-      {isPrimary && <FoxDance className="tr-results-mascot" />}
+      {isPrimary && <FoxDance className="tr-results-mascot" variant={chosenDance >= 0 ? chosenDance : undefined} />}
       <h2 className="tr-results-title">
         {isPrimary
           ? t(isChallenge ? 'primary.practice.resultsChallenge' : 'primary.practice.resultsPractice')
@@ -132,6 +150,13 @@ export function TrainingResultsScreen({
           {t('training.results.totalTime', { time: formatDuration(result.totalDurationMs) })}
         </p>
       )}
+
+      {isPrimary && (
+        <p className="tr-fox-progress" data-testid="summary-fox-progress">
+          {nextIn === null ? t('myFox.allOpen') : t(nextIn === 1 ? 'myFox.nextRewardOne' : 'myFox.nextReward', { count: nextIn })}
+        </p>
+      )}
+      {isPrimary && unlocked.length > 0 && <UnlockNotice ids={unlocked} onClose={() => setUnlocked([])} />}
 
       {result.accuracy === 1 && !isPrimary && <p className="tr-perfect">{t('training.results.perfect', { total: result.totalQuestions })}</p>}
 
