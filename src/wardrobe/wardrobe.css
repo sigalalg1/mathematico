@@ -95,8 +95,31 @@
   gap: clamp(6px, 1.2vh, 12px);
 }
 
+.fox-topbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .fox-views {
   display: none;
+}
+
+.fox-balance {
+  margin: 0;
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 2px 12px 2px 8px;
+  border-radius: 999px;
+  background: #fff8e6;
+  border: 1px solid #e8c777;
+  color: #6b4a0d;
+  font-weight: 700;
+  font-size: 15px;
 }
 
 .fox-main {
@@ -281,7 +304,7 @@
   cursor: pointer;
 }
 
-.fox-cell:hover:not(.is-locked) {
+.fox-cell:hover {
   border-color: var(--cx-purple, #1f6f66);
 }
 
@@ -326,34 +349,32 @@
 }
 
 .fox-cell.is-locked {
-  background: #f4f5f1;
-  cursor: help;
+  background: #f7f7f3;
 }
 
-.fox-cell.is-locked .fox-cell-art,
-.fox-cell.is-locked .fox-cell-name {
-  opacity: 0.4;
-  filter: grayscale(0.6);
+/* Not owned yet: the picture stays readable (it can be tried on); the price says what it costs. */
+.fox-cell.is-locked .fox-cell-art {
+  opacity: 0.7;
 }
 
-.fox-cell-lock {
+.fox-cell-price {
   position: absolute;
   inset-inline-start: 4px;
   inset-block-start: 4px;
-  inset-inline-end: 4px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2px 6px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.92);
-  color: #4d5a56;
+  padding: 1px 7px 1px 5px;
+  border-radius: 999px;
+  background: #fff8e6;
+  border: 1px solid #e8c777;
+  color: #6b4a0d;
   font-size: 13px;
-  font-weight: 600;
-  line-height: 1.1;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
-.fox-cell-lock svg {
+.fox-token-icon {
   flex: none;
 }
 
@@ -370,21 +391,25 @@
   color: #fff;
 }
 
-.fox-cell-new {
-  position: absolute;
-  inset-block-start: 5px;
-  inset-inline-start: 5px;
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: var(--calm-peach, #fff0df);
-  border: 1px solid var(--calm-orange, #f4ab60);
-  color: var(--calm-orange-ink, #89501f);
-  font-size: 12px;
-  font-weight: 700;
+.fox-buy-row {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fox-buy {
+  flex: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 12px;
 }
 
 .fox-note {
-  flex: none;
+  flex: 1;
+  min-width: 0;
   margin: 0;
   min-height: 2.5em;
   color: var(--calm-muted, #5f6f6a);
@@ -472,7 +497,7 @@
 
 @media (max-width: 760px) {
   .fox-views {
-    flex: none;
+    flex: 1;
     display: flex;
     gap: 6px;
   }
@@ -558,70 +583,23 @@
   line-height: 1.25;
 }
 
-/* ---------------------------------------------------------------- practice summary: progress line + unlock notice */
+/* ---------------------------------------------------------------- practice summary: earn + balance line */
 
 .tr-fox-progress {
   margin: 0;
-  text-align: center;
-  color: var(--calm-muted, #5f6f6a);
-  font-size: 14px;
-}
-
-.fox-unlock-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
   display: grid;
-  place-items: center;
-  padding: 16px;
-  background: rgba(27, 43, 39, 0.35);
-}
-
-.fox-unlock {
-  width: min(420px, 100%);
-  display: grid;
-  gap: 10px;
+  gap: 2px;
   justify-items: center;
-  padding: 20px 20px 18px;
-  border: 1px solid var(--calm-line, #dbe1db);
-  border-top: 4px solid var(--calm-orange, #f4ab60);
-  border-radius: 16px;
-  background: #fff;
   text-align: center;
-}
-
-.fox-unlock-art {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-}
-
-.fox-unlock-art img {
-  width: 84px;
-  height: 84px;
-  object-fit: contain;
-}
-
-.fox-unlock-title {
-  margin: 0;
-  font-size: 22px;
-  font-weight: 800;
-}
-
-.fox-unlock-names {
-  margin: 0;
   color: var(--calm-muted, #5f6f6a);
   font-size: 14px;
 }
 
-.fox-unlock-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
+.tr-fox-progress p {
+  margin: 0;
 }
 
-.fox-unlock-actions .btn {
-  min-height: 44px;
+.tr-fox-earned {
+  color: #6b4a0d;
+  font-weight: 700;
 }

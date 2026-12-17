@@ -11,11 +11,13 @@ import {
   mergeFoxStates,
   normalizeFoxState,
   readFox,
+  purchaseItem,
   recordPractice,
   updateFox,
   writeFox,
   type FoxState,
   type PracticeOutcome,
+  type PurchaseOutcome,
 } from './foxStore';
 
 /** The profile scope of the wardrobe: the signed-in user's id, else this device's guest profile. */
@@ -56,10 +58,10 @@ export interface UseFox {
   state: FoxState;
   /** Saves look + dance. Returns false when the device refused the write. */
   saveChoices: (look: Record<string, string>, dance: string) => boolean;
-  /** Clears the "new" mark of these items. */
-  markViewed: (ids: string[]) => void;
-  /** Counts a practice (idempotent per session id). */
-  recordPractice: (sessionId: string, answered: number) => PracticeOutcome;
+  /** Buys an item with tokens (never twice, never below zero). */
+  buy: (id: string) => PurchaseOutcome;
+  /** Counts a practice and pays its tokens (idempotent per session id). */
+  recordPractice: (sessionId: string, answered: number, correct: number) => PracticeOutcome;
 }
 
 export function useFox(): UseFox {
@@ -103,23 +105,23 @@ export function useFox(): UseFox {
     [scope, push],
   );
 
-  const markViewed = useCallback(
-    (ids: string[]) => {
-      if (ids.length === 0) return;
-      const next = updateFox(scope, (s) => ({ ...s, fresh: s.fresh.filter((id) => !ids.includes(id)) }));
-      push(next);
+  const buy = useCallback(
+    (id: string) => {
+      const outcome = purchaseItem(scope, id);
+      if (outcome.status === 'bought') push(outcome.state);
+      return outcome;
     },
     [scope, push],
   );
 
   const record = useCallback(
-    (sessionId: string, answered: number) => {
-      const outcome = recordPractice(scope, sessionId, answered);
+    (sessionId: string, answered: number, correct: number) => {
+      const outcome = recordPractice(scope, sessionId, answered, correct);
       if (outcome.counted) push(outcome.state);
       return outcome;
     },
     [scope, push],
   );
 
-  return { scope, state, saveChoices, markViewed, recordPractice: record };
+  return { scope, state, saveChoices, buy, recordPractice: record };
 }

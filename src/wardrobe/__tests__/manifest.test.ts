@@ -45,7 +45,7 @@ describe('wardrobe manifest', () => {
     expect(total).toBeLessThan(3 * 1024 * 1024);
   });
 
-  it('opens the dances and two style items from the start, the rest by target', () => {
+  it('keeps the old unlock targets in the data (no longer the gate; used to migrate old profiles)', () => {
     const start = startingItemIds();
     expect(start).toEqual(expect.arrayContaining(['sunglasses', 'cap', 'dance-clap']));
     expect(start).toHaveLength(6);

@@ -2,33 +2,23 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, screen } from '@testing-library/react';
 import { renderWithProviders, resetLanguage } from '../../test/testUtils';
 import { MyFoxScreen } from '../MyFoxScreen';
-import { foxStorageKey, readFox } from '../foxStore';
-import { ANIM_PLAY_MS, findItem } from '../manifest';
+import { balanceOf, foxStorageKey, readFox } from '../foxStore';
+import { ANIM_PLAY_MS, WARDROBE_ITEMS, findItem } from '../manifest';
 
 beforeEach(() => localStorage.clear());
 afterEach(async () => {
   await resetLanguage();
 });
 
+const ALL = { owned: WARDROBE_ITEMS.map((i) => i.id) };
+
 function seed(state: object) {
-  localStorage.setItem(foxStorageKey('guest'), JSON.stringify({ v: 1, ...state }));
+  localStorage.setItem(foxStorageKey('guest'), JSON.stringify({ v: 2, earned: 1000, ...state }));
 }
 
 describe('MyFoxScreen', () => {
-  it('shows locked items dimmed, explains how many practices remain and cannot select them', () => {
-    seed({ count: 3 });
-    renderWithProviders(<MyFoxScreen />);
-    const tennis = screen.getByTestId('fox-item-tennis-racket');
-    expect(tennis).toHaveAttribute('aria-disabled', 'true');
-    expect(tennis).toHaveAttribute('data-locked', 'true');
-    fireEvent.click(tennis);
-    expect(screen.getByTestId('fox-note').textContent).toContain('עוד 4 אימונים');
-    expect(tennis).toHaveAttribute('aria-pressed', 'false');
-    expect(screen.queryByTestId('fox-stage')?.querySelector('[data-item="tennis-racket"]')).toBeNull();
-  });
-
   it('dresses the fox at once, marks the choice with a check, and replaces the item of the same slot', () => {
-    seed({ count: 5 });
+    seed({ owned: ['cap', 'sunglasses', 'headband-blue'] });
     renderWithProviders(<MyFoxScreen />);
     fireEvent.click(screen.getByTestId('fox-cat-style'));
     fireEvent.click(screen.getByTestId('fox-item-cap'));
@@ -46,7 +36,7 @@ describe('MyFoxScreen', () => {
   });
 
   it('paginates instead of scrolling', () => {
-    seed({ count: 100 });
+    seed(ALL);
     renderWithProviders(<MyFoxScreen />);
     fireEvent.click(screen.getByTestId('fox-cat-style'));
     expect(screen.getByTestId('fox-page').textContent).toContain('1 מתוך 2');
@@ -57,7 +47,7 @@ describe('MyFoxScreen', () => {
   });
 
   it('saves the look and the dance per profile and confirms', () => {
-    seed({ count: 100 });
+    seed(ALL);
     renderWithProviders(<MyFoxScreen />);
     fireEvent.click(screen.getByTestId('fox-cat-sport'));
     fireEvent.click(screen.getByTestId('fox-item-soccer-ball'));
@@ -73,7 +63,7 @@ describe('MyFoxScreen', () => {
   });
 
   it('has the random dance as the default; show-me plays a dance and can be stopped', () => {
-    seed({ count: 100 });
+    seed(ALL);
     renderWithProviders(<MyFoxScreen />);
     expect(screen.getByTestId('fox-show')).toBeEnabled();
     fireEvent.click(screen.getByTestId('fox-cat-dance'));
@@ -89,7 +79,7 @@ describe('MyFoxScreen', () => {
   it('plays the item animation in place of the dress-up fox, with the caption, then stops on its own', () => {
     vi.useFakeTimers();
     try {
-      seed({ count: 100, look: { face: 'sunglasses' } });
+      seed({ ...ALL, look: { face: 'sunglasses' } });
       renderWithProviders(<MyFoxScreen />);
       fireEvent.click(screen.getByTestId('fox-item-soccer-ball'));
       expect(screen.getByTestId('fox-show')).toBeEnabled();
@@ -114,7 +104,7 @@ describe('MyFoxScreen', () => {
   });
 
   it('stop returns to the dress-up fox at once', () => {
-    seed({ count: 100 });
+    seed(ALL);
     renderWithProviders(<MyFoxScreen />);
     fireEvent.click(screen.getByTestId('fox-item-tennis-racket'));
     fireEvent.click(screen.getByTestId('fox-show'));
@@ -134,7 +124,7 @@ describe('MyFoxScreen', () => {
       removeEventListener: () => undefined,
     })) as unknown as typeof window.matchMedia;
     try {
-      seed({ count: 100 });
+      seed(ALL);
       renderWithProviders(<MyFoxScreen />);
       fireEvent.click(screen.getByTestId('fox-item-basketball'));
       fireEvent.click(screen.getByTestId('fox-show'));
@@ -147,7 +137,7 @@ describe('MyFoxScreen', () => {
   });
 
   it('goes back to the dress-up fox with a note when the animation cannot be loaded', () => {
-    seed({ count: 100 });
+    seed(ALL);
     renderWithProviders(<MyFoxScreen />);
     fireEvent.click(screen.getByTestId('fox-item-soccer-ball'));
     fireEvent.click(screen.getByTestId('fox-show'));
@@ -157,7 +147,7 @@ describe('MyFoxScreen', () => {
   });
 
   it('keeps show-me disabled for an accessory without media', () => {
-    seed({ count: 100 });
+    seed(ALL);
     const item = findItem('soccer-ball')! as { animation?: string; still?: string };
     const saved = { animation: item.animation, still: item.still };
     delete item.animation;
@@ -174,10 +164,89 @@ describe('MyFoxScreen', () => {
     }
   });
 
-  it('clears the new mark in storage once the items were seen', () => {
-    seed({ count: 1, unlocked: ['soccer-ball'], fresh: ['soccer-ball'] });
+  it('shows the balance in the header', () => {
+    seed({ earned: 1000, spent: 250 });
     renderWithProviders(<MyFoxScreen />);
-    expect(screen.getByTestId('fox-item-soccer-ball').textContent).toContain('חדש');
-    expect(readFox('guest').fresh).toEqual([]);
+    expect(screen.getByTestId('fox-balance').textContent).toBe('750 אסימונים');
+  });
+
+  it('shows the price on items that are not owned and none on owned ones', () => {
+    seed({ owned: ['soccer-ball'] });
+    renderWithProviders(<MyFoxScreen />);
+    expect(screen.getByTestId('fox-price-basketball').textContent).toBe('80');
+    expect(screen.getByTestId('fox-item-basketball')).toHaveAttribute('data-owned', 'false');
+    expect(screen.getByTestId('fox-item-basketball').getAttribute('aria-label')).toContain('80 אסימונים');
+    expect(screen.queryByTestId('fox-price-soccer-ball')).toBeNull();
+    expect(screen.getByTestId('fox-item-soccer-ball')).toHaveAttribute('data-owned', 'true');
+    expect(screen.queryByTestId('fox-buy')).toBeNull();
+  });
+
+  it('tries an unowned item on, offers to buy it, and after buying it is owned and selectable', () => {
+    seed({});
+    renderWithProviders(<MyFoxScreen />);
+    fireEvent.click(screen.getByTestId('fox-item-basketball'));
+    expect(screen.getByTestId('fox-stage').querySelector('[data-item="basketball"]')).not.toBeNull();
+    expect(screen.getByTestId('fox-item-basketball')).toHaveAttribute('aria-pressed', 'true');
+    const buy = screen.getByTestId('fox-buy');
+    expect(buy).toBeEnabled();
+    expect(buy.textContent).toBe('קניה ב-80 אסימונים');
+    // not saved: the try-on never reaches storage
+    fireEvent.click(screen.getByTestId('fox-save'));
+    expect(readFox('guest').look).toEqual({});
+    expect(readFox('guest').owned).toEqual([]);
+    expect(screen.getByTestId('fox-stage').querySelector('[data-item="basketball"]')).toBeNull();
+    fireEvent.click(screen.getByTestId('fox-item-basketball'));
+    fireEvent.click(screen.getByTestId('fox-buy'));
+    expect(screen.getByTestId('fox-note').textContent).toContain('קנית כדורסל');
+    expect(screen.getByTestId('fox-note')).toHaveAttribute('aria-live', 'polite');
+    expect(screen.queryByTestId('fox-buy')).toBeNull();
+    expect(screen.queryByTestId('fox-price-basketball')).toBeNull();
+    expect(screen.getByTestId('fox-balance').textContent).toBe('920 אסימונים');
+    expect(readFox('guest').owned).toEqual(['basketball']);
+    fireEvent.click(screen.getByTestId('fox-save'));
+    expect(readFox('guest').look).toEqual({ hand: 'basketball' });
+  });
+
+  it('a double click on buy charges once', () => {
+    seed({});
+    renderWithProviders(<MyFoxScreen />);
+    fireEvent.click(screen.getByTestId('fox-item-basketball'));
+    const buy = screen.getByTestId('fox-buy');
+    fireEvent.click(buy);
+    fireEvent.click(buy);
+    expect(balanceOf(readFox('guest'))).toBe(920);
+  });
+
+  it('disables buy with a calm note when there are not enough tokens', () => {
+    seed({ earned: 100 });
+    renderWithProviders(<MyFoxScreen />);
+    fireEvent.click(screen.getByTestId('fox-item-skateboard'));
+    expect(screen.getByTestId('fox-buy')).toBeDisabled();
+    expect(screen.getByTestId('fox-buy').textContent).toBe('קניה ב-400 אסימונים');
+    expect(screen.getByTestId('fox-note').textContent).toBe('חסרים לך 300 אסימונים');
+    expect(screen.getByTestId('fox-stage').querySelector('[data-item="skateboard"]')).not.toBeNull();
+    fireEvent.click(screen.getByTestId('fox-buy'));
+    expect(readFox('guest').owned).toEqual([]);
+    expect(balanceOf(readFox('guest'))).toBe(100);
+  });
+
+  it('buys a dance and makes it the chosen dance; an unowned dance is only previewed', () => {
+    seed({});
+    renderWithProviders(<MyFoxScreen />);
+    fireEvent.click(screen.getByTestId('fox-cat-dance'));
+    fireEvent.click(screen.getByTestId('fox-item-dance-clap'));
+    expect(screen.getByTestId('fox-item-random')).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByTestId('fox-item-dance-clap')).toHaveAttribute('aria-checked', 'false');
+    expect(screen.getByTestId('fox-buy').textContent).toBe('קניה ב-40 אסימונים');
+    fireEvent.click(screen.getByTestId('fox-buy'));
+    expect(screen.getByTestId('fox-item-dance-clap')).toHaveAttribute('aria-checked', 'true');
+  });
+
+  it('keeps items a v1 profile already had as owned', () => {
+    localStorage.setItem(foxStorageKey('guest'), JSON.stringify({ v: 1, count: 3, unlocked: ['soccer-ball'], look: { hand: 'soccer-ball' } }));
+    renderWithProviders(<MyFoxScreen />);
+    expect(screen.getByTestId('fox-item-soccer-ball')).toHaveAttribute('data-owned', 'true');
+    expect(screen.getByTestId('fox-item-soccer-ball')).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByTestId('fox-balance').textContent).toBe('1000 אסימונים');
   });
 });
