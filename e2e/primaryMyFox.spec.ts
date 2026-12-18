@@ -443,6 +443,77 @@ test.describe('primary: my fox (wardrobe, rewards)', () => {
     await expect(page).toHaveURL(/tab=fox/);
     await expect(page.getByTestId('my-fox')).toBeVisible();
   });
+
+  test('the header fox is the entry to my fox: caption on hover and focus, no layout shift, tap navigates', async ({ page }) => {
+    for (const size of [{ width: 1280, height: 720 }, { width: 390, height: 844 }]) {
+      await page.setViewportSize(size);
+      await page.goto('/home');
+      const link = page.getByTestId('header-fox-link');
+      const caption = page.getByTestId('header-fox-caption');
+      await expect(link).toHaveAccessibleName('שדרגו את השועל');
+      await expect(link).toHaveAttribute('href', '/activity?tab=fox');
+      await expect(caption).toHaveCSS('opacity', '0');
+      // the brand never runs into the header tools
+      const rects = await page.evaluate(() => {
+        const r = (sel: string) => document.querySelector(sel)!.getBoundingClientRect();
+        const b = r('.cx-brand'), t = r('.cx-header-tools');
+        return { brandLeft: b.left, brandRight: b.right, toolsLeft: t.left, toolsRight: t.right };
+      });
+      expect(rects.brandLeft >= rects.toolsRight - 0.5 || rects.brandRight <= rects.toolsLeft + 0.5).toBe(true);
+      const box = (await link.boundingBox())!;
+      expect(box.width).toBeGreaterThanOrEqual(44);
+      expect(box.height).toBeGreaterThanOrEqual(44);
+      const before = await page.evaluate(() => ({ h: document.querySelector('.cx-site-header')!.getBoundingClientRect().height, main: document.querySelector('.cx-container')!.getBoundingClientRect().top, y: window.scrollY }));
+
+      // keyboard focus shows the caption and the grown, winking fox
+      await link.focus();
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Shift+Tab');
+      await expect(link).toBeFocused();
+      await expect(caption).toHaveCSS('opacity', '1');
+      await expect(caption).toHaveText('שדרגו את השועל');
+      const cap = (await caption.boundingBox())!;
+      expect(cap.x).toBeGreaterThanOrEqual(-0.5);
+      expect(cap.x + cap.width).toBeLessThanOrEqual(size.width + 0.5);
+      await expect(page.getByTestId('header-fox-wink')).toHaveCSS('opacity', '1');
+      if (SHOTS) await page.screenshot({ path: `${SHOTS}/wink-focus-${size.width}.png` });
+      const during = await page.evaluate(() => ({ h: document.querySelector('.cx-site-header')!.getBoundingClientRect().height, main: document.querySelector('.cx-container')!.getBoundingClientRect().top, y: window.scrollY }));
+      expect(during).toEqual(before);
+      if (size.width > 600) await expectFits(page); // the phone home scrolls by design
+
+      if (size.width > 600) {
+        await page.mouse.move(0, 400);
+        await page.keyboard.press('Tab');
+        await link.blur();
+        await expect(caption).toHaveCSS('opacity', '0');
+        await link.hover();
+        await expect(caption).toHaveCSS('opacity', '1');
+        if (SHOTS) await page.screenshot({ path: `${SHOTS}/wink-hover-${size.width}.png` });
+      }
+
+      await link.click();
+      await expect(page).toHaveURL(/\/activity\?tab=fox/);
+      await expect(page.getByTestId('my-fox')).toBeVisible();
+      // the existing tab is still there
+      await expect(page.getByTestId('activity-tab-fox')).toBeVisible();
+    }
+  });
+
+  test('reduced motion: the caption shows but the fox does not grow or wink', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/home');
+    const link = page.getByTestId('header-fox-link');
+    await link.focus();
+    await expect(page.getByTestId('header-fox-caption')).toHaveCSS('opacity', '1');
+    await expect(page.getByTestId('header-fox-wink')).toHaveCSS('opacity', '0');
+    expect(await page.locator('.cx-fox-entry-fox').evaluate((el) => getComputedStyle(el).transform)).toBe('none');
+  });
+
+  test('the wordmark still leads home', async ({ page }) => {
+    await page.goto('/activity?tab=fox');
+    await page.locator('.cx-brand .brand-home-link').click();
+    await expect(page).toHaveURL(/\/$|\/home$/);
+  });
 });
 
 test.describe('primary: token art', () => {

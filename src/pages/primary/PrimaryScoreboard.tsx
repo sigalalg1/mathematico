@@ -60,10 +60,17 @@ export function PrimaryScoreboard({ sessions, trainingResults, hasActivity }: Pr
 
   const lastGame = board.last ? gameOf(board.last.gameId) : undefined;
   const continuePath = lastGame?.path ?? null;
-  const hasTime = board.timedSessions > 0;
+  // Time is only measured in timed challenges. A time card shows only with a real measured value; without any,
+  // it is hidden (no empty dash). Showing time for regular practice later only needs the data to exist.
+  const showTimeTotal = board.timedSessions > 0 && board.timedMsTotal > 0;
+  const showTimeWeek = board.timedMsThisWeek > 0;
   const stats = [
-    { key: 'timeTotal', value: formatTime(t, board.timedMsTotal, hasTime), label: t('scoreboard.cards.timeTotal') },
-    { key: 'timeWeek', value: formatTime(t, board.timedMsThisWeek, hasTime), label: t('scoreboard.cards.timeWeek') },
+    ...(showTimeTotal
+      ? [{ key: 'timeTotal', value: formatTime(t, board.timedMsTotal, true), label: t('scoreboard.cards.timeTotal') }]
+      : []),
+    ...(showTimeWeek
+      ? [{ key: 'timeWeek', value: formatTime(t, board.timedMsThisWeek, true), label: t('scoreboard.cards.timeWeek') }]
+      : []),
     {
       key: 'accuracy',
       value: board.accuracy === null ? '—' : `${accuracyPercent(board.accuracy)}%`,
@@ -95,7 +102,7 @@ export function PrimaryScoreboard({ sessions, trainingResults, hasActivity }: Pr
         <MascotHero className="scb-hero-mascot" />
       </header>
 
-      <div className="scb-stats">
+      <div className="scb-stats" data-count={stats.length}>
         {stats.map((stat) => (
           <div className="scb-stat" key={stat.key} data-testid={`scoreboard-${stat.key}`}>
             <MathText className="scb-stat-value">{stat.value}</MathText>
@@ -103,7 +110,7 @@ export function PrimaryScoreboard({ sessions, trainingResults, hasActivity }: Pr
           </div>
         ))}
       </div>
-      <p className="scb-note">{t('scoreboard.timeNote')}</p>
+      {(showTimeTotal || showTimeWeek) && <p className="scb-note">{t('scoreboard.timeNote')}</p>}
 
       <div className="scb-columns">
         <section className="scb-card scb-progress" aria-labelledby="scb-progress-title">
