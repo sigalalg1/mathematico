@@ -8,9 +8,11 @@ interface BrandHomeLinkProps {
   responsiveMark?: boolean;
   size?: 'sm' | 'md' | 'lg';
   tagline?: boolean;
+  /** Primary band: wordmark only (the fox is its own link to my fox). */
+  hideMark?: boolean;
 }
 
-export function BrandHomeLink({ responsiveMark = false, size = 'md', tagline = false }: BrandHomeLinkProps) {
+export function BrandHomeLink({ responsiveMark = false, size = 'md', tagline = false, hideMark = false }: BrandHomeLinkProps) {
   const { t } = useTranslation();
 
   return (
@@ -19,7 +21,7 @@ export function BrandHomeLink({ responsiveMark = false, size = 'md', tagline = f
       to="/"
       aria-label={t('app.homeLabel')}
     >
-      <BrandLogo size={size} tagline={tagline} />
+      <BrandLogo size={size} tagline={tagline} hideMark={hideMark} />
     </Link>
   );
 }

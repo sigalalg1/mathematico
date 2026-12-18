@@ -1,0 +1,137 @@
+/* Header brand: the fox link (to my fox) and the home link with the wordmark, side by side. */
+[data-band='primary'] .cx-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+[data-band='primary'] .cx-fox-entry {
+  --cx-fox-size: 62px;
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--cx-fox-size);
+  height: 48px;
+  color: var(--cx-ink);
+  text-decoration: none;
+  border-radius: 14px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-band='primary'] .cx-fox-entry:focus-visible {
+  outline: 3px solid var(--cx-ink);
+  outline-offset: 2px;
+}
+
+[data-band='primary'] .cx-fox-entry-fox {
+  position: relative;
+  display: block;
+  width: var(--cx-fox-size);
+  height: var(--cx-fox-size);
+  flex: none;
+  transform-origin: 50% 70%;
+  transition: transform 0.18s ease-out;
+}
+
+[data-band='primary'] .cx-fox-entry-fox .cx-logo-mark {
+  height: 100%;
+  margin: 0;
+}
+
+/* The wink sprite (8 frames, one row) lies over the still mark; hidden until hover or focus. */
+[data-band='primary'] .cx-fox-entry-wink {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: url('/brand/primary/fox-wink-head.webp') 0 0 / 800% 100% no-repeat;
+  pointer-events: none;
+}
+
+/* Under the fox, over the page: it takes no room, so the header and the content never move. */
+[data-band='primary'] .cx-fox-entry-caption {
+  position: absolute;
+  inset-block-start: calc(100% + 8px);
+  inset-inline-start: 0;
+  z-index: 40;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--cx-ink);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: opacity 0.15s ease-out, transform 0.15s ease-out;
+  pointer-events: none;
+}
+
+[data-band='primary'] .cx-fox-entry:focus-visible .cx-fox-entry-caption {
+  opacity: 1;
+  transform: none;
+}
+
+[data-band='primary'] .cx-fox-entry:focus-visible .cx-fox-entry-fox {
+  transform: scale(1.14);
+}
+
+[data-band='primary'] .cx-fox-entry:focus-visible .cx-fox-entry-wink {
+  opacity: 1;
+  animation: cx-fox-wink 0.7s steps(7) 1 forwards;
+}
+
+/* Hover only where there is a real pointer; on touch a tap just navigates (no sticky hover). */
+@media (hover: hover) {
+  [data-band='primary'] .cx-fox-entry:hover .cx-fox-entry-caption {
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-band='primary'] .cx-fox-entry:hover .cx-fox-entry-fox {
+    transform: scale(1.14);
+  }
+
+  [data-band='primary'] .cx-fox-entry:hover .cx-fox-entry-wink {
+    opacity: 1;
+    animation: cx-fox-wink 0.7s steps(7) 1 forwards;
+  }
+}
+
+@keyframes cx-fox-wink {
+  to {
+    background-position: 100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-band='primary'] .cx-fox-entry-fox,
+  [data-band='primary'] .cx-fox-entry-caption {
+    transition: none;
+  }
+
+  [data-band='primary'] .cx-fox-entry:hover .cx-fox-entry-fox,
+  [data-band='primary'] .cx-fox-entry:focus-visible .cx-fox-entry-fox {
+    transform: none;
+  }
+
+  [data-band='primary'] .cx-fox-entry:hover .cx-fox-entry-wink,
+  [data-band='primary'] .cx-fox-entry:focus-visible .cx-fox-entry-wink {
+    opacity: 0;
+    animation: none;
+  }
+}
+
+@media (max-width: 560px) {
+  [data-band='primary'] .cx-fox-entry {
+    --cx-fox-size: 47px;
+    height: 44px;
+  }
+
+  [data-band='primary'] .cx-brand {
+    gap: 7px;
+  }
+}

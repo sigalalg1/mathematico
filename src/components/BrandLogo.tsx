@@ -38,6 +38,8 @@ interface BrandLogoProps {
   /** Shows the supporting tagline underneath the wordmark. */
   tagline?: boolean;
   className?: string;
+  /** Primary band only: the wordmark without the fox (the header links the fox elsewhere). */
+  hideMark?: boolean;
 }
 
 const WORDMARK: Record<'he' | 'en', string> = {
@@ -55,10 +57,10 @@ const TAGLINE: Record<'he' | 'en', string> = {
  * real text rather than outlines so both scripts stay crisp at small mobile
  * sizes and remain readable by assistive technology.
  */
-export function BrandLogo({ lang = 'auto', size = 'md', tagline = false, className }: BrandLogoProps) {
+export function BrandLogo({ lang = 'auto', size = 'md', tagline = false, className, hideMark = false }: BrandLogoProps) {
   const { i18n } = useTranslation();
   // Primary band (חשבוניקס) has its own lockup.
-  if (getActiveBand() === 'primary') return <CheshbonixLogo size={size} className={className} />;
+  if (getActiveBand() === 'primary') return <CheshbonixLogo size={size} className={className} hideMark={hideMark} />;
   const resolved: 'he' | 'en' = lang === 'auto' ? (i18n.language.startsWith('he') ? 'he' : 'en') : lang;
 
   return (
