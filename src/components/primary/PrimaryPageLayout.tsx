@@ -1,6 +1,7 @@
 import { useRef, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { BrandHomeLink } from '../BrandHomeLink';
+import { HeaderFoxEntry } from './HeaderFoxEntry';
 import { InstallAppAction } from '../InstallAppAction';
 import { LanguageSwitcher } from '../LanguageSwitcher';
 import { PrimaryHeaderNav, PrimarySignInLink, PrimaryTrophyLink, PrimaryUserChip } from './PrimaryHeaderNav';
@@ -50,7 +51,10 @@ export function PrimaryPageLayout({
   return (
     <div className={`cx-shell${variant === 'game' ? ' is-game' : ''}`} data-subject={subject}>
       <header className="cx-site-header">
-        <BrandHomeLink size="md" />
+        <div className="cx-brand">
+          <HeaderFoxEntry />
+          <BrandHomeLink size="md" hideMark />
+        </div>
         {!home && <PrimaryHeaderNav />}
         <div className="cx-header-tools">
           <InstallAppAction />

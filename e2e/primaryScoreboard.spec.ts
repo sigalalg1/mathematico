@@ -53,6 +53,31 @@ test.describe('primary scoreboard (/activity)', () => {
     await expect(page.getByTestId('scoreboard-timeTotal')).toContainText('1 דק׳');
   });
 
+  test('without measured time the two time cards and the time sentence are hidden, with no gap', async ({ page }) => {
+    const iso = new Date(Date.now() - 1_800_000).toISOString();
+    await page.addInitScript(
+      (sessions) => localStorage.setItem('mathematico-guest-activity', sessions),
+      JSON.stringify([
+        { id: 's1', userId: null, gameId: 'multiplicationTables', startedAt: iso, completedAt: iso, questionsCount: 10, correctCount: 6, mistakes: [] },
+      ]),
+    );
+    for (const vp of [
+      { width: 1280, height: 720 },
+      { width: 390, height: 844 },
+    ]) {
+      await page.setViewportSize(vp);
+      await page.goto('/activity');
+      await expect(page.getByTestId('scoreboard')).toBeVisible();
+      await expect(page.getByTestId('scoreboard-timeTotal')).toHaveCount(0);
+      await expect(page.getByTestId('scoreboard-timeWeek')).toHaveCount(0);
+      await expect(page.getByText('זמן אימון')).toHaveCount(0);
+      await expect(page.getByText('הזמן נמדד רק באתגרי זמן')).toHaveCount(0);
+      await expect(page.locator('.scb-stats > .scb-stat')).toHaveCount(4);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+      await page.screenshot({ path: `/private/tmp/claude-501/s/737998264711/scratchpad/scoreboard-notime-${vp.width}.png` });
+    }
+  });
+
   test('an activity row opens /topics with its grade, topic and activity selected', async ({ page }) => {
     const iso = new Date(Date.now() - 1_800_000).toISOString();
     await page.addInitScript(

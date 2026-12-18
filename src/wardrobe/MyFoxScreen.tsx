@@ -5,6 +5,8 @@ import { FoxAnimStage, FoxDanceStage, FoxStage } from './FoxStage';
 import { useFox } from './useFox';
 import { balanceOf, isOwned } from './foxStore';
 import { priceOf } from './tokensConfig';
+import { FoxHappy, TokenIcon, TokenJar } from './tokenArt';
+import { FOX_HAPPY_MS, reducedMotion } from './tokenArtConfig';
 import {
   ANIM_PLAY_MS,
   RANDOM_DANCE,
@@ -39,30 +41,11 @@ function useMediaQuery(query: string): boolean {
   return matches;
 }
 
-function reducedMotion(): boolean {
-  try {
-    return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  } catch {
-    return false;
-  }
-}
-
 interface Cell {
   id: string;
   item: WardrobeItem | null; // null = the "random dance" cell
   locked: boolean;
   worn: boolean;
-}
-
-/** The small token: a flat golden coin with a star (original artwork, no emoji). */
-export function TokenIcon({ size = 18 }: { size?: number }) {
-  return (
-    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" focusable="false" className="fox-token-icon">
-      <circle cx="12" cy="12" r="10.5" fill="#f4c34f" stroke="#c98a1b" strokeWidth="1.5" />
-      <circle cx="12" cy="12" r="7.2" fill="none" stroke="#c98a1b" strokeWidth="1.2" />
-      <path d="M12 7.2l1.5 3.1 3.4.5-2.5 2.4.6 3.4-3-1.6-3 1.6.6-3.4-2.5-2.4 3.4-.5z" fill="#c98a1b" />
-    </svg>
-  );
 }
 
 function CheckIcon() {
@@ -103,6 +86,9 @@ export function MyFoxScreen() {
   // The animation of the chosen item could not be loaded: say so instead of leaving a broken picture.
   const [animFailed, setAnimFailed] = useState(false);
   const timer = useRef<number | null>(null);
+  // The happy fox after a purchase: shown for one pass of its animation (a new number replays it), then gone.
+  const [celebrate, setCelebrate] = useState(0);
+  const celebrateTimer = useRef<number | null>(null);
 
   const stopPlaying = useCallback(() => {
     if (timer.current !== null) window.clearTimeout(timer.current);
@@ -115,6 +101,7 @@ export function MyFoxScreen() {
   }, [stopPlaying]);
   useEffect(() => () => {
     if (timer.current !== null) window.clearTimeout(timer.current);
+    if (celebrateTimer.current !== null) window.clearTimeout(celebrateTimer.current);
   }, []);
 
   const items = useMemo<Cell[]>(() => {
@@ -176,6 +163,12 @@ export function MyFoxScreen() {
       // The bought item is wearable at once: a bought dance becomes the chosen dance.
       if (targetItem.slot === 'dance') setDance(targetItem.id);
       setMessage(t('myFox.bought', { name }));
+      setCelebrate((n) => n + 1);
+      if (celebrateTimer.current !== null) window.clearTimeout(celebrateTimer.current);
+      celebrateTimer.current = window.setTimeout(() => {
+        celebrateTimer.current = null;
+        setCelebrate(0);
+      }, FOX_HAPPY_MS + 600);
     } else if (outcome.status === 'owned') setMessage(t('myFox.alreadyOwned', { name }));
     else if (outcome.status === 'poor') setMessage(t('myFox.missing', { count: outcome.missing }));
   };
@@ -257,7 +250,7 @@ export function MyFoxScreen() {
         ))}
       </div>
         <p className="fox-balance" data-testid="fox-balance" aria-label={t('myFox.balanceAria', { tokens: tokensText(balance) })}>
-          <TokenIcon size={20} />
+          <TokenJar height={30} />
           <span>{tokensText(balance)}</span>
         </p>
       </div>
@@ -358,6 +351,7 @@ export function MyFoxScreen() {
           </ul>
 
           <div className="fox-buy-row">
+            {celebrate > 0 && <FoxHappy key={celebrate} height={52} className="fox-happy-buy" />}
             <p className="fox-note" role="status" aria-live="polite" data-testid="fox-note">
               {note}
             </p>
