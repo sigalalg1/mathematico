@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { getActiveBand } from '../../bands/bands';
 import { FoxDanceReplay } from '../../components/primary/FoxDance';
 import { MathText } from '../../components/MathText';
+import { FoxHappy, TokenIcon } from '../../wardrobe/tokenArt';
 import { useFox } from '../../wardrobe/useFox';
 import { balanceOf, type PracticeOutcome } from '../../wardrobe/foxStore';
 import { RANDOM_DANCE, danceIndex } from '../../wardrobe/manifest';
@@ -153,9 +154,13 @@ export function TrainingResultsScreen({
       {isPrimary && (
         <div className="tr-fox-progress" data-testid="summary-fox-progress">
           {earnedNow && earnedNow.earned > 0 && (
-            <p className="tr-fox-earned" role="status" data-testid="summary-tokens-earned">
-              {t('myFox.earned', { count: earnedNow.earned })}
-            </p>
+            <div className="tr-fox-earn-row">
+              <FoxHappy height={64} className="tr-fox-happy" />
+              <p className="tr-fox-earned" role="status" data-testid="summary-tokens-earned">
+                <TokenIcon size={22} />
+                {t('myFox.earned', { count: earnedNow.earned })}
+              </p>
+            </div>
           )}
           {earnedNow?.capped && (
             <p className="tr-fox-cap" data-testid="summary-tokens-cap">

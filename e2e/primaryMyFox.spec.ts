@@ -161,7 +161,12 @@ test.describe('primary: my fox (wardrobe, rewards)', () => {
       if (SHOTS) await page.screenshot({ path: `${SHOTS}/tokens-buy-${size.width}.png` });
       await page.getByTestId('fox-buy').click();
       await expect(page.getByTestId('fox-note')).toContainText('קנית כדורסל');
+      await expect(page.getByTestId('fox-happy')).toBeVisible();
+      await expect(page.getByTestId('fox-happy')).toHaveAttribute('aria-label', 'שועל שמח חוגג');
+      await expectFits(page); // the celebration never pushes the screen out of the window
+      if (SHOTS) await page.screenshot({ path: `${SHOTS}/tokens-bought-${size.width}.png` });
       await expect(page.getByTestId('fox-balance')).toHaveText('920 אסימונים');
+      await expect(page.getByTestId('fox-balance').getByTestId('token-jar')).toBeVisible();
       await expect(page.getByTestId('fox-buy')).toHaveCount(0);
       await expect(page.getByTestId('fox-item-basketball')).toHaveAttribute('data-owned', 'true');
       await expectFits(page);
@@ -332,6 +337,16 @@ test.describe('primary: my fox (wardrobe, rewards)', () => {
     // 5 answered, all correct: 5 * 2 + 5 * 3 = 25
     expect((await foxState(page)).count).toBe(1);
     await expect(page.getByTestId('summary-tokens-earned')).toHaveText('הרווחת 25 אסימונים');
+    await expect(page.getByTestId('summary-tokens-earned').getByTestId('token-coin')).toBeVisible();
+    await expect(page.getByTestId('fox-happy')).toBeVisible();
+    // the dance mascot and the happy fox are both there and do not overlap
+    const boxes = await page.evaluate(() => {
+      const r = (sel: string) => document.querySelector(sel)!.getBoundingClientRect();
+      const a = r('.tr-results-mascot'), b = r('[data-testid="fox-happy"]');
+      return { overlap: a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom };
+    });
+    expect(boxes.overlap).toBe(false);
+    await expect(page.getByTestId('fox-happy')).toHaveAttribute('data-animated', 'true');
     await expect(page.getByTestId('summary-tokens-balance')).toContainText('1025 אסימונים');
     await expect(page.getByTestId('fox-unlock')).toHaveCount(0);
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/tokens-summary-1280.png` });
@@ -350,6 +365,10 @@ test.describe('primary: my fox (wardrobe, rewards)', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await finishPractice(page, 5);
     await expect(page.getByTestId('summary-tokens-earned')).toBeVisible();
+    const sbox = await page.getByTestId('fox-happy').boundingBox();
+    expect(sbox!.x).toBeGreaterThanOrEqual(0);
+    expect(sbox!.x + sbox!.width).toBeLessThanOrEqual(390);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/tokens-summary-390.png` });
   });
 
@@ -386,6 +405,7 @@ test.describe('primary: my fox (wardrobe, rewards)', () => {
     await seed(page, { earned: 1234 });
     await page.goto('/home');
     await expect(page.getByTestId('home-fox-next')).toContainText('יש לך 1234 אסימונים');
+    await expect(page.getByTestId('home-fox-next').getByTestId('token-jar')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight + 1)).toBe(true);
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/myfox-home-1280.png` });
     await page.getByTestId('home-fox-link').click();
@@ -422,5 +442,24 @@ test.describe('primary: my fox (wardrobe, rewards)', () => {
     await page.getByTestId('activity-tab-fox').click();
     await expect(page).toHaveURL(/tab=fox/);
     await expect(page.getByTestId('my-fox')).toBeVisible();
+  });
+});
+
+test.describe('primary: token art', () => {
+  test.use({ baseURL: PRIMARY_URL });
+  test('the happy fox, coin and jar are served and decode (no placeholder svg)', async ({ page }) => {
+    await page.goto('/home');
+    for (const f of ['token-coin', 'token-jar', 'fox-happy-sheet']) {
+      const res = await page.request.get(`/brand/primary/tokens/${f}.webp`);
+      expect(res.ok()).toBe(true);
+      expect(res.headers()['content-type']).toContain('image/webp');
+    }
+  });
+
+  test('reduced motion: the happy fox on the summary stays on its first frame', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await finishPractice(page, 5);
+    await expect(page.getByTestId('fox-happy')).toHaveAttribute('data-animated', 'false');
   });
 });

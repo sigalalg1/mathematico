@@ -376,6 +376,41 @@
 
 .fox-token-icon {
   flex: none;
+  object-fit: contain;
+}
+
+.token-jar {
+  flex: none;
+  object-fit: contain;
+  display: block;
+}
+
+/* The happy fox: an 8-frame strip, one pass (then back to the first frame). Reduced motion: the first frame only. */
+.fox-happy {
+  flex: none;
+  background-repeat: no-repeat;
+  background-size: 800% 100%;
+  background-position: 0 0;
+}
+
+.fox-happy.is-animated {
+  animation: fox-happy-frames var(--fox-happy-ms, 1600ms) steps(8) 1;
+}
+
+@keyframes fox-happy-frames {
+  to {
+    background-position: 114.2857% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fox-happy.is-animated {
+    animation: none;
+  }
+}
+
+.fox-happy-buy {
+  margin-block: -4px;
 }
 
 .fox-cell-check {
@@ -574,6 +609,10 @@
 }
 
 [data-band='primary'] .cx-fox-next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   flex: none;
   margin: 0;
   max-width: 22ch;
@@ -599,7 +638,17 @@
   margin: 0;
 }
 
+.tr-fox-earn-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
 .tr-fox-earned {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: #6b4a0d;
   font-weight: 700;
 }

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useFox } from '../../wardrobe/useFox';
 import { balanceOf } from '../../wardrobe/foxStore';
+import { TokenJar } from '../../wardrobe/tokenArt';
 import '../../wardrobe/wardrobe.css';
 import { useTranslation } from 'react-i18next';
 import { PageLayout } from '../../components/PageLayout';
@@ -130,6 +131,7 @@ export function PrimaryHomePage() {
                 <Mascot />
               </Link>
               <p className="cx-fox-next" data-testid="home-fox-next">
+                <TokenJar height={26} />
                 {t('myFox.balanceLabel', { tokens: t('myFox.tokens', { count: tokens }) })}
               </p>
             </div>

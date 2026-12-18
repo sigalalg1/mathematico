@@ -171,6 +171,16 @@ describe('MyFoxScreen', () => {
     expect(screen.getByTestId('fox-balance').textContent).toBe('750 אסימונים');
   });
 
+  it('uses the real coin and the jar artwork (no placeholder svg), with no happy fox before a purchase', () => {
+    seed({});
+    renderWithProviders(<MyFoxScreen />);
+    expect(screen.getByTestId('fox-balance').querySelector('[data-testid="token-jar"]')?.getAttribute('src')).toBe('/brand/primary/tokens/token-jar.webp');
+    fireEvent.click(screen.getByTestId('fox-item-basketball'));
+    expect(screen.getByTestId('fox-buy').querySelector('img')?.getAttribute('src')).toBe('/brand/primary/tokens/token-coin.webp');
+    expect(screen.getByTestId('fox-price-basketball').querySelector('img')?.getAttribute('src')).toBe('/brand/primary/tokens/token-coin.webp');
+    expect(screen.queryByTestId('fox-happy')).toBeNull();
+  });
+
   it('shows the price on items that are not owned and none on owned ones', () => {
     seed({ owned: ['soccer-ball'] });
     renderWithProviders(<MyFoxScreen />);
@@ -203,6 +213,8 @@ describe('MyFoxScreen', () => {
     expect(screen.queryByTestId('fox-buy')).toBeNull();
     expect(screen.queryByTestId('fox-price-basketball')).toBeNull();
     expect(screen.getByTestId('fox-balance').textContent).toBe('920 אסימונים');
+    // the happy fox celebrates the purchase once, with an accessible name
+    expect(screen.getByTestId('fox-happy')).toHaveAttribute('aria-label', 'שועל שמח חוגג');
     expect(readFox('guest').owned).toEqual(['basketball']);
     fireEvent.click(screen.getByTestId('fox-save'));
     expect(readFox('guest').look).toEqual({ hand: 'basketball' });
