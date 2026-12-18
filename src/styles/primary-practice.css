@@ -533,3 +533,16 @@
     transform: none;
   }
 }
+
+/* The percent ring sits in the stat row as the first tile, so it adds no height. */
+[data-band='primary'] .tr-stat-ring {
+  justify-content: center;
+}
+
+[data-band='primary'] .tr-stat-ring .sr-ring {
+  width: clamp(72px, 12vh, 96px);
+}
+
+[data-band='primary'] .tr-stat-ring .sr-ring-num {
+  font-size: clamp(15px, 2.6vh, 19px);
+}
