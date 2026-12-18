@@ -409,6 +409,10 @@
   }
 }
 
+.fox-balance .token-jar {
+  margin-block: -4px; /* the jar may be taller than the chip text without growing the header */
+}
+
 .fox-happy-buy {
   margin-block: -4px;
 }
