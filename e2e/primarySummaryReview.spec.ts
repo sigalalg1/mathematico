@@ -1,6 +1,10 @@
 import { expect, test } from './fixtures';
+import { seededSession } from '../src/grade1/a04a07/common';
+import { NUMBERS_TO_20_CONFIG } from '../src/grade1/a04a07/numbersTo20';
 
 const PORT = Number(process.env.PW_PORT ?? 4173);
+const PINNED_SEED = Math.floor(0.5 * 0xffffffff);
+const SHOTS = '/private/tmp/claude-501/s/737998264711/scratchpad';
 const PRIMARY_URL = `http://127.0.0.1:${Number(process.env.PW_PRIMARY_PORT ?? PORT + 20)}`;
 
 test.describe('primary summary: percent chart and review of mistakes', () => {
@@ -67,4 +71,48 @@ test.describe('primary summary: percent chart and review of mistakes', () => {
     await toggle.click();
     await expect(first.getByTestId('review-full')).toHaveCount(0);
   });
+
+  for (const vp of [
+    { width: 1280, height: 720 },
+    { width: 390, height: 844 },
+  ]) {
+    for (const reduced of [false, true]) {
+      test(`practice summary shows the percent ring next to the fox and buttons at ${vp.width}x${vp.height}${reduced ? ' (reduced motion)' : ''}`, async ({ page }) => {
+        await page.setViewportSize(vp);
+        if (reduced) await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.addInitScript(() => {
+          Math.random = () => 0.5;
+        });
+        await page.goto('/grade/1/numbers-to-20?count=5&start=1');
+        for (const q of seededSession(NUMBERS_TO_20_CONFIG, 'basic', 5, PINNED_SEED)) {
+          await expect(page.getByTestId('g1-question')).toBeVisible();
+          await page.getByTestId(`tr-option-${q.answer}`).click();
+          await expect(page.getByTestId('g1-feedback')).toHaveAttribute('data-outcome', 'correct');
+        }
+        await expect(page.getByTestId('tr-results')).toBeVisible();
+        const later = page.getByTestId('fox-unlock-later');
+        if (await later.isVisible()) await later.click();
+        const ring = page.getByTestId('practice-percent');
+        await expect(ring).toBeVisible();
+        await expect(ring).toHaveAttribute('role', 'img');
+        await expect(ring).toHaveAttribute('aria-label', '100% תשובות נכונות');
+        await expect(ring).toContainText('100%');
+        const anim = await ring.locator('.sr-ring-fill').evaluate((el) => getComputedStyle(el).animationName);
+        expect(anim === 'none').toBe(reduced);
+        await expect(page.getByTestId('fox-dance')).toBeVisible();
+        await expect(page.getByTestId('fox-dance-again')).toBeVisible();
+        await expect(page.getByTestId('summary-tokens-balance')).toBeVisible();
+        const metrics = await page.evaluate(() => ({
+          sw: document.documentElement.scrollWidth,
+          iw: window.innerWidth,
+          sh: document.documentElement.scrollHeight,
+          ih: window.innerHeight,
+        }));
+        expect(metrics.sw).toBeLessThanOrEqual(metrics.iw + 1);
+        if (vp.width >= 1000) expect(metrics.sh).toBeLessThanOrEqual(metrics.ih + 1);
+        await page.waitForTimeout(1000);
+        if (!reduced) await page.screenshot({ path: `${SHOTS}/ring-summary-${vp.width}.png` });
+      });
+    }
+  }
 });

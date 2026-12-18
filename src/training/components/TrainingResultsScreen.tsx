@@ -7,6 +7,7 @@ import { MathText } from '../../components/MathText';
 import { useFox } from '../../wardrobe/useFox';
 import { balanceOf, type PracticeOutcome } from '../../wardrobe/foxStore';
 import { RANDOM_DANCE, danceIndex } from '../../wardrobe/manifest';
+import { PercentRing } from '../../components/primary/PercentRing';
 import { MistakesReview } from '../../components/primary/MistakesReview';
 import { reviewItemsFromPractice } from '../../components/primary/summaryReview';
 import type {
@@ -121,6 +122,15 @@ export function TrainingResultsScreen({
       )}
 
       <div className="tr-stats">
+        {isPrimary && (
+          <div className="tr-stat tr-stat-ring">
+            <PercentRing
+              percent={accuracyPercent(result.accuracy)}
+              label={t('primary.practice.percentLabel', { percent: accuracyPercent(result.accuracy) })}
+              testId="practice-percent"
+            />
+          </div>
+        )}
         <Stat
           label={t('training.results.accuracyLabel')}
           value={`${result.correctCount}/${result.totalQuestions}`}
