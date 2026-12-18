@@ -288,8 +288,8 @@
           "afterIncrease": "After a {{p}}% rise the price of {{item}} is {{m}} shekels. What was the price before the rise?"
         },
         "compare": {
-          "save": "Each offer is a price minus a percent discount. Which offer has the biggest discount in shekels?",
-          "final": "Each offer is a price minus a percent discount. Which offer gives the lowest final price?"
+          "save": "Which offer saves the most shekels? (price − percent off)",
+          "final": "Which offer gives the lowest final price? (price − percent off)"
         }
       },
       "explain": {
