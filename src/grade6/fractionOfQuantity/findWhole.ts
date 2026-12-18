@@ -209,7 +209,7 @@ export const storyBuilder: G6Builder = builderFor((difficulty, random, index) =>
   const { thing, a, b, one } = spec;
   const part = partOfWhole(spec);
   const rest = spec.kind === 'rest';
-  const params = rest ? { p: part, s: fmtFrac(frac(b - a, b)) } : { p: part, f: fmtFrac(frac(a, b)) };
+  const params: Record<string, string | number> = rest ? { p: part, s: fmtFrac(frac(b - a, b)) } : { p: part, f: fmtFrac(frac(a, b)) };
   return numericQuestion({
     id: `g6wt-${index}`,
     prompt: `story ${spec.kind} ${thing} ${a} ${b} ${part}`,
