@@ -1,0 +1,324 @@
+{
+  "topics": {
+    "grade6FractionOfQuantity": {
+      "name": "A fraction of a quantity",
+      "description": "Finding a fraction of a given quantity: divide by the denominator and multiply by the numerator"
+    },
+    "grade6FractionFindWhole": {
+      "name": "Finding the whole",
+      "description": "A part and its fraction are known, and the whole quantity is asked for"
+    },
+    "grade6WhatFraction": {
+      "name": "Which fraction",
+      "description": "Which fraction of the whole a given part is, and simplifying"
+    }
+  },
+  "grade6Foq": {
+    "ofQuantity": {
+      "title": "A fraction of a quantity",
+      "listIntro": "To find a fraction of a quantity, divide the quantity by the denominator, then multiply by the numerator.",
+      "skills": {
+        "g6QpPicture": {
+          "gameName": "Part of the strip",
+          "intro": "A strip stands for a quantity. It is split into equal parts, and you work out how many units the coloured parts hold.",
+          "gameDescription": "How many units in the coloured part",
+          "prompt": "Part of the strip",
+          "difficulty": {
+            "basic": "Denominators up to 6 and quantities up to 40. Choose an answer.",
+            "intermediate": "Denominators up to 10 and quantities up to 120. Type the answer.",
+            "hard": "Denominators up to 12 and quantities up to 360. Type the answer."
+          }
+        },
+        "g6QpCompute": {
+          "gameName": "A fraction of a quantity, by calculation",
+          "intro": "Work out a fraction of a quantity: divide by the denominator and multiply by the numerator.",
+          "gameDescription": "A fraction times a quantity",
+          "prompt": "Calculation",
+          "difficulty": {
+            "basic": "Denominators up to 6 and quantities up to 40. Choose an answer.",
+            "intermediate": "Denominators up to 12 and quantities up to 120. Type the answer.",
+            "hard": "Denominators up to 15 and quantities up to 360, and also fractions greater than 1. Type the answer."
+          }
+        },
+        "g6QpMatch": {
+          "gameName": "Which calculation fits",
+          "intro": "Choose the calculation that finds a fraction of a quantity.",
+          "gameDescription": "Pick the right calculation",
+          "prompt": "Which calculation fits",
+          "difficulty": {
+            "basic": "Denominators up to 6, dividing before multiplying.",
+            "intermediate": "Denominators up to 9, and sometimes multiplying before dividing.",
+            "hard": "Denominators up to 12 and quantities up to 360."
+          }
+        },
+        "g6QpLeft": {
+          "gameName": "What is left",
+          "intro": "A fraction of a quantity is taken, and you find how much is left.",
+          "gameDescription": "How much is left after taking some",
+          "prompt": "What is left",
+          "difficulty": {
+            "basic": "One fraction and quantities up to 40. Choose an answer.",
+            "intermediate": "Two fractions with the same denominator. Type the answer.",
+            "hard": "Two fractions with different denominators. Type the answer."
+          }
+        },
+        "g6QpStory": {
+          "gameName": "Stories about a fraction of a quantity",
+          "intro": "In each story you find a fraction of a given quantity.",
+          "gameDescription": "Water, a path and money",
+          "prompt": "Stories",
+          "difficulty": {
+            "basic": "A simple fraction and quantities up to 40. Choose an answer.",
+            "intermediate": "Denominators up to 10 and quantities up to 120. Type the answer.",
+            "hard": "Compare two parts of the same quantity: by how much is one larger?"
+          }
+        }
+      },
+      "prompt": {
+        "picture": "The whole strip stands for {{n}} units. How many units does the coloured part stand for?",
+        "compute": "Work out the part of the quantity.",
+        "match": "Which calculation finds {{f}} of {{n}}?",
+        "left1": "A tank holds {{n}} litres of water. {{f1}} of the water is pumped out. How many litres are left in the tank?",
+        "left2": "A tank holds {{n}} litres of water. In the morning {{f1}} of the water is pumped out, and later another {{f2}} of the original amount. How many litres are left in the tank?",
+        "story": {
+          "tank": "A tank holds {{n}} litres of water, and {{f}} of it is rainwater. How many litres of rainwater are in the tank?",
+          "path": "A path is {{n}} metres long. {{f}} of its length has already been paved. How many metres were paved?",
+          "savings": "A money box holds {{n}} shekels. {{f}} of it was spent on equipment. How many shekels were spent?"
+        },
+        "storyMore": {
+          "tank": "A tank holds {{n}} litres. {{f1}} of it is rainwater and {{f2}} of it is tap water. By how many litres is there more tap water than rainwater?",
+          "path": "A path is {{n}} metres long. {{f1}} of it is paved with stones and {{f2}} of it with gravel. By how many metres is there more gravel than stones?",
+          "savings": "A money box holds {{n}} shekels. {{f1}} of it was spent on equipment and {{f2}} on travel. By how many shekels was more spent on travel than on equipment?"
+        }
+      },
+      "explain": {
+        "picture": "Divide the quantity by the number of parts in the strip to find the units in one part. Then multiply by the number of coloured parts.",
+        "compute": "First divide the quantity by the denominator, then multiply the result by the numerator.",
+        "match": "The part of the quantity is: the quantity ÷ the denominator × the numerator. You can also multiply by the numerator before dividing by the denominator.",
+        "left1": "First find how many litres were pumped out, then subtract them from the whole amount.",
+        "left2": "Find how much was pumped out each time, add the two amounts, and subtract the total from the whole quantity.",
+        "story": "Divide the quantity by the denominator, then multiply by the numerator.",
+        "storyMore": "Find each part separately, then subtract the smaller from the larger."
+      }
+    },
+    "findWhole": {
+      "title": "Finding the whole",
+      "listIntro": "When a part of the whole is known, and what fraction of the whole it is, divide by the numerator to find one part, and multiply by the denominator to find the whole.",
+      "skills": {
+        "g6WhFromPart": {
+          "gameName": "From the part to the whole",
+          "intro": "The coloured part stands for a known quantity. You find what the whole strip stands for.",
+          "gameDescription": "What the whole strip stands for",
+          "prompt": "From the part to the whole",
+          "difficulty": {
+            "basic": "A unit fraction: one part out of several. Choose an answer.",
+            "intermediate": "Several coloured parts, and denominators up to 9. Type the answer.",
+            "hard": "Denominators up to 12 and larger quantities. Type the answer."
+          }
+        },
+        "g6WhCompute": {
+          "gameName": "The missing number",
+          "intro": "Fill in the missing number in an equation where a fraction times a number gives the part.",
+          "gameDescription": "A fraction times a missing number",
+          "prompt": "The missing number",
+          "difficulty": {
+            "basic": "A unit fraction. Choose an answer.",
+            "intermediate": "A numerator greater than 1 and denominators up to 9. Type the answer.",
+            "hard": "Denominators up to 12 and larger quantities. Type the answer."
+          }
+        },
+        "g6WhWhich": {
+          "gameName": "Which calculation finds the whole",
+          "intro": "Choose the calculation that finds the whole from the part.",
+          "gameDescription": "Pick the right calculation",
+          "prompt": "Which calculation fits",
+          "difficulty": {
+            "basic": "Divide by the numerator, then multiply by the denominator.",
+            "intermediate": "Sometimes multiply by the denominator before dividing by the numerator.",
+            "hard": "Denominators up to 12 and larger quantities."
+          }
+        },
+        "g6WhCheck": {
+          "gameName": "Is this the whole",
+          "intro": "Check whether a suggested number is the whole: work out its part and compare it with what is given.",
+          "gameDescription": "A check: yes or no",
+          "prompt": "Is this the whole",
+          "difficulty": {
+            "basic": "A numerator of 2 or more and denominators up to 6.",
+            "intermediate": "Denominators up to 9.",
+            "hard": "Denominators up to 12 and larger quantities."
+          }
+        },
+        "g6WhStory": {
+          "gameName": "Stories about finding the whole",
+          "intro": "In each story a part of a quantity is known, and you find the whole quantity.",
+          "gameDescription": "A tank, a path and a money box",
+          "prompt": "Stories",
+          "difficulty": {
+            "basic": "A unit fraction. Choose an answer.",
+            "intermediate": "A numerator greater than 1. Type the answer.",
+            "hard": "You know how much is left after a part was taken out, and find the starting quantity."
+          }
+        }
+      },
+      "prompt": {
+        "fromPart": "The coloured part stands for {{p}} units. How many units does the whole strip stand for?",
+        "compute": "Which number is missing?",
+        "which": "{{f}} of a certain number is {{p}}. Which calculation finds the number?",
+        "check": "{{f}} of a certain number is {{p}}. Is the number {{g}}?",
+        "story": {
+          "tank": "A tank was filled to {{f}} of its capacity, and it holds {{p}} litres. What is the capacity of the whole tank, in litres?",
+          "path": "{{p}} metres are {{f}} of the length of a path. What is the length of the whole path, in metres?",
+          "savings": "{{f}} of the money in a money box is {{p}} shekels. How many shekels are in the money box?"
+        },
+        "storyRest": {
+          "tank": "{{s}} of the water in a tank was pumped out, and {{p}} litres were left. How many litres were in the tank at the start?",
+          "path": "{{s}} of a path has been paved, and {{p}} metres are not paved yet. What is the length of the whole path, in metres?",
+          "savings": "{{s}} of the money in a money box was taken out, and {{p}} shekels were left. How many shekels were in the money box at the start?"
+        }
+      },
+      "explain": {
+        "fromPart": "Divide the known quantity by the number of coloured parts to find one part, then multiply by the number of parts in the whole strip.",
+        "compute": "Divide the known quantity by the numerator to find one part, then multiply by the denominator.",
+        "which": "First divide by the numerator to find one part, then multiply by the denominator to get the whole.",
+        "check": "Work out the part of the suggested number, and see whether it gives the quantity that is given.",
+        "story": "Divide the known quantity by the numerator, then multiply by the denominator.",
+        "storyRest": "First find which fraction is left: take the fraction that was removed away from one whole. Then divide by the numerator and multiply by the denominator."
+      }
+    },
+    "whatFraction": {
+      "title": "Which fraction",
+      "listIntro": "To find which fraction of the whole a given part is, write a fraction: the part on top and the whole at the bottom. Then simplify.",
+      "skills": {
+        "g6WfPicture": {
+          "gameName": "Which part is coloured",
+          "intro": "Read from the strip which fraction of the whole is coloured.",
+          "gameDescription": "Read a fraction from the picture",
+          "prompt": "Which part is coloured",
+          "difficulty": {
+            "basic": "A fraction that cannot be simplified. Choose an answer.",
+            "intermediate": "A fraction that can be simplified, up to 9 parts. Type it in simplest form.",
+            "hard": "10 to 12 parts. Type it in simplest form."
+          }
+        },
+        "g6WfCount": {
+          "gameName": "Which fraction of the whole",
+          "intro": "A part and a whole are given as numbers, and you write the part as a fraction in simplest form.",
+          "gameDescription": "A part and a whole as a fraction",
+          "prompt": "Which fraction of the whole",
+          "difficulty": {
+            "basic": "A whole up to 12. Choose an answer.",
+            "intermediate": "A whole up to 40, and it can be simplified. Type the answer.",
+            "hard": "A whole up to 100. Type the answer."
+          }
+        },
+        "g6WfCompare": {
+          "gameName": "Where is the part larger",
+          "intro": "Compare two parts of two different wholes.",
+          "gameDescription": "Compare parts",
+          "prompt": "Compare parts",
+          "difficulty": {
+            "basic": "The same denominator.",
+            "intermediate": "Different denominators up to 10.",
+            "hard": "Denominators up to 20, close parts, and also equal parts."
+          }
+        },
+        "g6WfStory": {
+          "gameName": "Stories: which fraction",
+          "intro": "In each story you know how much is in the part and how much in the whole, and find which fraction it is.",
+          "gameDescription": "A ribbon, a tank and a route",
+          "prompt": "Stories",
+          "difficulty": {
+            "basic": "A whole up to 12. Choose an answer.",
+            "intermediate": "A whole up to 36, and it can be simplified. Type the answer.",
+            "hard": "The part and the whole in different units, such as minutes and hours. Type it in simplest form."
+          }
+        }
+      },
+      "prompt": {
+        "picture": "Which fraction of the strip is coloured? Choose a fraction.",
+        "pictureSimplest": "Which fraction of the strip is coloured? Write the fraction in simplest form.",
+        "count": {
+          "parking": "A car park has {{w}} spaces, and {{p}} of them are taken. Which fraction of the spaces is taken? Choose a fraction.",
+          "parkingSimplest": "A car park has {{w}} spaces, and {{p}} of them are taken. Which fraction of the spaces is taken? Write a fraction in simplest form.",
+          "shelf": "A shelf holds {{w}} books, and {{p}} of them are science books. Which fraction of the books are science books? Choose a fraction.",
+          "shelfSimplest": "A shelf holds {{w}} books, and {{p}} of them are science books. Which fraction of the books are science books? Write a fraction in simplest form.",
+          "garden": "A garden has {{w}} beds, and {{p}} of them are planted with flowers. Which fraction of the beds is planted with flowers? Choose a fraction.",
+          "gardenSimplest": "A garden has {{w}} beds, and {{p}} of them are planted with flowers. Which fraction of the beds is planted with flowers? Write a fraction in simplest form."
+        },
+        "compare": "In the first box, {{a1}} out of {{b1}} balls are red, and in the second box, {{a2}} out of {{b2}}. Compare the red part of the two boxes: which sign fits?",
+        "story": {
+          "ribbon": "A piece {{p}} metres long was cut from a ribbon {{w}} metres long. Which fraction of the ribbon was cut? Choose a fraction.",
+          "ribbonSimplest": "A piece {{p}} metres long was cut from a ribbon {{w}} metres long. Which fraction of the ribbon was cut? Write a fraction in simplest form.",
+          "tank": "A tank can hold {{w}} litres and has {{p}} litres of water in it. Which fraction of the tank is full? Choose a fraction.",
+          "tankSimplest": "A tank can hold {{w}} litres and has {{p}} litres of water in it. Which fraction of the tank is full? Write a fraction in simplest form.",
+          "walk": "A walking route is {{w}} km long, and {{p}} km have been covered so far. Which fraction of the route has been covered? Choose a fraction.",
+          "walkSimplest": "A walking route is {{w}} km long, and {{p}} km have been covered so far. Which fraction of the route has been covered? Write a fraction in simplest form.",
+          "minutesSimplest": "A session lasted {{w}} hours, and {{p}} minutes of it were spent practising. Which fraction of the session was spent practising? Write a fraction in simplest form.",
+          "centimetresSimplest": "A rope is {{w}} metres long. {{p}} centimetres were cut from it. Which fraction of the rope was cut? Write a fraction in simplest form.",
+          "millilitresSimplest": "A jug holds {{w}} litres of juice. {{p}} millilitres were drunk. Which fraction of the juice was drunk? Write a fraction in simplest form."
+        }
+      },
+      "explain": {
+        "picture": "Count the coloured parts (the numerator) and all the parts in the strip (the denominator). Simplify if you can.",
+        "count": "The part is the numerator and the whole is the denominator. Then simplify, if you can.",
+        "compare": "You can bring both fractions to the same denominator, then compare the numerators.",
+        "story": "Write the part as the numerator and the whole as the denominator, then simplify.",
+        "storyUnits": "Before writing a fraction, the part and the whole must be in the same unit: convert the whole to the smaller unit. Then write part over whole and simplify."
+      }
+    },
+    "lessons": {
+      "part-of-quantity": {
+        "tileTitle": "A fraction of a quantity",
+        "steps": {
+          "oneStrip": {
+            "title": "Find one part",
+            "body": "The strip stands for 35 units and is split into five equal parts. Each part holds 35 ÷ 5 = 7 units."
+          },
+          "manyStrips": {
+            "title": "Take several parts",
+            "body": "Three parts are coloured and each holds 7 units, so the coloured part holds 21 units."
+          },
+          "oneLine": {
+            "title": "Write it as one calculation",
+            "body": "Three fifths of 35: divide by 5 and multiply by 3."
+          }
+        }
+      },
+      "find-the-whole": {
+        "tileTitle": "Finding the whole",
+        "steps": {
+          "known": {
+            "title": "A part is known",
+            "body": "Three quarters of the strip is 27 units. The missing number is the whole strip."
+          },
+          "onePart": {
+            "title": "Find one part",
+            "body": "27 units are three parts, so one part holds 27 ÷ 3 = 9 units."
+          },
+          "whole": {
+            "title": "Find the whole",
+            "body": "The whole strip is four parts of 9 units, so the whole strip is 36 units."
+          }
+        }
+      },
+      "what-part-is-it": {
+        "tileTitle": "Which fraction",
+        "steps": {
+          "partOverWhole": {
+            "title": "Part over whole",
+            "body": "Four out of ten parts are coloured. Write a fraction: the coloured parts on top and all the parts at the bottom."
+          },
+          "simplest": {
+            "title": "Simplify",
+            "body": "Four tenths equal two fifths, because the numerator and the denominator can both be divided by 2."
+          },
+          "sameUnit": {
+            "title": "The same unit",
+            "body": "To write 250 millilitres out of one litre as a fraction, convert the litre to 1,000 millilitres. Write 250 over 1,000 and simplify."
+          }
+        }
+      }
+    }
+  }
+}
