@@ -43,12 +43,17 @@ describe('practice summary rewards', () => {
     expect(screen.getByTestId('summary-tokens-earned').textContent).toBe('הרווחת 16 אסימונים');
     expect(screen.getByTestId('summary-tokens-balance').textContent).toContain('1016 אסימונים');
     expect(screen.queryByTestId('summary-tokens-cap')).toBeNull();
+    // the happy fox celebrates the earn (named, animated once) and the coin sits in the earn line
+    expect(screen.getByTestId('fox-happy')).toHaveAttribute('aria-label', 'שועל שמח חוגג');
+    expect(screen.getByTestId('fox-happy')).toHaveAttribute('data-animated', 'true');
+    expect(screen.getByTestId('summary-tokens-earned').querySelector('img')?.getAttribute('src')).toBe('/brand/primary/tokens/token-coin.webp');
     cleanup();
     // the same summary again (re-render, reload): no second payment, no second earn line, balance unchanged
     renderResults(result('s1', 2, 3));
     expect(readFox('guest').count).toBe(1);
     expect(balanceOf(readFox('guest'))).toBe(1016);
     expect(screen.queryByTestId('summary-tokens-earned')).toBeNull();
+    expect(screen.queryByTestId('fox-happy')).toBeNull();
     expect(screen.getByTestId('summary-tokens-balance').textContent).toContain('1016 אסימונים');
   });
 
@@ -79,5 +84,23 @@ describe('practice summary rewards', () => {
     localStorage.setItem('mathematico-fox:v1:guest', JSON.stringify({ v: 1, dance: 'dance-disco' }));
     renderResults(result('s3', 3, 2));
     expect(screen.getByTestId('fox-dance').getAttribute('data-variant')).toBe('2');
+  });
+});
+
+describe('happy fox with reduced motion', () => {
+  it('stays on its first frame (no animation)', () => {
+    const original = window.matchMedia;
+    window.matchMedia = ((query: string) => ({
+      matches: query.includes('prefers-reduced-motion'),
+      media: query,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    })) as unknown as typeof window.matchMedia;
+    try {
+      renderResults(result('rm', 5, 0));
+      expect(screen.getByTestId('fox-happy')).toHaveAttribute('data-animated', 'false');
+    } finally {
+      window.matchMedia = original;
+    }
   });
 });
