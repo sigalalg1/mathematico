@@ -1,0 +1,368 @@
+{
+  "topics": {
+    "grade6PercentOfQuantity": {
+      "name": "Percent of a quantity",
+      "description": "Find a percent of a quantity with pictures, calculation, shortcuts and stories"
+    },
+    "grade6WhatPercent": {
+      "name": "Which percent is it",
+      "description": "Which percent a part is of a whole, and changing between fraction, decimal and percent"
+    },
+    "grade6PercentProblems": {
+      "name": "Percent problems",
+      "description": "Discount, price rise, final price, price before a change and comparing offers"
+    }
+  },
+  "grade6Percent": {
+    "things": {
+      "bike": "a bike",
+      "jacket": "a jacket",
+      "lamp": "a lamp",
+      "tent": "a tent",
+      "backpack": "a backpack",
+      "kettle": "a kettle",
+      "ticket": "a ticket",
+      "pass": "a pass"
+    },
+    "ofQuantity": {
+      "title": "Percent of a quantity",
+      "listIntro": "A percent is a part of 100. Find how much it is of a given quantity: with pictures, calculation, shortcuts and stories.",
+      "skills": {
+        "g6PcPicture": {
+          "gameName": "Percent of a quantity in a picture",
+          "intro": "The picture shows what percent of the quantity is shaded. Find how much that is in the quantity itself.",
+          "gameDescription": "A bar or a square of one hundred cells",
+          "prompt": "Percent of a quantity in a picture",
+          "difficulty": {
+            "basic": "A bar of ten parts. Choose the answer.",
+            "intermediate": "A square of one hundred cells. Type the answer.",
+            "hard": "Pictures of more than 100%. Type the answer."
+          }
+        },
+        "g6PcCompute": {
+          "gameName": "Calculate a percent of a quantity",
+          "intro": "Divide the quantity by 100 to find 1%, then multiply by the number of percent.",
+          "gameDescription": "25% of 80, 7% of 300",
+          "prompt": "Percent of a quantity",
+          "difficulty": {
+            "basic": "10%, 20%, 25% and 50% of round numbers. Choose the answer.",
+            "intermediate": "Any percent up to 99, with a whole-number result. Type the answer.",
+            "hard": "Percents over 100%, and quantities with a decimal point. Type the answer."
+          }
+        },
+        "g6PcShortcut": {
+          "gameName": "Shortcuts",
+          "intro": "10% is dividing by 10, 25% is dividing by 4 and 50% is dividing by 2. Other percents are built from these.",
+          "gameDescription": "Which calculation fits",
+          "prompt": "Shortcuts",
+          "difficulty": {
+            "basic": "10%, 20%, 25% and 50%.",
+            "intermediate": "1%, 5%, 30%, 40%, 60%, 70% and 75%.",
+            "hard": "Percents built from tenths and half a tenth, such as 35%."
+          }
+        },
+        "g6PcTable": {
+          "gameName": "Complete from a known percent",
+          "intro": "If you know how much 10%, 5% or 1% of the quantity is, you can find any other percent by multiplying or dividing.",
+          "gameDescription": "10% is known, how much is 40%?",
+          "prompt": "Complete from a known percent",
+          "difficulty": {
+            "basic": "10% is known, and the question is about 20% to 90%. Choose the answer.",
+            "intermediate": "1% is known, or 10% is known and the question is about 5%, 15%, 25% and more. Type the answer.",
+            "hard": "5% or 10% is known, and the question also goes over 100%. Type the answer."
+          }
+        },
+        "g6PcStory": {
+          "gameName": "Stories: a percent of the amount",
+          "intro": "In a story you find a percent of the amount: first write what the whole is and what the percent is, then calculate.",
+          "gameDescription": "How much is left? How much was sold?",
+          "prompt": "Percent stories",
+          "difficulty": {
+            "basic": "10%, 20%, 25% and 50%. Choose the answer.",
+            "intermediate": "More percents. Type the answer.",
+            "hard": "The question is how much is left: find the part, then subtract it from the whole."
+          }
+        }
+      },
+      "prompt": {
+        "bar": "The whole bar stands for {{n}}. {{p}}% of the bar is shaded. How much does the shaded part stand for?",
+        "grid": "A square of 100 cells stands for {{n}}. The picture shades {{p}}% of the amount. How much is that?",
+        "compute": "Find {{p}}% of {{n}}.",
+        "shortcut": "Which calculation gives {{p}}% of {{n}}?",
+        "table": {
+          "10": "10% of a quantity is {{x}}. How much is {{p}}% of the same quantity?",
+          "5": "5% of a quantity is {{x}}. How much is {{p}}% of the same quantity?",
+          "1": "1% of a quantity is {{x}}. How much is {{p}}% of the same quantity?"
+        }
+      },
+      "story": {
+        "part": {
+          "route": "A walking route is {{n}} km long. {{p}}% of it has been walked. How many kilometers have been walked?",
+          "tank": "A tank held {{n}} liters of water. {{p}}% of the water was spilled. How many liters were spilled?",
+          "hall": "A hall has {{n}} seats. {{p}}% of them are taken. How many seats are taken?",
+          "shelf": "A shop has {{n}} notebooks in stock. {{p}}% of them were sold. How many notebooks were sold?",
+          "jar": "A jar has {{n}} buttons. {{p}}% of them are red. How many red buttons are there?"
+        },
+        "left": {
+          "route": "A walking route is {{n}} km long. {{p}}% of it has been walked. How many kilometers are left?",
+          "tank": "A tank held {{n}} liters of water. {{p}}% of the water was spilled. How many liters are left in the tank?",
+          "hall": "A hall has {{n}} seats. {{p}}% of them are taken. How many seats are free?",
+          "shelf": "A shop has {{n}} notebooks in stock. {{p}}% of them were sold. How many notebooks are left?",
+          "jar": "A jar has {{n}} buttons. {{p}}% of them are red. How many buttons are not red?"
+        }
+      },
+      "explain": {
+        "picture": "Each cell is one percent, and each tenth of the bar is 10%. Split {{n}} into equal parts and count the shaded parts. The shaded part: {{part}}.",
+        "compute": "{{p}}% is {{p}} out of 100. Find 1% (divide {{n}} by 100) and multiply by {{p}}. You can also use a simple fraction, like a half or a quarter.",
+        "shortcut": "10% is dividing by 10, 5% is dividing by 20, 25% is dividing by 4 and 50% is dividing by 2. Other percents are built from these: 30% is three times 10%.",
+        "table": {
+          "10": "10% is {{x}}. {{p}}% is {{p}} ÷ 10 times {{x}}, which is {{part}}.",
+          "5": "5% is {{x}}. {{p}}% is {{p}} ÷ 5 times {{x}}, which is {{part}}.",
+          "1": "1% is {{x}}. {{p}}% is {{p}} times {{x}}, which is {{part}}."
+        },
+        "story": {
+          "part": "Find {{p}}% of {{n}}: divide by 100 and multiply by {{p}}, or use a simple fraction. The part is {{part}}.",
+          "left": "First find the part: {{p}}% of {{n}} is {{part}}. Then subtract it from the whole: {{n}} − {{part}} = {{rest}}."
+        }
+      }
+    },
+    "whatPercent": {
+      "title": "Which percent is it",
+      "listIntro": "Write a part of a whole as a percent: bring it to a denominator of 100, and change between fraction, decimal and percent.",
+      "skills": {
+        "g6WpPart": {
+          "gameName": "How many percent is it",
+          "intro": "Write the part as a fraction of the whole and bring it to a denominator of 100: the numerator is the number of percent.",
+          "gameDescription": "How many percent is 9 out of 12?",
+          "prompt": "How many percent",
+          "difficulty": {
+            "basic": "The whole is 10, 20, 25, 50 or 100. Choose the answer.",
+            "intermediate": "Other wholes, with a whole-number result. Type the answer.",
+            "hard": "The part is larger than the whole, so the result is over 100%. Type the answer."
+          }
+        },
+        "g6WpFraction": {
+          "gameName": "Fraction, decimal and percent",
+          "intro": "A fraction, a decimal and a percent are three names for the same value. A percent is a fraction with a denominator of 100.",
+          "gameDescription": "From 3/4 to 75%",
+          "prompt": "Fraction, decimal and percent",
+          "difficulty": {
+            "basic": "Denominator 2, 4, 5, 10, 20, 25 or 50, below 100%. Choose the answer.",
+            "intermediate": "Decimals too, and fractions with a denominator of 40. Type the answer.",
+            "hard": "Values over 100%: fractions greater than 1, mixed numbers and decimals."
+          }
+        },
+        "g6WpCompare": {
+          "gameName": "Which is greater",
+          "intro": "To compare, write all the numbers in the same form: all as percents or all as decimals.",
+          "gameDescription": "A fraction, a percent and a decimal together",
+          "prompt": "Compare",
+          "difficulty": {
+            "basic": "Two numbers, a fraction and a percent. Which is greater.",
+            "intermediate": "Three numbers in different forms. Which is the greatest.",
+            "hard": "Four numbers, some over 100%. Which is the smallest."
+          }
+        },
+        "g6WpStory": {
+          "gameName": "Stories: how many percent",
+          "intro": "In a story you compare the part to the whole and write the ratio as a percent.",
+          "gameDescription": "What percent of the route?",
+          "prompt": "Percent stories",
+          "difficulty": {
+            "basic": "Friendly wholes: 10, 20, 25, 50, 100. Choose the answer.",
+            "intermediate": "Other wholes. Type the answer.",
+            "hard": "The question is what percent is left: subtract the percent from 100%."
+          }
+        }
+      },
+      "prompt": {
+        "of": "{{a}} out of {{b}}. How many percent is that?",
+        "compareTo": "{{a}} is how many percent of {{b}}?",
+        "fracToPct": "Write the number as a percent.",
+        "pctToFrac": "Which fraction, in its simplest form, equals this percent?",
+        "decToPct": "Write it as a percent.",
+        "pctToDec": "Write it as a decimal.",
+        "greatest": "Which of the numbers is the greatest?",
+        "smallest": "Which of the numbers is the smallest?"
+      },
+      "story": {
+        "part": {
+          "route": "A walking route is {{b}} km long. {{a}} km have been walked. What percent of the route has been walked?",
+          "tank": "A tank held {{b}} liters of water. {{a}} liters were spilled. What percent of the water was spilled?",
+          "hall": "A hall has {{b}} seats. {{a}} of them are taken. What percent of the seats are taken?",
+          "shelf": "A shop has {{b}} notebooks in stock. {{a}} of them were sold. What percent of the stock was sold?",
+          "jar": "A jar has {{b}} buttons. {{a}} of them are red. What percent of the buttons are red?"
+        },
+        "rest": {
+          "route": "A walking route is {{b}} km long. {{a}} km have been walked. What percent of the route is left?",
+          "tank": "A tank held {{b}} liters of water. {{a}} liters were spilled. What percent of the water is left?",
+          "hall": "A hall has {{b}} seats. {{a}} of them are taken. What percent of the seats are free?",
+          "shelf": "A shop has {{b}} notebooks in stock. {{a}} of them were sold. What percent of the stock is left?",
+          "jar": "A jar has {{b}} buttons. {{a}} of them are red. What percent of the buttons are not red?"
+        }
+      },
+      "explain": {
+        "part": "Write a fraction: {{a}} over {{b}}. Expand or reduce it to a denominator of 100, and the numerator is the number of percent: {{n}}%.",
+        "fracToPct": "Turn the fraction into one with a denominator of 100, and the numerator is the number of percent. You can also divide 100 by {{d}} and multiply by the numerator. The answer: {{p}}%.",
+        "pctToFrac": "{{p}}% is {{p}} out of 100. Reduce as far as possible, and if the value is greater than 1 write a mixed number.",
+        "decToPct": "A decimal is a part of a hundred: multiplying by 100 moves the point two places to the right. The answer: {{p}}%.",
+        "pctToDec": "{{p}}% is {{p}} out of 100: divide by 100 and move the point two places to the left.",
+        "compare": "Write all the numbers in the same form, for example as percents, then compare.",
+        "story": {
+          "part": "Write the part as a fraction of the whole: {{a}} out of {{b}}. Bring it to a denominator of 100, and the numerator is the number of percent.",
+          "rest": "First find what percent {{a}} out of {{b}} is: {{part}}%. The whole is 100%, so subtract: 100% − {{part}}%."
+        }
+      }
+    },
+    "problems": {
+      "title": "Percent problems",
+      "listIntro": "Prices and discounts: how much a discount is worth, the price after a change, the price before a change, and which offer is better.",
+      "skills": {
+        "g6PpDiscount": {
+          "gameName": "How much is the discount worth",
+          "intro": "A discount is a percent of the price. Find that percent of the price, and that is the discount in shekels.",
+          "gameDescription": "A price, a percent off, how many shekels",
+          "prompt": "How much the discount is worth",
+          "difficulty": {
+            "basic": "10%, 20%, 25% and 50% of a round price. Choose the answer.",
+            "intermediate": "A price that is not round. Type the answer.",
+            "hard": "Prices with agorot and percents like 12% and 35%. Type the answer."
+          }
+        },
+        "g6PpIncrease": {
+          "gameName": "The price after a rise",
+          "intro": "A rise is a percent of the old price. Add it to the old price to get the new price.",
+          "gameDescription": "The price went up, how much now?",
+          "prompt": "The price after a rise",
+          "difficulty": {
+            "basic": "10%, 20%, 25% and 50% of a round price. Choose the answer.",
+            "intermediate": "A price that is not round. Type the answer.",
+            "hard": "Prices with agorot and percents like 12% and 35%. Type the answer."
+          }
+        },
+        "g6PpFinal": {
+          "gameName": "The final price",
+          "intro": "The final price is the price after the discount or the extra. With two changes, each is worked out from the price before it.",
+          "gameDescription": "After a discount, after an extra, after two changes",
+          "prompt": "The final price",
+          "difficulty": {
+            "basic": "A discount of 10%, 20%, 25% or 50%. Choose the answer.",
+            "intermediate": "A discount or an extra on a price that is not round. Type the answer.",
+            "hard": "Two changes, one after the other. Type the answer."
+          }
+        },
+        "g6PpBefore": {
+          "gameName": "What was the price before",
+          "intro": "If you know the price after a change, work backwards: after a 20% discount you pay 80% of the original price.",
+          "gameDescription": "From the new price back to the old price",
+          "prompt": "The price before the change",
+          "difficulty": {
+            "basic": "A discount of 10%, 20%, 25% or 50%. Choose the answer.",
+            "intermediate": "More discount percents. Type the answer.",
+            "hard": "A discount or a rise, and a price with agorot. Type the answer."
+          }
+        },
+        "g6PpCompare": {
+          "gameName": "Which offer is better",
+          "intro": "To compare offers, work out how many shekels each one gives. The biggest percent does not always give the biggest saving.",
+          "gameDescription": "Compare discounts on different prices",
+          "prompt": "Compare offers",
+          "difficulty": {
+            "basic": "Two offers: which one saves more shekels.",
+            "intermediate": "Three offers: which one saves more shekels.",
+            "hard": "Three offers: which one gives the lowest final price."
+          }
+        }
+      },
+      "prompt": {
+        "discount": "The price of {{item}} is {{n}} shekels. There is a {{p}}% discount. How many shekels is the discount?",
+        "increase": "The price of {{item}} was {{n}} shekels and went up by {{p}}%. What is the new price?",
+        "final": {
+          "discount": "The price of {{item}} is {{n}} shekels. There is a {{p}}% discount. How much do you pay after the discount?",
+          "increase": "The price of {{item}} is {{n}} shekels. {{p}}% of the price is added for delivery. How much do you pay in all?",
+          "twoDiscounts": "The price of {{item}} is {{n}} shekels. There is a {{p}}% discount, and then a further {{q}}% off the new price. What is the final price?",
+          "upThenDown": "The price of {{item}} is {{n}} shekels. First it goes up by {{p}}%, then {{q}}% is taken off the new price. What is the final price?"
+        },
+        "before": {
+          "afterDiscount": "After a {{p}}% discount the price of {{item}} is {{m}} shekels. What was the price before the discount?",
+          "afterIncrease": "After a {{p}}% rise the price of {{item}} is {{m}} shekels. What was the price before the rise?"
+        },
+        "compare": {
+          "save": "Which offer saves the most shekels? (price − percent off)",
+          "final": "Which offer gives the lowest final price? (price − percent off)"
+        }
+      },
+      "explain": {
+        "discount": "The discount is {{p}}% of the price: {{p}}% of {{n}} is {{d}} shekels.",
+        "increase": "The rise is {{p}}% of {{n}}, which is {{d}} shekels. Add it to the old price.",
+        "final": {
+          "discount": "First find the discount: {{p}}% of {{n}}. Then subtract it from the price. The price after the discount is {{first}} shekels.",
+          "increase": "First find the extra: {{p}}% of {{n}}. Then add it to the price. The price with the extra is {{first}} shekels.",
+          "twoDiscounts": "The second discount is a percent of the new price, not of the first price. After {{p}}% off the price is {{first}} shekels, and {{q}}% is taken off that.",
+          "upThenDown": "After a {{p}}% rise the price is {{first}} shekels. The {{q}}% is taken off this new price, not off the original price."
+        },
+        "before": {
+          "afterDiscount": "After a {{p}}% discount you pay {{rest}}% of the price before the discount. If {{rest}}% is {{m}} shekels, find 1% and multiply by 100. The price was {{n}} shekels.",
+          "afterIncrease": "After a {{p}}% rise the price is {{rest}}% of the price before the rise. If {{rest}}% is {{m}} shekels, find 1% and multiply by 100. The price was {{n}} shekels."
+        },
+        "compare": {
+          "save": "In each offer work out the discount in shekels, a percent of the price. The discounts in shekels: {{amounts}}. The biggest percent does not always give the biggest discount.",
+          "final": "In each offer work out the price after the discount. The final prices: {{amounts}}."
+        }
+      }
+    },
+    "lessons": {
+      "percent-of-quantity": {
+        "tileTitle": "Lesson: a percent of a quantity",
+        "steps": {
+          "tenth": {
+            "title": "Ten percent",
+            "body": "10% is a tenth. A tenth of 60 is 6, so 10% of 60 is 6."
+          },
+          "many": {
+            "title": "Several tenths",
+            "body": "30% is three tenths. Three times 6 is 18, so 30% of 60 is 18."
+          },
+          "over": {
+            "title": "More than 100%",
+            "body": "120% is a whole square and 20 more cells. 100% of 50 is 50 and 20% of 50 is 10, so 120% of 50 is 60."
+          }
+        }
+      },
+      "what-percent": {
+        "tileTitle": "Lesson: which percent is it",
+        "steps": {
+          "ratio": {
+            "title": "Bring it to a denominator of 100",
+            "body": "35 cells out of 100 is 35%. The fraction 7/20 equals 35/100: multiply the numerator and the denominator by 5."
+          },
+          "scale": {
+            "title": "Even when the whole is not 100",
+            "body": "9 out of 25: multiply by 4 to reach a denominator of 100. 36 hundredths is 36%."
+          },
+          "over": {
+            "title": "More than 100%",
+            "body": "Five quarters is more than a whole: 5/4 = 125/100, which is 125%. The part is larger than the whole."
+          }
+        }
+      },
+      "discount-and-increase": {
+        "tileTitle": "Lesson: discount and price rise",
+        "steps": {
+          "discount": {
+            "title": "A discount",
+            "body": "A 20% discount leaves 80% of the price. 80% of 200 is 160."
+          },
+          "increase": {
+            "title": "A price rise",
+            "body": "A 15% rise gives 115% of the price. 115% of 200 is 230."
+          },
+          "before": {
+            "title": "Back to the price before",
+            "body": "If 75% of the price is 90, then 25% is 30 (90 ÷ 3) and 100% is 120."
+          }
+        }
+      }
+    }
+  }
+}
