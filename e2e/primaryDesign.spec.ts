@@ -18,9 +18,10 @@ test.describe('primary colorful notebook design', () => {
     const lockup = page.locator('.cx-logo-lockup').first();
     await expect(lockup).toHaveAttribute('role', 'img');
     await expect(lockup).toHaveAttribute('aria-label', 'חשבוניקס');
-    await expect(lockup.locator('img.cx-logo-mark')).toBeVisible();
+    // the header's fox is its own link (to my fox) next to the lockup
+    await expect(page.locator('.cx-brand a.cx-fox-entry img.cx-logo-mark')).toBeVisible();
     await expect(lockup.locator('.cx-logo-word')).toHaveText('חשבוניקס');
-    await expect(lockup.locator('img')).toHaveCount(1);
+    await expect(lockup.locator('img')).toHaveCount(0);
     const weight = await lockup.locator('.cx-logo-word').evaluate((node) => getComputedStyle(node).fontWeight);
     expect(weight).toBe('800');
   });
