@@ -47,6 +47,10 @@
   gap: var(--space-3);
 }
 
+[data-band='primary'] .scb-stats[data-count='4'] {
+  grid-template-columns: repeat(4, 1fr);
+}
+
 [data-band='primary'] .scb-stat {
   display: flex;
   flex-direction: column;
@@ -269,7 +273,8 @@
 }
 
 @media (max-width: 720px) {
-  [data-band='primary'] .scb-stats {
+  [data-band='primary'] .scb-stats,
+  [data-band='primary'] .scb-stats[data-count='4'] {
     grid-template-columns: repeat(2, 1fr);
   }
 

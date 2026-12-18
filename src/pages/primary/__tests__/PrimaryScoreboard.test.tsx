@@ -6,6 +6,7 @@ import { PrimaryScoreboard } from '../PrimaryScoreboard';
 import { allGames } from '../../../data/games';
 import { locateActivity, topicsPathForActivity } from '../../../topicsPicker/catalog';
 import type { GameSession } from '../../../types/activity';
+import type { TrainingSessionResult } from '../../../types/training';
 
 beforeEach(() => {
   localStorage.clear();
@@ -52,5 +53,51 @@ describe('scoreboard rows link to practice-by-topic', () => {
     // The bar keeps its accessible label inside the link.
     expect(within(links[0]).getByRole('img')).toHaveAttribute('aria-label');
     expect(screen.getAllByRole('listitem').length).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe('time cards need a real measured value', () => {
+  const timedResult = (completedAt: string, totalDurationMs: number): TrainingSessionResult => ({
+    id: `t-${completedAt}`,
+    configuration: { activityId: 'multiplicationTables', difficultyId: null, questionCount: 10, rulesVersion: 1 },
+    mode: 'challenge',
+    startedAt: completedAt,
+    completedAt,
+    totalDurationMs,
+    answeringDurationMs: totalDurationMs,
+    totalQuestions: 10,
+    correctCount: 8,
+    incorrectCount: 2,
+    accuracy: 0.8,
+    longestStreak: 3,
+    averageMsPerQuestion: 5000,
+  });
+
+  it('hides both time cards and the time sentence when nothing was measured', () => {
+    renderWithProviders(<PrimaryScoreboard sessions={[session('multiplicationTables')]} trainingResults={[]} hasActivity />, ['/activity']);
+    expect(screen.queryByTestId('scoreboard-timeTotal')).toBeNull();
+    expect(screen.queryByTestId('scoreboard-timeWeek')).toBeNull();
+    expect(screen.queryByText(/הזמן נמדד רק באתגרי זמן/)).toBeNull();
+    expect(screen.getByTestId('scoreboard-accuracy')).toBeTruthy();
+    expect(document.querySelector('.scb-stats')?.getAttribute('data-count')).toBe('4');
+  });
+
+  it('shows the time cards from measured challenge data', () => {
+    renderWithProviders(
+      <PrimaryScoreboard sessions={[session('multiplicationTables')]} trainingResults={[timedResult(when, 90_000)]} hasActivity />,
+      ['/activity'],
+    );
+    expect(screen.getByTestId('scoreboard-timeTotal').textContent).toContain('1 דק׳');
+    expect(screen.getByTestId('scoreboard-timeWeek')).toBeTruthy();
+  });
+
+  it('shows only the total when the measured time is older than this week', () => {
+    const old = new Date(Date.now() - 30 * 86_400_000).toISOString();
+    renderWithProviders(
+      <PrimaryScoreboard sessions={[session('multiplicationTables')]} trainingResults={[timedResult(old, 90_000)]} hasActivity />,
+      ['/activity'],
+    );
+    expect(screen.getByTestId('scoreboard-timeTotal')).toBeTruthy();
+    expect(screen.queryByTestId('scoreboard-timeWeek')).toBeNull();
   });
 });

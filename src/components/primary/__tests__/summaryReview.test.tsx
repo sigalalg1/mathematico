@@ -16,6 +16,23 @@ describe('summary review', () => {
     expect(screen.getByRole('img', { name: '80% נכונות' })).toBeTruthy();
   });
 
+  it.each([
+    [0, '0%'],
+    [40, '40%'],
+    [100, '100%'],
+    [66.6, '67%'],
+    [33.4, '33%'],
+    [140, '100%'],
+    [-5, '0%'],
+  ])('ring shows %s as %s and fills the matching arc', (percent, shown) => {
+    render(<PercentRing percent={percent} label="x" testId="ring" />);
+    expect(screen.getByTestId('ring').textContent).toBe(shown);
+    const dash = document.querySelector('.sr-ring-fill')!.getAttribute('stroke-dasharray')!;
+    const filled = Number(dash.split(' ')[0]);
+    const circ = 2 * Math.PI * 42;
+    expect(filled / circ).toBeCloseTo(Number(shown.replace('%', '')) / 100, 3);
+  });
+
   it('keeps only wrong practice answers and renders the correct answer', () => {
     const items = reviewItemsFromPractice([
       { questionId: 'a', prompt: '2+2', answer: '4', correctAnswer: '4', isCorrect: true, elapsedMs: 1 },

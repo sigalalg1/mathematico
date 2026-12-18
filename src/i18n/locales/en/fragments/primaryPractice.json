@@ -16,6 +16,7 @@
       "stepLine": "Every practice is a step forward.",
       "praisePerfect": "All correct! Champions.",
       "praiseGood": "Very nice, almost there.",
+      "percentLabel": "{{percent}}% correct answers",
       "praiseTry": "Every mistake teaches something. One more round and you will see the progress.",
       "again": "Practise again",
       "danceAgain": "Dance again",
