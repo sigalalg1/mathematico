@@ -11,10 +11,15 @@ const SHOTS = process.env.FOX_SHOTS_DIR;
 const ALL = [
   'soccer-ball', 'basketball', 'tennis-racket', 'skateboard', 'sunglasses', 'cap', 'hair-bow', 'wavy-hair', 'purple-shirt',
   'headband-blue', 'headband-purple', 'headband-yellow', 'flower-clip', 'headphones', 'ukulele', 'microphone',
+  // second icon sheet (no animation yet)
+  'scarf', 'beanie', 'backpack', 'water-bottle', 'wristbands', 'socks', 'bow-tie', 'sneakers', 'cape', 'top-hat', 'magic-wand', 'astro-helmet',
+  'roller-skates', 'violin', 'drum', 'camera',
   'dance-celebrate', 'dance-clap', 'dance-disco', 'dance-temple',
 ];
+const FIRST_SHEET = ALL.slice(0, 16);
+const SECOND_SHEET = ALL.slice(16, 32);
 
-const ITEM_COUNT = 20; // 16 accessories + 4 dances (the "random" dance cell is extra)
+const ITEM_COUNT = 36; // 32 accessories + 4 dances (the "random" dance cell is extra)
 
 async function seed(page: Page, state: object) {
   await page.addInitScript(
@@ -48,9 +53,15 @@ async function expectFits(page: Page) {
   expect(m.outside).toEqual([]);
 }
 
+/** Opens the page of the current tab that holds the item (the grid is paginated; a phone shows 6 a page, a desktop 8). */
+async function showItem(page: Page, id: string) {
+  while (await page.getByTestId('fox-prev').isEnabled()) await page.getByTestId('fox-prev').click();
+  for (let guard = 0; guard < 6 && (await page.getByTestId(`fox-item-${id}`).count()) === 0; guard++) await page.getByTestId('fox-next').click();
+}
+
 async function walkEveryItem(page: Page, narrow: boolean) {
   const seen = new Set<string>();
-  for (const cat of ['sport', 'style', 'music', 'dance']) {
+  for (const cat of ['sport', 'style', 'music', 'fun', 'dance']) {
     await page.getByTestId(`fox-cat-${cat}`).click();
     for (let guard = 0; guard < 6; guard++) {
       for (const cell of await page.getByTestId(/^fox-item-/).all()) {
@@ -107,6 +118,68 @@ test.describe('primary: my fox (wardrobe, rewards)', () => {
           await page.screenshot({ path: `${SHOTS}/myfox-wardrobe-${size.width}-fox.png` });
         }
       }
+    });
+  }
+
+  for (const [name, size] of [['desktop 1280x720', { width: 1280, height: 720 }], ['desktop 1440x900', { width: 1440, height: 900 }], ['phone 390x844', { width: 390, height: 844 }]] as const) {
+    test(`second sheet: paging, buy and equip a new item, exclusive slots, no scroll (${name})`, async ({ page }) => {
+      await page.setViewportSize(size);
+      const narrow = size.width < 700;
+      await seed(page, {});
+      await page.goto('/activity?tab=fox');
+      await expectFits(page);
+      // sport has 10 items: two pages
+      await page.getByTestId('fox-cat-sport').click();
+      await expect(page.getByTestId('fox-page')).toContainText('1 מתוך 2');
+      await expect(page.getByTestId('fox-prev')).toBeDisabled();
+      await page.getByTestId('fox-next').click();
+      await expect(page.getByTestId('fox-page')).toContainText('2 מתוך 2');
+      await expect(page.getByTestId('fox-next')).toBeDisabled();
+      await expectFits(page);
+      await page.getByTestId('fox-prev').click();
+      await expect(page.getByTestId('fox-page')).toContainText('1 מתוך 2');
+      // a special item: price 150, try on, buy, wear, save
+      await page.getByTestId('fox-cat-fun').click();
+      await expect(page.getByTestId('fox-price-top-hat')).toHaveText('150');
+      await page.getByTestId('fox-item-top-hat').click();
+      await expect(page.locator('[data-item="top-hat"]')).toHaveCount(1);
+      await expect(page.getByTestId('fox-buy')).toHaveText('קניה ב-150 אסימונים');
+      await page.getByTestId('fox-buy').click();
+      await expect(page.getByTestId('fox-balance')).toHaveText('850 אסימונים');
+      await expect(page.getByTestId('fox-item-top-hat')).toHaveAttribute('data-owned', 'true');
+      await expectFits(page);
+      // a basic item in a compatible slot: coexists; a same-slot item replaces
+      await page.getByTestId('fox-cat-style').click();
+      await showItem(page, 'scarf');
+      await page.getByTestId('fox-item-scarf').click();
+      await expect(page.getByTestId('fox-price-scarf')).toHaveText('60');
+      await page.getByTestId('fox-buy').click();
+      await expect(page.getByTestId('fox-balance')).toHaveText('790 אסימונים');
+      await expect(page.locator('[data-item="top-hat"]')).toHaveCount(1);
+      await expect(page.locator('[data-item="scarf"]')).toHaveCount(1);
+      await showItem(page, 'bow-tie');
+      await page.getByTestId('fox-item-bow-tie').click(); // same neck slot: replaces the scarf in the preview
+      await expect(page.locator('[data-item="scarf"]')).toHaveCount(0);
+      await expect(page.locator('[data-item="bow-tie"]')).toHaveCount(1);
+      await showItem(page, 'scarf');
+      await page.getByTestId('fox-item-scarf').click();
+      await expect(page.locator('[data-item="bow-tie"]')).toHaveCount(0);
+      await expect(page.locator('[data-item="scarf"]')).toHaveCount(1);
+      await page.getByTestId('fox-cat-sport').click();
+      await showItem(page, 'wristbands');
+      await page.getByTestId('fox-item-wristbands').click(); // a pair: drawn on both wrists
+      await expect(page.locator('[data-item="wristbands"], [data-item-copy="wristbands"]')).toHaveCount(2);
+      await expectFits(page);
+      if (narrow) await page.getByTestId('fox-view-fox').click();
+      if (SHOTS) await page.screenshot({ path: `${SHOTS}/items2-look-${size.width}.png` });
+      if (narrow) await page.getByTestId('fox-view-items').click();
+      await page.getByTestId('fox-save').click();
+      await expect(page).toHaveURL(/\/home$/);
+      expect((await foxState(page)).look).toEqual({ head: 'top-hat', neck: 'scarf' }); // the unowned wristbands were only tried on
+      expect((await foxState(page)).owned).toEqual(['top-hat', 'scarf']);
+      await page.goto('/activity?tab=fox');
+      await expect(page.locator('[data-item="top-hat"]')).toHaveCount(1);
+      await expect(page.locator('[data-item="scarf"]')).toHaveCount(1);
     });
   }
 
@@ -226,11 +299,11 @@ test.describe('primary: my fox (wardrobe, rewards)', () => {
     await expect(page.getByTestId('fox-show')).toBeEnabled();
   });
 
-  test('every accessory has a served animation and still', async ({ page }) => {
+  test('the first 16 accessories have a served animation and still, the second sheet none', async ({ page }) => {
     await seed(page, { owned: ALL });
     await page.goto('/activity?tab=fox');
     const ids: string[] = [];
-    for (const cat of ['sport', 'style', 'music']) {
+    for (const cat of ['sport', 'style', 'music', 'fun']) {
       await page.getByTestId(`fox-cat-${cat}`).click();
       for (let guard = 0; guard < 4; guard++) {
         for (const cell of await page.getByTestId(/^fox-item-/).all()) ids.push((await cell.getAttribute('data-testid'))!.replace('fox-item-', ''));
@@ -238,14 +311,23 @@ test.describe('primary: my fox (wardrobe, rewards)', () => {
         await page.getByTestId('fox-next').click();
       }
     }
-    expect(ids).toHaveLength(16);
-    for (const id of ids) {
+    expect(ids.sort()).toEqual([...FIRST_SHEET, ...SECOND_SHEET].sort());
+    for (const id of FIRST_SHEET) {
       for (const suffix of ['', '-still']) {
         const res = await page.request.get(`/brand/primary/wardrobe/anim/item-${id}${suffix}.webp`);
         expect(res.status(), id + suffix).toBe(200);
         expect(res.headers()['content-type']).toContain('image/webp');
       }
     }
+  });
+
+  test('a new item has no animation: show me is disabled with a calm caption', async ({ page }) => {
+    await seed(page, { owned: ALL });
+    await page.goto('/activity?tab=fox');
+    await page.getByTestId('fox-cat-fun').click();
+    await page.getByTestId('fox-item-top-hat').click();
+    await expect(page.getByTestId('fox-show')).toBeDisabled();
+    await expect(page.getByTestId('fox-caption')).toContainText('אין אנימציה');
   });
 
   test('reduced motion shows the still picture with the caption, no animation', async ({ page }) => {
