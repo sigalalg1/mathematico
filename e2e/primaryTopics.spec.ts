@@ -107,7 +107,9 @@ test.describe('primary practice by topic (/topics)', () => {
     await page.getByRole('group', { name: 'כמה שאלות?' }).getByRole('button', { name: '5', exact: true }).click();
     await page.getByTestId('nav-home').click();
     await expect(page).toHaveURL(/\/home$/);
-    await page.getByTestId('nav-topics').click();
+    // The home screen has no tab bar (the old page can still be on screen while the home chunk loads): wait for the real home.
+    await expect(page.getByTestId('home-topic-start')).toBeVisible();
+    await page.getByTestId('home-topic-start').click();
     await expect(page).toHaveURL(/\/topics$/);
     await expect(page.getByRole('button', { name: "כיתה ד'", exact: true })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByTestId('topic-card-multiplication')).toHaveAttribute('aria-pressed', 'true');

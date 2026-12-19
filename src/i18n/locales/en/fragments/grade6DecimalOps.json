@@ -1,0 +1,187 @@
+{
+  "topics": {
+    "grade6DecimalShift": {
+      "name": "Multiplying and dividing by 10, 100, 1,000",
+      "description": "Moving the decimal point, changing units and finding the missing factor"
+    },
+    "grade6DecimalMultiply": {
+      "name": "Multiplying decimal numbers",
+      "description": "A decimal times a whole number, a decimal times a decimal, and placing the point"
+    }
+  },
+  "grade6DecimalOps": {
+    "shift": {
+      "title": "Multiplying and dividing by 10, 100, 1,000",
+      "listIntro": "The digits stay the same and the decimal point moves. Practice multiplying, dividing, changing units and finding the missing factor.",
+      "skills": {
+        "g6DsMul": {
+          "gameName": "Multiply by 10, 100, 1,000",
+          "intro": "Multiplying by 10, 100 or 1,000 moves the decimal point to the right, one place for every zero.",
+          "gameDescription": "3.75 × 100",
+          "prompt": "Multiply by 10, 100, 1,000",
+          "difficulty": {
+            "basic": "A decimal with one place, times 10 or 100. Choose the answer.",
+            "intermediate": "Up to three decimal places, times 10, 100 or 1,000. Type the answer.",
+            "hard": "Two or three decimal places, times 100 or 1,000. Type the answer."
+          }
+        },
+        "g6DsDiv": {
+          "gameName": "Divide by 10, 100, 1,000",
+          "intro": "Dividing by 10, 100 or 1,000 moves the decimal point to the left, one place for every zero. Zeros fill the empty places.",
+          "gameDescription": "84 ÷ 100",
+          "prompt": "Divide by 10, 100, 1,000",
+          "difficulty": {
+            "basic": "Whole numbers and tenths, divided by 10 or 100. Choose the answer.",
+            "intermediate": "Divided by 10, 100 or 1,000. Type the answer.",
+            "hard": "Larger numbers, divided by 100 or 1,000. Type the answer."
+          }
+        },
+        "g6DsUnits": {
+          "gameName": "Changing units",
+          "intro": "Changing between units of length, mass and volume is multiplying or dividing by 10, 100 or 1,000.",
+          "gameDescription": "How many centimetres is 2.5 metres?",
+          "prompt": "Changing units",
+          "difficulty": {
+            "basic": "Centimetres, metres, kilometres, grams, kilograms, millilitres and litres. Choose the answer.",
+            "intermediate": "Also millimetres, with decimal quantities. Type the answer.",
+            "hard": "Quantities with up to three decimal places, and large amounts. Type the answer."
+          }
+        },
+        "g6DsMissing": {
+          "gameName": "Which factor is missing",
+          "intro": "Compare where the digits are before and after. If the point moved right, the factor is 10, 100 or 1,000. If it moved left, the factor is a tenth, a hundredth or a thousandth.",
+          "gameDescription": "3.5 × ? = 350",
+          "prompt": "Which factor is missing",
+          "difficulty": {
+            "basic": "The point moves right. Choose the missing factor.",
+            "intermediate": "Decimals with up to three places. Choose the missing factor.",
+            "hard": "The factor can also be 0.1, 0.01 or 0.001. Type the answer."
+          }
+        }
+      },
+      "prompt": {
+        "mul": "Multiply. Move the decimal point.",
+        "div": "Divide. Move the decimal point.",
+        "units": "How many {{to}} are {{value}} {{from}}?",
+        "missing": "Which number is missing so the equation is true?"
+      },
+      "units": {
+        "mm": "mm",
+        "cm": "cm",
+        "m": "m",
+        "km": "km",
+        "g": "g",
+        "kg": "kg",
+        "ml": "ml",
+        "l": "l"
+      },
+      "explain": {
+        "mul": "The digits stay and the point moves right by the number of zeros in the factor: {{zeros}} places. Add zeros when there are not enough digits.",
+        "div": "The digits stay and the point moves left by the number of zeros in the divisor: {{zeros}} places. Add zeros in front when there are not enough digits.",
+        "units": {
+          "toSmall": "A smaller unit is needed more times: multiply by {{factor}} to go from {{from}} to {{to}}.",
+          "toBig": "A bigger unit is needed fewer times: divide by {{factor}} to go from {{from}} to {{to}}."
+        },
+        "missing": "See where the digits are before and after. Count how many places the point moved, and in which direction."
+      }
+    },
+    "multiply": {
+      "title": "Multiplying decimal numbers",
+      "listIntro": "First multiply as if there were no point, then place the point by counting the decimal places of both factors.",
+      "skills": {
+        "g6DmWhole": {
+          "gameName": "A decimal times a whole number",
+          "intro": "Multiply the digits as whole numbers, then put the point back so the result has as many decimal places as the decimal factor.",
+          "gameDescription": "0.6 × 4",
+          "prompt": "A decimal times a whole number",
+          "difficulty": {
+            "basic": "A decimal with one place times a digit. Choose the answer.",
+            "intermediate": "One or two decimal places, times up to 20. Type the answer.",
+            "hard": "Two or three decimal places, times up to 25. Type the answer."
+          }
+        },
+        "g6DmDecimals": {
+          "gameName": "A decimal times a decimal",
+          "intro": "Multiply the digits as whole numbers. The result has as many decimal places as the two factors have together.",
+          "gameDescription": "1.2 × 3.4",
+          "prompt": "A decimal times a decimal",
+          "difficulty": {
+            "basic": "Two decimals of one digit each, like 0.4 × 0.3. Choose the answer.",
+            "intermediate": "Two decimals with one place each. Type the answer.",
+            "hard": "Three decimal places in all. Type the answer."
+          }
+        },
+        "g6DmFamily": {
+          "gameName": "Using a known multiplication",
+          "intro": "When you know the product of the whole numbers, the digits of the answer are the same. Only the place of the point changes.",
+          "gameDescription": "Given 12 × 34 = 408, what is 1.2 × 3.4?",
+          "prompt": "Using a known multiplication",
+          "difficulty": {
+            "basic": "Two decimals of one digit each. Choose the answer.",
+            "intermediate": "Two-digit numbers, with the point in one or both. Type the answer.",
+            "hard": "Both numbers with two digits, and two or three decimal places in all. Type the answer."
+          }
+        },
+        "g6DmEstimate": {
+          "gameName": "Where does the point go",
+          "intro": "Round the factors and estimate. The estimate shows which result has the point in the right place.",
+          "gameDescription": "Which product is right?",
+          "prompt": "Where does the point go",
+          "difficulty": {
+            "basic": "A decimal times a digit. Choose the product.",
+            "intermediate": "Two decimals with one place each. Choose the product.",
+            "hard": "Two or three places, with a product below 1 sometimes. Choose the product."
+          }
+        }
+      },
+      "prompt": {
+        "whole": "Calculate the product.",
+        "decimals": "Calculate the product.",
+        "family": "The first line is known. Use it to calculate the second.",
+        "estimate": "Estimate, and choose the product with the point in the right place."
+      },
+      "explain": {
+        "whole": "Multiply {{int}} by {{n}} as whole numbers, then place the point so the result has {{places}} decimal places.",
+        "decimals": "Multiply the digits as whole numbers to get {{int}}, then place the point so the result has {{places}} decimal places in all.",
+        "family": "The digits are the same as in the first line. The point moves so the result has {{places}} decimal places in all.",
+        "estimate": "Round each factor to a whole number or a simple number and multiply. The right product is near your estimate."
+      }
+    },
+    "lessons": {
+      "move-the-point": {
+        "tileTitle": "Moving the decimal point",
+        "steps": {
+          "times": {
+            "title": "Multiplying by 10",
+            "body": "Every digit moves one place to the left in the table, so 3.75 times ten is 37.5. The point looks as if it moved right."
+          },
+          "divide": {
+            "title": "Dividing by 100",
+            "body": "Every digit moves two places to the right in the table. Eighty-four divided by one hundred is 0.84, with a zero in the empty place."
+          },
+          "units": {
+            "title": "Changing units",
+            "body": "A metre is a hundred centimetres, so metres turn into centimetres by multiplying by one hundred."
+          }
+        }
+      },
+      "multiply-decimals": {
+        "tileTitle": "Multiplying decimals",
+        "steps": {
+          "whole": {
+            "title": "A decimal times a whole number",
+            "body": "Six tenths four times is twenty-four tenths. Divide by ten, and you get 2.4."
+          },
+          "places": {
+            "title": "Multiply without the point",
+            "body": "Forget the points for a moment and multiply twelve by thirty-four. The digits of the answer are the same in the end."
+          },
+          "point": {
+            "title": "Place the point",
+            "body": "Each factor has one decimal place, so the result has two. 408 becomes 4.08."
+          }
+        }
+      }
+    }
+  }
+}

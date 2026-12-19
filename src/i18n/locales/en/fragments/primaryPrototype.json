@@ -78,6 +78,34 @@
           "label": "Vibration",
           "hint": "A short buzz after each answer, on phones that can vibrate."
         }
+      },
+      "children": {
+        "title": "Who is practicing now?",
+        "hint": "Each child has their own fox, coins and choices. Progress and statistics are shared by the whole account.",
+        "switcherLabel": "Choose a profile",
+        "selected": "selected",
+        "fallbackName": "Child {{n}}",
+        "add": "Add a child",
+        "addName": "Name or nickname",
+        "addNamePlaceholder": "For example: Danny",
+        "gradeLabel": "Grade (optional)",
+        "gradeNone": "Not chosen",
+        "addConfirm": "Add",
+        "cancel": "Cancel",
+        "added": "Profile added",
+        "nameRequired": "Please write a name or nickname.",
+        "duplicate": "There is already a profile with this name.",
+        "limit": "An account can have up to {{max}} profiles.",
+        "failed": "We could not save. You can try again.",
+        "remove": "Remove {{name}}",
+        "removeTitle": "Remove {{name}}?",
+        "removeBody": "This profile's fox, coins and choices will be deleted from the account. Practice results do not change. This cannot be undone.",
+        "removeConfirm": "Yes, remove",
+        "removeCancel": "No, keep",
+        "removeLast": "At least one profile must remain.",
+        "removed": "Profile removed",
+        "editingNote": "The name and grade below belong to {{name}}.",
+        "gradeFieldLabel": "Grade"
       }
     }
   }

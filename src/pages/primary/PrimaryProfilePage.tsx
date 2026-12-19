@@ -5,6 +5,9 @@ import { PageLayout } from '../../components/PageLayout';
 import { Panel } from '../../components/primary/proto';
 import { useAuth } from '../../auth/useAuth';
 import { useProfileSettings } from '../../profile/useProfileSettings';
+import { useChildProfiles } from '../../profile/useChildProfiles';
+import { childErrorKey } from '../../profile/childProfiles';
+import { ChildProfilesCard, GradeSelect } from './ChildProfilesCard';
 import { PROFILE_FIELDS, type ProfileSettings, type TextFieldDef, type ToggleFieldDef } from '../../profile/profileSettings';
 import { useCompanionPref } from '../../wardrobe/companionPref';
 import { vibrateForAnswer } from '../../audio/answerFeedback';
@@ -25,10 +28,14 @@ export function PrimaryProfilePage() {
   const { t } = useTranslation();
   const { user, isConfigured, signOut } = useAuth();
   const { settings, save } = useProfileSettings();
+  const profiles = useChildProfiles();
+  const gradeFieldId = 'profile-grade';
   const companion = useCompanionPref();
   const navigate = useNavigate();
   const location = useLocation();
   const [draft, setDraft] = useState<Partial<ProfileSettings>>({});
+  const [gradeDraft, setGradeDraft] = useState<number | null | undefined>(undefined);
+  const [errorKey, setErrorKey] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>('idle');
   const [saving, setSaving] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
@@ -41,10 +48,20 @@ export function PrimaryProfilePage() {
     setSaving(true);
     const patch: Partial<ProfileSettings> = {};
     for (const field of TEXT_FIELDS) patch[field.key] = field.sanitize(valueOf(field.key));
-    const result = await save(patch);
+    setErrorKey(null);
+    let result: { ok: boolean };
+    if (profiles.enabled && profiles.active) {
+      // Signed in: the name and grade belong to the active child profile.
+      const changed = await profiles.update(profiles.active.id, { name: patch.nickname ?? '', grade: gradeDraft === undefined ? profiles.active.grade : gradeDraft });
+      if (!changed.ok) setErrorKey(childErrorKey(changed.error));
+      result = changed;
+    } else {
+      result = await save(patch);
+    }
     setSaving(false);
     if (result.ok) {
       setDraft({});
+      setGradeDraft(undefined);
       setStatus('saved');
       // Saving closes the page: back to where the user came from, or home when opened directly (no in-app history entry).
       if (location.key !== 'default') navigate(-1);
@@ -75,6 +92,17 @@ export function PrimaryProfilePage() {
   return (
     <PageLayout title={t('primary.profile.pageTitle')} subtitle={t('primary.profile.pageSubtitle')} backTo="/home" backLabel={t('primary.tabs.home')}>
       <div className="cx-profile" data-testid="profile-page">
+        {profiles.enabled && (
+          <ChildProfilesCard
+            profiles={profiles}
+            onSwitched={() => {
+              setDraft({});
+              setGradeDraft(undefined);
+              setStatus('idle');
+              setErrorKey(null);
+            }}
+          />
+        )}
         <Panel className="cx-profile-card">
           <h2>{t('primary.profile.cardTitle')}</h2>
           <form onSubmit={(event) => void onSubmit(event)} noValidate>
@@ -111,6 +139,22 @@ export function PrimaryProfilePage() {
                 </div>
               );
             })}
+            {profiles.enabled && profiles.active && (
+              <div className="cx-field">
+                <label className="cx-field-label" htmlFor={gradeFieldId}>
+                  {t('primary.profile.children.gradeFieldLabel')}
+                </label>
+                <GradeSelect
+                  id={gradeFieldId}
+                  value={gradeDraft === undefined ? profiles.active.grade : gradeDraft}
+                  onChange={(g) => {
+                    setGradeDraft(g);
+                    setStatus('idle');
+                  }}
+                  testId={gradeFieldId}
+                />
+              </div>
+            )}
             <fieldset className="cx-field cx-toggle-group">
               <legend className="cx-field-label">{t('primary.profile.feedbackTitle')}</legend>
               {TOGGLE_FIELDS.map((field) => {
@@ -160,7 +204,7 @@ export function PrimaryProfilePage() {
                 data-testid="profile-status"
               >
                 {status === 'saved' && t('primary.profile.saved')}
-                {status === 'failed' && t('primary.profile.saveFailed')}
+                {status === 'failed' && t(errorKey ? `primary.profile.children.${errorKey}` : 'primary.profile.saveFailed')}
               </p>
             </div>
             <p className="cx-field-note" style={{ marginTop: 'var(--space-3)' }}>

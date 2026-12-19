@@ -1,0 +1,171 @@
+{
+  "topics": {
+    "grade6DecimalLine": {
+      "name": "Decimals on the number line",
+      "description": "Reading marks on a number line, the value of one step, lettered points and the same point as a fraction or a percent"
+    },
+    "grade6Density": {
+      "name": "Numbers between numbers",
+      "description": "Between any two different numbers there is another number: finding, counting and the middle"
+    }
+  },
+  "grade6LineDensity": {
+    "line": {
+      "title": "Decimals on the number line",
+      "listIntro": "The line is cut into ten equal steps, and a step is not always a tenth. Read the marks and name the same point in other ways.",
+      "skills": {
+        "g6DlRead": {
+          "gameName": "Read the marked point",
+          "intro": "Find what one step is worth, then count the steps from the left end to the mark.",
+          "gameDescription": "A mark on a line of steps of 0.05",
+          "prompt": "Read the marked point",
+          "difficulty": {
+            "basic": "Steps of 0.1, 0.2, 0.25 or 0.5. Choose the answer.",
+            "intermediate": "Steps of hundredths, like 0.05 or 0.02. Type the answer.",
+            "hard": "Steps of thousandths, like 0.005 or 0.025. Type the answer."
+          }
+        },
+        "g6DlStep": {
+          "gameName": "What is one step worth",
+          "intro": "The distance between the two ends is cut into ten equal steps. Divide the distance by ten.",
+          "gameDescription": "From 1 to 1.5, what is each step?",
+          "prompt": "What is one step worth",
+          "difficulty": {
+            "basic": "Lines from 0 up, with round ends. Choose the answer.",
+            "intermediate": "Steps of hundredths. Type the answer.",
+            "hard": "Steps of thousandths. Type the answer."
+          }
+        },
+        "g6DlPlace": {
+          "gameName": "Which point is it",
+          "intro": "Find what one step is worth, and then work out how many steps from the left end the number is.",
+          "gameDescription": "Which letter is 3.45?",
+          "prompt": "Which point is it",
+          "difficulty": {
+            "basic": "Steps of 0.1 to 0.5. Choose the letter.",
+            "intermediate": "Steps of hundredths. Choose the letter.",
+            "hard": "Steps of thousandths. Choose the letter."
+          }
+        },
+        "g6DlMatch": {
+          "gameName": "The same point in other forms",
+          "intro": "A point on the line is a decimal, a fraction and a percent at the same time. A percent is the decimal times 100.",
+          "gameDescription": "0.35 is 35%",
+          "prompt": "The same point in other forms",
+          "difficulty": {
+            "basic": "A line from 0 to 1. Choose the fraction in lowest terms.",
+            "intermediate": "Steps of 0.05. Type the percent.",
+            "hard": "Steps of 0.025. Type the percent, sometimes with a decimal point."
+          }
+        }
+      },
+      "prompt": {
+        "read": "Which number is marked with the question mark?",
+        "step": "The line goes from {{lo}} to {{hi}} in ten equal steps. What is one step worth?",
+        "place": "Which point on the line is this number?",
+        "matchFraction": "Which fraction, in lowest terms, is at the marked point?",
+        "matchPercent": "What percent is at the marked point?"
+      },
+      "explain": {
+        "read": "One step is worth {{step}}. Count the steps from the left end to the mark.",
+        "step": "Subtract the left end {{lo}} from the right end {{hi}}, and divide by ten steps.",
+        "place": "One step is worth {{step}}. Work out how many steps the number is from the left end.",
+        "matchFraction": "Read the decimal on the line, write it as tenths and simplify.",
+        "matchPercent": "Read the decimal at the mark and multiply it by 100."
+      }
+    },
+    "density": {
+      "title": "Numbers between numbers",
+      "listIntro": "There is always another number between two different numbers. Find one, count them and find the middle.",
+      "skills": {
+        "g6DnBetween": {
+          "gameName": "A number between",
+          "intro": "To fit a number between two close numbers, add one more digit after the decimal point.",
+          "gameDescription": "A number between 2.3 and 2.4",
+          "prompt": "A number between",
+          "difficulty": {
+            "basic": "Two neighbouring tenths. Choose the number that is between them.",
+            "intermediate": "Two numbers that are close together. Type any number between them.",
+            "hard": "Two neighbouring hundredths. Type any number between them."
+          }
+        },
+        "g6DnCount": {
+          "gameName": "How many are there between",
+          "intro": "Count the tenths, hundredths or thousandths between two numbers, and do not count the two numbers themselves.",
+          "gameDescription": "How many hundredths between 2.3 and 2.4?",
+          "prompt": "How many are there between",
+          "difficulty": {
+            "basic": "Tenths between whole numbers. Choose the answer.",
+            "intermediate": "Hundredths between tenths. Type the answer.",
+            "hard": "Thousandths between hundredths. Type the answer."
+          }
+        },
+        "g6DnMid": {
+          "gameName": "The number in the middle",
+          "intro": "The middle number is as far from one end as from the other. Add the two numbers and divide by 2.",
+          "gameDescription": "The middle of 2.3 and 2.9",
+          "prompt": "The number in the middle",
+          "difficulty": {
+            "basic": "Two whole numbers. Choose the answer.",
+            "intermediate": "Two tenths. Type the answer.",
+            "hard": "Two hundredths. Type the answer."
+          }
+        }
+      },
+      "prompt": {
+        "between": "Which number is greater than the first number and smaller than the second?",
+        "count": {
+          "tenths": "How many numbers with one decimal place are between {{lo}} and {{hi}}? Do not count {{lo}} and {{hi}}.",
+          "hundredths": "How many numbers with two decimal places are between {{lo}} and {{hi}}? Do not count {{lo}} and {{hi}}.",
+          "thousandths": "How many numbers with three decimal places are between {{lo}} and {{hi}}? Do not count {{lo}} and {{hi}}."
+        },
+        "mid": "Which number is exactly in the middle between {{lo}} and {{hi}}?"
+      },
+      "explain": {
+        "between": "The number has to be larger than the first and smaller than the second. Look at the next place after the decimal point.",
+        "count": {
+          "tenths": "From {{lo}} to {{hi}} there are {{gap}} steps of one tenth. The two ends are not counted, so take away 1.",
+          "hundredths": "From {{lo}} to {{hi}} there are {{gap}} steps of one hundredth. The two ends are not counted, so take away 1.",
+          "thousandths": "From {{lo}} to {{hi}} there are {{gap}} steps of one thousandth. The two ends are not counted, so take away 1."
+        },
+        "mid": "Add {{lo}} and {{hi}} and divide by 2. The middle is the same distance from both."
+      }
+    },
+    "lessons": {
+      "read-the-line": {
+        "tileTitle": "Reading a number line",
+        "steps": {
+          "step": {
+            "title": "What is one step worth",
+            "body": "The line goes from 1 to 1.5 in ten steps. Half a unit divided into ten steps makes each step worth 0.05."
+          },
+          "read": {
+            "title": "Counting steps",
+            "body": "The mark is four steps from 1. Four steps of 0.05 are 0.2, so the mark is at 1.2."
+          },
+          "forms": {
+            "title": "The same point in other ways",
+            "body": "The mark at 0.35 is also seven twentieths, and also 35 percent."
+          }
+        }
+      },
+      "always-another-number": {
+        "tileTitle": "Always another number",
+        "steps": {
+          "between": {
+            "title": "Between two tenths",
+            "body": "Between 2.3 and 2.4 there are many numbers, such as 2.35. Look at the next place to find them."
+          },
+          "zoom": {
+            "title": "Zooming in",
+            "body": "Even between 2.30 and 2.31 there is a number: 2.305. You can zoom in again and again, so there is never a next number."
+          },
+          "middle": {
+            "title": "The middle",
+            "body": "The number halfway between 2 and 3 is 2.5. Add the two numbers and divide by two."
+          }
+        }
+      }
+    }
+  }
+}
