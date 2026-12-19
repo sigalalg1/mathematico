@@ -1,0 +1,401 @@
+{
+  "topics": {
+    "grade6Ratio": {
+      "name": "Ratio",
+      "description": "Writing a ratio in the right order, the simplest form, equal ratios, amounts that follow a ratio and comparing mixes"
+    },
+    "grade6RatioSplit": {
+      "name": "Splitting by a ratio",
+      "description": "Splitting an amount by a given ratio: one part, a part of the whole, and a share found from the difference"
+    },
+    "grade6Scale": {
+      "name": "Scale",
+      "description": "Moving between a length in a drawing and a real length, finding a scale, comparing scales and the area of a plan"
+    }
+  },
+  "grade6RatioScale": {
+    "pairs": {
+      "tiles": {
+        "a": "blue tiles",
+        "b": "white tiles"
+      },
+      "flowers": {
+        "a": "tulips",
+        "b": "daisies"
+      },
+      "pens": {
+        "a": "red pens",
+        "b": "black pens"
+      }
+    },
+    "items": {
+      "nuts": "nuts",
+      "raisins": "raisins",
+      "seeds": "seeds"
+    },
+    "batch": {
+      "paint": {
+        "a": "blue paint",
+        "b": "white paint",
+        "unit": "litres"
+      },
+      "dough": {
+        "a": "flour",
+        "b": "water",
+        "unit": "cups"
+      },
+      "sand": {
+        "a": "sand",
+        "b": "cement",
+        "unit": "buckets"
+      }
+    },
+    "ratio": {
+      "title": "Ratio",
+      "listIntro": "A ratio compares amounts, and the order in which it is written matters. Equal ratios come from multiplying or dividing all the numbers by the same number.",
+      "skills": {
+        "g6RaWrite": {
+          "gameName": "Writing a ratio",
+          "intro": "Write the ratio between two amounts, or between an amount and all the items, in the order of the question.",
+          "gameDescription": "The order matters",
+          "prompt": "Writing a ratio",
+          "difficulty": {
+            "basic": "The ratio between two amounts. Pick an answer.",
+            "intermediate": "Also the ratio between an amount and all the items. Pick an answer.",
+            "hard": "Larger numbers. Pick an answer."
+          }
+        },
+        "g6RaSimplify": {
+          "gameName": "The simplest form",
+          "intro": "Divide all the numbers in the ratio by the same number until you cannot divide any more.",
+          "gameDescription": "Simplify a ratio",
+          "prompt": "Simplest ratio",
+          "difficulty": {
+            "basic": "A ratio of two small numbers. Pick an answer.",
+            "intermediate": "A ratio of two numbers up to 100. Pick an answer.",
+            "hard": "A ratio of three numbers. Pick an answer."
+          }
+        },
+        "g6RaMissing": {
+          "gameName": "Equal ratios",
+          "intro": "Two equal ratios: find the missing number.",
+          "gameDescription": "The missing number",
+          "prompt": "Equal ratios",
+          "difficulty": {
+            "basic": "The last number is missing. Pick an answer.",
+            "intermediate": "Any of the numbers can be missing. Write the answer.",
+            "hard": "Larger numbers, also when the ratio is simplified. Write the answer."
+          }
+        },
+        "g6RaBatch": {
+          "gameName": "Amounts that follow a ratio",
+          "intro": "Materials are mixed in a given ratio: from one amount, find how much of the other material is needed.",
+          "gameDescription": "How much of the other",
+          "prompt": "Amounts by ratio",
+          "difficulty": {
+            "basic": "There is an amount of the first material. Pick an answer.",
+            "intermediate": "There is an amount of one of the two materials. Write the answer.",
+            "hard": "Three materials in a ratio of three numbers. Write the answer."
+          }
+        },
+        "g6RaMix": {
+          "gameName": "Which mix is stronger",
+          "intro": "Compare several ratios to find the mix with the most of the first material.",
+          "gameDescription": "Comparing mixes",
+          "prompt": "Comparing mixes",
+          "difficulty": {
+            "basic": "The same second number in every mix. Pick an answer.",
+            "intermediate": "A different second number in every mix. Pick an answer.",
+            "hard": "Ratios close to each other. Pick an answer."
+          }
+        }
+      },
+      "prompt": {
+        "write": {
+          "AB": "There are {{m}} {{a}} and {{n}} {{b}}. What is the ratio of {{a}} to {{b}}, in that order?",
+          "BA": "There are {{m}} {{a}} and {{n}} {{b}}. What is the ratio of {{b}} to {{a}}, in that order?",
+          "AT": "There are {{m}} {{a}} and {{n}} {{b}}. What is the ratio of {{a}} to all the items?",
+          "BT": "There are {{m}} {{a}} and {{n}} {{b}}. What is the ratio of {{b}} to all the items?"
+        },
+        "simplify": "Which ratio is equal to the given one, in its simplest form? You cannot divide all its numbers by the same number.",
+        "missing": "The ratios are equal. Which number is missing?",
+        "batch": "{{a}} and {{b}} are mixed in the ratio {{ratio}} (in that order). There are {{x}} {{unit}} of {{given}}. How many {{unit}} of {{ask}} are needed?",
+        "batchThree": "{{a}}, {{b}} and {{c}} are mixed by weight in the ratio {{ratio}} (in that order). There are {{x}} grams of {{given}}. How many grams of {{ask}} are there?",
+        "mix": {
+          "syrup": "Four mixes were made from syrup and water. Every ratio is syrup : water. Which mix is the sweetest?",
+          "paint": "Four mixes were made from blue and white paint. Every ratio is blue : white. Which mix is the bluest?"
+        }
+      },
+      "explain": {
+        "write": {
+          "AB": "Write the first amount named before the colon and the second after it. Swapping the order changes the ratio.",
+          "BA": "Write the first amount named before the colon and the second after it. Swapping the order changes the ratio.",
+          "AT": "All the items is the sum of the two amounts. Write the amount asked about before the colon and the sum after it.",
+          "BT": "All the items is the sum of the two amounts. Write the amount asked about before the colon and the sum after it."
+        },
+        "simplify": "Divide all the numbers in the ratio by the same number, and again, until you cannot divide all of them. Swapping the numbers or changing one of them changes the ratio.",
+        "missing": "In equal ratios both numbers are multiplied or divided by the same number. Adding or subtracting the same number changes the ratio.",
+        "batch": "Find how many times the ratio is taken: divide the known amount by its part of the ratio. Then multiply by the part of the material that is asked.",
+        "mix": "Compare the first part with the second in every mix, for example by bringing all the ratios to the same second number."
+      }
+    },
+    "split": {
+      "title": "Splitting by a ratio",
+      "listIntro": "To split an amount by a ratio, add the parts of the ratio, find the size of one part, and then multiply.",
+      "skills": {
+        "g6RsParts": {
+          "gameName": "How many parts",
+          "intro": "Add the parts of the ratio to find into how many equal parts the amount is split, then divide the amount to find one part.",
+          "gameDescription": "Equal parts and one part",
+          "prompt": "Parts of a split",
+          "difficulty": {
+            "basic": "Count how many parts. Pick an answer.",
+            "intermediate": "Find the size of one part. Write the answer.",
+            "hard": "A ratio of three parts and a larger amount. Write the answer."
+          }
+        },
+        "g6RsSplit": {
+          "gameName": "Splitting an amount",
+          "intro": "Split a given amount by a given ratio and find one of the shares.",
+          "gameDescription": "Find a share",
+          "prompt": "Splitting an amount",
+          "difficulty": {
+            "basic": "A ratio of two parts. Pick an answer.",
+            "intermediate": "Two or three parts. Write the answer.",
+            "hard": "Three parts and a larger amount. Write the answer."
+          }
+        },
+        "g6RsFraction": {
+          "gameName": "What part of the whole",
+          "intro": "A part of a ratio is a fraction of the whole: its part divided by the sum of all the parts.",
+          "gameDescription": "A fraction and a percent of the whole",
+          "prompt": "Part of the whole",
+          "difficulty": {
+            "basic": "A ratio of two parts. Pick a fraction.",
+            "intermediate": "Two or three parts. Pick a fraction.",
+            "hard": "What percent of the whole. Write the answer."
+          }
+        },
+        "g6RsDifference": {
+          "gameName": "From the difference to the shares",
+          "intro": "When the difference between shares is given, it equals the number of parts between them. That is how one part is found.",
+          "gameDescription": "Find a share from the difference",
+          "prompt": "Difference between shares",
+          "difficulty": {
+            "basic": "The difference is given, and a share is asked. Pick an answer.",
+            "intermediate": "Also the whole amount. Write the answer.",
+            "hard": "Three parts, the difference between the largest and the smallest. Write the answer."
+          }
+        },
+        "g6RsStory": {
+          "gameName": "Splitting stories",
+          "intro": "A prize, an area or juice is split by a ratio, and you find how much one share gets.",
+          "gameDescription": "Prize, beds and jars",
+          "prompt": "Stories",
+          "difficulty": {
+            "basic": "Two parts. Pick an answer.",
+            "intermediate": "Two or three parts. Write the answer.",
+            "hard": "Three parts and a larger amount. Write the answer."
+          }
+        }
+      },
+      "prompt": {
+        "parts": {
+          "count": "An amount is split in the ratio {{ratio}}. Into how many equal parts is the whole amount split?",
+          "one": "An amount of {{total}} is split in the ratio {{ratio}}. How much is one part?"
+        },
+        "split": "An amount of {{total}} is split in the ratio {{ratio}} (in order). How much is share number {{who}}?",
+        "fraction": "An amount is split in the ratio {{ratio}} (in order). What part of the whole amount is share number {{who}}?",
+        "percent": "An amount is split in the ratio {{ratio}} (in order). What percent of the whole amount is share number {{who}}?",
+        "difference": {
+          "share": "An amount is split in the ratio {{ratio}} (in order). The difference between the largest and the smallest share is {{diff}}. How much is share number {{who}}?",
+          "total": "An amount is split in the ratio {{ratio}} (in order). The difference between the largest and the smallest share is {{diff}}. What is the whole amount?"
+        },
+        "story": {
+          "prize": "A prize of {{total}} ₪ is split among teams in the ratio {{ratio}} (in order). How many ₪ does team number {{who}} get?",
+          "plot": "An area of {{total}} m² is divided into beds in the ratio {{ratio}} (in order). What is the area of bed number {{who}}, in m²?",
+          "juice": "{{total}} litres of juice are poured into jars in the ratio {{ratio}} (in order). How many litres are in jar number {{who}}?"
+        }
+      },
+      "explain": {
+        "parts": {
+          "count": "Add all the parts of the ratio: that is the number of equal parts the amount is split into.",
+          "one": "Add the parts of the ratio, and divide the whole amount by that sum. The result is the size of one part."
+        },
+        "split": "Divide the amount by the sum of the parts of the ratio to find one part, then multiply by the share that is asked.",
+        "fraction": "The share is a fraction of the whole: the numerator is its part of the ratio and the denominator is the sum of all the parts. Then simplify.",
+        "percent": "Divide its part of the ratio by the sum of all the parts, and multiply by 100. You can also turn the fraction into a percent.",
+        "difference": "The given difference equals the number of parts between the largest and the smallest shares. Divide the difference by that number to find one part.",
+        "story": "Add the parts of the ratio, divide the amount by the sum to find one part, and multiply by the part of the team, bed or jar."
+      }
+    },
+    "scale": {
+      "title": "Scale",
+      "listIntro": "A scale of 1 : k says that every centimetre in the drawing is k centimetres in reality. Multiply to go to reality and divide to go to the drawing.",
+      "skills": {
+        "g6ScConvert": {
+          "gameName": "From a drawing to reality",
+          "intro": "Multiply the length in the drawing by the scale, then convert to metres or kilometres.",
+          "gameDescription": "A drawn length and a real length",
+          "prompt": "Converting by scale",
+          "difficulty": {
+            "basic": "Scales 1 : 100 up to 1 : 100,000 and a whole length. Pick an answer.",
+            "intermediate": "More scales and a length with tenths. Write the answer.",
+            "hard": "From the real length to the length in the drawing. Write the answer."
+          }
+        },
+        "g6ScFind": {
+          "gameName": "Finding the scale",
+          "intro": "Divide the real length, in centimetres, by the length in the drawing to get the scale.",
+          "gameDescription": "What is the scale",
+          "prompt": "Finding a scale",
+          "difficulty": {
+            "basic": "Whole lengths and a round scale. Pick an answer.",
+            "intermediate": "A length with tenths and more scales. Write the answer.",
+            "hard": "Lengths with hundredths and scales like 1 : 125. Write the answer."
+          }
+        },
+        "g6ScCompare": {
+          "gameName": "Which scale shows more detail",
+          "intro": "With a smaller number after the colon the drawing is larger and shows more detail.",
+          "gameDescription": "Detail and scale",
+          "prompt": "Comparing scales",
+          "difficulty": {
+            "basic": "Round scales, asking which has the most detail. Pick an answer.",
+            "intermediate": "Also which has the least detail. Pick an answer.",
+            "hard": "Large scales close to each other. Pick an answer."
+          }
+        },
+        "g6ScArea": {
+          "gameName": "The real area from a plan",
+          "intro": "Convert each side from the plan to its real length, then work out the area. The area does not grow by the scale but by its square.",
+          "gameDescription": "The area of a plot from a plan",
+          "prompt": "Area from a plan",
+          "difficulty": {
+            "basic": "Scale 1 : 100 and whole sides. Pick an answer.",
+            "intermediate": "Scales 1 : 200 and 1 : 500. Write the answer.",
+            "hard": "More scales and sides with tenths. Write the answer."
+          }
+        },
+        "g6ScStory": {
+          "gameName": "Scale stories",
+          "intro": "A trail map, a model of a ship and a plan of a room: moving between the drawing and reality.",
+          "gameDescription": "Trail, model and plan",
+          "prompt": "Stories",
+          "difficulty": {
+            "basic": "From the drawing to reality, a whole length. Pick an answer.",
+            "intermediate": "In both directions, and a length with tenths. Write the answer.",
+            "hard": "From reality to the drawing. Write the answer."
+          }
+        }
+      },
+      "prompt": {
+        "convert": {
+          "forward": {
+            "m": "In a drawing at scale {{scale}} a length is {{v}} cm. What is the real length, in metres?",
+            "km": "On a map at scale {{scale}} a length is {{v}} cm. What is the real length, in kilometres?"
+          },
+          "back": {
+            "m": "A real length is {{v}} metres. How long is it in a drawing at scale {{scale}}, in cm?",
+            "km": "A real length is {{v}} km. How long is it on a map at scale {{scale}}, in cm?"
+          }
+        },
+        "find": {
+          "m": "A real distance of {{real}} metres is drawn {{map}} cm long. What is the scale? Write the number after 1 :",
+          "km": "A real distance of {{real}} km is drawn on a map {{map}} cm long. What is the scale? Write the number after 1 :"
+        },
+        "compare": {
+          "most": "Which scale shows the most detail, that is, the largest drawing?",
+          "least": "Which scale shows the least detail, that is, the smallest drawing?"
+        },
+        "area": "In a plan of a rectangular plot at scale {{scale}} the length is {{a}} cm and the width {{b}} cm. What is the real area of the plot, in m²?",
+        "story": {
+          "trail": {
+            "forward": "On a hiking map at scale {{scale}} a trail is {{v}} cm long. What is its real length, in km?",
+            "back": "A real trail is {{v}} km long. How long is it on a hiking map at scale {{scale}}, in cm?"
+          },
+          "model": {
+            "forward": "A model of a ship at scale {{scale}} is {{v}} cm long. What is the length of the real ship, in metres?",
+            "back": "A real ship is {{v}} metres long. How long is it in a model at scale {{scale}}, in cm?"
+          },
+          "plan": {
+            "forward": "In a plan of a room at scale {{scale}} a wall is drawn {{v}} cm long. What is the real length of the wall, in metres?",
+            "back": "A real wall is {{v}} metres long. How long is it in a plan at scale {{scale}}, in cm?"
+          }
+        }
+      },
+      "explain": {
+        "convert": {
+          "forward": {
+            "m": "Multiply the length in the drawing by the scale to get real centimetres, and divide by 100 to get metres.",
+            "km": "Multiply the length on the map by the scale to get real centimetres, and divide by 100,000 to get kilometres."
+          },
+          "back": {
+            "m": "Convert the metres to centimetres (multiply by 100) and divide by the scale to get the length in the drawing.",
+            "km": "Convert the kilometres to centimetres (multiply by 100,000) and divide by the scale to get the length on the map."
+          }
+        },
+        "find": "Convert the real length to centimetres and divide it by the length in the drawing. The result is the number after 1 :",
+        "compare": "When the number after the colon is smaller, each centimetre in the drawing stands for less in reality, so the drawing is larger and shows more detail.",
+        "area": "Convert each side to its real length in metres, then multiply length by width. The area of the plan cannot simply be multiplied by the scale once.",
+        "story": {
+          "forward": "Multiply the length in the drawing by the scale, then convert centimetres to the unit in the question.",
+          "back": "Convert the real length to centimetres and divide by the scale to get the length in the drawing."
+        }
+      }
+    },
+    "lessons": {
+      "what-is-a-ratio": {
+        "tileTitle": "What is a ratio",
+        "steps": {
+          "order": {
+            "title": "The order matters",
+            "body": "A ratio is written with a colon. Four blue tiles to seven white ones is 4 : 7, which is not the same ratio as 7 : 4."
+          },
+          "equal": {
+            "title": "Equal ratios",
+            "body": "Multiply both numbers by the same number and you get an equal ratio. Three to five equals six to ten."
+          },
+          "simplest": {
+            "title": "The simplest form",
+            "body": "Divide all the numbers by the same number until you cannot divide any more. 18 : 24 becomes 3 : 4."
+          }
+        }
+      },
+      "split-by-a-ratio": {
+        "tileTitle": "Splitting by a ratio",
+        "steps": {
+          "parts": {
+            "title": "Count the parts",
+            "body": "Splitting in the ratio 3 : 2 gives 3 plus 2, that is, 5 equal parts."
+          },
+          "one": {
+            "title": "One part",
+            "body": "Divide the whole amount by the number of parts. 150 divided by 5 is 30 for each part."
+          },
+          "shares": {
+            "title": "Multiply by the share",
+            "body": "The first share is 3 parts: 90. The second is 2 parts: 60. Add and check: 150."
+          }
+        }
+      },
+      "reading-a-scale": {
+        "tileTitle": "Reading a scale",
+        "steps": {
+          "meaning": {
+            "title": "What the scale says",
+            "body": "A scale of 1 : 500 says that one centimetre in the drawing equals 500 centimetres in reality."
+          },
+          "convert": {
+            "title": "Going to reality",
+            "body": "Multiply the length in the drawing by the scale, then convert centimetres to metres. 6 times 500 is 3,000 cm, which is 30 metres."
+          },
+          "detail": {
+            "title": "Which drawing has more detail",
+            "body": "The smaller the number after the colon, the larger the drawing and the more detail it shows. 1 : 200 shows more detail than 1 : 2,000."
+          }
+        }
+      }
+    }
+  }
+}

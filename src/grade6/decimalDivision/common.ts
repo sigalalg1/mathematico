@@ -44,6 +44,7 @@ export function decimalAnswer(input: {
     places,
     wrong: slips,
     step,
+    min: 1,
     random: input.random,
     payload: { ...input.payload, response, entryUnit: input.unit },
   });
