@@ -9,6 +9,8 @@ import { AuthContext, type AuthContextValue } from '../../../auth/authContextVal
 import { CHILDREN_METADATA_KEY, MAIN_CHILD_ID, readActiveChildId } from '../../../profile/childProfiles';
 import { foxStorageKey } from '../../../wardrobe/foxStore';
 import { useFox } from '../../../wardrobe/useFox';
+import { useLocalProfileId } from '../../../profile/useChildProfiles';
+import { readLastChoices, writeLastChoices } from '../../../topicsPicker/lastChoices';
 
 const auth = vi.hoisted(() => ({ current: {} as Partial<AuthContextValue> }));
 vi.mock('../../../auth/useAuth', () => ({ useAuth: () => auth.current }));
@@ -54,6 +56,39 @@ beforeEach(() => {
   localStorage.clear();
   db.updateUser.mockReset().mockResolvedValue({ error: null });
   db.getUser.mockReset().mockResolvedValue({ data: { user: null } });
+});
+
+function LocalId() {
+  return <div data-testid="local-id">{useLocalProfileId() ?? 'guest'}</div>;
+}
+
+describe('local picks follow the active child', () => {
+  const meta = { [CHILDREN_METADATA_KEY]: { v: 1, children: [{ id: MAIN_CHILD_ID, name: 'נועה', grade: null }, { id: 'k1', name: 'דני', grade: null }], removed: [] } };
+  const at = (user: AuthContextValue['user']) =>
+    render(
+      <AuthContext.Provider value={{ user } as AuthContextValue}>
+        <LocalId />
+      </AuthContext.Provider>,
+    );
+
+  it('guest: null id (the old guest key); first child: the user id (the old key); other child: its own key', () => {
+    at(null).unmount();
+    expect(readLastChoices(null)).toBeNull();
+    const first = at(makeUser(meta));
+    expect(screen.getByTestId('local-id')).toHaveTextContent(/^u1$/);
+    first.unmount();
+    localStorage.setItem('mathematico-active-child:u1', 'k1');
+    at(makeUser(meta));
+    expect(screen.getByTestId('local-id')).toHaveTextContent('u1:child:k1');
+  });
+
+  it('a pick written for one child is not seen by another, and guests keep working', () => {
+    const choice = { gradeId: 4, topicId: 'multiplication', activityId: 'x', count: 5, difficulties: {} } as never;
+    writeLastChoices('u1:child:k1', choice);
+    expect(readLastChoices('u1')).toBeNull();
+    writeLastChoices(null, choice);
+    expect(readLastChoices(null)).not.toBeNull();
+  });
 });
 
 describe('guest', () => {
