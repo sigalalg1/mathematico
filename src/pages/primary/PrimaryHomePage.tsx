@@ -9,7 +9,7 @@ import { PageLayout } from '../../components/PageLayout';
 import { LegalLinks } from '../../components/LegalLinks';
 import { Mascot } from '../../components/primary/Mascot';
 import { ContinueCard } from '../../components/primary/proto';
-import { useAuth } from '../../auth/useAuth';
+import { useActiveProfile } from '../../profile/useChildProfiles';
 import { findGame, gameNameKey } from '../../data/games';
 import { useProfileSettings } from '../../profile/useProfileSettings';
 import { readSavedList, restoreSavedList } from '../../exam/examComposer';
@@ -32,8 +32,7 @@ import { useLastSession } from '../useLastSession';
  */
 export function PrimaryHomePage() {
   const { t } = useTranslation();
-  const { user } = useAuth();
-  const userId = user?.id ?? null;
+  const { localId: userId, active: activeChild } = useActiveProfile();
   const { nickname } = useProfileSettings();
   const fox = useFox();
   const tokens = balanceOf(fox.state);
@@ -64,11 +63,12 @@ export function PrimaryHomePage() {
   // A grade and level the learner chose before (remembered in localStorage) win; "personalPracticeGrade" validates every grade.
   const examGrades = useMemo(() => getExamGrades(), []);
   const rememberedGrade = savedChoice && examGrades.includes(savedChoice.gradeId) ? savedChoice : null;
+  const childGrade = activeChild?.grade ?? null;
   const personalGrade = useMemo(() => {
     if (rememberedGrade) return rememberedGrade.gradeId;
     const located = lastSession ? locateActivity(lastSession.gameId) : undefined;
-    return personalPracticeGrade(located?.gradeId ?? quick?.gradeId ?? null);
-  }, [lastSession, quick, rememberedGrade]);
+    return personalPracticeGrade((childGrade && examGrades.includes(childGrade) ? childGrade : null) ?? located?.gradeId ?? quick?.gradeId ?? null);
+  }, [lastSession, quick, rememberedGrade, childGrade, examGrades]);
   const personalLevel = rememberedGrade?.level ?? null;
 
   const startChosen = (choice: PersonalChoice) => {

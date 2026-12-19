@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../auth/useAuth';
-import { foxScopeOf } from '../wardrobe/useFox';
+import { useActiveProfile } from '../profile/useChildProfiles';
 import { TEST_ACTIONS, TEST_ACTION_GROUPS, type TestAction, type TestActionContext } from './actions';
 import { useRunningHandles } from './bridge';
 import './testMode.css';
@@ -13,13 +13,14 @@ import './testMode.css';
 export default function TestModePanel() {
   const { t } = useTranslation();
   const { user } = useAuth();
+  const profile = useActiveProfile();
   const running = useRunningHandles();
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState('');
   const [, refresh] = useState(0);
   const bodyId = useId();
 
-  const ctx: TestActionContext = { scope: foxScopeOf(user), isGuest: user === null, running };
+  const ctx: TestActionContext = { scope: profile.foxScope, isGuest: user === null, running };
 
   const run = (action: TestAction) => {
     const result = action.run(ctx);

@@ -1,7 +1,8 @@
-import { useCallback, useContext, useEffect, useMemo, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useMemo, useSyncExternalStore } from 'react';
 import type { User } from '@supabase/supabase-js';
-import { AuthContext } from '../auth/authContextValue';
 import { supabase } from '../lib/supabase';
+import { CHILDREN_FOX_METADATA_KEY, useActiveProfile } from '../profile/useChildProfiles';
+import { MAIN_CHILD_ID } from '../profile/childProfiles';
 import {
   FOX_CHANGED_EVENT,
   FOX_METADATA_KEY,
@@ -43,14 +44,20 @@ function rawSnapshot(scope: string): string {
 }
 
 /** Best effort: never throws, never blocks the screen. */
-async function pushToUser(user: Pick<User, 'user_metadata'>, state: FoxState): Promise<void> {
+async function pushToUser(user: Pick<User, 'user_metadata'>, state: FoxState, childId: string = MAIN_CHILD_ID): Promise<void> {
   if (!supabase) return;
   try {
-    await supabase.auth.updateUser({ data: { [FOX_METADATA_KEY]: state } });
+    if (childId === MAIN_CHILD_ID) {
+      await supabase.auth.updateUser({ data: { [FOX_METADATA_KEY]: state } });
+    } else {
+      // Top-level metadata keys are replaced whole, so the other children's copies are sent along.
+      const all = user.user_metadata?.[CHILDREN_FOX_METADATA_KEY];
+      const others = all !== null && typeof all === 'object' ? (all as Record<string, unknown>) : {};
+      await supabase.auth.updateUser({ data: { [CHILDREN_FOX_METADATA_KEY]: { ...others, [childId]: state } } });
+    }
   } catch {
     /* local state is kept; it is pushed again on the next change */
   }
-  void user;
 }
 
 export interface UseFox {
@@ -66,8 +73,8 @@ export interface UseFox {
 
 export function useFox(): UseFox {
   // Tolerates a missing provider (isolated renders): then this device's guest profile.
-  const user = useContext(AuthContext)?.user ?? null;
-  const scope = foxScopeOf(user);
+  const { user, active, foxScope: scope } = useActiveProfile();
+  const childId = active?.id ?? MAIN_CHILD_ID;
   const raw = useSyncExternalStore(subscribe, () => rawSnapshot(scope), () => '');
   const state = useMemo(() => {
     if (!raw) return emptyFoxState();
@@ -79,21 +86,24 @@ export function useFox(): UseFox {
   }, [raw, scope]);
 
   // Signed in: merge what the account holds with this device, both ways, once per change.
-  const remoteRaw = user?.user_metadata?.[FOX_METADATA_KEY];
+  const remoteRaw =
+    childId === MAIN_CHILD_ID
+      ? user?.user_metadata?.[FOX_METADATA_KEY]
+      : (user?.user_metadata?.[CHILDREN_FOX_METADATA_KEY] as Record<string, unknown> | null | undefined)?.[childId];
   useEffect(() => {
     if (!user || remoteRaw === undefined) return;
     const remote = normalizeFoxState(remoteRaw);
     const local = readFox(scope);
     const merged = mergeFoxStates(local, remote);
     if (!foxStatesEqual(merged, local)) writeFox(scope, merged);
-    if (!foxStatesEqual(merged, remote)) void pushToUser(user, merged);
-  }, [user, remoteRaw, scope]);
+    if (!foxStatesEqual(merged, remote)) void pushToUser(user, merged, childId);
+  }, [user, remoteRaw, scope, childId]);
 
   const push = useCallback(
     (next: FoxState) => {
-      if (user) void pushToUser(user, next);
+      if (user) void pushToUser(user, next, childId);
     },
-    [user],
+    [user, childId],
   );
 
   const saveChoices = useCallback(
