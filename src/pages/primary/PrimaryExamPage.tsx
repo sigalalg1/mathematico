@@ -13,6 +13,7 @@ import { isPracticeLevel, type PracticeLevel } from '../../exam/practiceLevel';
 import { ExamComposer, type ExamConfig } from './exam/ExamComposer';
 import { ExamRun } from './exam/ExamRun';
 import { ExamSummary } from './exam/ExamSummary';
+import { useLocalProfileId } from '../../profile/useChildProfiles';
 
 type Stage =
   | { kind: 'compose' }
@@ -164,7 +165,8 @@ function ExamFlow({ userId }: { userId: string | null }) {
 
 export function PrimaryExamPage() {
   const { t } = useTranslation();
-  const { user, isInitializing } = useAuth();
+  const { isInitializing } = useAuth();
+  const localId = useLocalProfileId();
   // Wait for the session so the saved list is read for the right user.
   if (isInitializing) {
     return (
@@ -173,5 +175,5 @@ export function PrimaryExamPage() {
       </PageLayout>
     );
   }
-  return <ExamFlow key={user?.id ?? 'guest'} userId={user?.id ?? null} />;
+  return <ExamFlow key={localId ?? 'guest'} userId={localId} />;
 }

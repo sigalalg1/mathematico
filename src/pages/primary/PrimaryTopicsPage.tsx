@@ -23,6 +23,7 @@ import {
 import { readLastChoices, writeLastChoices } from '../../topicsPicker/lastChoices';
 import { filterTopicActivities } from '../../topicsPicker/search';
 import { subjectToneForTopic } from '../../topicsPicker/subjectTone';
+import { useLocalProfileId } from '../../profile/useChildProfiles';
 
 const PRIMARY_GRADES = [1, 2, 3, 4, 5, 6];
 
@@ -367,7 +368,8 @@ function TopicsPicker({ userId }: { userId: string | null }) {
 
 export function PrimaryTopicsPage() {
   const { t } = useTranslation();
-  const { user, isInitializing } = useAuth();
+  const { isInitializing } = useAuth();
+  const localId = useLocalProfileId();
   // Wait for the session so "last choices" are read for the right user.
   if (isInitializing) {
     return (
@@ -376,5 +378,5 @@ export function PrimaryTopicsPage() {
       </PageLayout>
     );
   }
-  return <TopicsPicker key={user?.id ?? 'guest'} userId={user?.id ?? null} />;
+  return <TopicsPicker key={localId ?? 'guest'} userId={localId} />;
 }
