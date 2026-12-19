@@ -1,0 +1,277 @@
+{
+  "topics": {
+    "grade6Motion": {
+      "name": "Distance, time and speed",
+      "description": "Distance, time and speed at a steady speed, and which rider is faster"
+    },
+    "grade6MixedNumbers": {
+      "name": "Whole numbers, decimals and fractions together",
+      "description": "Ordering, calculating, brackets and the missing number with numbers of different kinds"
+    },
+    "grade6MultiStep": {
+      "name": "Word problems with several steps",
+      "description": "The in-between question, two-step problems and problems with three or four steps"
+    }
+  },
+  "grade6MotionNumbers": {
+    "motion": {
+      "title": "Distance, time and speed",
+      "listIntro": "At a steady speed, distance = speed × time. Find the distance, the time or the speed, and compare riders.",
+      "skills": {
+        "g6MoDistance": {
+          "gameName": "How far",
+          "intro": "Distance is speed times time. Write the time in hours first: 30 minutes is half an hour.",
+          "gameDescription": "60 km per hour for 2.5 hours",
+          "prompt": "How far",
+          "difficulty": {
+            "basic": "Whole hours. Choose the answer.",
+            "intermediate": "Hours with halves and quarters. Type the answer.",
+            "hard": "Hours and minutes, with a whole number of km in the answer. Type the answer."
+          }
+        },
+        "g6MoTime": {
+          "gameName": "How long",
+          "intro": "Time is distance divided by speed. The answer is in hours, and you can turn hours into minutes by multiplying by 60.",
+          "gameDescription": "90 km at 60 km per hour",
+          "prompt": "How long",
+          "difficulty": {
+            "basic": "A whole number of hours. Choose the answer.",
+            "intermediate": "Halves and quarters of an hour. Type the answer in hours.",
+            "hard": "The answer is in minutes. Type the answer."
+          }
+        },
+        "g6MoSpeed": {
+          "gameName": "How fast",
+          "intro": "Speed is distance divided by time. When the time is in minutes, the distance in one hour is 60 divided by the minutes, times the distance.",
+          "gameDescription": "30 km in half an hour",
+          "prompt": "How fast",
+          "difficulty": {
+            "basic": "Whole hours. Choose the answer.",
+            "intermediate": "Halves and quarters of an hour. Type the answer.",
+            "hard": "The time is in minutes. Type the speed in km per hour."
+          }
+        },
+        "g6MoCompare": {
+          "gameName": "Who is faster",
+          "intro": "To compare, look at what each rider covers in the same time, or how long each takes for the same distance.",
+          "gameDescription": "Two riders, different distances",
+          "prompt": "Who is faster",
+          "difficulty": {
+            "basic": "Two riders ride for the same time. Choose the faster one.",
+            "intermediate": "Two riders with different distances and times. Choose the faster one.",
+            "hard": "Three riders. Choose the fastest."
+          }
+        }
+      },
+      "prompt": {
+        "distance": "A tram travels at a steady speed of {{v}} km per hour for {{t}} hours. How many km does it travel?",
+        "distanceMinutes": "A tram travels at a steady speed of {{v}} km per hour for {{h}} hours and {{m}} minutes. How many km does it travel?",
+        "time": "A boat sails {{d}} km at a steady speed of {{v}} km per hour. How many hours does the trip take?",
+        "timeMinutes": "A boat sails {{d}} km at a steady speed of {{v}} km per hour. How many minutes does the trip take?",
+        "speed": "A train travels {{d}} km in {{t}} hours at a steady speed. What is its speed in km per hour?",
+        "speedMinutes": "A train travels {{d}} km in {{m}} minutes at a steady speed. What is its speed in km per hour?",
+        "compare2": "Each rider rides at a steady speed. Rider A covers {{d1}} km in {{m1}} minutes. Rider B covers {{d2}} km in {{m2}} minutes. Who is faster?",
+        "compare3": "Each rider rides at a steady speed. Rider A covers {{d1}} km in {{m1}} minutes, rider B covers {{d2}} km in {{m2}} minutes, and rider C covers {{d3}} km in {{m3}} minutes. Who is the fastest?"
+      },
+      "units": {
+        "km": "km",
+        "hours": "hours",
+        "minutes": "minutes",
+        "kmh": "km/h"
+      },
+      "explain": {
+        "distance": "Distance is speed times time. Write the time in hours (30 minutes is 0.5 hours) and multiply.",
+        "time": "Time is distance divided by speed. Divide the distance by the km covered in one hour.",
+        "timeMinutes": "Divide the distance by the speed to get hours, and multiply by 60 to get minutes.",
+        "speed": "Speed is distance divided by time. Divide the km by the hours.",
+        "speedMinutes": "Change the minutes to hours first (minutes divided by 60), then divide the distance by the hours.",
+        "compare": "Compare how much each rider covers in the same time, for example in 1 minute or in 60 minutes, or how long each takes for the same distance."
+      }
+    },
+    "mixed": {
+      "title": "Whole numbers, decimals and fractions together",
+      "listIntro": "Whole numbers, decimals and fractions are all numbers. Write them in the same form to compare and to calculate.",
+      "skills": {
+        "g6MnOrder": {
+          "gameName": "Put in order",
+          "intro": "Write all the numbers in the same form, for example as decimals, and then compare.",
+          "gameDescription": "Order 0.6, 3/4 and 1",
+          "prompt": "Put in order",
+          "difficulty": {
+            "basic": "A whole number and decimals. Choose the order from least to greatest.",
+            "intermediate": "Fractions and decimals. Choose the order.",
+            "hard": "Four numbers, including a mixed number. Choose the order."
+          }
+        },
+        "g6MnEval": {
+          "gameName": "Calculate with different numbers",
+          "intro": "Change the fraction to a decimal, or the decimal to a fraction, and then calculate.",
+          "gameDescription": "3/4 + 0.6",
+          "prompt": "Calculate with different numbers",
+          "difficulty": {
+            "basic": "A fraction plus a decimal. Choose the answer.",
+            "intermediate": "A fraction and a decimal or a whole number: add, subtract or multiply. Type the answer.",
+            "hard": "A mixed number, a decimal and a third number. Type the answer."
+          }
+        },
+        "g6MnParens": {
+          "gameName": "What the brackets change",
+          "intro": "Multiplication comes before addition, unless brackets say otherwise. Work out each expression and compare to the number.",
+          "gameDescription": "Which expression has this value?",
+          "prompt": "What the brackets change",
+          "difficulty": {
+            "basic": "Whole numbers and decimals. Choose the expression.",
+            "intermediate": "Fractions too. Choose the expression.",
+            "hard": "Fractions, decimals and whole numbers. Choose the expression."
+          }
+        },
+        "g6MnMissing": {
+          "gameName": "The missing number",
+          "intro": "Use the opposite operation: subtract to find a missing addend, divide to find a missing factor.",
+          "gameDescription": "3/4 + ? = 1.25",
+          "prompt": "The missing number",
+          "difficulty": {
+            "basic": "A fraction and a decimal, with addition or subtraction. Choose the answer.",
+            "intermediate": "Also mixed numbers and two decimal places. Type the answer.",
+            "hard": "Multiplication and division. Type the answer."
+          }
+        }
+      },
+      "prompt": {
+        "order": "Which line puts the numbers in order, from the least to the greatest?",
+        "eval": "Calculate. Write the answer as a decimal.",
+        "parens": "Which expression has this value?",
+        "missing": "Which number is missing so the equation is true? Write it as a decimal."
+      },
+      "explain": {
+        "order": "Write every number as a decimal and then compare them place by place.",
+        "eval": "Write the fraction as a decimal and calculate from left to right, or write everything as fractions.",
+        "parens": "Work out each expression: brackets first, then multiplication, then addition. Compare the results to the number.",
+        "missing": {
+          "add": "Subtract the number you know from the result to find the missing addend.",
+          "sub": "Subtract the result from the number you started with to find the missing number.",
+          "mul": "Divide the result by the known factor to find the missing factor.",
+          "div": "Multiply the result by the divisor to find the missing number."
+        }
+      }
+    },
+    "multi": {
+      "title": "Word problems with several steps",
+      "listIntro": "Some questions need more than one calculation. Find the in-between question first, and then solve step by step.",
+      "skills": {
+        "g6MsInner": {
+          "gameName": "The in-between question",
+          "intro": "Before the final answer, there is a quantity you need to find first. Name it and calculate it.",
+          "gameDescription": "What do you find first?",
+          "prompt": "The in-between question",
+          "difficulty": {
+            "basic": "Two-step problems. Choose the answer.",
+            "intermediate": "Also a fraction of what is left. Choose the answer.",
+            "hard": "Problems of three or four steps. Choose the answer."
+          }
+        },
+        "g6MsTwoStep": {
+          "gameName": "Problems with two steps",
+          "intro": "Solve the first step and write its result. Then use it in the second step.",
+          "gameDescription": "A price and change, a fraction of an amount",
+          "prompt": "Problems with two steps",
+          "difficulty": {
+            "basic": "Small numbers. Choose the answer.",
+            "intermediate": "Larger numbers and prices with two decimal places. Type the answer.",
+            "hard": "The largest numbers. Type the answer."
+          }
+        },
+        "g6MsMulti": {
+          "gameName": "Problems with several steps",
+          "intro": "Write down every step in order, and check that the last result answers the question.",
+          "gameDescription": "A trip in two parts, two prices, two fractions",
+          "prompt": "Problems with several steps",
+          "difficulty": {
+            "basic": "Three or four steps with small numbers. Choose the answer.",
+            "intermediate": "Halves and quarters of an hour, and fractions of what is left. Type the answer.",
+            "hard": "Larger numbers and prices with two decimal places. Type the answer."
+          }
+        }
+      },
+      "story": {
+        "ribbon": "A customer buys {{n}} metres of ribbon at {{p}} shekels per metre and pays with {{b}} shekels. How many shekels of change does the customer get?",
+        "screws": "A workshop had {{t}} screws and used {{f}} of them. How many screws are left?",
+        "screws2": "A workshop had {{t}} screws. In the morning it used {{f1}} of them, and in the afternoon it used {{f2}} of the screws that were left. How many screws are left at the end of the day?",
+        "trail": "A delivery van drives for {{t1}} hours at {{v1}} km per hour, and then for {{t2}} hours at {{v2}} km per hour. How many km does it drive in all?",
+        "ribbon2": "A customer buys {{n1}} metres of ribbon at {{p1}} shekels per metre and {{n2}} metres of cord at {{p2}} shekels per metre, and pays with {{b}} shekels. How many shekels of change does the customer get?"
+      },
+      "inner": {
+        "ribbon": "A customer buys {{n}} metres of ribbon at {{p}} shekels per metre and pays with {{b}} shekels. To find the change, first find the total price of the ribbon. How many shekels is it?",
+        "screws": "A workshop had {{t}} screws and used {{f}} of them. To find how many are left, first find how many screws were used. How many is it?",
+        "screws2": "A workshop had {{t}} screws. In the morning it used {{f1}} of them, and in the afternoon it used {{f2}} of the screws that were left. First find how many screws were left after the morning. How many is it?",
+        "ribbon2": "A customer buys {{n1}} metres of ribbon at {{p1}} shekels per metre and {{n2}} metres of cord at {{p2}} shekels per metre, and pays with {{b}} shekels. To find the change, first find the total price of both. How many shekels is it?"
+      },
+      "explain": {
+        "ribbon": "First multiply the number of metres by the price to get the total price. Then subtract the total from the payment.",
+        "screws": "First find a fraction of the amount to see how many were used. Then subtract it from the amount at the start.",
+        "screws2": "Find the part used in the morning and subtract it. Then find the second fraction of what is left, and subtract that too.",
+        "trail": "Find the distance of each part (speed times time) and add the two distances.",
+        "ribbon2": "Find the price of each item, add the two prices, and subtract the total from the payment."
+      },
+      "explainInner": {
+        "ribbon": "Multiply the number of metres by the price of one metre.",
+        "screws": "Find the fraction of the amount that was used.",
+        "screws2": "Find the part used in the morning and subtract it from the amount at the start.",
+        "ribbon2": "Find the price of each item and add the two prices."
+      }
+    },
+    "lessons": {
+      "speed-time-distance": {
+        "tileTitle": "Speed, time and distance",
+        "steps": {
+          "distance": {
+            "title": "Distance",
+            "body": "At 48 km per hour for two and a half hours, the distance is 48 times 2.5, which is 120 km."
+          },
+          "time": {
+            "title": "Time",
+            "body": "To cover 90 km at 60 km per hour you need 90 divided by 60, which is 1.5 hours, or 90 minutes."
+          },
+          "speed": {
+            "title": "Speed",
+            "body": "Thirty km in half an hour means 60 km in a whole hour: divide the distance by the hours."
+          }
+        }
+      },
+      "numbers-together": {
+        "tileTitle": "Numbers of different kinds",
+        "steps": {
+          "same": {
+            "title": "One number, two names",
+            "body": "Three quarters and 0.75 are the same point on the line. Change the form to match the others."
+          },
+          "order": {
+            "title": "Comparing",
+            "body": "Write everything as decimals: 0.6, 0.7 and 0.8. Now the order is easy to see."
+          },
+          "brackets": {
+            "title": "Order of operations",
+            "body": "Multiplication comes first: 3 times 4 is 12, and 2 plus 12 is 14. Brackets would change the order."
+          }
+        }
+      },
+      "first-question": {
+        "tileTitle": "The first question",
+        "steps": {
+          "inner": {
+            "title": "Find the first quantity",
+            "body": "Two fifths of 120 screws were used. First find that part: 48 screws."
+          },
+          "next": {
+            "title": "Use it in the next step",
+            "body": "Now subtract the part used from the amount at the start: 120 minus 48 is 72."
+          },
+          "check": {
+            "title": "Check",
+            "body": "The part used and the part left should make the whole again: 48 plus 72 is 120."
+          }
+        }
+      }
+    }
+  }
+}

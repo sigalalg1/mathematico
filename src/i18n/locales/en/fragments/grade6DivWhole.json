@@ -1,0 +1,123 @@
+{
+  "topics": {
+    "grade6FractionDivWhole": {
+      "name": "Dividing a fraction by a whole number",
+      "description": "A fraction divided by a whole number, a whole number divided by a fraction, and the multiplication that checks a division"
+    }
+  },
+  "grade6DivWhole": {
+    "divWhole": {
+      "title": "Dividing a fraction by a whole number",
+      "listIntro": "Sharing a part equally, dividing a whole number by a fraction, and checking a division by multiplying.",
+      "skills": {
+        "g6DwShare": {
+          "gameName": "Sharing a jug",
+          "intro": "A jug holds some of a litre. Pouring it equally into glasses gives each glass a smaller part of the litre.",
+          "gameDescription": "Three fifths of a litre into two glasses",
+          "prompt": "Sharing a jug",
+          "difficulty": {
+            "basic": "The number of parts divides by the number of glasses. Choose the answer.",
+            "intermediate": "The number of parts does not divide. Type the answer.",
+            "hard": "Larger numbers, no picture, and an answer in lowest terms. Type the answer."
+          }
+        },
+        "g6DwCompute": {
+          "gameName": "Calculate a division",
+          "intro": "Dividing by a whole number n is the same as multiplying the denominator by n. For a mixed number, turn it into a fraction first.",
+          "gameDescription": "From one quarter divided by 3 to a mixed number divided by 4",
+          "prompt": "Calculate a division",
+          "difficulty": {
+            "basic": "A unit fraction divided by 2 to 5. Choose the answer.",
+            "intermediate": "Any proper fraction. Type the answer.",
+            "hard": "A mixed number divided by a whole number, in lowest terms. Type the answer."
+          }
+        },
+        "g6DwHowMany": {
+          "gameName": "How many fit",
+          "intro": "To find how many pieces of a given size fit in a whole number, divide. Each whole holds as many pieces as the denominator says.",
+          "gameDescription": "How many quarters are in 3?",
+          "prompt": "How many fit",
+          "difficulty": {
+            "basic": "How many unit fractions fit in a whole number. Choose the answer.",
+            "intermediate": "A fraction with a numerator above 1, and a whole number of pieces. Type the answer.",
+            "hard": "A part of a piece is left, so the answer is a fraction or a mixed number. Type the answer."
+          }
+        },
+        "g6DwInverse": {
+          "gameName": "Multiplication and division",
+          "intro": "Multiplication checks division: if a quotient times the divisor gives the number you started with, the division was right.",
+          "gameDescription": "Which multiplication checks it?",
+          "prompt": "Multiplication and division",
+          "difficulty": {
+            "basic": "Which multiplication checks the division. Choose the answer.",
+            "intermediate": "Find the missing factor. Type the answer.",
+            "hard": "Mixed numbers, and finding the missing divisor too. Type the answer."
+          }
+        },
+        "g6DwStory": {
+          "gameName": "Stories: dividing a fraction",
+          "intro": "In a story decide first: is an amount being shared equally, or is a length being cut into equal pieces?",
+          "gameDescription": "Sharing syrup, cutting a cable",
+          "prompt": "Stories with division",
+          "difficulty": {
+            "basic": "Sharing a unit fraction equally. Choose the answer.",
+            "intermediate": "Sharing a fraction, or cutting into whole pieces. Type the answer.",
+            "hard": "A mixed amount shared, or a cut that leaves a part of a piece. Type the answer."
+          }
+        }
+      },
+      "prompt": {
+        "share": "The jug is shared equally into {{n}} glasses. How much of a litre is in each glass?",
+        "shareSimplest": "Some of a litre is shared equally into {{n}} glasses. How much of a litre is in each glass? Write it in lowest terms.",
+        "compute": "Calculate the quotient.",
+        "computeSimplest": "Calculate the quotient and write it in lowest terms, as a fraction or a mixed number.",
+        "howMany": "How many pieces of this size fit in the whole number?",
+        "howManySimplest": "How many pieces of this size fit in the whole number? Write the answer in lowest terms.",
+        "check": "The division is correct. Which multiplication checks it? Divisor: {{n}}.",
+        "factor": "Which fraction is missing so the equation is true?",
+        "divisor": "Which whole number is missing so the equation is true?"
+      },
+      "story": {
+        "share": {
+          "syrup": "A bottle holds {{f}} of a litre of syrup. It is poured equally into {{n}} small cups. How many litres are in each cup?",
+          "paint": "A tin has {{f}} litres of paint left. It is shared equally among {{n}} pots. How many litres are in each pot?"
+        },
+        "cut": {
+          "cable": "A cable is {{n}} metres long. It is cut into pieces of {{f}} of a metre each. How many pieces are there?",
+          "board": "A board is {{n}} metres long. It is cut into pieces of {{f}} of a metre each. How many pieces can be cut?"
+        }
+      },
+      "explain": {
+        "share": "Each glass gets an equal part of the part in the jug. Divide the numerator by the number of glasses, or multiply the denominator by it.",
+        "compute": "Dividing by n is multiplying the denominator by n. A mixed number is first written as a fraction.",
+        "howMany": "Every whole holds as many pieces as the denominator says. Multiply the whole number by the denominator, and divide by the numerator.",
+        "check": "The quotient times the divisor gives back the number you divided. Look for the multiplication with the quotient and the divisor.",
+        "factor": "Divide the product by the known factor: multiply the denominator by it.",
+        "divisor": "The divisor is how many times the answer fits in the number you divided: compare the two fractions.",
+        "story": {
+          "share": "Sharing equally is dividing. Multiply the denominator by the number of cups, or divide the numerator by it when it divides.",
+          "cut": "Cutting into equal pieces is dividing the length by the length of one piece. Multiply the length by the denominator and divide by the numerator."
+        }
+      }
+    },
+    "lessons": {
+      "fraction-divided-by-whole": {
+        "tileTitle": "A fraction divided by a whole number",
+        "steps": {
+          "share": {
+            "title": "Sharing a part",
+            "body": "Four sixths of a litre are shared into two glasses. Four sixths divide by two, so each glass gets two sixths."
+          },
+          "smaller": {
+            "title": "When the numerator does not divide",
+            "body": "Three fifths into two glasses: cut every fifth in two. Each glass gets three tenths, because the denominator was multiplied by two."
+          },
+          "howMany": {
+            "title": "How many pieces fit",
+            "body": "Every whole holds four quarters, so three wholes hold twelve of them. Dividing by a quarter is multiplying by four."
+          }
+        }
+      }
+    }
+  }
+}
