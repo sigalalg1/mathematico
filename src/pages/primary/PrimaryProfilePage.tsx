@@ -9,6 +9,7 @@ import { useChildProfiles } from '../../profile/useChildProfiles';
 import { childErrorKey } from '../../profile/childProfiles';
 import { ChildProfilesCard, GradeSelect } from './ChildProfilesCard';
 import { PROFILE_FIELDS, type ProfileSettings, type TextFieldDef, type ToggleFieldDef } from '../../profile/profileSettings';
+import { useCompanionPref } from '../../wardrobe/companionPref';
 import { vibrateForAnswer } from '../../audio/answerFeedback';
 import { playSoundEffect } from '../../audio/soundEffects';
 
@@ -29,6 +30,7 @@ export function PrimaryProfilePage() {
   const { settings, save } = useProfileSettings();
   const profiles = useChildProfiles();
   const gradeFieldId = 'profile-grade';
+  const companion = useCompanionPref();
   const navigate = useNavigate();
   const location = useLocation();
   const [draft, setDraft] = useState<Partial<ProfileSettings>>({});
@@ -175,6 +177,21 @@ export function PrimaryProfilePage() {
                   </div>
                 );
               })}
+              <div className="cx-toggle-row">
+                <input
+                  id="profile-companionFox"
+                  type="checkbox"
+                  role="switch"
+                  checked={companion.enabled}
+                  aria-describedby="profile-companionFox-hint"
+                  data-testid="profile-companionFox"
+                  onChange={(event) => companion.setEnabled(event.target.checked)}
+                />
+                <label htmlFor="profile-companionFox">{t('primary.profile.companionLabel')}</label>
+                <p className="cx-field-note" id="profile-companionFox-hint">
+                  {t('primary.profile.companionHint')}
+                </p>
+              </div>
             </fieldset>
             <div className="cx-profile-actions">
               <button type="submit" className="btn btn-primary" disabled={saving} data-testid="profile-save">
