@@ -2,10 +2,6 @@ import { useCallback, useContext, useMemo, useState, useSyncExternalStore } from
 import type { User } from '@supabase/supabase-js';
 import { AuthContext } from '../auth/authContextValue';
 import { supabase } from '../lib/supabase';
-import { foxStorageKey } from '../wardrobe/foxStore';
-import { personalChoiceKey } from '../exam/practiceLevel';
-import { lastChoicesKey } from '../topicsPicker/lastChoices';
-import { savedListKey } from '../exam/examComposer';
 import {
   ACTIVE_CHILD_CHANGED_EVENT,
   MAIN_CHILD_ID,
@@ -83,17 +79,6 @@ export function useLocalProfileId(): string | null {
   return useActiveProfile().localId;
 }
 
-/** Removes everything this device kept for a child (the account copy is written by the caller). */
-export function clearChildLocalData(userId: string, childId: string): void {
-  const localId = childLocalId(userId, childId);
-  const keys = [foxStorageKey(childFoxScope(userId, childId)), personalChoiceKey(localId), lastChoicesKey(localId), savedListKey(localId)];
-  try {
-    for (const key of keys) localStorage.removeItem(key);
-  } catch {
-    /* blocked storage: nothing to clear */
-  }
-}
-
 export type ChildActionResult = { ok: true } | { ok: false; error: ChildError | 'unavailable' | 'failed' };
 
 export interface UseChildProfiles extends ActiveProfile {
@@ -168,7 +153,8 @@ export function useChildProfiles(): UseChildProfiles {
       }
       const done = await persist(result.state, extra);
       if (done.ok) {
-        clearChildLocalData(user.id, id);
+        // Loaded on demand: the key helpers live in modules that pull in the whole activity catalogue.
+        (await import('./childLocalData')).clearChildLocalData(user.id, id);
         if (base.active?.id === id) writeActiveChildId(user.id, result.state.children[0].id);
       }
       return done;
