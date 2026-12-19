@@ -1,4 +1,4 @@
-import { builderFor, createG6Activity, decimalAnswer, NS as ROOT, pick, placesOf, randomInt, ratioText, shuffledOptions, showUnits, textQuestion, UNITS, type G6Builder, type G6Difficulty, type RandomSource } from './common';
+import { builderFor, ltr, createG6Activity, decimalAnswer, NS as ROOT, pick, placesOf, randomInt, ratioText, shuffledOptions, showUnits, textQuestion, UNITS, type G6Builder, type G6Difficulty, type RandomSource } from './common';
 
 /**
  * Topic `grade6Scale`: scale. A scale of `1 : k` says that 1 cm in the drawing is k cm in reality. Converting a length on a
@@ -74,7 +74,7 @@ export const convertBuilder: G6Builder = builderFor((difficulty, random, index) 
     random,
     difficulty,
     typedFrom: 'intermediate',
-    payload: { promptKey: `${NS}.prompt.convert.${dir}.${unit}`, promptParams: { scale: scaleText(k), v: showUnits(shown) }, visual: { kind: 'none' }, explainKey: `${NS}.explain.convert.${dir}.${unit}` },
+    payload: { promptKey: `${NS}.prompt.convert.${dir}.${unit}`, promptParams: { scale: ltr(scaleText(k)), v: showUnits(shown) }, visual: { kind: 'none' }, explainKey: `${NS}.explain.convert.${dir}.${unit}` },
   });
 });
 
@@ -208,7 +208,7 @@ export const areaBuilder: G6Builder = builderFor((difficulty, random, index) => 
     random,
     difficulty,
     typedFrom: 'intermediate',
-    payload: { promptKey: `${NS}.prompt.area`, promptParams: { scale: scaleText(k), a: showUnits(a), b: showUnits(b) }, visual: { kind: 'none' }, explainKey: `${NS}.explain.area` },
+    payload: { promptKey: `${NS}.prompt.area`, promptParams: { scale: ltr(scaleText(k)), a: showUnits(a), b: showUnits(b) }, visual: { kind: 'none' }, explainKey: `${NS}.explain.area` },
   });
 });
 
@@ -268,7 +268,7 @@ export const storyBuilder: G6Builder = builderFor((difficulty, random, index) =>
     random,
     difficulty,
     typedFrom: 'intermediate',
-    payload: { promptKey: `${NS}.prompt.story.${scene}.${dir}`, promptParams: { scale: scaleText(k), v: showUnits(shown) }, visual: { kind: 'none' }, explainKey: `${NS}.explain.story.${dir}` },
+    payload: { promptKey: `${NS}.prompt.story.${scene}.${dir}`, promptParams: { scale: ltr(scaleText(k)), v: showUnits(shown) }, visual: { kind: 'none' }, explainKey: `${NS}.explain.story.${dir}` },
   });
 });
 

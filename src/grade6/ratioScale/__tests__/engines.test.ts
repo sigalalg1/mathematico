@@ -97,7 +97,7 @@ function eachSpec<T>(generate: (random: () => number) => T, check: (spec: T) => 
 }
 
 const close = (a: number, b: number): boolean => Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
-const parts = (text: string): number[] => text.split(' : ').map(Number);
+const parts = (text: string): number[] => text.replace(/[\u2066\u2069]/g, '').split(' : ').map(Number);
 const sumOf = (list: number[]): number => list.reduce((acc, n) => acc + n, 0);
 const gcdOf = (a: number, b: number): number => (b === 0 ? a : gcdOf(b, a % b));
 const isSimplest = (list: number[]): boolean => list.reduce((acc, n) => gcdOf(acc, n), 0) === 1;

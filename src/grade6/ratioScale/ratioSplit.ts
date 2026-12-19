@@ -1,5 +1,5 @@
 import { fractionText } from '../../grade5/decimals/dec';
-import { builderFor, createG6Activity, decimalAnswer, gcd, NS as ROOT, pick, randomInt, ratioText, shuffledOptions, textQuestion, UNITS, type G6Builder, type G6Difficulty, type RandomSource } from './common';
+import { builderFor, ltr, createG6Activity, decimalAnswer, gcd, NS as ROOT, pick, randomInt, ratioText, shuffledOptions, textQuestion, UNITS, type G6Builder, type G6Difficulty, type RandomSource } from './common';
 
 /**
  * Topic `grade6RatioSplit`: splitting an amount by a ratio. How many equal parts the ratio makes, the size of one part, a
@@ -59,7 +59,7 @@ export const partsBuilder: G6Builder = builderFor((difficulty, random, index) =>
     random,
     difficulty,
     typedFrom: 'intermediate',
-    payload: { promptKey: `${NS}.prompt.parts.${kind}`, promptParams: { total, ratio: ratioText(parts) }, visual: { kind: 'none' }, explainKey: `${NS}.explain.parts.${kind}` },
+    payload: { promptKey: `${NS}.prompt.parts.${kind}`, promptParams: { total, ratio: ltr(ratioText(parts)) }, visual: { kind: 'none' }, explainKey: `${NS}.explain.parts.${kind}` },
   });
 });
 
@@ -99,7 +99,7 @@ export const splitBuilder: G6Builder = builderFor((difficulty, random, index) =>
     random,
     difficulty,
     typedFrom: 'intermediate',
-    payload: { promptKey: `${NS}.prompt.split`, promptParams: { total, ratio: ratioText(parts), who: ordinal(who) }, visual: { kind: 'none' }, explainKey: `${NS}.explain.split` },
+    payload: { promptKey: `${NS}.prompt.split`, promptParams: { total, ratio: ltr(ratioText(parts)), who: ordinal(who) }, visual: { kind: 'none' }, explainKey: `${NS}.explain.split` },
   });
 });
 
@@ -139,7 +139,7 @@ export const fractionBuilder: G6Builder = builderFor((difficulty, random, index)
   const { parts, who } = spec;
   const total = sum(parts);
   const p = parts[who];
-  const params = { ratio: ratioText(parts), who: ordinal(who) };
+  const params = { ratio: ltr(ratioText(parts)), who: ordinal(who) };
   if (difficulty === 'hard') {
     return decimalAnswer({
       id: `g6rsf-${index}`,
@@ -217,7 +217,7 @@ export const differenceBuilder: G6Builder = builderFor((difficulty, random, inde
     random,
     difficulty,
     typedFrom: 'intermediate',
-    payload: { promptKey: `${NS}.prompt.difference.${ask}`, promptParams: { diff, ratio: ratioText(parts), who: ordinal(who) }, visual: { kind: 'none' }, explainKey: `${NS}.explain.difference` },
+    payload: { promptKey: `${NS}.prompt.difference.${ask}`, promptParams: { diff, ratio: ltr(ratioText(parts)), who: ordinal(who) }, visual: { kind: 'none' }, explainKey: `${NS}.explain.difference` },
   });
 });
 
@@ -250,7 +250,7 @@ export const storyBuilder: G6Builder = builderFor((difficulty, random, index) =>
     random,
     difficulty,
     typedFrom: 'intermediate',
-    payload: { promptKey: `${NS}.prompt.story.${scene}`, promptParams: { total, ratio: ratioText(parts), who: ordinal(who) }, visual: { kind: 'none' }, explainKey: `${NS}.explain.story` },
+    payload: { promptKey: `${NS}.prompt.story.${scene}`, promptParams: { total, ratio: ltr(ratioText(parts)), who: ordinal(who) }, visual: { kind: 'none' }, explainKey: `${NS}.explain.story` },
   });
 });
 

@@ -12,6 +12,9 @@ type PayloadInput = Omit<G5Payload, 'response' | 'optionStyle'> & { response?: G
 /** A ratio written as the book does: `3 : 5`, with spaces, left to right. */
 export const ratioText = (parts: readonly number[]): string => parts.join(' : ');
 
+/** A ratio or scale inside a Hebrew sentence: isolated left to right, so `3 : 6 : 1` is not reordered by the surrounding right-to-left text. */
+export const ltr = (text: string): string => `\u2066${text}\u2069`;
+
 const gcdOf = (a: number, b: number): number => (b === 0 ? Math.abs(a) : gcdOf(b, a % b));
 
 /** The ratio in lowest terms, as a key: two ratios have the same value exactly when their keys are equal. */

@@ -1,4 +1,4 @@
-import { builderFor, createG6Activity, decimalAnswer, gcd, NS as ROOT, pick, randomInt, ratioChoice, ratioKey, ratioText, shuffledOptions, textQuestion, UNITS, type G6Builder, type G6Difficulty, type RandomSource } from './common';
+import { builderFor, ltr, createG6Activity, decimalAnswer, gcd, NS as ROOT, pick, randomInt, ratioChoice, ratioKey, ratioText, shuffledOptions, textQuestion, UNITS, type G6Builder, type G6Difficulty, type RandomSource } from './common';
 
 /**
  * Topic `grade6Ratio`: ratio. Writing a ratio in the right order (the order matters), the simplest form of a ratio, equal
@@ -209,7 +209,7 @@ export const batchBuilder: G6Builder = builderFor((difficulty, random, index) =>
   const x = parts[given] * m;
   const answer = parts[ask] * m;
   const names = scene === 'mix' ? BATCH_THREE.map((name) => i18n(`items.${name}`)) : [i18n(`batch.${scene}.a`), i18n(`batch.${scene}.b`)];
-  const params: Record<string, string | number> = scene === 'mix' ? { ratio: ratioText(parts), x, given: names[given], ask: names[ask], a: names[0], b: names[1], c: names[2] } : { ratio: ratioText(parts), x, given: names[given], ask: names[ask], a: names[0], b: names[1], unit: i18n(`batch.${scene}.unit`) };
+  const params: Record<string, string | number> = scene === 'mix' ? { ratio: ltr(ratioText(parts)), x, given: names[given], ask: names[ask], a: names[0], b: names[1], c: names[2] } : { ratio: ltr(ratioText(parts)), x, given: names[given], ask: names[ask], a: names[0], b: names[1], unit: i18n(`batch.${scene}.unit`) };
   return decimalAnswer({
     id: `g6rab-${index}`,
     prompt: `batch ${scene} ${ratioText(parts)} ${x} ${given}`,
