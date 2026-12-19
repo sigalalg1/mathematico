@@ -199,7 +199,9 @@ describe('migration from v1', () => {
     localStorage.setItem('mathematico-fox:v1:guest', JSON.stringify({ v: 1, count: 30, unlocked: [], fresh: [], look: {}, dance: 'random', counted: [] }));
     const s = readFox('guest');
     expect(s.v).toBe(2);
-    expect(s.owned).toHaveLength(WARDROBE_ITEMS.length);
+    // a v1 profile keeps what the old rules gave it; the items added later (never gated by practice) are only bought
+    expect(s.owned).toHaveLength(WARDROBE_ITEMS.filter((i) => Number.isFinite(i.unlockAt)).length);
+    expect(s.owned).not.toContain('cape');
     expect(balanceOf(s)).toBe(1000);
   });
 

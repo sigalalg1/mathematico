@@ -43,8 +43,48 @@ describe('MyFoxScreen', () => {
     expect(screen.getByTestId('fox-page').textContent).toContain('1 מתוך 2');
     expect(screen.getAllByTestId(/^fox-item-/)).toHaveLength(8);
     fireEvent.click(screen.getByTestId('fox-next'));
-    expect(screen.getAllByTestId(/^fox-item-/)).toHaveLength(1);
+    expect(screen.getAllByTestId(/^fox-item-/)).toHaveLength(4); // 12 style items: 8 + 4
     expect(screen.getByTestId('fox-next')).toBeDisabled();
+  });
+
+  it('second icon sheet: a new item is priced, bought, worn, and shares its slot with the old items', () => {
+    seed({});
+    renderWithProviders(<MyFoxScreen />);
+    fireEvent.click(screen.getByTestId('fox-cat-fun'));
+    expect(screen.getAllByTestId(/^fox-item-/)).toHaveLength(5);
+    expect(screen.getByTestId('fox-price-cape').textContent).toBe('150');
+    fireEvent.click(screen.getByTestId('fox-item-cape'));
+    expect(screen.getByTestId('fox-buy').textContent).toBe('קניה ב-150 אסימונים');
+    fireEvent.click(screen.getByTestId('fox-buy'));
+    expect(screen.getByTestId('fox-balance').textContent).toBe('850 אסימונים');
+    expect(screen.getByTestId('fox-stage').querySelector('[data-item="cape"]')).not.toBeNull();
+    // no animation yet: the button stays disabled with the explaining caption
+    expect(screen.getByTestId('fox-show')).toBeDisabled();
+    expect(screen.getByTestId('fox-caption').textContent).toContain('אין אנימציה');
+    fireEvent.click(screen.getByTestId('fox-save'));
+    expect(readFox('guest').look).toEqual({ back: 'cape' });
+    expect(readFox('guest').owned).toEqual(['cape']);
+  });
+
+  it('second icon sheet: head items replace each other, a worn pair draws on both sides, hand props replace each other', () => {
+    seed(ALL);
+    renderWithProviders(<MyFoxScreen />);
+    const stage = screen.getByTestId('fox-stage');
+    fireEvent.click(screen.getByTestId('fox-cat-fun'));
+    fireEvent.click(screen.getByTestId('fox-item-top-hat'));
+    fireEvent.click(screen.getByTestId('fox-item-astro-helmet'));
+    expect(stage.querySelector('[data-item="top-hat"]')).toBeNull();
+    expect(stage.querySelector('[data-item="astro-helmet"]')).not.toBeNull();
+    fireEvent.click(screen.getByTestId('fox-item-magic-wand'));
+    fireEvent.click(screen.getByTestId('fox-item-camera'));
+    expect(stage.querySelector('[data-item="magic-wand"]')).toBeNull();
+    expect(stage.querySelector('[data-item="camera"]')).not.toBeNull();
+    fireEvent.click(screen.getByTestId('fox-cat-sport'));
+    fireEvent.click(screen.getByTestId('fox-item-wristbands'));
+    expect(stage.querySelectorAll('[data-slot="wrist"]')).toHaveLength(2);
+    // the wristbands go together with a held prop and a helmet
+    expect(stage.querySelector('[data-item="camera"]')).not.toBeNull();
+    expect(stage.querySelector('[data-item="astro-helmet"]')).not.toBeNull();
   });
 
   it('saves the look and the dance per profile and confirms', () => {
