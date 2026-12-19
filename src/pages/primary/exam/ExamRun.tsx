@@ -10,6 +10,7 @@ import { subjectToneForTopic } from '../../../topicsPicker/subjectTone';
 import { AUTO_ADVANCE_MS } from '../../../training/components/TrainingPlayScreen';
 import type { TrainingQuestionRenderProps } from '../../../training/components/TrainingPlayScreen';
 import { useTestModeExamRun } from '../../../testmode/hooks';
+import { CompanionFox } from '../../../wardrobe/CompanionFox';
 import '../../../training/components/TrainingActivity.css';
 
 interface ExamRunProps {
@@ -260,6 +261,7 @@ export function ExamRun({ exam, onFinish, onLeave }: ExamRunProps) {
         {announce}
       </p>
 
+      <CompanionFox />
       {leaving && <LeaveDialog onStay={closeLeave} onLeave={onLeave} />}
     </div>
   );
