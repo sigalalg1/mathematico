@@ -61,6 +61,8 @@
       "accountLink": "Account details and password",
       "progressLink": "My progress",
       "feedbackTitle": "Feedback after an answer",
+      "companionLabel": "The fox keeps me company while I practise",
+      "companionHint": "Your fox sits small in a corner of the screen during practice and exams, and now and then makes a little move.",
       "fields": {
         "nickname": {
           "label": "What is your name? A nickname is fine too",

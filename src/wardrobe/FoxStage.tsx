@@ -27,18 +27,20 @@ export function FoxStage({ look, label, className }: FoxStageProps) {
     <div className={`fox-stage-box${className ? ` ${className}` : ''}`}>
       <div className="fox-stage" role="img" aria-label={label} data-testid="fox-stage" style={stageVars}>
         <img className="fox-stage-base" src={FOX_BASE_IMAGE} alt="" draggable={false} style={{ ...baseBoxStyle(), zIndex: BASE_Z }} />
-        {layers.map(({ item, placement }) => (
-          <img
-            key={item.id}
-            className="fox-stage-item"
-            data-item={item.id}
-            data-slot={item.slot}
-            src={item.image}
-            alt=""
-            draggable={false}
-            style={{ ...placementStyle(placement), zIndex: SLOT_Z[item.slot] }}
-          />
-        ))}
+        {layers.flatMap(({ item, placement }) =>
+          [placement, ...(placement.also ?? [])].map((p, index) => (
+            <img
+              key={`${item.id}-${index}`}
+              className="fox-stage-item"
+              {...(index === 0 ? { 'data-item': item.id } : { 'data-item-copy': item.id })}
+              data-slot={item.slot}
+              src={item.wornImage ?? item.image}
+              alt=""
+              draggable={false}
+              style={{ ...placementStyle(p), zIndex: SLOT_Z[item.slot] }}
+            />
+          )),
+        )}
       </div>
     </div>
   );

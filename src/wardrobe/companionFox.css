@@ -1,0 +1,72 @@
+/* The practice companion: small, fixed in a bottom corner, never interactive, never part of the page's height. */
+.cx-companion {
+  position: fixed;
+  inset-block-end: 6px;
+  inset-inline-start: 6px;
+  width: 72px;
+  height: 72px;
+  container-type: size;
+  pointer-events: none;
+  user-select: none;
+  z-index: 5;
+  opacity: 0.95;
+}
+
+.cx-companion-fox {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+}
+
+@media (max-width: 600px) {
+  .cx-companion {
+    width: 56px;
+    height: 56px;
+    inset-block-end: 4px;
+    inset-inline-start: 4px;
+  }
+}
+
+.cx-companion[data-gesture='bob'] .cx-companion-fox {
+  animation: cx-companion-bob 1.6s ease-in-out 1;
+}
+.cx-companion[data-gesture='tilt'] .cx-companion-fox {
+  animation: cx-companion-tilt 1.6s ease-in-out 1;
+}
+.cx-companion[data-gesture='hop'] .cx-companion-fox {
+  animation: cx-companion-hop 1.2s ease-out 1;
+}
+
+@keyframes cx-companion-bob {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-4px); }
+  60% { transform: translateY(1px); }
+}
+@keyframes cx-companion-tilt {
+  0%, 100% { transform: rotate(0); }
+  35% { transform: rotate(-6deg); }
+  70% { transform: rotate(4deg); }
+}
+@keyframes cx-companion-hop {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  20% { transform: translateY(0) scaleY(0.94); }
+  50% { transform: translateY(-8px) scaleY(1.03); }
+  80% { transform: translateY(0) scaleY(0.97); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-companion-fox {
+    animation: none !important;
+  }
+}
+
+/* Phones scroll: a little room at the very end of the page so the fox never sits on the last line when scrolled to the bottom. */
+.cx-companion-spacer {
+  display: none;
+}
+@media (max-width: 600px) {
+  .cx-companion-spacer {
+    display: block;
+    height: 64px;
+  }
+}

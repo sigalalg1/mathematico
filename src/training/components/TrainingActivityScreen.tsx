@@ -17,6 +17,7 @@ import { useTrainingRecords } from '../useTrainingRecords';
 import { useTrainingSession } from '../useTrainingSession';
 import type { TrainingClock } from '../clock';
 import { useTestModePracticeRun } from '../../testmode/hooks';
+import { CompanionFox } from '../../wardrobe/CompanionFox';
 import { TrainingPlayScreen, type TrainingQuestionRenderProps } from './TrainingPlayScreen';
 import { TrainingResultsScreen } from './TrainingResultsScreen';
 import { TrainingSetupScreen } from './TrainingSetupScreen';
@@ -303,12 +304,15 @@ function TrainingRun<TPayload>({
   }
 
   return (
-    <TrainingPlayScreen
-      session={session}
-      mode={mode}
-      promptKey={promptKey}
-      renderQuestion={renderQuestion}
-      hideBuiltinFeedback={hideBuiltinFeedback}
-    />
+    <>
+      <TrainingPlayScreen
+        session={session}
+        mode={mode}
+        promptKey={promptKey}
+        renderQuestion={renderQuestion}
+        hideBuiltinFeedback={hideBuiltinFeedback}
+      />
+      <CompanionFox />
+    </>
   );
 }
