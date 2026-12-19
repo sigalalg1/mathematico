@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
 import { useAuth } from '../auth/useAuth';
 import { supabase } from '../lib/supabase';
+import { useChildProfiles } from './useChildProfiles';
 import {
   DEFAULT_PROFILE_SETTINGS,
   GUEST_PROFILE_STORAGE_KEY,
@@ -45,25 +46,38 @@ export interface UseProfileSettings {
 
 export function useProfileSettings(): UseProfileSettings {
   const { user } = useAuth();
+  // Signed in, the nickname is the active child's name (the account holds the children); sound/vibration stay account-wide.
+  const profile = useChildProfiles();
+  const activeName = profile.active?.name;
+  const activeId = profile.active?.id;
+  const updateChild = profile.update;
   const guestRaw = useSyncExternalStore(subscribeGuest, guestSnapshot, () => '');
 
   const settings = useMemo(() => {
-    if (user) return readUserProfile(user);
+    if (user) return { ...readUserProfile(user), nickname: activeName ?? readUserProfile(user).nickname };
     if (!guestRaw) return { ...DEFAULT_PROFILE_SETTINGS };
     try {
       return normalizeProfileSettings(JSON.parse(guestRaw));
     } catch {
       return readGuestProfile();
     }
-  }, [user, guestRaw]);
+  }, [user, guestRaw, activeName]);
 
   const save = useCallback(
     async (patch: Partial<ProfileSettings>): Promise<SaveProfileResult> => {
-      if (user) return saveUserProfile(supabase, user, patch);
+      if (user) {
+        const { nickname, ...rest } = patch;
+        if (nickname !== undefined && activeId) {
+          const renamed = await updateChild(activeId, { name: nickname });
+          if (!renamed.ok) return { ok: false, error: renamed.error === 'unavailable' ? 'unavailable' : 'failed' };
+        }
+        if (Object.keys(rest).length === 0) return { ok: true, settings: { ...readUserProfile(user), nickname: nickname ?? activeName ?? '' } };
+        return saveUserProfile(supabase, user, rest);
+      }
       const next = normalizeProfileSettings({ ...readGuestProfile(), ...patch });
       return writeGuestProfile(next) ? { ok: true, settings: next } : { ok: false, error: 'failed' };
     },
-    [user],
+    [user, activeId, activeName, updateChild],
   );
 
   return { settings, nickname: settings.nickname, save };

@@ -768,3 +768,60 @@
   justify-content: center;
   text-decoration: none;
 }
+
+/* ------------------------------------------------------- child profiles (#150) */
+
+[data-band='primary'] .cx-children-card h2 {
+  margin: 0 0 var(--space-2);
+  font-size: 22px;
+}
+
+[data-band='primary'] .cx-child-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+[data-band='primary'] .cx-child-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-width: 88px;
+  min-height: 48px;
+  padding: 6px 16px;
+  border: 1.5px solid var(--cx-purple-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--cx-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+[data-band='primary'] .cx-child-chip.is-active {
+  background: var(--cx-purple-soft, #ece6fb);
+  border-color: var(--cx-purple, #6d4bd8);
+  box-shadow: 0 0 0 2px var(--cx-purple, #6d4bd8) inset;
+}
+
+[data-band='primary'] .cx-child-chip-grade {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--muted);
+}
+
+[data-band='primary'] .cx-child-add {
+  margin-top: var(--space-3);
+}
+
+[data-band='primary'] .cx-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
