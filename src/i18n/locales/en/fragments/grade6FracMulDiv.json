@@ -1,0 +1,213 @@
+{
+  "topics": {
+    "grade6FractionTimesFraction": {
+      "name": "A fraction times a fraction",
+      "description": "A part of a part on a bar, the multiplication rule, mixed numbers, and comparing with the original number"
+    },
+    "grade6FractionDivFraction": {
+      "name": "Dividing fractions",
+      "description": "How many times one fraction fits into another, dividing by the reciprocal, the missing factor and mixed numbers"
+    }
+  },
+  "grade6FracMulDiv": {
+    "times": {
+      "title": "A fraction times a fraction",
+      "listIntro": "Taking a part of a fraction: multiply the numerators together and the denominators together, then check whether the result is smaller or larger than where you started.",
+      "skills": {
+        "g6FfArea": {
+          "gameName": "A part of a part on a bar",
+          "intro": "The bar is divided into parts and every part is cut again into smaller pieces. Find what part of the whole bar a small piece is.",
+          "gameDescription": "A bar, a cut and a small piece",
+          "prompt": "A part of a part",
+          "difficulty": {
+            "basic": "A fraction of one part, with denominators up to 5. Pick an answer.",
+            "intermediate": "Several coloured parts. Write the answer.",
+            "hard": "Larger denominators, and the answer in lowest terms."
+          }
+        },
+        "g6FfCompute": {
+          "gameName": "Multiplying fractions",
+          "intro": "Multiply the numerators and the denominators, and simplify when you can.",
+          "gameDescription": "A fraction times a fraction",
+          "prompt": "Multiplying fractions",
+          "difficulty": {
+            "basic": "Denominators up to 5, and the product is already in lowest terms. Pick an answer.",
+            "intermediate": "Denominators up to 9, two different denominators. Write the answer.",
+            "hard": "Denominators up to 12, you can cancel before multiplying, and the answer is in lowest terms."
+          }
+        },
+        "g6FfMixed": {
+          "gameName": "Multiplying a mixed number",
+          "intro": "Turn a mixed number into a fraction greater than 1, then multiply.",
+          "gameDescription": "A mixed number times a fraction",
+          "prompt": "Mixed number times a fraction",
+          "difficulty": {
+            "basic": "A small mixed number times a small fraction. Pick an answer.",
+            "intermediate": "A larger mixed number times a fraction. Write the answer.",
+            "hard": "A mixed number times a mixed number, and the answer in lowest terms."
+          }
+        },
+        "g6FfCompare": {
+          "gameName": "Larger or smaller",
+          "intro": "Without finishing the calculation: multiplying by a fraction less than 1 gives less, and by a fraction greater than 1 gives more.",
+          "gameDescription": "The product against the factor",
+          "prompt": "Larger or smaller",
+          "difficulty": {
+            "basic": "A fraction below or above 1.",
+            "intermediate": "Also multiplying by a fraction equal to 1.",
+            "hard": "Mixed numbers and fractions close to 1."
+          }
+        },
+        "g6FfStory": {
+          "gameName": "Part-of-a-part stories",
+          "intro": "In a story you take a part of an amount that is itself a fraction, and find how much it is.",
+          "gameDescription": "Paint, juice and ribbon",
+          "prompt": "Stories",
+          "difficulty": {
+            "basic": "Two small fractions. Pick an answer.",
+            "intermediate": "Fractions with different denominators. Write the answer.",
+            "hard": "An amount as a mixed number, and the answer in lowest terms."
+          }
+        }
+      },
+      "prompt": {
+        "area": "Every part of the bar is cut into {{c}} small pieces. The whole coloured area is divided into {{c}} equal pieces and one of them is taken. What part of the whole bar is it?",
+        "compute": "Multiply. Which result is right?",
+        "computeSimplest": "Multiply and write the result in lowest terms.",
+        "mixed": "Multiply. Write a fraction or a mixed number.",
+        "mixedSimplest": "Multiply and write the result in lowest terms.",
+        "compare": "Without calculating: which sign fits when the product is compared with the first number?",
+        "story": {
+          "paint": "A can holds {{f}} litres of paint. {{g}} of the paint in the can is used for a fence. How many litres of paint were used?",
+          "juice": "A bottle holds {{f}} litres of juice. {{g}} of the juice in the bottle is poured into a glass. How many litres of juice are in the glass?",
+          "ribbon": "A ribbon is {{f}} metres long. {{g}} of its length is cut off. How long is the piece that was cut off, in metres?"
+        }
+      },
+      "explain": {
+        "area": "The number of small pieces in the whole bar is the number of parts times the number of pieces in each part, and that is the denominator. The numerator is the number of small pieces that were taken.",
+        "compute": "Multiply numerator by numerator and denominator by denominator, then simplify. You can also cancel before multiplying.",
+        "mixed": "Turn every mixed number into a fraction greater than 1: the new numerator is the whole part times the denominator plus the numerator. Then multiply.",
+        "compare": "Multiplying a number by a fraction less than 1 gives less, and by a fraction greater than 1 gives more. A fraction whose numerator equals its denominator leaves the number unchanged.",
+        "story": "\"A part of\" means multiply. Multiply the amount by the fraction: numerator by numerator, denominator by denominator."
+      }
+    },
+    "div": {
+      "title": "Dividing fractions",
+      "listIntro": "Dividing fractions answers how many times one fraction fits into another. To divide by a fraction, multiply by its reciprocal.",
+      "skills": {
+        "g6FdHowMany": {
+          "gameName": "How many times does it fit",
+          "intro": "How many small glasses can be filled from an amount of liquid, or how many times one fraction fits into another.",
+          "gameDescription": "Glasses from a jug",
+          "prompt": "How many times",
+          "difficulty": {
+            "basic": "A glass that is one part of the jug, with a picture. Pick an answer.",
+            "intermediate": "Different denominators and a whole number result. Write the answer.",
+            "hard": "The result includes part of a glass. Write a fraction or a mixed number."
+          }
+        },
+        "g6FdCompute": {
+          "gameName": "Dividing fractions",
+          "intro": "Turn the divisor over and multiply.",
+          "gameDescription": "A fraction divided by a fraction",
+          "prompt": "Dividing fractions",
+          "difficulty": {
+            "basic": "The divisor is a fraction with numerator 1. Pick an answer.",
+            "intermediate": "Any two small fractions. Write the answer.",
+            "hard": "Denominators up to 12, you can cancel, and the answer is in lowest terms."
+          }
+        },
+        "g6FdFactors": {
+          "gameName": "The missing factor",
+          "intro": "Division is the opposite of multiplication: when a factor is missing, divide the product by the factor you know.",
+          "gameDescription": "Factor and product",
+          "prompt": "The missing factor",
+          "difficulty": {
+            "basic": "The missing factor is a whole number. Pick an answer.",
+            "intermediate": "The missing factor is a fraction. Write the answer.",
+            "hard": "The missing factor is a mixed number, and the answer in lowest terms."
+          }
+        },
+        "g6FdMixed": {
+          "gameName": "Dividing mixed numbers",
+          "intro": "Turn mixed numbers into fractions, turn the divisor over and multiply.",
+          "gameDescription": "Dividing mixed numbers",
+          "prompt": "Dividing mixed numbers",
+          "difficulty": {
+            "basic": "A mixed number divided by a fraction with numerator 1. Pick an answer.",
+            "intermediate": "A mixed number divided by a fraction. Write the answer.",
+            "hard": "A mixed number divided by a mixed number, and the answer in lowest terms."
+          }
+        },
+        "g6FdStory": {
+          "gameName": "Fraction division stories",
+          "intro": "In a story an amount is divided into portions of a given size, and you find how many portions there are.",
+          "gameDescription": "Bottles, pieces and bags",
+          "prompt": "Stories",
+          "difficulty": {
+            "basic": "A portion that is one part of a litre. Pick an answer.",
+            "intermediate": "A portion as any fraction. Write the answer.",
+            "hard": "A portion as a mixed number. Write the answer."
+          }
+        }
+      },
+      "prompt": {
+        "howMany": "How many times does {{part}} fit into {{total}}? That is the number of glasses of {{part}} litre that can be filled from {{total}} litres.",
+        "howManyPart": "How many times does {{part}} fit into {{total}}? If part of a glass is left, write it as a fraction.",
+        "compute": "Divide. Which result is right?",
+        "computeSimplest": "Divide and write the result in lowest terms.",
+        "factors": "Which factor is missing? Work with the factor you are given.",
+        "mixed": "Divide. Write a fraction or a mixed number.",
+        "mixedSimplest": "Divide and write the result in lowest terms.",
+        "story": {
+          "bottles": "There are {{total}} litres of juice, poured into small bottles of {{part}} litre each. How many bottles are filled?",
+          "pieces": "A ribbon {{total}} metres long is cut into pieces {{part}} metre long each. How many pieces are there?",
+          "bags": "There are {{total}} kg of flour, packed in bags of {{part}} kg each. How many bags are filled?"
+        }
+      },
+      "explain": {
+        "howMany": "How many times it fits is a division: divide the larger amount by the smaller one. You can turn the divisor over and multiply.",
+        "compute": "Dividing by a fraction is multiplying by its reciprocal: swap the numerator and denominator of the divisor and multiply.",
+        "factors": "Find a missing factor by dividing the product by the known factor. Then check by multiplying.",
+        "mixed": "Turn every mixed number into a fraction greater than 1, turn the divisor over and multiply.",
+        "story": "Divide the whole amount by the size of one portion. Dividing by a fraction is multiplying by its reciprocal."
+      }
+    },
+    "lessons": {
+      "part-of-a-part": {
+        "tileTitle": "A part of a part",
+        "steps": {
+          "cut": {
+            "title": "Cut a part into smaller pieces",
+            "body": "A third of the bar is cut into four equal pieces. Each small piece is a quarter of a third, which is one piece out of twelve in the whole bar."
+          },
+          "rule": {
+            "title": "Multiply numerators and denominators",
+            "body": "To multiply a fraction by a fraction, multiply the numerators together and the denominators together. Then simplify."
+          },
+          "smaller": {
+            "title": "Smaller or larger",
+            "body": "Multiplying by a fraction less than 1 gives less than the number you started with. Multiplying by a fraction greater than 1 gives more."
+          }
+        }
+      },
+      "how-many-fit": {
+        "tileTitle": "How many times does it fit",
+        "steps": {
+          "fit": {
+            "title": "How many glasses fit in the jug",
+            "body": "The jug holds three quarters of a litre. One glass is an eighth of a litre. To find how many glasses are filled, divide the three quarters by an eighth."
+          },
+          "flip": {
+            "title": "Turn the divisor over and multiply",
+            "body": "To divide by a fraction, swap its numerator and denominator and multiply. This works for any two fractions."
+          },
+          "check": {
+            "title": "Check by multiplying",
+            "body": "After dividing you can check: multiply the result by the divisor and you get the number you divided."
+          }
+        }
+      }
+    }
+  }
+}
