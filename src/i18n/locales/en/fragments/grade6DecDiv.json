@@ -1,0 +1,215 @@
+{
+  "topics": {
+    "grade6DecimalDivide": {
+      "name": "Dividing decimal numbers",
+      "description": "Dividing by a whole number and by a decimal, moving the point in both numbers, comparing a quotient with the number divided, and stories"
+    },
+    "grade6FractionToDecimal": {
+      "name": "A fraction as a decimal number",
+      "description": "A fraction is a division: write fractions and mixed numbers as decimal numbers, match them and compare them"
+    }
+  },
+  "grade6DecDiv": {
+    "divide": {
+      "title": "Dividing decimal numbers",
+      "listIntro": "Divide decimal numbers by whole numbers and by decimals, and check whether the result is larger or smaller than the number you divided.",
+      "skills": {
+        "g6DdWhole": {
+          "gameName": "A decimal divided by a whole number",
+          "intro": "Divide as with whole numbers, and put the point in the result above the point in the number divided.",
+          "gameDescription": "Dividing by a whole number",
+          "prompt": "Decimal divided by whole",
+          "difficulty": {
+            "basic": "Tenths and a divisor up to 9. Pick an answer.",
+            "intermediate": "Hundredths and a divisor up to 12. Write the answer.",
+            "hard": "The result has thousandths, with a divisor up to 9. Write the answer."
+          }
+        },
+        "g6DdByDecimal": {
+          "gameName": "How many times does a decimal fit",
+          "intro": "How many times one decimal number fits into another: divide the larger by the smaller.",
+          "gameDescription": "Dividing by a decimal",
+          "prompt": "Dividing by a decimal",
+          "difficulty": {
+            "basic": "A divisor like 0.5 or 0.25, and a whole number result. Pick an answer.",
+            "intermediate": "Different decimal divisors and a whole number result. Write the answer.",
+            "hard": "The result includes tenths. Write the answer."
+          }
+        },
+        "g6DdFamily": {
+          "gameName": "Moving the point in both numbers",
+          "intro": "When both numbers are multiplied by the same number, the quotient does not change. That is how the divisor becomes a whole number.",
+          "gameDescription": "An equal division",
+          "prompt": "Moving the point",
+          "difficulty": {
+            "basic": "A divisor and a dividend in tenths. Pick an answer.",
+            "intermediate": "A dividend in hundredths. Write the answer.",
+            "hard": "A divisor in hundredths and a dividend up to thousandths. Write the answer."
+          }
+        },
+        "g6DdCompare": {
+          "gameName": "Larger or smaller than the dividend",
+          "intro": "Without calculating: dividing by a number less than 1 gives more, and by a number greater than 1 gives less.",
+          "gameDescription": "The quotient against the dividend",
+          "prompt": "Larger or smaller",
+          "difficulty": {
+            "basic": "A clear divisor: below or above 1.",
+            "intermediate": "Also dividing by 1.",
+            "hard": "Divisors close to 1, and a divisor equal to 1."
+          }
+        },
+        "g6DdStory": {
+          "gameName": "Decimal division stories",
+          "intro": "In a story an amount is shared equally, or cut into pieces of a given length.",
+          "gameDescription": "Jars, laps, rope and pipe",
+          "prompt": "Stories",
+          "difficulty": {
+            "basic": "Sharing equally among several parts. Pick an answer.",
+            "intermediate": "Also cutting into pieces. Write the answer.",
+            "hard": "Hundredths and thousandths in the result. Write the answer."
+          }
+        }
+      },
+      "prompt": {
+        "whole": "Divide the decimal number by the whole number.",
+        "byDecimal": "How many times does the number on the right fit into the number on the left?",
+        "byDecimalPart": "How many times does the number on the right fit into the number on the left? The result is not a whole number.",
+        "family": "Both numbers are multiplied by {{k}}, and the quotient stays the same. Which number replaces the question mark?",
+        "compare": "Without calculating: which sign fits when the quotient is compared with the number being divided?",
+        "story": {
+          "jars": "{{total}} kg of seeds are packed equally into {{n}} jars. How many kg of seeds are in each jar?",
+          "laps": "A runner covers a route {{total}} km long in {{n}} equal laps. How long is one lap, in km?",
+          "rope": "A rope {{total}} metres long is cut into pieces {{part}} metres long each. How many pieces are there?",
+          "pipe": "A pipe {{total}} metres long is divided into sections {{part}} metres long each. How many sections are there?"
+        }
+      },
+      "explain": {
+        "whole": "Divide as with whole numbers and put the point in the result right above the point in the number divided. Check by multiplying.",
+        "byDecimal": "Divide the total by the number that fits into it. To make it easier, multiply both numbers by 10 or 100 until the divisor is whole.",
+        "family": "When the dividend and the divisor are multiplied by the same number, the quotient does not change. Move the point the same number of places in both.",
+        "compare": "Dividing by a number less than 1 gives more than the number you divided, and by a number greater than 1 gives less. Dividing by 1 leaves the number unchanged.",
+        "storyShare": "Divide the total amount by the number of equal parts. Put the point in the result above the point in the amount.",
+        "storyCut": "Divide the total length by the length of one piece. You can multiply both numbers by 10 or 100 to make the divisor whole."
+      }
+    },
+    "toDecimal": {
+      "title": "A fraction as a decimal number",
+      "listIntro": "A fraction is the numerator divided by the denominator. When the denominator divides 1,000 the decimal number is exact.",
+      "skills": {
+        "g6FtdDivide": {
+          "gameName": "From a fraction to a decimal",
+          "intro": "Divide the numerator by the denominator and write the result as a decimal number.",
+          "gameDescription": "A fraction equals a decimal",
+          "prompt": "Fraction as a decimal",
+          "difficulty": {
+            "basic": "Denominators 2, 4, 5 and 10. Pick an answer.",
+            "intermediate": "Denominators 8, 20, 25, 40 and 50. Write the answer.",
+            "hard": "Denominators 40, 125, 200, 250 and 500. Write the answer."
+          }
+        },
+        "g6FtdRemainder": {
+          "gameName": "Division, mixed and improper",
+          "intro": "When the number divided is larger than the divisor, the result is greater than 1. Write it as a decimal number.",
+          "gameDescription": "Division with a remainder as a decimal",
+          "prompt": "Division and mixed numbers",
+          "difficulty": {
+            "basic": "Dividing whole numbers with a divisor of 2, 4 or 5. Pick an answer.",
+            "intermediate": "Mixed numbers whose fraction has a denominator up to 25. Write the answer.",
+            "hard": "Improper fractions with denominators like 8, 40 and 125. Write the answer."
+          }
+        },
+        "g6FtdMatch": {
+          "gameName": "Which fraction equals the decimal",
+          "intro": "Match a decimal number to the fraction that stands for it.",
+          "gameDescription": "Match a fraction to a decimal",
+          "prompt": "Matching a fraction and a decimal",
+          "difficulty": {
+            "basic": "Decimals like 0.5 and 0.25. Pick a fraction.",
+            "intermediate": "Decimals like 0.125 and 0.35. Pick a fraction.",
+            "hard": "Decimals greater than 1, with a mixed number as the answer. Pick one."
+          }
+        },
+        "g6FtdCompare": {
+          "gameName": "Comparing a fraction with a decimal",
+          "intro": "To compare a fraction with a decimal number, write both in the same form.",
+          "gameDescription": "A fraction against a decimal",
+          "prompt": "Fraction and decimal",
+          "difficulty": {
+            "basic": "A fraction and a decimal that differ by one or two tenths. Pick a sign.",
+            "intermediate": "Also a fraction exactly equal to the decimal. Pick a sign.",
+            "hard": "Fractions greater than 1 with small differences. Pick a sign."
+          }
+        },
+        "g6FtdStory": {
+          "gameName": "Fraction and decimal stories",
+          "intro": "An amount is given as a fraction, and a digital device shows it as a decimal number.",
+          "gameDescription": "Ribbon, tank and sack",
+          "prompt": "Stories",
+          "difficulty": {
+            "basic": "Fractions with denominators 2, 4, 5 and 10. Pick an answer.",
+            "intermediate": "Denominators 8, 20, 25, 40 and 50. Write the answer.",
+            "hard": "An amount as a mixed number. Write the answer."
+          }
+        }
+      },
+      "prompt": {
+        "divide": "Write the fraction as a decimal number.",
+        "division": "Divide and write the result as a decimal number.",
+        "mixed": "Write the mixed number as a decimal number.",
+        "improper": "Write the fraction as a decimal number.",
+        "match": "Which fraction is equal to the decimal number?",
+        "compare": "Which sign fits when the fraction is compared with the decimal number?",
+        "story": {
+          "ribbon": "The length of a ribbon, in metres, is given as a fraction. How many metres is that, written as a decimal number?",
+          "tank": "The amount of water in a tank, in litres, is given as a fraction. How many litres is that, written as a decimal number?",
+          "sack": "The weight of a sack, in kg, is given as a fraction. How many kg is that, written as a decimal number?"
+        }
+      },
+      "explain": {
+        "divide": "A fraction is a division: divide the numerator by the denominator. You can also expand the fraction to a denominator of 10, 100 or 1,000.",
+        "division": "Divide until nothing is left: after the remainder put a point and keep dividing tenths, hundredths and thousandths.",
+        "mixed": "The whole number stays before the point, and the fraction is written as a decimal after the point.",
+        "improper": "Divide the numerator by the denominator. Or write the fraction as a mixed number and its fraction part as a decimal.",
+        "match": "Write each fraction as a decimal by dividing, and check which one equals the given number. A fraction keeps its value when simplified.",
+        "compare": "Write the fraction as a decimal, then compare tenths, hundredths and thousandths in order.",
+        "story": "Divide the numerator by the denominator to write the amount as a decimal. A whole part in front of the fraction stays before the point."
+      }
+    },
+    "lessons": {
+      "divide-decimals": {
+        "tileTitle": "Dividing decimal numbers",
+        "steps": {
+          "whole": {
+            "title": "Dividing by a whole number",
+            "body": "Divide as with whole numbers, and the point in the result goes right above the point in the number divided. Check by multiplying."
+          },
+          "point": {
+            "title": "Move the point in both numbers",
+            "body": "Multiply both numbers by 10 or 100 so that the divisor is whole. The quotient stays the same."
+          },
+          "fit": {
+            "title": "How many times does it fit",
+            "body": "Dividing by a decimal tells how many times it fits into another number. Dividing by a number less than 1 gives more."
+          }
+        }
+      },
+      "fraction-as-decimal": {
+        "tileTitle": "A fraction as a decimal number",
+        "steps": {
+          "divide": {
+            "title": "A fraction is a division",
+            "body": "Three quarters is 3 divided by 4, which is 0.75. Divide the numerator by the denominator."
+          },
+          "mixed": {
+            "title": "A mixed number",
+            "body": "In a mixed number the whole part stays before the point, and the fraction is written as a decimal after the point."
+          },
+          "match": {
+            "title": "Back to a fraction",
+            "body": "A decimal can be written as a fraction with a denominator of 10, 100 or 1,000, and then simplified."
+          }
+        }
+      }
+    }
+  }
+}
