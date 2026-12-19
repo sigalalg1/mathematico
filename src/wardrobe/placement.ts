@@ -11,6 +11,8 @@
  *   w       width of the accessory (the height follows the accessory's own aspect ratio)
  *   rot     rotation in degrees, clockwise, around the accessory's centre
  *   sy      optional vertical scale (e.g. 0.6 squashes headphones so the cups stay beside the face)
+ *   flip    optional mirror (a shoe drawn for the left foot, mirrored for the right one)
+ *   also    optional further copies of the same picture (the second wrist, the second foot); each copy has its own cx, cy, rot, w
  * The stage adds a margin around the fox image (STAGE_PAD, also in % of the base box) so props that stick out of the
  * fox (a racket, a skateboard under the feet) are never clipped.
  *
@@ -29,10 +31,17 @@ export interface Placement {
   rot: number;
   /** Optional vertical squash/stretch (1 = the art's own proportions), applied after the rotation. */
   sy?: number;
+  /** Mirror the picture left to right (applied before the rotation). */
+  flip?: boolean;
+  /** More copies of the worn picture (a pair: the other wrist, the other foot). */
+  also?: Omit<Placement, 'also'>[];
 }
 
-/** Stacking order of the slots (higher is in front). The skateboard goes under the fox, the held prop in front of it. */
-export const SLOT_Z: Record<string, number> = { feet: 5, body: 20, face: 30, head: 40, clip: 45, hand: 50 };
+/**
+ * Stacking order of the slots (higher is in front). The cape / backpack go behind the fox and the skateboard under it; shoes
+ * and socks are over the fox's feet; the held prop is in front of everything.
+ */
+export const SLOT_Z: Record<string, number> = { back: 8, feet: 5, shoes: 15, body: 20, wrist: 22, neck: 25, face: 30, head: 40, clip: 45, hand: 50 };
 export const BASE_Z = 10;
 
 export const PLACEMENTS: Record<string, Placement> = {
@@ -52,6 +61,23 @@ export const PLACEMENTS: Record<string, Placement> = {
   ukulele: { cx: 52, cy: 70, w: 40, rot: -35 },
   microphone: { cx: 86, cy: 67, w: 15, rot: 20 },
   skateboard: { cx: 61, cy: 95.5, w: 74, rot: 28 },
+  // second icon sheet
+  backpack: { cx: 61.5, cy: 55, w: 60, rot: 0 },
+  cape: { cx: 61.5, cy: 60, w: 78, rot: 0 },
+  scarf: { cx: 61.5, cy: 54.5, w: 31, rot: 0 },
+  'bow-tie': { cx: 61.5, cy: 46, w: 17, rot: 0 },
+  beanie: { cx: 61.7, cy: 9.2, w: 44, rot: 0 },
+  'top-hat': { cx: 61.5, cy: 5.5, w: 38, rot: 0 },
+  'astro-helmet': { cx: 61.7, cy: 24, w: 66, rot: 0 },
+  'water-bottle': { cx: 35.5, cy: 67.5, w: 11.5, rot: 0 },
+  'magic-wand': { cx: 97, cy: 63.5, w: 22, rot: 18 },
+  violin: { cx: 36, cy: 68, w: 26, rot: 8 },
+  drum: { cx: 60, cy: 73.5, w: 40, rot: 0 },
+  camera: { cx: 38, cy: 68.5, w: 24, rot: 0 },
+  wristbands: { cx: 36.2, cy: 64.4, w: 10.5, rot: 22, also: [{ cx: 85.2, cy: 63.9, w: 10.5, rot: -22, flip: true }] },
+  socks: { cx: 32.5, cy: 94, w: 18, rot: 0, also: [{ cx: 87.8, cy: 94, w: 18, rot: 0, flip: true }] },
+  sneakers: { cx: 32.2, cy: 95.8, w: 23.5, rot: 0, also: [{ cx: 88.2, cy: 95.8, w: 23.5, rot: 0, flip: true }] },
+  'roller-skates': { cx: 32.5, cy: 94.5, w: 22, rot: 0, also: [{ cx: 87.8, cy: 94.5, w: 22, rot: 0, flip: true }] },
 };
 
 const TOTAL_W = 100 + STAGE_PAD.left + STAGE_PAD.right;
@@ -71,11 +97,11 @@ export function baseBoxStyle() {
 }
 
 /** CSS (all percentages of the stage) for one accessory. The image keeps its own aspect ratio via `height: auto`. */
-export function placementStyle(p: Placement) {
+export function placementStyle(p: Omit<Placement, 'also'>) {
   return {
     left: `${((STAGE_PAD.left + p.cx) / TOTAL_W) * 100}%`,
     top: `${((STAGE_PAD.top + p.cy) / TOTAL_H) * 100}%`,
     width: `${(p.w / TOTAL_W) * 100}%`,
-    transform: `translate(-50%, -50%) rotate(${p.rot}deg) scale(1, ${p.sy ?? 1})`,
+    transform: `translate(-50%, -50%) rotate(${p.rot}deg) scale(${p.flip ? -1 : 1}, ${p.sy ?? 1})`,
   };
 }
