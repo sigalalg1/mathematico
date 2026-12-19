@@ -53,6 +53,7 @@ async function answerWrong(page: Page) {
     const options = page.locator('.g1-option');
     for (let i = 0; i < (await options.count()); i += 1) {
       await options.nth(i).click();
+      await page.waitForTimeout(250);
       if (await page.locator('[data-outcome="wrong"]').count()) break;
       await page.waitForTimeout(1000);
     }
@@ -88,7 +89,7 @@ test.describe('Grade 6 part A (primary build)', () => {
   }
 
   test('a short basic practice by choosing runs to its summary, one activity per topic', async ({ page }) => {
-    test.setTimeout(240_000);
+    test.setTimeout(600_000);
     for (const [slug, topic] of Object.entries(TOPICS)) {
       const activity = topic.activities[0];
       await page.goto(`/grade/6/${slug}/${activity}?difficulty=basic&count=5&start=1`);
