@@ -18,6 +18,7 @@ import { useTrainingSession } from '../useTrainingSession';
 import type { TrainingClock } from '../clock';
 import { useTestModePracticeRun } from '../../testmode/hooks';
 import { CompanionFox } from '../../wardrobe/CompanionFox';
+import { emitCompanionAnswer } from '../../wardrobe/companionReactions';
 import { TrainingPlayScreen, type TrainingQuestionRenderProps } from './TrainingPlayScreen';
 import { TrainingResultsScreen } from './TrainingResultsScreen';
 import { TrainingSetupScreen } from './TrainingSetupScreen';
@@ -261,6 +262,11 @@ function TrainingRun<TPayload>({
     const timer = window.setTimeout(lastAnswer.isCorrect ? advance : retrySameQuestion, beat);
     return () => window.clearTimeout(timer);
   }, [phase, lastAnswer, advance, retrySameQuestion, feedbackTiming?.correct, feedbackTiming?.wrong]);
+
+  // The companion fox reacts to each graded answer.
+  useEffect(() => {
+    if (phase === 'feedback' && lastAnswer) emitCompanionAnswer(lastAnswer.isCorrect ? 'correct' : 'wrong');
+  }, [phase, lastAnswer]);
 
   const result = session.result;
   useEffect(() => {

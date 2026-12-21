@@ -1,4 +1,6 @@
 import { expect, test, type Page } from './fixtures';
+import { seededSession } from '../src/grade1/a04a07/common';
+import { NUMBERS_TO_20_CONFIG } from '../src/grade1/a04a07/numbersTo20';
 
 const PORT = Number(process.env.PW_PORT ?? 4173);
 const PRIMARY_URL = `http://127.0.0.1:${Number(process.env.PW_PRIMARY_PORT ?? PORT + 20)}`;
@@ -6,9 +8,12 @@ const MIDDLE_URL = `http://127.0.0.1:${Number(process.env.PW_MIDDLE_PORT ?? PORT
 
 const PRACTICE = '/grade/4/multiplication/multiplication-tables?count=5&start=1';
 const EXAM = '/exam?start=personal&grade=4';
+const SHOTS = '/private/tmp/claude-501/s/737998264711/scratchpad';
+const PINNED_SEED = Math.floor(0.5 * 0xffffffff);
 const VIEWPORTS = [
   { width: 1280, height: 720 },
   { width: 1024, height: 768 },
+  { width: 768, height: 1024 },
   { width: 390, height: 844 },
 ] as const;
 
@@ -65,6 +70,65 @@ test.describe('primary practice companion fox', () => {
       if (viewport.width === 390) await page.screenshot({ path: '/private/tmp/claude-501/s/737998264711/scratchpad/companion-exam-390.png' });
     });
   }
+
+  test('floats continuously, reacts to a right and a wrong answer, and keeps clear of the content', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.addInitScript(() => {
+      Math.random = () => 0.5;
+    });
+    await page.goto('/grade/1/numbers-to-20?count=8&start=1');
+    const fox = page.getByTestId('companion-fox');
+    await expect(fox).toBeVisible();
+    // The hover is a running animation on the float wrapper (and a ground shadow), not a rare gesture.
+    const floating = await fox.locator('.cx-companion-float').evaluate((el) => getComputedStyle(el).animationName);
+    expect(floating).toBe('cx-companion-float');
+    expect((await fox.boundingBox())!.width).toBeGreaterThanOrEqual(96);
+    await expect(fox).toHaveAttribute('data-gesture', 'none');
+
+    const questions = seededSession(NUMBERS_TO_20_CONFIG, 'basic', 8, PINNED_SEED);
+    await expect(page.getByTestId('g1-question')).toBeVisible();
+    await page.getByTestId(`tr-option-${questions[0].answer}`).click();
+    await expect(fox).toHaveAttribute('data-gesture', 'happy');
+    await fox.screenshot({ path: `${SHOTS}/companion-react-1.png` });
+    await page.waitForTimeout(250);
+    await fox.screenshot({ path: `${SHOTS}/companion-react-2.png` });
+    await page.waitForTimeout(250);
+    await fox.screenshot({ path: `${SHOTS}/companion-react-3.png` });
+    await expectNoOverlap(page);
+    const bubble = page.getByTestId('companion-bubble');
+    if (await bubble.count()) {
+      const b = (await bubble.boundingBox())!;
+      for (const item of await contentBoxes(page)) {
+        const hit = b.x < item.x + item.w && b.x + b.width > item.x && b.y < item.y + item.h && b.y + b.height > item.y;
+        expect(hit, `bubble covers ${item.name}`).toBe(false);
+      }
+      await page.screenshot({ path: `${SHOTS}/companion-bubble-1280.png` });
+    }
+    await expect(fox).toHaveAttribute('data-gesture', 'none', { timeout: 4000 });
+
+    // A wrong answer: a gentle nod.
+    await expect(page.getByTestId('g1-question')).toBeVisible();
+    await page.waitForTimeout(1600);
+    const wrong = await page.locator('[data-testid^="tr-option-"]').evaluateAll(
+      (els, right) => els.map((el) => el.getAttribute('data-testid')).find((id) => id !== `tr-option-${right}`),
+      questions[1].answer,
+    );
+    await page.getByTestId(wrong!).click();
+    await expect(fox).toHaveAttribute('data-gesture', 'nod');
+  });
+
+  test('speech bubble is hidden on phones', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(PRACTICE);
+    await expect(page.getByTestId('companion-fox')).toBeAttached();
+    await page.evaluate(() => {
+      const el = document.createElement('div');
+      el.className = 'cx-companion-bubble';
+      el.textContent = 'x';
+      document.querySelector('.cx-companion')!.appendChild(el);
+    });
+    expect(await page.locator('.cx-companion-bubble').evaluate((el) => getComputedStyle(el).display)).toBe('none');
+  });
 
   test('the profile switch turns it off, persists across reloads and turns it back on', async ({ page }) => {
     await page.goto(PRACTICE);
