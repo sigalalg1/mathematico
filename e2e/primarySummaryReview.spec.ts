@@ -102,6 +102,9 @@ test.describe('primary summary: percent chart and review of mistakes', () => {
         await expect(page.getByTestId('fox-dance')).toBeVisible();
         await expect(page.getByTestId('fox-dance-again')).toBeVisible();
         await expect(page.getByTestId('summary-tokens-balance')).toBeVisible();
+        const foxLink = page.getByTestId('summary-fox-link');
+        await expect(foxLink).toHaveAttribute('href', '/activity?tab=fox');
+        if (vp.width < 600) expect((await foxLink.boundingBox())!.height).toBeGreaterThanOrEqual(44);
         const metrics = await page.evaluate(() => ({
           sw: document.documentElement.scrollWidth,
           iw: window.innerWidth,

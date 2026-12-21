@@ -55,6 +55,29 @@ describe('practice summary rewards', () => {
     expect(screen.queryByTestId('summary-tokens-earned')).toBeNull();
     expect(screen.queryByTestId('fox-happy')).toBeNull();
     expect(screen.getByTestId('summary-tokens-balance').textContent).toContain('1016 אסימונים');
+    // the balance-only state still links to my fox
+    expect(screen.getByTestId('summary-fox-link')).toHaveAttribute('href', '/activity?tab=fox');
+  });
+
+  it('turns the balance line into a link to my fox', () => {
+    renderResults(result('s9', 4, 5));
+    const link = screen.getByTestId('summary-fox-link');
+    expect(link.tagName).toBe('A');
+    expect(link).toHaveAttribute('href', '/activity?tab=fox');
+    expect(link.textContent).toBe('יש לך 1030 אסימונים · לשועל שלי›');
+  });
+
+  it('pluralises the linked balance in he and en', async () => {
+    const { default: i18n } = await import('../../i18n');
+    for (const [lng, count, text] of [
+      ['he', 1, 'יש לך אסימון אחד · לשועל שלי'],
+      ['he', 2, 'יש לך שני אסימונים · לשועל שלי'],
+      ['he', 1050, 'יש לך 1050 אסימונים · לשועל שלי'],
+      ['en', 1, 'You have 1 token · To my fox'],
+      ['en', 1050, 'You have 1050 tokens · To my fox'],
+    ] as const) {
+      expect(i18n.t('myFox.balanceToFox', { lng, tokens: i18n.t('myFox.tokens', { lng, count }) })).toBe(text);
+    }
   });
 
   it('says calmly that the daily limit was reached and still counts the practice', () => {
