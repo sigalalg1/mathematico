@@ -11,6 +11,7 @@ import { AUTO_ADVANCE_MS } from '../../../training/components/TrainingPlayScreen
 import type { TrainingQuestionRenderProps } from '../../../training/components/TrainingPlayScreen';
 import { useTestModeExamRun } from '../../../testmode/hooks';
 import { CompanionFox } from '../../../wardrobe/CompanionFox';
+import { emitCompanionAnswer } from '../../../wardrobe/companionReactions';
 import '../../../training/components/TrainingActivity.css';
 
 interface ExamRunProps {
@@ -109,14 +110,17 @@ export function ExamRun({ exam, onFinish, onLeave }: ExamRunProps) {
       const next = [...answers, answer];
       setAnswers(next);
       if (answer.status === 'skipped') {
+        emitCompanionAnswer('neutral');
         setAnnounce(t('primary.exam.run.skippedAnnounce'));
         goNext(next);
       } else if (exam.deferred) {
+        emitCompanionAnswer('neutral'); // not graded on screen: the fox stays out of right and wrong
         setAnnounce(t('primary.exam.run.answerSaved'));
         goNext(next);
       } else {
         // Immediate-feedback exams only: the child is told right or wrong on screen, so the sound may be too.
         giveAnswerFeedback(answer.status === 'correct'); // once per question: handledRef above
+        emitCompanionAnswer(answer.status === 'correct' ? 'correct' : 'wrong');
         setShown(answer);
       }
     },
