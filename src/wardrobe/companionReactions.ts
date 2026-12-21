@@ -4,6 +4,8 @@
  * celebration; a long quiet spell -> a small nudge. Reactions are rate-limited and the speech bubble is rare.
  */
 
+import type { AnswerInfo } from './companionGestures';
+
 export type AnswerOutcome = 'correct' | 'wrong' | 'neutral';
 export const REACTIONS = ['happy', 'celebrate', 'nod', 'nudge'] as const;
 export type Reaction = (typeof REACTIONS)[number];
@@ -88,11 +90,11 @@ export function pickLine<T>(lines: readonly T[], rng: () => number): T | null {
 
 /* ---- the tiny event bus: the engines call emitCompanionAnswer, the companion listens ---- */
 
-type Listener = (outcome: AnswerOutcome) => void;
+type Listener = (outcome: AnswerOutcome, info?: AnswerInfo) => void;
 const listeners = new Set<Listener>();
 
-export function emitCompanionAnswer(outcome: AnswerOutcome): void {
-  listeners.forEach((listener) => listener(outcome));
+export function emitCompanionAnswer(outcome: AnswerOutcome, info?: AnswerInfo): void {
+  listeners.forEach((listener) => listener(outcome, info));
 }
 
 export function subscribeCompanionAnswers(listener: Listener): () => void {
