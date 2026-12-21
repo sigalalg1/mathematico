@@ -62,6 +62,7 @@
     "bought": "קנית {{name}}! עכשיו הוא שלך.",
     "alreadyOwned": "{{name}} כבר שלך.",
     "balanceLabel": "יש לך {{tokens}}",
+    "balanceToFox": "יש לך {{tokens}} · לשועל שלי",
     "balanceAria": "מאזן האסימונים: {{tokens}}",
     "selected": "נבחר",
     "clear": "בלי אביזרים",

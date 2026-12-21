@@ -62,6 +62,7 @@
     "bought": "You bought {{name}}! It is yours now.",
     "alreadyOwned": "{{name}} is already yours.",
     "balanceLabel": "You have {{tokens}}",
+    "balanceToFox": "You have {{tokens}} · To my fox",
     "balanceAria": "Token balance: {{tokens}}",
     "selected": "Selected",
     "clear": "No accessories",

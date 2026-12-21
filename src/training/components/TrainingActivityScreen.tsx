@@ -263,10 +263,17 @@ function TrainingRun<TPayload>({
     return () => window.clearTimeout(timer);
   }, [phase, lastAnswer, advance, retrySameQuestion, feedbackTiming?.correct, feedbackTiming?.wrong]);
 
-  // The companion fox reacts to each graded answer.
+  // The companion fox reacts to each graded answer. The last question's correct answer also says how long the feedback stays,
+  // so the fox only starts its end-of-practice dance where it would be seen (the summary has its own dance otherwise).
+  const { index: questionIndex, total: questionTotal } = session;
+  const correctHoldMs = feedbackTiming?.correct ?? CORRECT_FEEDBACK_MS;
   useEffect(() => {
-    if (phase === 'feedback' && lastAnswer) emitCompanionAnswer(lastAnswer.isCorrect ? 'correct' : 'wrong');
-  }, [phase, lastAnswer]);
+    if (phase !== 'feedback' || !lastAnswer) return;
+    emitCompanionAnswer(lastAnswer.isCorrect ? 'correct' : 'wrong', {
+      last: lastAnswer.isCorrect && questionIndex === questionTotal - 1,
+      holdMs: correctHoldMs,
+    });
+  }, [phase, lastAnswer, questionIndex, questionTotal, correctHoldMs]);
 
   const result = session.result;
   useEffect(() => {

@@ -642,6 +642,43 @@
   margin: 0;
 }
 
+/* the balance line is a link to "my fox": a 44px tap target that borrows its
+   height from negative margins so the layout does not grow */
+.tr-fox-balance-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  margin-block: -12px;
+  padding-inline: 8px;
+  color: var(--calm-teal, #39736e);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  border-radius: 8px;
+}
+
+.tr-fox-balance-link:hover {
+  text-decoration-thickness: 2px;
+  color: var(--calm-ink, #1f2d2a);
+}
+
+.tr-fox-balance-link:focus-visible {
+  outline: 3px solid var(--calm-focus, #2a6df4);
+  outline-offset: 2px;
+}
+
+.tr-fox-balance-chevron {
+  display: inline-block;
+  font-size: 1.2em;
+  line-height: 1;
+}
+
+[dir='rtl'] .tr-fox-balance-chevron {
+  transform: scaleX(-1);
+}
+
 .tr-fox-earn-row {
   display: flex;
   align-items: center;

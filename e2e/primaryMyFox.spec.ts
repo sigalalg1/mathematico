@@ -432,6 +432,13 @@ test.describe('primary: my fox (wardrobe, rewards)', () => {
     await expect(page.getByTestId('summary-tokens-balance')).toContainText('1025 אסימונים');
     await expect(page.getByTestId('fox-unlock')).toHaveCount(0);
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/tokens-summary-1280.png` });
+    // the balance line leads to my fox without a full reload
+    await page.evaluate(() => { (window as unknown as { __keep: boolean }).__keep = true; });
+    await page.getByTestId('summary-fox-link').click();
+    await expect(page).toHaveURL(/\/activity\?tab=fox/);
+    expect(await page.evaluate(() => (window as unknown as { __keep?: boolean }).__keep)).toBe(true);
+    await page.goBack();
+    await expect(page.getByTestId('summary-fox-link')).toBeVisible();
     await page.reload();
     const state = await foxState(page);
     expect(state.count).toBe(1);

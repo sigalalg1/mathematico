@@ -120,11 +120,15 @@ export function ExamRun({ exam, onFinish, onLeave }: ExamRunProps) {
       } else {
         // Immediate-feedback exams only: the child is told right or wrong on screen, so the sound may be too.
         giveAnswerFeedback(answer.status === 'correct'); // once per question: handledRef above
-        emitCompanionAnswer(answer.status === 'correct' ? 'correct' : 'wrong');
+        // The last question's feedback stays up (1.8 s when right, until the button when wrong): room for the fox's mini-dance.
+        emitCompanionAnswer(answer.status === 'correct' ? 'correct' : 'wrong', {
+          last: index === total - 1,
+          holdMs: answer.status === 'correct' ? AUTO_ADVANCE_MS : Number.POSITIVE_INFINITY,
+        });
         setShown(answer);
       }
     },
-    [answers, exam.deferred, goNext, index, t],
+    [answers, exam.deferred, goNext, index, t, total],
   );
 
   const submit = useCallback((value: string) => record(answerQuestion(exam, index, value)), [exam, index, record]);

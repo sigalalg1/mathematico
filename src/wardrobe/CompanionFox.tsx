@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { getActiveBand } from "../bands/bands";
@@ -15,6 +15,14 @@ import {
   type ClickGesture,
 } from "./companionFun";
 import {
+  FINALE_STEPS,
+  GESTURE_DURATION_MS,
+  pickNoRepeat,
+  pickReactionGesture,
+  shouldPlayFinale,
+} from "./companionGestures";
+import {
+  GESTURES,
   planNextGesture,
   seededRandom,
   type Gesture,
@@ -29,19 +37,10 @@ import {
   subscribeCompanionAnswers,
   type BubbleKind,
   type CompanionState,
-  type Reaction,
 } from "./companionReactions";
 import "./companionFox.css";
 
-/** How long one idle gesture plays (matches the CSS). */
-const GESTURE_PLAY_MS = 1600;
-/** How long each reaction plays (matches the CSS; all stay under the 1.5 s reaction gap). */
-const REACTION_PLAY_MS: Record<Reaction, number> = {
-  happy: 1000,
-  celebrate: 1400,
-  nod: 1100,
-  nudge: 1200,
-};
+const playMs = (gesture: string): number => GESTURE_DURATION_MS[gesture] ?? 1400;
 
 function prefersReducedMotion(): boolean {
   return (
@@ -62,17 +61,22 @@ function prefersReducedMotion(): boolean {
  * appears rarely (not on phones). With reduced motion it is static. Hidden when switched off.
  */
 type PlayfulGesture = ClickGesture;
+/** Any gesture name the CSS knows (idle, reaction variants, the dance steps, the click gestures). */
+type GestureName = Gesture | PlayfulGesture | string;
 
 export function CompanionFox({ variant = "page" }: { variant?: "page" | "slot" } = {}) {
   const { state } = useFox();
   const { enabled } = useCompanionPref();
   const { t } = useTranslation();
   const [reduced] = useState(prefersReducedMotion);
-  const [gesture, setGesture] = useState<Gesture | Reaction | PlayfulGesture | null>(null);
+  const [gesture, setGesture] = useState<GestureName | null>(null);
+  const [finale, setFinale] = useState<{ gesture: string; ms: number } | null>(null);
   const [fun, setFun] = useState<string | null>(null);
   const [bubble, setBubble] = useState<string | null>(null);
   const [seed] = useState(() => Math.floor(Math.random() * 2 ** 32));
   const reactingRef = useRef(false);
+  /** The last gesture that played, whoever played it: the next one is never the same. */
+  const lastPlayedRef = useRef<string | null>(null);
   const tRef = useRef(t);
   useEffect(() => {
     tRef.current = t;
@@ -99,12 +103,15 @@ export function CompanionFox({ variant = "page" }: { variant?: "page" | "slot" }
     let timer = 0;
     let clear = 0;
     const plan = () => {
-      const next = planNextGesture(rng, Date.now(), lastAt);
+      const next = planNextGesture(rng, Date.now(), lastAt, lastPlayedRef.current);
       timer = window.setTimeout(() => {
         lastAt = Date.now();
         if (!reactingRef.current) {
-          setGesture(next.gesture);
-          clear = window.setTimeout(() => setGesture(null), GESTURE_PLAY_MS);
+          // Drawn when it plays, so a reaction in the meantime cannot make it a repeat.
+          const gesture = pickNoRepeat(GESTURES, rng, lastPlayedRef.current as Gesture | null);
+          lastPlayedRef.current = gesture;
+          setGesture(gesture);
+          clear = window.setTimeout(() => setGesture(null), playMs(gesture));
         }
         plan();
       }, next.delayMs);
@@ -122,6 +129,8 @@ export function CompanionFox({ variant = "page" }: { variant?: "page" | "slot" }
     const rng = seededRandom(seed ^ 0x9e3779b9);
     let companion: CompanionState = initialCompanionState;
     let playTimer = 0;
+    let danceTimer = 0;
+    const danceStepTimers: number[] = [];
     let bubbleTimer = 0;
     let idleTimer = 0;
 
@@ -137,11 +146,13 @@ export function CompanionFox({ variant = "page" }: { variant?: "page" | "slot" }
       const reaction = result.reaction;
       window.clearTimeout(playTimer);
       reactingRef.current = true;
-      setGesture(reaction);
+      const variant = pickReactionGesture(reaction, rng, lastPlayedRef.current);
+      lastPlayedRef.current = variant;
+      setGesture(variant);
       playTimer = window.setTimeout(() => {
         reactingRef.current = false;
         setGesture(null);
-      }, REACTION_PLAY_MS[reaction]);
+      }, playMs(variant));
       if (result.bubble) {
         window.clearTimeout(bubbleTimer);
         window.clearTimeout(funRef.current.timer);
@@ -163,13 +174,43 @@ export function CompanionFox({ variant = "page" }: { variant?: "page" | "slot" }
       }, IDLE_NUDGE_MS);
     };
     armIdle();
-    const unsubscribe = subscribeCompanionAnswers((outcome) => {
-      play(reactToAnswer(companion, outcome, Date.now(), rng));
+    // The end-of-practice mini-dance: the steps one after the other, on top of whatever was playing.
+    const dance = () => {
+      window.clearTimeout(playTimer);
+      window.clearTimeout(danceTimer);
+      reactingRef.current = true;
+      let at = 0;
+      danceStepTimers.splice(0).forEach((id) => window.clearTimeout(id));
+      FINALE_STEPS.forEach((step) => {
+        const start = () => {
+          setGesture(step.gesture);
+          setFinale({ gesture: step.gesture, ms: step.ms });
+        };
+        if (at === 0) start();
+        else danceStepTimers.push(window.setTimeout(start, at));
+        at += step.ms;
+      });
+      lastPlayedRef.current = FINALE_STEPS[FINALE_STEPS.length - 1].gesture;
+      danceTimer = window.setTimeout(() => {
+        reactingRef.current = false;
+        setGesture(null);
+        setFinale(null);
+      }, at);
+    };
+    const unsubscribe = subscribeCompanionAnswers((outcome, info) => {
+      if (shouldPlayFinale(outcome, info)) {
+        companion = { ...reactToAnswer(companion, outcome, Date.now(), rng).state, lastReactionAt: Date.now() };
+        dance();
+      } else {
+        play(reactToAnswer(companion, outcome, Date.now(), rng));
+      }
       armIdle();
     });
     return () => {
       unsubscribe();
       window.clearTimeout(playTimer);
+      window.clearTimeout(danceTimer);
+      danceStepTimers.forEach((id) => window.clearTimeout(id));
       window.clearTimeout(bubbleTimer);
       window.clearTimeout(idleTimer);
       reactingRef.current = false;
@@ -225,6 +266,8 @@ export function CompanionFox({ variant = "page" }: { variant?: "page" | "slot" }
       data-variant={variant}
       {...interactive}
       data-gesture={gesture ?? "none"}
+      data-finale={finale ? "true" : "false"}
+      style={finale ? ({ "--cx-dur": `${finale.ms}ms` } as CSSProperties) : undefined}
       data-reduced={reduced ? "true" : "false"}
     >
       {shownBubble ? (

@@ -178,7 +178,10 @@ export function TrainingResultsScreen({
             </p>
           )}
           <p className="tr-fox-balance" data-testid="summary-tokens-balance">
-            {t('myFox.balanceLabel', { tokens: t('myFox.tokens', { count: balance }) })}
+            <Link className="tr-fox-balance-link" to="/activity?tab=fox" data-testid="summary-fox-link">
+              {t('myFox.balanceToFox', { tokens: t('myFox.tokens', { count: balance }) })}
+              <span className="tr-fox-balance-chevron" aria-hidden="true">›</span>
+            </Link>
           </p>
         </div>
       )}

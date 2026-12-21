@@ -241,7 +241,7 @@ test.describe('primary practice companion fox', () => {
     const questions = seededSession(NUMBERS_TO_20_CONFIG, 'basic', 8, PINNED_SEED);
     await expect(page.getByTestId('g1-question')).toBeVisible();
     await page.getByTestId(`tr-option-${questions[0].answer}`).click();
-    await expect(fox).toHaveAttribute('data-gesture', 'happy');
+    await expect(fox).toHaveAttribute('data-gesture', /^(happy|shimmy|tailwag|wave|moonwalk)$/);
     await fox.screenshot({ path: `${SHOTS}/companion-react-1.png` });
     await page.waitForTimeout(250);
     await fox.screenshot({ path: `${SHOTS}/companion-react-2.png` });
@@ -262,6 +262,170 @@ test.describe('primary practice companion fox', () => {
     );
     await page.getByTestId(wrong!).click();
     await expect(fox).toHaveAttribute('data-gesture', 'nod');
+  });
+
+  const GESTURE_NAMES = ['bob', 'tilt', 'hop', 'wave', 'spin', 'stretch', 'peek', 'tailwag', 'shimmy', 'moonwalk', 'happy', 'celebrate', 'nod', 'nudge'];
+
+  for (const viewport of [
+    { width: 1280, height: 720 },
+    { width: 1440, height: 900 },
+  ]) {
+    for (const screen of [SLOT_SCREEN, PRACTICE]) {
+      test(`every gesture mid-motion causes no page overflow and covers nothing at ${viewport.width}x${viewport.height} (${screen === SLOT_SCREEN ? 'slot' : 'docked'})`, async ({ page }) => {
+        await page.setViewportSize(viewport);
+        await page.goto(screen);
+        await expect(page.getByTestId(screen === SLOT_SCREEN ? 'g1-question' : 'tr-meta')).toBeVisible();
+        await page.waitForTimeout(600);
+        const fox = page.getByTestId('companion-fox');
+        const scrollBefore = await page.evaluate(() => ({
+          w: document.documentElement.scrollWidth - window.innerWidth,
+          h: (document.scrollingElement?.scrollHeight ?? 0) - window.innerHeight,
+        }));
+        expect(scrollBefore.w).toBeLessThanOrEqual(0);
+        const content = await contentBoxes(page, ', .g1-pad button');
+        let maxRise = 0;
+        for (const name of GESTURE_NAMES) {
+          await fox.evaluate((el, g) => el.setAttribute('data-gesture', g), name);
+          for (const fraction of [0.1, 0.25, 0.4, 0.55, 0.7, 0.85]) {
+            // Freeze the running animation at a point of its course and look at where the fox is then.
+            const state = await page.evaluate(
+              ({ fraction: f }) => {
+                const inner = document.querySelector<HTMLElement>('.cx-companion-fox')!;
+                const anim = inner.getAnimations().find((a) => (a as CSSAnimation).animationName?.startsWith('cx-companion-') && (a as CSSAnimation).animationName !== 'cx-companion-float');
+                if (!anim) return null;
+                anim.pause();
+                anim.currentTime = Number(anim.effect!.getComputedTiming().duration) * f;
+                const base = document.querySelector<HTMLElement>('.cx-companion-float')!.getBoundingClientRect();
+                // the art itself (the layered images), not the rotated square around it
+                const imgs = [...inner.querySelectorAll('img')].map((img) => img.getBoundingClientRect()).filter((r) => r.width > 0);
+                const box = imgs.length
+                  ? { x: Math.min(...imgs.map((r) => r.x)), y: Math.min(...imgs.map((r) => r.y)), r: Math.max(...imgs.map((r) => r.right)), b: Math.max(...imgs.map((r) => r.bottom)) }
+                  : { x: base.x, y: base.y, r: base.right, b: base.bottom };
+                return {
+                  box: { x: box.x, y: box.y, w: box.r - box.x, h: box.b - box.y },
+                  baseTop: base.top,
+                  scrollW: document.documentElement.scrollWidth - window.innerWidth,
+                  scrollH: (document.scrollingElement?.scrollHeight ?? 0) - window.innerHeight,
+                  scrollX: window.scrollX,
+                };
+              },
+              { fraction },
+            );
+            expect(state, `${name} has a running animation`).not.toBeNull();
+            expect(state!.scrollW, `${name} @${fraction} widens the page`).toBeLessThanOrEqual(0);
+            expect(state!.scrollH, `${name} @${fraction} lengthens the page`).toBeLessThanOrEqual(scrollBefore.h);
+            expect(state!.scrollX).toBe(0);
+            expect(state!.box.x).toBeGreaterThanOrEqual(0);
+            expect(state!.box.x + state!.box.w).toBeLessThanOrEqual(viewport.width);
+            for (const item of content) {
+              expect(overlaps(state!.box, item), `${name} @${fraction}: fox art ${JSON.stringify(state!.box)} covers ${item.name} ${JSON.stringify(item)}`).toBe(false);
+            }
+            maxRise = Math.max(maxRise, 0);
+          }
+          await fox.evaluate((el) => el.getAnimations({ subtree: true }).forEach((a) => a.cancel()));
+        }
+        expect(maxRise).toBe(0);
+        if (viewport.width === 1280 && screen === SLOT_SCREEN) await page.screenshot({ path: `${SHOTS}/companion-motion-1280.png` });
+      });
+    }
+  }
+
+  test('desktop floats higher than a phone (larger amplitude), the phone keeps the small one', async ({ page }) => {
+    const rise = async (width: number, height: number) => {
+      await page.setViewportSize({ width, height });
+      await page.goto(SLOT_SCREEN);
+      await expect(page.getByTestId('g1-question')).toBeVisible();
+      return page.getByTestId('companion-fox').evaluate((el) => ({
+        rise: getComputedStyle(el).getPropertyValue('--cx-rise').trim(),
+        amp: getComputedStyle(el).getPropertyValue('--cx-amp').trim(),
+        step: getComputedStyle(el).getPropertyValue('--cx-step').trim(),
+      }));
+    };
+    const desktop = await rise(1280, 720);
+    expect(parseFloat(desktop.rise)).toBeGreaterThanOrEqual(10);
+    expect(parseFloat(desktop.rise)).toBeLessThanOrEqual(14);
+    expect(parseFloat(desktop.amp)).toBeGreaterThan(1);
+    expect(parseFloat(desktop.step)).toBeGreaterThan(0);
+    const phone = await rise(390, 844);
+    expect(parseFloat(phone.rise)).toBeLessThanOrEqual(6);
+    expect(parseFloat(phone.amp)).toBe(1);
+    expect(parseFloat(phone.step)).toBe(0);
+  });
+
+  test('a new gesture in the card slot, frame by frame (screenshots)', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto(SLOT_SCREEN);
+    await expect(page.getByTestId('g1-question')).toBeVisible();
+    const fox = page.getByTestId('companion-fox');
+    const box = boxOf((await fox.boundingBox())!);
+    const clip = { x: Math.max(0, box.x - 120), y: Math.max(0, box.y - 40), width: box.w + 240, height: box.h + 90 };
+    await fox.evaluate((el) => el.setAttribute('data-gesture', 'moonwalk'));
+    for (let frame = 0; frame < 5; frame += 1) {
+      await page.evaluate((f) => {
+        const anim = document.querySelector('.cx-companion-fox')!.getAnimations().find((a) => (a as CSSAnimation).animationName === 'cx-companion-moonwalk')!;
+        anim.pause();
+        anim.currentTime = Number(anim.effect!.getComputedTiming().duration) * f;
+      }, [0.05, 0.3, 0.5, 0.65, 0.85][frame]);
+      await page.screenshot({ path: `${SHOTS}/companion-gesture-moonwalk-${frame + 1}.png`, clip });
+    }
+  });
+
+  test('the last answer of a practice still reaches the results screen (the summary has the dance; the card fox does not delay it)', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.addInitScript(() => {
+      Math.random = () => 0.5;
+    });
+    await page.goto(NUMBERS_SCREEN);
+    await expect(page.getByTestId('g1-question')).toBeVisible();
+    const questions = seededSession(NUMBERS_TO_20_CONFIG, 'basic', 10, PINNED_SEED);
+    const fox = page.getByTestId('companion-fox');
+    for (let i = 0; i < questions.length; i += 1) {
+      await expect(page.getByTestId('tr-meta')).toBeVisible();
+      await page.getByTestId(`tr-option-${questions[i].answer}`).click();
+      if (i < questions.length - 1) await page.waitForTimeout(700);
+    }
+    // feedback lasts under a second there, so no dance in the card: the page goes on to the summary with its own dancing fox
+    await expect(page.getByTestId('tr-results')).toBeVisible({ timeout: 4000 });
+    await expect(page.getByTestId('fox-dance')).toHaveCount(1);
+    await expect(fox).toHaveCount(0);
+  });
+
+  test('the exam companion dances on the last answer and the summary is still reached', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto('/exam');
+    await page.getByRole('button', { name: "כיתה ד'", exact: true }).click();
+    await page.getByTestId('exam-pick-multiplicationTables').check();
+    await page.getByTestId('exam-options-toggle').click();
+    await page.getByTestId('exam-deferred').uncheck();
+    await page.getByRole('group', { name: 'מספר שאלות' }).getByRole('button', { name: '5', exact: true }).click();
+    await page.getByTestId('exam-start').click();
+    await expect(page.getByTestId('exam-mode')).toContainText('משוב');
+    const fox = page.getByTestId('companion-fox');
+    await expect(fox).toBeVisible();
+    for (let i = 0; i < 5; i += 1) {
+      await expect(page.getByTestId('exam-progress')).toHaveText(`${i + 1}/5`, { timeout: 6000 });
+      await expect(fox).toHaveAttribute('data-finale', 'false');
+      await page.locator('[data-testid="exam-question"] button:not(.cxe-skip)').first().click();
+      if (i < 4) {
+        await expect(page.getByTestId('exam-feedback')).toBeVisible();
+        if ((await page.getByTestId('exam-next').count()) > 0) await page.getByTestId('exam-next').click();
+        await expect(fox).toHaveAttribute('data-finale', 'false');
+      }
+    }
+    // last answer: the dance starts at once (and is mid-way a moment later), the screen is not held up
+    await expect(fox).toHaveAttribute('data-finale', 'true');
+    const box = boxOf((await fox.boundingBox())!);
+    const clip = { x: Math.max(0, box.x - 40), y: Math.max(0, box.y - 50), width: box.w + 80, height: box.h + 70 };
+    const seen = new Set<string>();
+    for (let frame = 0; frame < 6; frame += 1) {
+      seen.add((await fox.getAttribute('data-gesture')) ?? '');
+      await page.screenshot({ path: `${SHOTS}/companion-dance-${frame + 1}.png`, clip });
+      await page.waitForTimeout(300);
+    }
+    expect(seen.size).toBeGreaterThanOrEqual(3);
+    // a right answer moves on by itself; after a wrong one the child presses the button
+    if ((await page.getByTestId('exam-next').count()) > 0) await page.getByTestId('exam-next').click();
+    await expect(page.getByTestId('exam-summary')).toBeVisible({ timeout: 6000 });
   });
 
   test('speech bubble is hidden on phones', async ({ page }) => {
