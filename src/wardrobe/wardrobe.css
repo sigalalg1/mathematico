@@ -651,13 +651,16 @@
   min-height: 44px;
   margin-block: -12px;
   padding-inline: 8px;
-  color: inherit;
-  text-decoration: none;
+  color: var(--calm-teal, #39736e);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
   border-radius: 8px;
 }
 
 .tr-fox-balance-link:hover {
-  text-decoration: underline;
+  text-decoration-thickness: 2px;
   color: var(--calm-ink, #1f2d2a);
 }
 
