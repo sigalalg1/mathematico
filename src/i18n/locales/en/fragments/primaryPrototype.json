@@ -1,5 +1,13 @@
 {
   "primary": {
+    "companion": {
+      "bubble": {
+        "correct": ["Well done!", "Nice one!", "Spot on!"],
+        "streak": ["Three in a row!", "What a great streak!"],
+        "wrong": ["Almost, let's go on!", "Let's try again, I'm with you"],
+        "nudge": ["Take your time", "I'm here, no rush"]
+      }
+    },
     "tabs": {
       "label": "Main navigation",
       "home": "Home",
@@ -62,7 +70,7 @@
       "progressLink": "My progress",
       "feedbackTitle": "Feedback after an answer",
       "companionLabel": "The fox keeps me company while I practise",
-      "companionHint": "Your fox sits small in a corner of the screen during practice and exams, and now and then makes a little move.",
+      "companionHint": "Your fox floats gently in a corner of the screen during practice and exams, cheering when you get it right and encouraging you when it is tricky.",
       "fields": {
         "nickname": {
           "label": "What is your name? A nickname is fine too",

@@ -3,8 +3,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CompanionFox } from '../CompanionFox';
 import { writeCompanionEnabled } from '../companionPref';
 import { foxStorageKey, emptyFoxState, writeFox } from '../foxStore';
+import { emitCompanionAnswer, IDLE_NUDGE_MS } from '../companionReactions';
 import { GESTURE_GAP_MS, GESTURE_MAX_MS, GESTURE_MIN_MS, planNextGesture, seededRandom } from '../companionSchedule';
 
+vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 vi.mock('../../bands/bands', () => ({ getActiveBand: () => 'primary' }));
 
 function mockMotion(reduce: boolean) {
@@ -59,7 +61,8 @@ describe('CompanionFox', () => {
     const { getByTestId } = render(<CompanionFox />);
     expect(getByTestId('companion-fox').dataset.gesture).toBe('none');
     let waited = 0;
-    while (getByTestId('companion-fox').dataset.gesture === 'none' && waited <= GESTURE_MAX_MS) {
+    const idleGesture = () => ['bob', 'tilt', 'hop'].includes(getByTestId('companion-fox').dataset.gesture ?? '');
+    while (!idleGesture() && waited <= GESTURE_MAX_MS) {
       act(() => void vi.advanceTimersByTime(500));
       waited += 500;
     }
@@ -69,10 +72,35 @@ describe('CompanionFox', () => {
     expect(getByTestId('companion-fox').dataset.gesture).toBe('none');
   });
 
+  it('reacts to answers: hop for right, nod for wrong, celebrate on three in a row', () => {
+    const { getByTestId } = render(<CompanionFox />);
+    const gesture = () => getByTestId('companion-fox').dataset.gesture;
+    act(() => emitCompanionAnswer('correct'));
+    expect(gesture()).toBe('happy');
+    act(() => void vi.advanceTimersByTime(2000));
+    expect(gesture()).toBe('none');
+    act(() => emitCompanionAnswer('wrong'));
+    expect(gesture()).toBe('nod');
+    act(() => void vi.advanceTimersByTime(2000));
+    for (let i = 0; i < 3; i += 1) {
+      act(() => emitCompanionAnswer('correct'));
+      if (i < 2) act(() => void vi.advanceTimersByTime(2000));
+    }
+    expect(gesture()).toBe('celebrate');
+  });
+
+  it('nudges after a long quiet spell', () => {
+    const { getByTestId } = render(<CompanionFox />);
+    act(() => void vi.advanceTimersByTime(IDLE_NUDGE_MS + 100));
+    expect(['nudge', 'bob', 'tilt', 'hop']).toContain(getByTestId('companion-fox').dataset.gesture);
+  });
+
   it('is static under reduced motion', () => {
     mockMotion(true);
     const { getByTestId } = render(<CompanionFox />);
     act(() => void vi.advanceTimersByTime(GESTURE_MAX_MS * 3));
+    expect(getByTestId('companion-fox').dataset.gesture).toBe('none');
+    act(() => emitCompanionAnswer('correct'));
     expect(getByTestId('companion-fox').dataset.gesture).toBe('none');
     expect(getByTestId('companion-fox').dataset.reduced).toBe('true');
   });
