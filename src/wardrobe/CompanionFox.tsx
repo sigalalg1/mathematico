@@ -24,9 +24,9 @@ import {
 import "./companionFox.css";
 
 /** How long one idle gesture plays (matches the CSS). */
-export const GESTURE_PLAY_MS = 1600;
+const GESTURE_PLAY_MS = 1600;
 /** How long each reaction plays (matches the CSS; all stay under the 1.5 s reaction gap). */
-export const REACTION_PLAY_MS: Record<Reaction, number> = {
+const REACTION_PLAY_MS: Record<Reaction, number> = {
   happy: 1000,
   celebrate: 1400,
   nod: 1100,
