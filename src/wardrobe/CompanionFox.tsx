@@ -1,9 +1,19 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { getActiveBand } from "../bands/bands";
 import { FoxStage } from "./FoxStage";
 import { useFox } from "./useFox";
 import { useCompanionPref } from "./companionPref";
+import { useCompanionSlotCount } from "./companionAnchor";
+import {
+  FUN_BUBBLE_MS,
+  FUN_COOLDOWN_MS,
+  FUN_LINE_COUNT,
+  pickClickGesture,
+  pickFunIndex,
+  type ClickGesture,
+} from "./companionFun";
 import {
   planNextGesture,
   seededRandom,
@@ -42,18 +52,24 @@ function prefersReducedMotion(): boolean {
 }
 
 /*
- * The practice companion (primary band): the child's fox, with the equipped look, floating gently in the bottom inline-start
- * corner of the practice and exam screens. Fixed to the window, so it never changes the page's height; pointer-events none and
- * aria-hidden (decorative). It hovers continuously, reacts to the child's answers (a happy hop, an encouraging nod, a bigger
- * celebration for three right in a row, a small nudge after a long quiet spell) and keeps the rare idle gestures for variety.
- * A tiny speech bubble appears rarely (wide screens only). With reduced motion it is static. Hidden when switched off.
+ * The practice companion (primary band): the child's fox, with the equipped look. In a practice card that has a static mascot
+ * slot (Grade 1) it takes that slot (variant "slot", see CompanionMascot): same size and place, no layout shift, and a harmless
+ * interaction (hover on mouse devices, tap or click anywhere: a gesture and a funny phrase; never navigates, never touches the
+ * answers). Everywhere else a small docked fallback floats in the bottom inline-start corner, above the Netlify badge zone
+ * (variant "page"; fixed, so it never changes the page's height; non-interactive). Either way it is aria-hidden (decorative), not
+ * focusable, hovers continuously, reacts to the child's answers (a happy hop, an encouraging nod, a bigger celebration for three
+ * right in a row, a small nudge after a long quiet spell) and keeps the rare idle gestures for variety. A tiny speech bubble
+ * appears rarely (not on phones). With reduced motion it is static. Hidden when switched off.
  */
-export function CompanionFox() {
+type PlayfulGesture = ClickGesture;
+
+export function CompanionFox({ variant = "page" }: { variant?: "page" | "slot" } = {}) {
   const { state } = useFox();
   const { enabled } = useCompanionPref();
   const { t } = useTranslation();
   const [reduced] = useState(prefersReducedMotion);
-  const [gesture, setGesture] = useState<Gesture | Reaction | null>(null);
+  const [gesture, setGesture] = useState<Gesture | Reaction | PlayfulGesture | null>(null);
+  const [fun, setFun] = useState<string | null>(null);
   const [bubble, setBubble] = useState<string | null>(null);
   const [seed] = useState(() => Math.floor(Math.random() * 2 ** 32));
   const reactingRef = useRef(false);
@@ -62,7 +78,18 @@ export function CompanionFox() {
     tRef.current = t;
   }, [t]);
 
-  const active = enabled && getActiveBand() === "primary";
+  const slotCount = useCompanionSlotCount();
+  const isSlot = variant === "slot";
+  // The page-level fox steps aside while a card slot shows the companion, so there is only ever one fox.
+  const active = enabled && getActiveBand() === "primary" && (isSlot || slotCount === 0);
+  const funRef = useRef<{ last: number | null; lastGesture: ClickGesture | null; hoverAt: number; clickAt: number; timer: number }>({
+    last: null,
+    lastGesture: null,
+    hoverAt: -Infinity,
+    clickAt: -Infinity,
+    timer: 0,
+  });
+  const bubbleUpRef = useRef(false);
 
   // Idle variety: the old rare gestures (never while a reaction plays).
   useEffect(() => {
@@ -117,8 +144,15 @@ export function CompanionFox() {
       }, REACTION_PLAY_MS[reaction]);
       if (result.bubble) {
         window.clearTimeout(bubbleTimer);
-        setBubble(bubbleText(result.bubble));
-        bubbleTimer = window.setTimeout(() => setBubble(null), BUBBLE_MS);
+        window.clearTimeout(funRef.current.timer);
+        setFun(null);
+        const text = bubbleText(result.bubble);
+        bubbleUpRef.current = text !== null;
+        setBubble(text);
+        bubbleTimer = window.setTimeout(() => {
+          bubbleUpRef.current = false;
+          setBubble(null);
+        }, BUBBLE_MS);
       }
     };
     const armIdle = () => {
@@ -139,32 +173,73 @@ export function CompanionFox() {
       window.clearTimeout(bubbleTimer);
       window.clearTimeout(idleTimer);
       reactingRef.current = false;
+      bubbleUpRef.current = false;
     };
   }, [active, reduced, seed]);
 
+  useEffect(() => {
+    const state = funRef.current;
+    return () => window.clearTimeout(state.timer);
+  }, []);
+
+  /** A hover or a tap: a funny phrase (never the same twice in a row) and, for a tap, a playful gesture. Reactions come first. */
+  const playful = (withGesture: boolean) => {
+    const state = funRef.current;
+    const now = Date.now();
+    // Hover and tap each have their own 1.2 s cooldown (a mouse hovers, then clicks); a reaction always comes first.
+    if (reactingRef.current || bubbleUpRef.current) return;
+    if (now - (withGesture ? state.clickAt : state.hoverAt) < FUN_COOLDOWN_MS) return;
+    if (withGesture) state.clickAt = now;
+    else state.hoverAt = now;
+    if (withGesture && !reduced) {
+      const next = pickClickGesture(Math.random, state.lastGesture);
+      state.lastGesture = next;
+      setGesture(next);
+      window.setTimeout(() => setGesture((current) => (current === next ? null : current)), 1000);
+    }
+    const lines = t("primary.companion.fun", { returnObjects: true }) as unknown;
+    if (!Array.isArray(lines)) return;
+    const index = pickFunIndex(Math.min(lines.length, FUN_LINE_COUNT), Math.random, state.last);
+    if (index === null || typeof lines[index] !== "string") return;
+    state.last = index;
+    window.clearTimeout(state.timer);
+    setFun(lines[index] as string);
+    state.timer = window.setTimeout(() => setFun(null), FUN_BUBBLE_MS);
+  };
+  const interactive = isSlot
+    ? {
+        onPointerEnter: (event: PointerEvent) => {
+          if (event.pointerType === "mouse") playful(false);
+        },
+        onClick: () => playful(true),
+      }
+    : {};
+
   if (!active) return null;
-  return (
-    <>
-      <div className="cx-companion-spacer" aria-hidden="true" />
-      <div
-        className="cx-companion"
-        aria-hidden="true"
-        data-testid="companion-fox"
-        data-gesture={gesture ?? "none"}
-        data-reduced={reduced ? "true" : "false"}
-      >
-        {bubble ? (
-          <div className="cx-companion-bubble" data-testid="companion-bubble">
-            {bubble}
-          </div>
-        ) : null}
-        <div className="cx-companion-shadow" />
-        <div className="cx-companion-float">
-          <div className="cx-companion-fox">
-            <FoxStage look={state.look} label="" />
-          </div>
+  const shownBubble = bubble ?? fun;
+  const fox = (
+    <div
+      className={`cx-companion${isSlot ? " cx-companion--slot" : ""}`}
+      aria-hidden="true"
+      data-testid="companion-fox"
+      data-variant={variant}
+      {...interactive}
+      data-gesture={gesture ?? "none"}
+      data-reduced={reduced ? "true" : "false"}
+    >
+      {shownBubble ? (
+        <div className="cx-companion-bubble" data-testid="companion-bubble">
+          {shownBubble}
+        </div>
+      ) : null}
+      <div className="cx-companion-shadow" />
+      <div className="cx-companion-float">
+        <div className="cx-companion-fox">
+          <FoxStage look={state.look} label="" />
         </div>
       </div>
-    </>
+    </div>
   );
+  // The docked fallback is fixed to the window: portalled to the body so no scaled or transformed ancestor (the exam fit) moves it.
+  return isSlot || typeof document === "undefined" ? fox : createPortal(fox, document.body);
 }

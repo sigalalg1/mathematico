@@ -1,6 +1,32 @@
 {
   "primary": {
     "companion": {
+      "fun": [
+        "I'm only floating, don't tell",
+        "My tail does math by itself",
+        "I'm Mathfox, almost!",
+        "I'm craving a round cookie",
+        "Zero plus zero, still cute",
+        "Foxes count stars too",
+        "I heard seven is a bit jumpy",
+        "I float and never get tired",
+        "Tail tickles, hee hee",
+        "Can you count my stripes?",
+        "Fur: 100% focus",
+        "I like math with jam",
+        "Who wants a number fries?",
+        "Shh, my tail can't know",
+        "Champion of tiny hops",
+        "A cactus? No, I'm a fox!",
+        "Extra topping: a smile",
+        "I calculate with a big grin",
+        "One tail, a thousand ideas",
+        "One eyebrow up. Two!",
+        "I'm on a number diet, yum",
+        "A small hop for math",
+        "Two ears, both super sharp",
+        "I prefer round numbers"
+],
       "bubble": {
         "correct": ["Well done!", "Nice one!", "Spot on!"],
         "streak": ["Three in a row!", "What a great streak!"],
