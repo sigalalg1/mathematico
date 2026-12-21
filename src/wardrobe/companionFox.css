@@ -5,9 +5,13 @@
 .cx-companion {
   --cx-size: 72px;
   --cx-room: 20px;
+  --cx-start-docked: 6px;
+  --cx-gap: 12px;
   position: fixed;
-  inset-block-end: 4px;
-  inset-inline-start: 6px;
+  /* The docked fallback (screens without a mascot slot in the card): kept 84 px above the bottom so it clears the bottom-right
+     badge zone (Netlify), and hugging the practice column's inline-start edge when the window is wide enough for that. */
+  inset-block-end: 84px;
+  inset-inline-start: max(var(--cx-start-docked), calc(50% - 380px - var(--cx-size) - var(--cx-gap)));
   width: var(--cx-size);
   height: calc(var(--cx-size) + var(--cx-room) + 8px);
   pointer-events: none;
@@ -18,15 +22,76 @@
 @media (min-width: 1024px) {
   .cx-companion {
     --cx-size: 96px;
-    inset-inline-start: 10px;
+    --cx-start-docked: 10px;
   }
 }
 @media (max-width: 599px) {
+  /* Phones: the page is full of answer buttons, so the fallback tucks into the bottom corner on the side away from the Netlify
+     badge (the badge is bottom-right, whichever way the text runs), small and low, where it covers nothing. */
   .cx-companion {
     --cx-size: 56px;
     --cx-room: 14px;
-    inset-inline-start: 4px;
-    inset-block-end: 2px;
+    inset-block-end: 4px;
+    inset-inline-start: auto;
+    inset-inline-end: auto;
+    left: 4px;
+  }
+}
+
+/* The docked fallback fades in after a short beat, so on a screen whose card turns out to have a mascot slot it never flashes. */
+.cx-companion:not(.cx-companion--slot) {
+  animation: cx-companion-appear 0.3s ease-out 0.45s both;
+}
+@keyframes cx-companion-appear {
+  from { opacity: 0; }
+  to { opacity: 0.95; }
+}
+
+/*
+ * In the question card's mascot slot: same box as the static mascot (64 px, 52 px on small phones), so the card does not shift;
+ * from 700 px up the fox draws 80 px, its extra 8 px per side spilling into the card's padding (negative margins keep the layout
+ * box at 64). The only interactive companion: the hit area is exactly this box. Not focusable, aria-hidden.
+ */
+.cx-companion.cx-companion--slot {
+  --cx-size: 64px;
+  --cx-room: 0px;
+  position: relative;
+  inset: auto;
+  flex: none;
+  width: var(--cx-size);
+  height: var(--cx-size);
+  pointer-events: auto;
+  z-index: 2;
+  opacity: 1;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (min-width: 700px) {
+  .cx-companion.cx-companion--slot {
+    --cx-size: 80px;
+    margin: -8px;
+  }
+}
+@media (max-width: 480px) {
+  .cx-companion.cx-companion--slot {
+    --cx-size: 52px;
+  }
+}
+.cx-companion--slot .cx-companion-float {
+  inset-block-end: 0;
+}
+.cx-companion--slot .cx-companion-shadow {
+  display: none;
+}
+.cx-companion--slot .cx-companion-fox {
+  transition: transform 0.2s ease-out;
+}
+@media (hover: hover) {
+  .cx-companion--slot {
+    cursor: pointer;
+  }
+  /* Perks up under the mouse. */
+  .cx-companion--slot:hover .cx-companion-fox {
+    transform: scale(1.1) rotate(-3deg);
   }
 }
 
@@ -86,6 +151,25 @@
 }
 .cx-companion[data-gesture='nudge'] .cx-companion-fox {
   animation: cx-companion-nudge 1.2s ease-in-out 1;
+}
+/* Playful gestures for a tap or click */
+.cx-companion[data-gesture='wiggle'] .cx-companion-fox {
+  animation: cx-companion-wiggle 0.9s ease-in-out 1;
+}
+.cx-companion[data-gesture='wink'] .cx-companion-fox {
+  animation: cx-companion-wink 1s ease-in-out 1;
+}
+@keyframes cx-companion-wiggle {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-10deg); }
+  40% { transform: rotate(9deg); }
+  60% { transform: rotate(-7deg); }
+  80% { transform: rotate(5deg); }
+}
+@keyframes cx-companion-wink {
+  0%, 100% { transform: rotate(0) scale(1, 1); }
+  35% { transform: rotate(-6deg) scale(1.08, 0.94); }
+  60% { transform: rotate(-6deg) scale(1.08, 0.94); }
 }
 
 @keyframes cx-companion-bob {
@@ -153,6 +237,22 @@
   font-weight: 600;
   animation: cx-companion-bubble 2s ease-in-out 1 both;
 }
+/* Beside the column the bubble opens toward the window edge (away from the content) and never wider than the room there. */
+.cx-companion[data-placement='beside'] .cx-companion-bubble {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  max-width: min(180px, var(--cx-bubble-room, 180px));
+}
+/* In the card's slot the bubble sits just above the fox (in the gap above the card), never over the question. */
+.cx-companion--slot .cx-companion-bubble {
+  inset-block-end: calc(100% - 8px);
+  inset-inline-start: 0;
+  max-width: none;
+  white-space: nowrap;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  z-index: 3;
+}
 @keyframes cx-companion-bubble {
   0% { opacity: 0; transform: translateY(4px); }
   12%, 85% { opacity: 1; transform: translateY(0); }
@@ -165,21 +265,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .cx-companion,
   .cx-companion-fox,
   .cx-companion-float,
   .cx-companion-shadow,
   .cx-companion-bubble {
     animation: none !important;
+    transition: none !important;
   }
-}
-
-/* Phones scroll: a little room at the very end of the page so the fox never sits on the last line when scrolled to the bottom. */
-.cx-companion-spacer {
-  display: none;
-}
-@media (max-width: 599px) {
-  .cx-companion-spacer {
-    display: block;
-    height: 84px;
+  .cx-companion--slot:hover .cx-companion-fox {
+    transform: none;
   }
 }

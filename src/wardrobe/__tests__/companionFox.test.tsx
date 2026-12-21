@@ -6,7 +6,9 @@ import { foxStorageKey, emptyFoxState, writeFox } from '../foxStore';
 import { emitCompanionAnswer, IDLE_NUDGE_MS } from '../companionReactions';
 import { GESTURE_GAP_MS, GESTURE_MAX_MS, GESTURE_MIN_MS, planNextGesture, seededRandom } from '../companionSchedule';
 
-vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
+vi.mock('react-i18next', () => ({
+  useTranslation: () => ({ t: (key: string) => (key === 'primary.companion.fun' ? ['שורה א', 'שורה ב', 'שורה ג'] : key) }),
+}));
 vi.mock('../../bands/bands', () => ({ getActiveBand: () => 'primary' }));
 
 function mockMotion(reduce: boolean) {
@@ -44,10 +46,10 @@ describe('CompanionFox', () => {
 
   it('renders the saved look, decorative and non-interactive', () => {
     writeFox('guest', { ...emptyFoxState(), owned: ['cap'], look: { head: 'cap' } });
-    const { getByTestId, container } = render(<CompanionFox />);
+    const { getByTestId } = render(<CompanionFox />);
     const box = getByTestId('companion-fox');
     expect(box.getAttribute('aria-hidden')).toBe('true');
-    expect(container.querySelector('img[data-item="cap"]')).not.toBeNull();
+    expect(document.body.querySelector('img[data-item="cap"]')).not.toBeNull();
     expect(localStorage.getItem(foxStorageKey('guest'))).not.toBeNull();
   });
 
@@ -103,5 +105,66 @@ describe('CompanionFox', () => {
     act(() => emitCompanionAnswer('correct'));
     expect(getByTestId('companion-fox').dataset.gesture).toBe('none');
     expect(getByTestId('companion-fox').dataset.reduced).toBe('true');
+  });
+});
+
+describe('CompanionFox in a card slot', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    mockMotion(false);
+    vi.useFakeTimers();
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it('shows a funny phrase on click without a tab stop, then hides it; a second tap inside the cooldown does nothing', () => {
+    const { getByTestId, queryByTestId } = render(<CompanionFox variant="slot" />);
+    const box = getByTestId('companion-fox');
+    expect(box.getAttribute('aria-hidden')).toBe('true');
+    expect(box.hasAttribute('tabindex')).toBe(false);
+    expect(box.dataset.variant).toBe('slot');
+    expect(queryByTestId('companion-bubble')).toBeNull();
+    act(() => void box.click());
+    expect(['wiggle', 'hop', 'wink']).toContain(box.dataset.gesture);
+    expect(getByTestId('companion-bubble').textContent).toMatch(/^שורה/);
+    act(() => void vi.advanceTimersByTime(1100));
+    expect(box.dataset.gesture).toBe('none');
+    // a second tap within the 1.2 s cooldown changes nothing; after it, a new phrase is shown
+    const first = getByTestId('companion-bubble').textContent;
+    act(() => void box.click());
+    expect(box.dataset.gesture).toBe('none');
+    act(() => void vi.advanceTimersByTime(200));
+    act(() => void box.click());
+    expect(getByTestId('companion-bubble').textContent).not.toBe(first);
+    act(() => void vi.advanceTimersByTime(2600));
+    expect(queryByTestId('companion-bubble')).toBeNull();
+  });
+
+  it('the page variant is not interactive', () => {
+    const { getByTestId } = render(<CompanionFox />);
+    const box = getByTestId('companion-fox');
+    act(() => void box.click());
+    expect(box.dataset.gesture).toBe('none');
+  });
+
+  it('a click while a reaction is playing is ignored (reactions keep priority)', () => {
+    const { getByTestId } = render(<CompanionFox variant="slot" />);
+    const box = getByTestId('companion-fox');
+    act(() => emitCompanionAnswer('correct'));
+    expect(box.dataset.gesture).toBe('happy');
+    act(() => void box.click());
+    expect(box.dataset.gesture).toBe('happy');
+  });
+
+  it('steps the page-level fox aside while a slot shows the companion', async () => {
+    const { registerCompanionSlot } = await import('../companionAnchor');
+    const { queryByTestId } = render(<CompanionFox />);
+    expect(queryByTestId('companion-fox')).not.toBeNull();
+    let release = () => {};
+    act(() => {
+      release = registerCompanionSlot();
+    });
+    expect(queryByTestId('companion-fox')).toBeNull();
+    act(() => release());
+    expect(queryByTestId('companion-fox')).not.toBeNull();
   });
 });

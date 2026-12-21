@@ -6,6 +6,7 @@ import { ActivityTile, ActivityTileGrid, PracticeBanner } from '../components/Ac
 import { toneForIndex } from '../components/activityTones';
 import { MathText } from '../components/MathText';
 import { Mascot, type MascotPose } from '../components/primary/Mascot';
+import { CompanionMascot } from '../wardrobe/CompanionMascot';
 import { useAuth } from '../auth/useAuth';
 import { getActivityHistory } from '../tracking/activityTracker';
 import { TrainingActivityScreen } from '../training/components/TrainingActivityScreen';
@@ -145,7 +146,7 @@ export function G1Scene({ context }: { context: TrainingQuestionRenderProps<G1Pa
   return (
     <section className="g1-scene" data-testid="g1-question" data-task={payload.task}>
       <div className="g1-ask">
-        <Mascot className="g1-mascot" pose={pose} />
+        <CompanionMascot className="g1-mascot" pose={pose} />
         <p className="g1-prompt">{t(promptKeyOf(payload))}</p>
       </div>
 
