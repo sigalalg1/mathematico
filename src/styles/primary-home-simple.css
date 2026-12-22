@@ -727,3 +727,22 @@
     justify-content: center;
   }
 }
+
+/* The fox head is part of the home link again: keep the link's box 48px tall, as the old fox link was, and let the
+   62px head spill over it, so the header keeps its height (game pages are fitted to the window). */
+[data-band='primary'] .cx-brand {
+  display: flex;
+  align-items: center;
+}
+
+[data-band='primary'] .cx-brand .brand-home-link {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+}
+
+@media (max-width: 560px) {
+  [data-band='primary'] .cx-brand .brand-home-link {
+    height: 44px;
+  }
+}
