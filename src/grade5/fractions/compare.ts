@@ -63,7 +63,13 @@ export function generateCommon(difficulty: G5Difficulty, random: RandomSource): 
   } else if (kind === 'rewrite') {
     denominator = least * (difficulty === 'hard' && random() < 0.4 ? 2 : 1);
   }
-  return { kind, a, b, denominator, isCommon, hidden: random() < 0.5 ? 0 : 1 };
+  // rewrite: never ask about a fraction that already has the target denominator (it would be compared to itself).
+  let hidden: 0 | 1 = random() < 0.5 ? 0 : 1;
+  if (kind === 'rewrite') {
+    if (a.d === denominator) hidden = 1;
+    else if (b.d === denominator) hidden = 0;
+  }
+  return { kind, a, b, denominator, isCommon, hidden };
 }
 
 export function assertSoundCommon(spec: CommonSpec): void {
@@ -71,6 +77,7 @@ export function assertSoundCommon(spec: CommonSpec): void {
   if (spec.kind === 'isCommon' && common !== spec.isCommon) throw new Error('common: wrong flag');
   if (spec.kind === 'smallest' && spec.denominator !== lcm(spec.a.d, spec.b.d)) throw new Error('common: not the smallest');
   if (spec.kind === 'rewrite' && !common) throw new Error('common: rewrite needs a common denominator');
+  if (spec.kind === 'rewrite' && (spec.hidden === 0 ? spec.a : spec.b).d === spec.denominator) throw new Error('common: rewrite asks about a fraction already in the denominator');
   if (spec.a.d === spec.b.d) throw new Error('common: denominators must differ');
 }
 
@@ -106,7 +113,8 @@ export const commonBuilder: G5Builder = builderFor((difficulty, random, index) =
     const other = spec.hidden === 0 ? b : a;
     const factor = denominator / target.d;
     const otherFactor = denominator / other.d;
-    const shownOther = `${fmtFrac(other)} = ${other.n * otherFactor}/${denominator}`;
+    // A fraction already in the target denominator is shown as it is, not as "5/12 = 5/12".
+    const shownOther = otherFactor === 1 ? fmtFrac(other) : `${fmtFrac(other)} = ${other.n * otherFactor}/${denominator}`;
     const asked = `${fmtFrac(target)} = ?/${denominator}`;
     return numericQuestion({
       id,
