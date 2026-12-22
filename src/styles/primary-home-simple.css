@@ -1,0 +1,748 @@
+/*
+ * חשבוניקס primary band: the simplified home (two big choices) and the fox + tokens chip in the header.
+ * Loaded after primary-calm.css. Every rule is scoped under [data-band='primary'].
+ */
+
+/* ------------------------------------------------------- header: fox + tokens */
+
+[data-band='primary'] .cx-fox-tokens {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-inline: 10px 12px;
+  border-radius: 999px;
+  color: var(--cx-ink);
+  font-weight: 800;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+[data-band='primary'] .cx-fox-tokens:hover,
+[data-band='primary'] .cx-fox-tokens[aria-current='page'] {
+  background: #eff4ec;
+}
+
+[data-band='primary'] .cx-fox-tokens:focus-visible {
+  outline: 3px solid var(--cx-ink);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------ header: profile chip with my fox */
+
+/* One pill: [my fox + name | jar + balance]. The two halves are separate links. */
+[data-band='primary'] .cx-me {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  border: 1px solid var(--border-strong, #c7d7d1);
+  border-radius: 999px;
+  background: #fff;
+}
+
+[data-band='primary'] .cx-me-divider {
+  flex: none;
+  width: 1px;
+  height: 26px;
+  background: var(--calm-line, #dbe1db);
+}
+
+[data-band='primary'] .cx-header-tools .cx-me .cx-user-chip {
+  min-width: 0;
+  max-width: 180px;
+  gap: 8px;
+  padding-block: 2px;
+  padding-inline: 8px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+}
+
+[data-band='primary'] .cx-header-tools .cx-me .cx-user-chip:hover,
+[data-band='primary'] .cx-header-tools .cx-me .cx-user-chip[aria-current='page'] {
+  background: #eff4ec;
+}
+
+[data-band='primary'] .cx-user-fox {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 42px;
+}
+
+[data-band='primary'] .cx-user-fox .fox-stage-mini {
+  position: relative;
+  height: 100%;
+  max-width: 100%;
+}
+
+[data-band='primary'] .cx-user-fox .fox-stage-mini > img {
+  position: absolute;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* The profile menu: the chip is its button; the panel opens under it, toward the page. */
+[data-band='primary'] .cx-profile-menu {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+}
+
+[data-band='primary'] .cx-header-tools .cx-me button.cx-user-chip {
+  font: inherit;
+  font-weight: 700;
+  color: var(--cx-purple-dark);
+  cursor: pointer;
+}
+
+[data-band='primary'] .cx-header-tools .cx-me button.cx-user-chip:focus-visible {
+  outline: 3px solid var(--cx-ink);
+  outline-offset: 2px;
+}
+
+[data-band='primary'] .cx-header-tools .cx-me .cx-user-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-band='primary'] .cx-user-caret {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  transition: transform 0.15s ease-out;
+}
+
+[data-band='primary'] .cx-user-chip.is-open .cx-user-caret {
+  transform: rotate(180deg);
+}
+
+[data-band='primary'] .cx-header-tools .cx-me .cx-user-chip.is-open {
+  background: #eff4ec;
+}
+
+[data-band='primary'] .cx-profile-menu-panel {
+  position: absolute;
+  inset-block-start: calc(100% + 8px);
+  inset-inline-end: 0;
+  z-index: 60;
+  display: grid;
+  gap: 2px;
+  min-width: 232px;
+  max-width: min(300px, calc(100vw - 24px));
+  padding: 8px;
+  border: 1px solid var(--calm-line, #dbe1db);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(35, 59, 57, 0.14);
+}
+
+[data-band='primary'] .cx-profile-menu-title {
+  margin: 4px 10px 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--calm-muted, #5f6f6a);
+}
+
+[data-band='primary'] .cx-profile-menu-item,
+[data-band='primary'] .cx-profile-menu-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--cx-ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+[data-band='primary'] .cx-profile-menu-link {
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cx-purple-dark);
+}
+
+[data-band='primary'] .cx-profile-menu-item:hover,
+[data-band='primary'] .cx-profile-menu-item:focus-visible,
+[data-band='primary'] .cx-profile-menu-link:hover,
+[data-band='primary'] .cx-profile-menu-link:focus-visible {
+  background: #eff4ec;
+  outline: none;
+}
+
+[data-band='primary'] .cx-profile-menu-item:focus-visible,
+[data-band='primary'] .cx-profile-menu-link:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--cx-purple);
+}
+
+[data-band='primary'] .cx-profile-menu-item.is-active {
+  background: #eff4ec;
+}
+
+[data-band='primary'] .cx-profile-menu-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-band='primary'] .cx-profile-menu-grade {
+  flex: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--calm-muted, #5f6f6a);
+}
+
+[data-band='primary'] .cx-profile-menu-check {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--cx-purple);
+}
+
+[data-band='primary'] .cx-profile-menu-sep {
+  height: 1px;
+  margin: 6px 4px;
+  background: var(--calm-line, #dbe1db);
+}
+
+/* Signed in: a small green dot on the fox. */
+[data-band='primary'] .cx-user-online {
+  position: absolute;
+  inset-block-end: 1px;
+  inset-inline-end: -2px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #3fae5a;
+  z-index: 20;
+}
+
+[data-band='primary'] .cx-header-tools .cx-user-chip.is-signed-in .cx-user-name {
+  font-weight: 800;
+}
+
+
+/* -------------------------------------------------------------------- home */
+
+[data-band='primary'] .cx-home-simple {
+  width: 100%;
+  max-width: 920px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 3vh, 28px);
+}
+
+[data-band='primary'] .cx-home-simple .cx-home-heading {
+  text-align: center;
+  margin-top: clamp(8px, 3vh, 32px);
+}
+
+[data-band='primary'] .cx-home-simple .cx-home-heading h1 {
+  margin: 0;
+}
+
+/* Guest name prompt */
+[data-band='primary'] .cx-name-prompt {
+  display: grid;
+  gap: 12px;
+  padding: 18px 20px;
+  border: 1px solid var(--calm-line, #dbe1db);
+  border-radius: 18px;
+  background: #fff;
+}
+
+[data-band='primary'] .cx-name-prompt-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--cx-ink);
+}
+
+[data-band='primary'] .cx-name-prompt-row {
+  display: flex;
+  gap: 10px;
+}
+
+[data-band='primary'] .cx-name-prompt-row input {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1.5px solid var(--border-strong, #c7d7d1);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 19px;
+  color: var(--cx-ink);
+  background: #fff;
+}
+
+[data-band='primary'] .cx-name-prompt-row input:focus {
+  outline: none;
+  border-color: var(--cx-purple);
+  box-shadow: 0 0 0 3px rgba(57, 115, 110, 0.18);
+}
+
+[data-band='primary'] .cx-name-prompt-row .btn {
+  flex: none;
+  min-height: 52px;
+  padding-inline: 22px;
+  font-size: 17px;
+}
+
+/* The two big choices */
+[data-band='primary'] .cx-big-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2.5vw, 24px);
+}
+
+[data-band='primary'] .cx-big-choice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: clamp(200px, 34vh, 280px);
+  padding: clamp(20px, 3vh, 32px) clamp(20px, 3vw, 32px);
+  border-radius: 24px;
+  text-decoration: none;
+  transition: transform 0.15s ease-out, filter 0.15s ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-band='primary'] .cx-big-choice.is-practice {
+  background: var(--cx-purple);
+  color: #fff;
+}
+
+[data-band='primary'] .cx-big-choice.is-exam {
+  background: var(--cx-orange);
+  color: var(--cx-ink);
+}
+
+[data-band='primary'] .cx-big-choice:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+}
+
+[data-band='primary'] .cx-big-choice:active {
+  transform: none;
+}
+
+[data-band='primary'] .cx-big-choice:focus-visible {
+  outline: 4px solid var(--cx-ink);
+  outline-offset: 3px;
+}
+
+[data-band='primary'] .cx-big-choice-icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #fff1df;
+  flex: none;
+}
+
+[data-band='primary'] .cx-big-choice-icon svg {
+  width: 54px;
+  height: 54px;
+}
+
+[data-band='primary'] .cx-big-choice-text {
+  display: grid;
+  gap: 6px;
+  margin-top: auto;
+}
+
+[data-band='primary'] .cx-big-choice-title {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+[data-band='primary'] .cx-big-choice-body {
+  font-size: 17px;
+  font-weight: 500;
+  opacity: 0.92;
+}
+
+[data-band='primary'] .cx-big-choice-arrow {
+  position: absolute;
+  inset-block-start: clamp(20px, 3vh, 32px);
+  inset-inline-end: clamp(20px, 3vw, 32px);
+  width: 30px;
+  height: 30px;
+}
+
+[dir='ltr'][data-band='primary'] .cx-big-choice-arrow {
+  transform: scaleX(-1);
+}
+
+[data-band='primary'] .cx-home-simple .cx-home-bottom {
+  margin-top: auto;
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  text-align: center;
+}
+
+[data-band='primary'] .cx-home-simple .cx-home-bottom p {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-band='primary'] .cx-big-choice {
+    transition: none;
+  }
+
+  [data-band='primary'] .cx-big-choice:hover {
+    transform: none;
+  }
+}
+
+/* Phone: the two choices stack, each a wide row (icon, text, arrow). */
+@media (max-width: 760px) {
+  [data-band='primary'] .cx-big-choices {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  [data-band='primary'] .cx-big-choice {
+    flex-direction: row;
+    align-items: center;
+    min-height: 128px;
+    padding: 20px;
+    gap: 16px;
+    border-radius: 20px;
+  }
+
+  [data-band='primary'] .cx-big-choice-icon {
+    width: 62px;
+    height: 62px;
+  }
+
+  [data-band='primary'] .cx-big-choice-icon svg {
+    width: 44px;
+    height: 44px;
+  }
+
+  [data-band='primary'] .cx-big-choice-text {
+    flex: 1 1 auto;
+    margin-top: 0;
+  }
+
+  [data-band='primary'] .cx-big-choice-title {
+    font-size: 28px;
+  }
+
+  [data-band='primary'] .cx-big-choice-body {
+    font-size: 16px;
+  }
+
+  [data-band='primary'] .cx-big-choice-arrow {
+    position: static;
+    flex: none;
+    width: 26px;
+    height: 26px;
+  }
+
+  [data-band='primary'] .cx-name-prompt-title {
+    font-size: 20px;
+  }
+}
+
+/* Narrow phones: the save button goes under the name field. */
+@media (max-width: 420px) {
+  [data-band='primary'] .cx-name-prompt-row {
+    flex-direction: column;
+  }
+
+  [data-band='primary'] .cx-name-prompt-row input {
+    flex: none;
+  }
+}
+
+/* Phone: everything stays on the logo row (the inner-page tabs keep their own row under it). */
+@media (max-width: 560px) {
+  [data-band='primary'] .cx-site-header {
+    padding-inline: 12px;
+    column-gap: 6px;
+  }
+
+  [data-band='primary'] .cx-header-tools {
+    gap: 2px;
+    min-width: 0;
+  }
+
+  [data-band='primary'] .cx-header-tools .language-switcher {
+    padding-inline: 6px;
+  }
+
+  [data-band='primary'] .cx-header-tools .cx-me .cx-user-chip {
+    max-width: 118px;
+    padding-inline: 4px 8px;
+    gap: 4px;
+  }
+
+  [data-band='primary'] .cx-user-fox {
+    width: 28px;
+    height: 36px;
+  }
+
+  [data-band='primary'] .cx-fox-tokens {
+    gap: 3px;
+    padding-inline: 6px 10px;
+    font-size: 15px;
+  }
+
+  [data-band='primary'] .cx-fox-tokens .token-jar {
+    height: 20px;
+    width: auto;
+  }
+}
+
+/* The menu panel hangs from the whole pill, so it never runs off the screen edge. */
+[data-band='primary'] .cx-me {
+  position: relative;
+}
+
+[data-band='primary'] .cx-profile-menu {
+  position: static;
+}
+
+[data-band='primary'] .cx-profile-menu-lang {
+  display: none;
+}
+
+/* Phones: the brand, the trophy and the pill share the logo row; the tools never wrap under the logo. */
+@media (max-width: 560px) {
+  [data-band='primary'] .cx-site-header {
+    justify-content: space-between;
+  }
+
+  [data-band='primary'] .cx-header-tools {
+    flex-wrap: nowrap;
+    flex: 0 1 auto;
+  }
+
+  [data-band='primary'] .cx-me {
+    min-width: 0;
+  }
+}
+
+/* Narrow phones: the language button moves into the profile menu, and the brand and pill get a little smaller. */
+@media (max-width: 430px) {
+  [data-band='primary'] .cx-header-tools .language-switcher {
+    display: none;
+  }
+
+  [data-band='primary'] .cx-profile-menu-lang {
+    display: flex;
+  }
+
+  [data-band='primary'] .cx-brand {
+    gap: 4px;
+    min-width: 0;
+  }
+
+  [data-band='primary'] .cx-fox-entry {
+    --cx-fox-size: 40px;
+    height: 40px;
+  }
+
+  [data-band='primary'] .cx-header-tools .cx-trophy-link {
+    min-width: 40px;
+    padding: 8px 4px;
+  }
+
+  [data-band='primary'] .cx-header-tools .cx-me .cx-user-chip {
+    max-width: 112px;
+    padding-inline: 2px 6px;
+  }
+
+  [data-band='primary'] .cx-fox-tokens {
+    padding-inline: 4px 8px;
+    font-size: 14px;
+  }
+}
+
+/* The smallest phones (about 360px): a smaller jar, no caret, tighter trophy. */
+@media (max-width: 380px) {
+  [data-band='primary'] .cx-user-caret {
+    display: none;
+  }
+
+  [data-band='primary'] .cx-fox-tokens .token-jar {
+    height: 16px;
+  }
+
+  [data-band='primary'] .cx-header-tools .cx-trophy-link {
+    min-width: 36px;
+    padding-inline: 2px;
+  }
+
+  [data-band='primary'] .cx-header-tools .cx-me .cx-user-chip {
+    padding-inline: 2px 4px;
+  }
+}
+
+/* The learner's fox in the pill opens "my fox": it grows a little on hover/focus and a caption appears under it
+   (drawn over the page, so nothing moves). Reduced motion: only the caption. */
+[data-band='primary'] .cx-me-fox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline-start: 6px;
+  border-radius: 999px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-band='primary'] .cx-me-fox .cx-user-fox {
+  transition: transform 0.18s ease-out;
+  transform-origin: 50% 70%;
+}
+
+[data-band='primary'] .cx-me-fox:focus-visible {
+  outline: 3px solid var(--cx-ink);
+  outline-offset: 2px;
+}
+
+[data-band='primary'] .cx-me-fox-caption {
+  position: absolute;
+  inset-block-start: calc(100% + 8px);
+  inset-inline-start: 0;
+  z-index: 40;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--cx-ink);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: opacity 0.15s ease-out, transform 0.15s ease-out;
+  pointer-events: none;
+}
+
+[data-band='primary'] .cx-me-fox:focus-visible .cx-me-fox-caption {
+  opacity: 1;
+  transform: none;
+}
+
+[data-band='primary'] .cx-me-fox:focus-visible .cx-user-fox {
+  transform: scale(1.15);
+}
+
+@media (hover: hover) {
+  [data-band='primary'] .cx-me-fox:hover .cx-me-fox-caption {
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-band='primary'] .cx-me-fox:hover .cx-user-fox {
+    transform: scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-band='primary'] .cx-me-fox .cx-user-fox,
+  [data-band='primary'] .cx-me-fox-caption {
+    transition: none;
+  }
+
+  [data-band='primary'] .cx-me-fox:hover .cx-user-fox,
+  [data-band='primary'] .cx-me-fox:focus-visible .cx-user-fox {
+    transform: none;
+  }
+}
+
+/* The name button now starts after the fox link. */
+[data-band='primary'] .cx-header-tools .cx-me .cx-user-chip {
+  padding-inline-start: 4px;
+}
+
+@media (max-width: 430px) {
+  [data-band='primary'] .cx-me-fox {
+    min-width: 34px;
+    padding-inline-start: 4px;
+  }
+
+  [data-band='primary'] .cx-header-tools .cx-me .cx-user-chip {
+    padding-inline: 2px 6px;
+  }
+}
+
+/* Phones: the tools take what is left of the logo row (basis 0), so the name shortens instead of the pill
+   dropping to a second row on pages that also have the tab row. */
+@media (max-width: 560px) {
+  [data-band='primary'] .cx-site-header .cx-header-tools {
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: flex-end;
+  }
+
+  [data-band='primary'] .cx-brand {
+    flex: none;
+  }
+}
+
+/* Tablets (up to 900px): the pill is wider than the old profile chip, so the trophy shows its icon only (its name stays
+   for assistive technology), as on phones. Keeps the logo, tabs and tools on one row without overflow. */
+@media (max-width: 900px) {
+  [data-band='primary'] .cx-header-tools .cx-trophy-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  [data-band='primary'] .cx-header-tools .cx-trophy-link {
+    padding: 8px;
+    min-width: 44px;
+    justify-content: center;
+  }
+}
+
+/* The fox head is part of the home link again: keep the link's box 48px tall, as the old fox link was, and let the
+   62px head spill over it, so the header keeps its height (game pages are fitted to the window). */
+[data-band='primary'] .cx-brand {
+  display: flex;
+  align-items: center;
+}
+
+[data-band='primary'] .cx-brand .brand-home-link {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+}
+
+@media (max-width: 560px) {
+  [data-band='primary'] .cx-brand .brand-home-link {
+    height: 44px;
+  }
+}

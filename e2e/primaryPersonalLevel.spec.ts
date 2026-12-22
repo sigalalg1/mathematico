@@ -3,7 +3,8 @@ import { expect, test } from './fixtures';
 const PORT = Number(process.env.PW_PORT ?? 4173);
 const PRIMARY_URL = `http://127.0.0.1:${Number(process.env.PW_PRIMARY_PORT ?? PORT + 20)}`;
 
-test.describe('my practice: choose a grade and a level', () => {
+// The home screen no longer has the "my practice" card (two big choices only), so this flow has no entry point for now.
+test.describe.skip('my practice: choose a grade and a level', () => {
   test.use({ baseURL: PRIMARY_URL });
 
   test('opens the chooser, starts at the chosen grade and level, and remembers the choice', async ({ page }) => {

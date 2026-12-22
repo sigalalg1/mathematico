@@ -5,7 +5,8 @@ import { renderWithProviders, resetLanguage, routeReady } from '../../../test/te
 import { setActiveBandOverride } from '../../../bands/bands';
 import { PrimaryHomePage } from '../../../pages/primary/PrimaryHomePage';
 import { PrimaryProfilePage } from '../../../pages/primary/PrimaryProfilePage';
-import { PrimaryHeaderNav, PrimaryUserChip } from '../PrimaryHeaderNav';
+import { PrimaryHeaderNav } from '../PrimaryHeaderNav';
+import { ProfileMenu as PrimaryUserChip } from '../ProfileMenu';
 import { writeGuestProfile } from '../../../profile/profileSettings';
 import he from '../../../i18n/locales/he/fragments/primaryPrototype.json';
 import en from '../../../i18n/locales/en/fragments/primaryPrototype.json';
@@ -34,50 +35,47 @@ describe('prototype copy', () => {
   });
 });
 
-describe('primary home: no history', () => {
-  it('has one main route card and two quieter secondary cards', () => {
-    renderWithProviders(<PrimaryHomePage />, ['/home']);
-    expect(screen.getByTestId('home-card-topic')).toHaveClass('cx-calm-main');
-    expect(screen.getByTestId('home-card-exam')).toHaveClass('cx-calm-card');
-    expect(screen.getByTestId('home-card-personal')).toHaveClass('cx-calm-card');
-  });
-
-  it('shows the main card and two quiet cards: topic and exam link to their screens, my practice starts a mixed set', () => {
+describe('primary home', () => {
+  it('has exactly two big choices: practice opens the topic list, test prep opens the exam builder', () => {
     renderWithProviders(<PrimaryHomePage />, ['/home']);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('במה מתאמנים היום?');
-    expect(within(screen.getByTestId('home-card-topic')).getByTestId('home-topic-start')).toHaveAttribute('href', '/topics');
-    expect(within(screen.getByTestId('home-card-exam')).getByTestId('home-exam-build')).toHaveAttribute('href', '/exam');
-    const personal = screen.getByTestId('home-card-personal');
-    expect(within(personal).queryByText('בקרוב')).not.toBeInTheDocument();
-    expect(within(personal).getByTestId('home-personal-start')).toHaveAttribute('href', expect.stringContaining('/exam?start=personal&grade='));
+    const choices = screen.getByRole('navigation', { name: 'דרכים להתאמן' });
+    const links = within(choices).getAllByRole('link');
+    expect(links).toHaveLength(2);
+    expect(screen.getByTestId('home-practice')).toHaveAttribute('href', '/topics');
+    expect(screen.getByTestId('home-practice')).toHaveTextContent('תרגול');
+    expect(screen.getByTestId('home-exam')).toHaveAttribute('href', '/exam');
+    expect(screen.getByTestId('home-exam')).toHaveTextContent('מתכוננים למבחן');
+    expect(screen.queryByTestId('home-card-personal')).not.toBeInTheDocument();
     expect(screen.queryByTestId('home-continue')).not.toBeInTheDocument();
-    expect(screen.getByTestId('home-progress-link')).toHaveAttribute('href', '/activity');
+    expect(screen.queryByTestId('home-fox-link')).not.toBeInTheDocument();
   });
 
-  it('has no greeting without a nickname, and links to the profile page', () => {
+  it('asks a guest with no name for one; saving it greets them and hides the question', async () => {
     renderWithProviders(<PrimaryHomePage />, ['/home']);
     expect(screen.queryByTestId('home-greeting')).not.toBeInTheDocument();
-    expect(screen.getByTestId('home-profile-link')).toHaveAttribute('href', '/profile');
+    expect(screen.getByLabelText('איך קוראים לך?')).toBeInTheDocument();
+    expect(screen.getByTestId('home-name-save')).toBeDisabled();
+    fireEvent.change(screen.getByTestId('home-name-input'), { target: { value: '  דנה  ' } });
+    fireEvent.click(screen.getByTestId('home-name-save'));
+    expect(await screen.findByTestId('home-greeting')).toHaveTextContent('דנה');
+    expect(screen.queryByTestId('home-name-prompt')).not.toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem('mathematico-guest-profile') ?? '{}').nickname).toBe('דנה');
+    // Practice never waits for the name.
+    expect(screen.getByTestId('home-practice')).toHaveAttribute('href', '/topics');
   });
 
-  it('greets by the saved nickname, as plain text', () => {
+  it('a whitespace-only name cannot be saved', () => {
+    renderWithProviders(<PrimaryHomePage />, ['/home']);
+    fireEvent.change(screen.getByTestId('home-name-input'), { target: { value: '   ' } });
+    expect(screen.getByTestId('home-name-save')).toBeDisabled();
+  });
+
+  it('greets by the saved nickname, as plain text, without asking again', () => {
     writeGuestProfile({ nickname: 'נועה' });
     renderWithProviders(<PrimaryHomePage />, ['/home']);
     expect(screen.getByTestId('home-greeting')).toHaveTextContent('היי נועה, טוב שבאת');
-  });
-});
-
-describe('primary home: with a real last session', () => {
-  it('shows the continue card for the last completed session', async () => {
-    const at = new Date(Date.now() - 3_600_000).toISOString();
-    localStorage.setItem(
-      'mathematico-guest-activity',
-      JSON.stringify([{ id: 's1', userId: null, gameId: 'multiplicationTables', startedAt: at, completedAt: at, questionsCount: 10, correctCount: 8, mistakes: [] }]),
-    );
-    renderWithProviders(<PrimaryHomePage />, ['/home']);
-    const card = await screen.findByTestId('home-continue');
-    expect(card).toHaveTextContent('8 מתוך 10');
-    expect(within(card).getByRole('link')).toHaveAttribute('href', expect.stringContaining('/grade/4/multiplication'));
+    expect(screen.queryByTestId('home-name-prompt')).not.toBeInTheDocument();
   });
 });
 
@@ -92,12 +90,42 @@ describe('primary navigation', () => {
     expect(screen.queryByTestId('nav-personal')).not.toBeInTheDocument();
   });
 
-  it('the user chip links to /profile and names the nickname', () => {
+  it('the user chip names the nickname and opens a menu with the profile and the parents entry (guest)', () => {
     writeGuestProfile({ nickname: 'נועה' });
     renderWithProviders(<PrimaryUserChip />, ['/home']);
     const chip = screen.getByTestId('user-chip');
-    expect(chip).toHaveAttribute('href', '/profile');
+    expect(chip).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(chip);
+    expect(chip).toHaveAttribute('aria-expanded', 'true');
+    const menu = screen.getByRole('menu');
+    expect(within(menu).queryAllByRole('menuitemradio')).toHaveLength(0);
+    expect(within(menu).getByTestId('user-menu-profile')).toHaveAttribute('href', '/profile');
+    expect(within(menu).getByTestId('user-menu-parents')).toHaveAttribute('href', '/account');
+    expect(within(menu).getByTestId('user-menu-profile')).toHaveFocus();
+    // No stylesheet in the test DOM, so the phone-only language item counts as shown.
+    fireEvent.keyDown(menu, { key: 'ArrowDown' });
+    expect(within(menu).getByTestId('user-menu-language')).toHaveFocus();
+    fireEvent.keyDown(menu, { key: 'ArrowDown' });
+    expect(within(menu).getByTestId('user-menu-parents')).toHaveFocus();
+    fireEvent.keyDown(menu, { key: 'ArrowDown' });
+    expect(within(menu).getByTestId('user-menu-profile')).toHaveFocus();
+    fireEvent.keyDown(menu, { key: 'Escape' });
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    expect(chip).toHaveFocus();
     expect(chip).toHaveAccessibleName('הפרופיל שלי: נועה');
+    expect(chip).toHaveTextContent('נועה');
+    expect(screen.queryByTestId('user-chip-signed-in')).not.toBeInTheDocument();
+  });
+
+  it('the user chip shows my fox wearing the saved look', () => {
+    localStorage.setItem('mathematico-fox:v1:guest', JSON.stringify({ v: 2, count: 0, earned: 1000, spent: 0, granted: true, day: '', dayEarned: 0, owned: ['top-hat'], look: { head: 'top-hat' }, dance: 'random', counted: [] }));
+    renderWithProviders(<PrimaryUserChip />, ['/home']);
+    const stage = within(screen.getByTestId('header-fox-link')).getByTestId('fox-stage-mini');
+    expect(screen.getByTestId('header-fox-link')).toHaveAttribute('href', '/activity?tab=fox');
+    expect(stage.querySelectorAll('img')).toHaveLength(2);
+    expect(stage.querySelector('img[src*="top-hat"]')).not.toBeNull();
+    // The small copy never duplicates the page fox hooks.
+    expect(stage.querySelector('[data-item]')).toBeNull();
   });
 });
 

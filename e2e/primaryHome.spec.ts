@@ -6,41 +6,36 @@ const PRIMARY_URL = `http://127.0.0.1:${Number(process.env.PW_PRIMARY_PORT ?? PO
 test.describe('primary home (/home) and profile (/profile)', () => {
   test.use({ baseURL: PRIMARY_URL });
 
-  test('no history: one main card and two quiet cards, all live, no greeting without a nickname', async ({ page }) => {
+  test('two big choices: practice opens the topic list, test prep opens the exam builder', async ({ page }) => {
     await page.goto('/home');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('במה מתאמנים היום?');
     await expect(page.getByTestId('home-greeting')).toHaveCount(0);
-    await expect(page.getByTestId('home-continue')).toHaveCount(0);
-    await expect(page.getByTestId('home-exam-build')).toHaveAttribute('href', '/exam');
-    await expect(page.getByTestId('home-card-personal')).not.toContainText('בקרוב');
-    await expect(page.getByTestId('home-personal-start')).toHaveAttribute('href', /\/exam\?start=personal&grade=\d/);
+    await expect(page.getByRole('navigation', { name: 'דרכים להתאמן' }).getByRole('link')).toHaveCount(2);
+    await expect(page.getByTestId('home-exam')).toHaveAttribute('href', '/exam');
     await expect(page.getByTestId('nav-exam')).toBeHidden();
-    await page.getByTestId('home-topic-start').click();
+    await page.getByTestId('home-practice').click();
     await expect(page).toHaveURL(/\/topics$/);
     await expect(page.getByTestId('nav-exam')).toHaveAttribute('href', '/exam');
   });
 
-  test('my practice starts a short mixed practice', async ({ page }) => {
+  test('a guest is asked for a name on home; saving it greets them and shows it in the chip', async ({ page }) => {
     await page.goto('/home');
-    await page.getByTestId('home-personal-start').click();
-    await expect(page.getByTestId('exam-run')).toBeVisible();
-    await expect(page).toHaveURL(/\/exam$/);
-  });
-
-  test('a real last session shows the continue card', async ({ page }) => {
-    const at = new Date(Date.now() - 3_600_000).toISOString();
-    await page.addInitScript((sessions) => localStorage.setItem('mathematico-guest-activity', sessions), JSON.stringify([
-      { id: 's1', userId: null, gameId: 'multiplicationTables', startedAt: at, completedAt: at, questionsCount: 10, correctCount: 8, mistakes: [] },
-    ]));
-    await page.goto('/home');
-    await expect(page.getByTestId('home-continue')).toContainText('8 מתוך 10');
-    await page.getByTestId('home-continue').getByRole('link').click();
-    await expect(page).toHaveURL(/\/grade\/4\/multiplication/);
+    await expect(page.getByTestId('home-name-save')).toBeDisabled();
+    await page.getByLabel('איך קוראים לך?').fill('  נועה  ');
+    await page.getByTestId('home-name-save').click();
+    await expect(page.getByTestId('home-greeting')).toContainText('היי נועה, טוב שבאת');
+    await expect(page.getByTestId('home-name-prompt')).toHaveCount(0);
+    await expect(page.getByTestId('user-chip')).toHaveAccessibleName('הפרופיל שלי: נועה');
+    await expect(page.getByTestId('header-me').getByTestId('fox-stage-mini')).toBeVisible();
+    await page.reload();
+    await expect(page.getByTestId('home-greeting')).toContainText('נועה');
+    await expect(page.getByTestId('home-name-prompt')).toHaveCount(0);
   });
 
   test('nickname: save on the profile page, then it greets on home and in the chip', async ({ page }) => {
     await page.goto('/home');
-    await page.getByTestId('home-profile-link').click();
+    await page.getByTestId('user-chip').click();
+    await page.getByTestId('user-menu-profile').click();
     await expect(page).toHaveURL(/\/profile$/);
     await expect(page.getByTestId('profile-nickname-privacy')).toBeVisible();
     await page.getByTestId('profile-nickname').fill('  נועה  ');
@@ -66,11 +61,27 @@ test.describe('primary home (/home) and profile (/profile)', () => {
   test('saving from a page opened through the user chip returns to that page', async ({ page }) => {
     await page.goto('/grade/4');
     await page.getByTestId('user-chip').click();
+    await page.getByTestId('user-menu-profile').click();
     await expect(page).toHaveURL(/\/profile$/);
     await page.getByTestId('profile-nickname').fill('דנה');
     await page.getByTestId('profile-save').click();
     await expect(page).toHaveURL(/\/grade\/4$/);
     await expect(page.getByTestId('user-chip')).toHaveAccessibleName('הפרופיל שלי: דנה');
+  });
+
+  test('the profile menu: opens from the chip, Escape closes it, an outside tap closes it', async ({ page }) => {
+    await page.goto('/topics');
+    const chip = page.getByTestId('user-chip');
+    await chip.click();
+    await expect(chip).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByRole('menu')).toBeVisible();
+    await expect(page.getByTestId('user-menu-profile')).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('menu')).toHaveCount(0);
+    await expect(chip).toBeFocused();
+    await chip.click();
+    await page.locator('h1').click();
+    await expect(page.getByRole('menu')).toHaveCount(0);
   });
 
   test('saving on a directly opened profile page lands on home', async ({ page }) => {
@@ -96,8 +107,10 @@ test.describe('primary home (/home) and profile (/profile)', () => {
         expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
       }
       await page.goto('/home');
-      const action = await page.getByTestId('home-topic-start').boundingBox();
-      expect(action?.height ?? 0).toBeGreaterThanOrEqual(44);
+      for (const id of ['home-practice', 'home-exam']) {
+        const action = await page.getByTestId(id).boundingBox();
+        expect(action?.height ?? 0).toBeGreaterThanOrEqual(44);
+      }
     });
   });
 
@@ -108,7 +121,9 @@ test.describe('primary home (/home) and profile (/profile)', () => {
       await page.waitForSelector('h1');
       const extra = await page.evaluate(() => (document.scrollingElement?.scrollHeight ?? 0) - window.innerHeight);
       expect(extra).toBeLessThanOrEqual(1);
-      await expect(page.getByTestId('home-topic-start')).toBeInViewport();
+      await expect(page.getByTestId('home-name-prompt')).toBeInViewport();
+      await expect(page.getByTestId('home-practice')).toBeInViewport();
+      await expect(page.getByTestId('home-exam')).toBeInViewport();
       await expect(page.getByTestId('home-parents-link')).toBeInViewport();
     });
   }
@@ -184,7 +199,7 @@ test.describe('primary home on a phone (issue #167)', () => {
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow).toBeLessThanOrEqual(1);
 
-      for (const id of ['home-card-topic', 'home-card-personal', 'home-card-exam', 'home-continue']) {
+      for (const id of ['home-name-prompt', 'home-practice', 'home-exam']) {
         const card = page.getByTestId(id);
         await expect(card).toBeVisible();
         const box = await card.boundingBox();
@@ -193,25 +208,31 @@ test.describe('primary home on a phone (issue #167)', () => {
         expect(box!.x, id).toBeGreaterThanOrEqual(-1);
         expect(box!.x + box!.width, id).toBeLessThanOrEqual(width + 1);
         expect(box!.height, id).toBeGreaterThan(90);
+        expect(box!.width, id).toBeGreaterThan(width * 0.8);
         const clipped = await card.evaluate((el) => el.scrollHeight - el.clientHeight);
         expect(clipped, id).toBeLessThanOrEqual(1);
       }
 
-      for (const id of ['home-topic-start', 'home-personal-start', 'home-exam-build']) {
+      // The header tools (profile chip with my fox, tokens, trophy) stay inside the width and tappable.
+      for (const id of ['user-chip', 'header-fox-tokens', 'trophy-link']) {
         const box = await page.getByTestId(id).boundingBox();
+        expect(box, id).not.toBeNull();
+        expect(box!.x, id).toBeGreaterThanOrEqual(0);
+        expect(box!.x + box!.width, id).toBeLessThanOrEqual(width);
         expect(box!.height, id).toBeGreaterThanOrEqual(44);
-        expect(box!.width, id).toBeGreaterThan(width * 0.6);
       }
-      const choose = await page.getByTestId('home-personal-choose').boundingBox();
-      expect(choose!.height).toBeGreaterThanOrEqual(44);
-
-      // The token line fits inside the main card on one or two lines.
-      const tokens = page.getByTestId('home-fox-next');
-      await expect(tokens).toContainText('אסימונים');
-      const tbox = await tokens.boundingBox();
-      expect(tbox!.x).toBeGreaterThanOrEqual(0);
-      expect(tbox!.x + tbox!.width).toBeLessThanOrEqual(width);
-      expect(await tokens.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+      await expect(page.getByTestId('header-token-count')).toHaveText(/^\d+$/);
+      // The tools share the logo row.
+      const rows = await page.evaluate(() => {
+        const top = (sel: string) => document.querySelector(sel)!.getBoundingClientRect().top;
+        return { brand: top('.cx-brand'), me: top('.cx-me') };
+      });
+      expect(Math.abs(rows.brand - rows.me)).toBeLessThan(20);
+      // The menu stays inside the screen.
+      await page.getByTestId('user-chip').click();
+      const menu = await page.getByRole('menu').boundingBox();
+      expect(menu!.x).toBeGreaterThanOrEqual(0);
+      expect(menu!.x + menu!.width).toBeLessThanOrEqual(width);
     });
   }
 });

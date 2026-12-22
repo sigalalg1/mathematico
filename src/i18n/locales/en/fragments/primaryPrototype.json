@@ -46,7 +46,10 @@
     "chip": {
       "profileLabel": "My profile",
       "profileLabelNamed": "My profile: {{name}}",
-      "guestName": "My profile"
+      "guestName": "My profile",
+      "signedIn": "Signed in",
+      "menuLabel": "Switch profile",
+      "manage": "Manage profiles"
     },
     "home": {
       "pageTitle": "How shall we practise today?",

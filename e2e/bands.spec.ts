@@ -39,10 +39,10 @@ test.describe('primary app (VITE_BAND=primary)', () => {
 
   test('landing page is the prototype home; its topic card leads to the picker', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('יש לך ראש למשחק');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('במה מתאמנים היום?');
     await expect(page.getByTestId('path-start')).toHaveCount(0);
     await expect(page.getByTestId('home-parents-link')).toHaveAttribute('href', '/account');
-    await page.getByTestId('home-topic-start').click();
+    await page.getByTestId('home-practice').click();
     await expect(page).toHaveURL(/\/topics$/);
     await page.goto('/start');
     await page.getByRole('link', { name: /כיתה ד/ }).click();

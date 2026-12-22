@@ -108,8 +108,8 @@ test.describe('primary practice by topic (/topics)', () => {
     await page.getByTestId('nav-home').click();
     await expect(page).toHaveURL(/\/home$/);
     // The home screen has no tab bar (the old page can still be on screen while the home chunk loads): wait for the real home.
-    await expect(page.getByTestId('home-topic-start')).toBeVisible();
-    await page.getByTestId('home-topic-start').click();
+    await expect(page.getByTestId('home-practice')).toBeVisible();
+    await page.getByTestId('home-practice').click();
     await expect(page).toHaveURL(/\/topics$/);
     await expect(page.getByRole('button', { name: "כיתה ד'", exact: true })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByTestId('topic-card-multiplication')).toHaveAttribute('aria-pressed', 'true');
@@ -121,7 +121,7 @@ test.describe('primary practice by topic (/topics)', () => {
 
   test('the home card and the nav tab land on the picker; the exam link opens the composer', async ({ page }) => {
     await page.goto('/home');
-    await page.getByTestId('home-topic-start').click();
+    await page.getByTestId('home-practice').click();
     await expect(page).toHaveURL(/\/topics$/);
     await expect(page.getByTestId('nav-topics')).toHaveAttribute('aria-current', 'page');
     await page.getByTestId('topics-exam-link').click();

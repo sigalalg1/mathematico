@@ -489,15 +489,16 @@ test.describe('primary: my fox (wardrobe, rewards)', () => {
     expect((await foxState(page)).count ?? 0).toBe(0);
   });
 
-  test('home: a quiet balance line under the fox, the fox opens "my fox", no page scroll', async ({ page }) => {
+  test('header: the token balance sits by the trophy and opens "my fox", no page scroll on home', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await seed(page, { earned: 1234 });
     await page.goto('/home');
-    await expect(page.getByTestId('home-fox-next')).toContainText('יש לך 1234 אסימונים');
-    await expect(page.getByTestId('home-fox-next').getByTestId('token-jar')).toBeVisible();
+    await expect(page.getByTestId('header-token-count')).toHaveText('1234');
+    await expect(page.getByTestId('header-fox-tokens')).toHaveAccessibleName(/יש לך 1234 אסימונים/);
+    await expect(page.getByTestId('header-fox-tokens').getByTestId('token-jar')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight + 1)).toBe(true);
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/myfox-home-1280.png` });
-    await page.getByTestId('home-fox-link').click();
+    await page.getByTestId('header-fox-tokens').click();
     await expect(page).toHaveURL(/\/activity\?tab=fox$/);
     await expect(page.getByTestId('my-fox')).toBeVisible();
   });
@@ -505,7 +506,7 @@ test.describe('primary: my fox (wardrobe, rewards)', () => {
   test('save returns to the page the user came from, or home when opened directly', async ({ page }) => {
     await seed(page, { owned: ['cap'] });
     await page.goto('/home');
-    await page.getByTestId('home-fox-link').click();
+    await page.getByTestId('header-fox-tokens').click();
     await expect(page).toHaveURL(/\/activity\?tab=fox$/);
     await page.getByTestId('fox-cat-style').click();
     await page.getByTestId('fox-item-cap').click();
@@ -533,7 +534,7 @@ test.describe('primary: my fox (wardrobe, rewards)', () => {
     await expect(page.getByTestId('my-fox')).toBeVisible();
   });
 
-  test('the header fox is the entry to my fox: caption on hover and focus, no layout shift, tap navigates', async ({ page }) => {
+  test('the fox in the user pill is the entry to my fox: caption on hover and focus, no layout shift, tap navigates', async ({ page }) => {
     for (const size of [{ width: 1280, height: 720 }, { width: 390, height: 844 }]) {
       await page.setViewportSize(size);
       await page.goto('/home');
@@ -541,20 +542,23 @@ test.describe('primary: my fox (wardrobe, rewards)', () => {
       const caption = page.getByTestId('header-fox-caption');
       await expect(link).toHaveAccessibleName('שדרגו את השועל');
       await expect(link).toHaveAttribute('href', '/activity?tab=fox');
+      // it is the fox inside the user pill, not the logo
+      await expect(page.getByTestId('header-me').getByTestId('header-fox-link')).toHaveCount(1);
+      await expect(page.locator('.cx-brand a[href="/activity?tab=fox"]')).toHaveCount(0);
       await expect(caption).toHaveCSS('opacity', '0');
-      // the brand never runs into the header tools
+      // the brand never runs into the header tools, and they share one row
       const rects = await page.evaluate(() => {
         const r = (sel: string) => document.querySelector(sel)!.getBoundingClientRect();
-        const b = r('.cx-brand'), t = r('.cx-header-tools');
-        return { brandLeft: b.left, brandRight: b.right, toolsLeft: t.left, toolsRight: t.right };
+        const b = r('.cx-brand'), t = r('.cx-me');
+        return { brandLeft: b.left, brandRight: b.right, brandTop: b.top, toolsLeft: t.left, toolsRight: t.right, toolsTop: t.top };
       });
       expect(rects.brandLeft >= rects.toolsRight - 0.5 || rects.brandRight <= rects.toolsLeft + 0.5).toBe(true);
+      expect(Math.abs(rects.brandTop - rects.toolsTop)).toBeLessThan(20);
       const box = (await link.boundingBox())!;
-      expect(box.width).toBeGreaterThanOrEqual(44);
       expect(box.height).toBeGreaterThanOrEqual(44);
       const before = await page.evaluate(() => ({ h: document.querySelector('.cx-site-header')!.getBoundingClientRect().height, main: document.querySelector('.cx-container')!.getBoundingClientRect().top, y: window.scrollY }));
 
-      // keyboard focus shows the caption and the grown, winking fox
+      // keyboard focus shows the caption and the grown fox, inside the window and without moving anything
       await link.focus();
       await page.keyboard.press('Tab');
       await page.keyboard.press('Shift+Tab');
@@ -564,8 +568,6 @@ test.describe('primary: my fox (wardrobe, rewards)', () => {
       const cap = (await caption.boundingBox())!;
       expect(cap.x).toBeGreaterThanOrEqual(-0.5);
       expect(cap.x + cap.width).toBeLessThanOrEqual(size.width + 0.5);
-      await expect(page.getByTestId('header-fox-wink')).toHaveCSS('opacity', '1');
-      if (SHOTS) await page.screenshot({ path: `${SHOTS}/wink-focus-${size.width}.png` });
       const during = await page.evaluate(() => ({ h: document.querySelector('.cx-site-header')!.getBoundingClientRect().height, main: document.querySelector('.cx-container')!.getBoundingClientRect().top, y: window.scrollY }));
       expect(during).toEqual(before);
       if (size.width > 600) await expectFits(page); // the phone home scrolls by design
@@ -577,7 +579,6 @@ test.describe('primary: my fox (wardrobe, rewards)', () => {
         await expect(caption).toHaveCSS('opacity', '0');
         await link.hover();
         await expect(caption).toHaveCSS('opacity', '1');
-        if (SHOTS) await page.screenshot({ path: `${SHOTS}/wink-hover-${size.width}.png` });
       }
 
       await link.click();
@@ -588,14 +589,13 @@ test.describe('primary: my fox (wardrobe, rewards)', () => {
     }
   });
 
-  test('reduced motion: the caption shows but the fox does not grow or wink', async ({ page }) => {
+  test('reduced motion: the caption shows but the fox does not grow', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/home');
     const link = page.getByTestId('header-fox-link');
     await link.focus();
     await expect(page.getByTestId('header-fox-caption')).toHaveCSS('opacity', '1');
-    await expect(page.getByTestId('header-fox-wink')).toHaveCSS('opacity', '0');
-    expect(await page.locator('.cx-fox-entry-fox').evaluate((el) => getComputedStyle(el).transform)).toBe('none');
+    expect(await link.locator('.cx-user-fox').evaluate((el) => getComputedStyle(el).transform)).toBe('none');
   });
 
   test('the wordmark still leads home', async ({ page }) => {

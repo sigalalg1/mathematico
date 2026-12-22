@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { I18nextProvider } from 'react-i18next';
 import i18n from '../../../i18n';
 import { PrimaryProfilePage } from '../PrimaryProfilePage';
-import { PrimaryUserChip } from '../../../components/primary/PrimaryHeaderNav';
+import { ProfileMenu as PrimaryUserChip } from '../../../components/primary/ProfileMenu';
 import { AuthContext, type AuthContextValue } from '../../../auth/authContextValue';
 import { CHILDREN_METADATA_KEY, MAIN_CHILD_ID, readActiveChildId } from '../../../profile/childProfiles';
 import { foxStorageKey } from '../../../wardrobe/foxStore';
@@ -168,6 +168,37 @@ describe('signed-in parent', () => {
     expect((screen.getByTestId('profile-grade') as HTMLSelectElement).value).toBe('4');
     fireEvent.click(screen.getByTestId(`child-chip-${MAIN_CHILD_ID}`));
     await waitFor(() => expect(screen.getByTestId('fox-scope')).toHaveTextContent(/^user:u1$/));
+  });
+
+  it('the header menu lists the children with their own fox and switches between them', async () => {
+    localStorage.setItem('mathematico-fox:v1:user:u1:child:k1', JSON.stringify({ v: 2, count: 0, earned: 1000, spent: 0, granted: true, day: '', dayEarned: 0, owned: ['top-hat'], look: { head: 'top-hat' }, dance: 'random', counted: [] }));
+    setAuth(
+      makeUser({
+        [CHILDREN_METADATA_KEY]: { v: 1, children: [{ id: MAIN_CHILD_ID, name: 'נועה', grade: null }, { id: 'k1', name: 'דני', grade: 4 }], removed: [] },
+      }),
+    );
+    renderPage();
+    const chip = screen.getByTestId('user-chip');
+    expect(chip).toHaveAttribute('aria-haspopup', 'menu');
+    expect(screen.getByTestId('user-chip-signed-in')).toBeInTheDocument();
+    fireEvent.click(chip);
+    const menu = screen.getByRole('menu', { name: 'החלפת פרופיל' });
+    const items = within(menu).getAllByRole('menuitemradio');
+    expect(items).toHaveLength(2);
+    expect(items[0]).toHaveTextContent('נועה');
+    expect(items[0]).toHaveAttribute('aria-checked', 'true');
+    expect(items[1]).toHaveTextContent('דני');
+    expect(items[1]).toHaveTextContent("כיתה ד'");
+    // Each child shows their own fox: דני wears the top hat.
+    expect(items[1].querySelector('img[src*="top-hat"]')).not.toBeNull();
+    expect(items[0].querySelector('img[src*="top-hat"]')).toBeNull();
+    expect(within(menu).getByTestId('user-menu-profile')).toHaveAttribute('href', '/profile');
+    fireEvent.click(items[1]);
+    await waitFor(() => expect(screen.getByTestId('fox-scope')).toHaveTextContent('user:u1:child:k1'));
+    expect(readActiveChildId('u1')).toBe('k1');
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    expect(screen.getByTestId('user-chip')).toHaveTextContent('דני');
+    expect(screen.getByTestId('user-chip')).toHaveFocus();
   });
 
   it('saving the profile form renames the active child (and the first child mirrors into the old nickname)', async () => {

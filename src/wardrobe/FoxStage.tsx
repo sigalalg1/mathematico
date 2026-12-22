@@ -14,9 +14,11 @@ export interface FoxStageProps {
   /** Accessible name of the whole picture. */
   label: string;
   className?: string;
+  /** A small second copy (the header chip): its own class and test id, and no per-item attributes, so page queries stay unique. */
+  mini?: boolean;
 }
 
-export function FoxStage({ look, label, className }: FoxStageProps) {
+export function FoxStage({ look, label, className, mini = false }: FoxStageProps) {
   const layers = LOOK_SLOTS.map((slot) => {
     const item = look[slot] ? findItem(look[slot]) : undefined;
     const placement = item ? PLACEMENTS[item.id] : undefined;
@@ -25,15 +27,15 @@ export function FoxStage({ look, label, className }: FoxStageProps) {
 
   return (
     <div className={`fox-stage-box${className ? ` ${className}` : ''}`}>
-      <div className="fox-stage" role="img" aria-label={label} data-testid="fox-stage" style={stageVars}>
+      <div className={mini ? 'fox-stage-mini' : 'fox-stage'} role="img" aria-label={label} data-testid={mini ? 'fox-stage-mini' : 'fox-stage'} style={stageVars}>
         <img className="fox-stage-base" src={FOX_BASE_IMAGE} alt="" draggable={false} style={{ ...baseBoxStyle(), zIndex: BASE_Z }} />
         {layers.flatMap(({ item, placement }) =>
           [placement, ...(placement.also ?? [])].map((p, index) => (
             <img
               key={`${item.id}-${index}`}
               className="fox-stage-item"
-              {...(index === 0 ? { 'data-item': item.id } : { 'data-item-copy': item.id })}
-              data-slot={item.slot}
+              {...(mini ? {} : index === 0 ? { 'data-item': item.id } : { 'data-item-copy': item.id })}
+              data-slot={mini ? undefined : item.slot}
               src={item.wornImage ?? item.image}
               alt=""
               draggable={false}
