@@ -234,6 +234,15 @@ describe('common denominator, comparing, ordering', () => {
     it(`ordering specs are sound (${level})`, () => eachSpec((random) => generateOrder(level, random), assertSoundOrder));
   }
 
+  it('a rewrite question never asks about a fraction already in the target denominator (5/12 = ?/12)', () => {
+    for (const level of LEVELS) {
+      eachSpec((random) => generateCommon(level, random), (spec) => {
+        if (spec.kind !== 'rewrite') return;
+        expect((spec.hidden === 0 ? spec.a : spec.b).d).not.toBe(spec.denominator);
+      }, 1500);
+    }
+  });
+
   it('the denominator pair is different, and on the basic level one is a multiple of the other', () => {
     eachSpec((random) => drawDenominators('basic', random), ([b, d]) => {
       expect(b).not.toBe(d);
