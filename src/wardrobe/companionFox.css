@@ -45,6 +45,9 @@
   /* Only the fox in the card's slot travels sideways (into the card's padding, toward the edge); the docked one stays put. */
   .cx-companion--slot {
     --cx-step: 9px;
+    /* The slot fox is drawn larger, so the same angles already reach further: a smaller multiplier keeps its swings clear of
+       the prompt, while the answer reactions themselves are bigger (see happy / celebrate / nod). */
+    --cx-amp: 1.15;
   }
 }
 @media (max-width: 599px) {
@@ -100,6 +103,21 @@
 }
 .cx-companion--slot .cx-companion-float {
   inset-block-end: 0;
+  /* Drawn larger than its layout box (owner: "my fox should be bigger"): the CSS scale property composes with the float and
+     gesture transforms, and leaves the card's layout untouched. It grows mostly toward the card edge, away from the prompt. */
+  scale: var(--cx-grow, 1.15);
+  transform-origin: 12% 10%;
+  /* and sits a little toward the card edge, so its gestures stay clear of the prompt bubble */
+  translate: -8px 0;
+}
+[dir='rtl'] .cx-companion--slot .cx-companion-float {
+  transform-origin: 88% 10%;
+  translate: 8px 0;
+}
+@media (max-width: 480px) {
+  .cx-companion--slot {
+    --cx-grow: 1.35;
+  }
 }
 .cx-companion--slot .cx-companion-shadow {
   display: none;
@@ -234,28 +252,32 @@
 }
 /* A quick happy hop: crouch, spring up, land softly. */
 @keyframes cx-companion-happy {
-  0% { transform: translateY(0) scale(1, 1); }
-  15% { transform: translateY(0) scale(1.05, 0.92); }
-  45% { transform: translateY(calc(-12px * var(--cx-amp))) translateX(calc(var(--cx-travel) * 0.5)) scale(0.97, 1.06); }
-  75% { transform: translateY(0) scale(1.03, 0.96); }
-  100% { transform: translateY(0) scale(1, 1); }
+  0% { transform: translateY(0) rotate(0) scale(1, 1); }
+  14% { transform: translateY(0) rotate(0) scale(1.12, 0.84); }
+  40% { transform: translateY(calc(-15px * var(--cx-amp))) translateX(calc(var(--cx-travel) * 0.5)) rotate(calc(-10deg * var(--cx-amp))) scale(1.05, 1.06); }
+  62% { transform: translateY(0) rotate(0) scale(1.1, 0.88); }
+  78% { transform: translateY(calc(-8px * var(--cx-amp))) rotate(calc(5deg * var(--cx-amp))) scale(1.02, 1.04); }
+  100% { transform: translateY(0) rotate(0) scale(1, 1); }
 }
 /* Bigger: two hops with a little wiggle. */
 @keyframes cx-companion-celebrate {
   0% { transform: translateY(0) rotate(0) scale(1, 1); }
-  12% { transform: translateY(0) rotate(0) scale(1.06, 0.9); }
-  30% { transform: translateY(calc(-16px * var(--cx-amp))) translateX(calc(var(--cx-travel) * 0.6)) rotate(calc(-8deg * var(--cx-amp))) scale(0.96, 1.08); }
-  48% { transform: translateY(0) rotate(0) scale(1.05, 0.94); }
-  64% { transform: translateY(calc(-12px * var(--cx-amp))) translateX(calc(var(--cx-travel) * 0.3)) rotate(calc(8deg * var(--cx-amp))) scale(0.97, 1.06); }
-  82% { transform: translateY(0) rotate(-3deg) scale(1.03, 0.96); }
-  100% { transform: translateY(0) rotate(0) scale(1, 1); }
+  10% { transform: translateY(0) rotate(0) scale(1.14, 0.82); }
+  32% { transform: translateY(calc(-17px * var(--cx-amp))) translateX(calc(var(--cx-travel) * 0.6)) rotate(-180deg) scale(1.12, 1.12); }
+  50% { transform: translateY(calc(-17px * var(--cx-amp))) rotate(-360deg) scale(1.12, 1.12); }
+  64% { transform: translateY(0) rotate(-360deg) scale(1.12, 0.86); }
+  80% { transform: translateY(calc(-10px * var(--cx-amp))) rotate(-360deg) scale(1.04, 1.06); }
+  100% { transform: translateY(0) rotate(-360deg) scale(1, 1); }
 }
 /* Encouraging: a soft nod and a small tilt, like "that's okay". */
 @keyframes cx-companion-nod {
-  0%, 100% { transform: translateY(0) rotate(0); }
-  25% { transform: translateY(3px) rotate(-5deg); }
-  50% { transform: translateY(0) rotate(0); }
-  75% { transform: translateY(2px) rotate(4deg); }
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  12% { transform: translate(calc(var(--cx-dir) * 4px), 2px) rotate(calc(var(--cx-dir) * 9deg)); }
+  26% { transform: translate(calc(var(--cx-dir) * 2px), 2px) rotate(calc(var(--cx-dir) * -7deg)); }
+  40% { transform: translate(calc(var(--cx-dir) * 4px), 2px) rotate(calc(var(--cx-dir) * 8deg)); }
+  54% { transform: translate(calc(var(--cx-dir) * 2px), 2px) rotate(calc(var(--cx-dir) * -5deg)); }
+  70% { transform: translate(0, 4px) rotate(0) scale(1.04, 0.94); }
+  86% { transform: translate(0, -4px) rotate(0) scale(0.98, 1.03); }
 }
 /* A small nudge for attention: a gentle side sway and a lift. */
 @keyframes cx-companion-nudge {
