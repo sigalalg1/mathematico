@@ -256,6 +256,8 @@ describe('MyFoxScreen', () => {
     // the happy fox celebrates the purchase once, with an accessible name
     expect(screen.getByTestId('fox-happy')).toHaveAttribute('aria-label', 'שועל שמח חוגג');
     expect(readFox('guest').owned).toEqual(['basketball']);
+    // bought = worn at once, even if the child leaves without pressing save (the fox in the header wears it)
+    expect(readFox('guest').look).toEqual({ hand: 'basketball' });
     fireEvent.click(screen.getByTestId('fox-save'));
     expect(readFox('guest').look).toEqual({ hand: 'basketball' });
   });

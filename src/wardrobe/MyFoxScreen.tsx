@@ -160,8 +160,20 @@ export function MyFoxScreen() {
     const outcome = fox.buy(targetItem.id);
     const name = nameOf(targetItem.id);
     if (outcome.status === 'bought') {
-      // The bought item is wearable at once: a bought dance becomes the chosen dance.
-      if (targetItem.slot === 'dance') setDance(targetItem.id);
+      // A bought item is put on the fox at once and saved, as it looks in the preview (only owned items), so leaving the
+      // screen without pressing save never loses it. A bought dance becomes the chosen dance.
+      const owned = outcome.state;
+      const wornLook: Record<string, string> = {};
+      for (const [slot, id] of Object.entries(look)) if (isOwned(owned, id)) wornLook[slot] = id;
+      let wornDance = isOwned(owned, dance) ? dance : RANDOM_DANCE;
+      if (targetItem.slot === 'dance') {
+        wornDance = targetItem.id;
+        setDance(targetItem.id);
+      } else {
+        wornLook[targetItem.slot] = targetItem.id;
+        setLook((current) => ({ ...current, [targetItem.slot]: targetItem.id }));
+      }
+      fox.saveChoices(wornLook, wornDance);
       setMessage(t('myFox.bought', { name }));
       setCelebrate((n) => n + 1);
       if (celebrateTimer.current !== null) window.clearTimeout(celebrateTimer.current);
