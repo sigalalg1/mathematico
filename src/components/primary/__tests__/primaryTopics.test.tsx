@@ -6,7 +6,9 @@ import { PrimaryTopicsPage } from '../../../pages/primary/PrimaryTopicsPage';
 import { PrimaryHeaderNav } from '../PrimaryHeaderNav';
 import { EntitlementContext } from '../../../licensing/useEntitlement';
 import { FREE_PLAN } from '../../../licensing/policy';
-import { lastChoicesKey } from '../../../topicsPicker/lastChoices';
+import { lastChoicesKey, writeLastChoices } from '../../../topicsPicker/lastChoices';
+import { AuthContext, type AuthContextValue } from '../../../auth/authContextValue';
+import { ACTIVE_CHILD_KEY_PREFIX, CHILDREN_METADATA_KEY, MAIN_CHILD_ID } from '../../../profile/childProfiles';
 import he from '../../../i18n/locales/he/fragments/primaryTopicsPicker.json';
 import en from '../../../i18n/locales/en/fragments/primaryTopicsPicker.json';
 
@@ -130,6 +132,37 @@ describe('primary topics picker', () => {
     expect(screen.getByTestId('topic-card-multiplication')).toHaveAttribute('aria-pressed', 'true');
     expect(within(screen.getByTestId('topics-activities')).getByRole('radio', { name: /כדורסל/ })).toBeChecked();
     expect(screen.getByTestId('topics-start')).toHaveAttribute('href', '/grade/4/multiplication/basketball-monkey?count=5&start=1');
+  });
+
+  it("opens on the signed-in child's grade, keeping a remembered topic only when it is in that grade", async () => {
+    const user = {
+      id: 'u1',
+      email: 'parent@example.com',
+      user_metadata: { [CHILDREN_METADATA_KEY]: { v: 1, children: [{ id: MAIN_CHILD_ID, name: 'נועה', grade: 3 }, { id: 'k1', name: 'דני', grade: 4 }], removed: [] } },
+    } as unknown as NonNullable<AuthContextValue['user']>;
+    const signedIn = { user, isInitializing: false } as AuthContextValue;
+    const renderSignedIn = () =>
+      renderWithProviders(
+        <AuthContext.Provider value={signedIn}>
+          <PrimaryTopicsPage />
+        </AuthContext.Provider>,
+        ['/topics'],
+      );
+    // The first child (grade 3) last practised a grade 4 topic: the page still opens on grade 3, with no topic chosen.
+    writeLastChoices('u1', { gradeId: 4, topicId: 'multiplication', activityId: 'basketballMonkey', count: 5, difficulties: {} });
+    const first = renderSignedIn();
+    await screen.findByTestId('topics-picker');
+    expect(screen.getByRole('button', { name: "כיתה ג'" })).toHaveAttribute('aria-pressed', 'true');
+    expect(document.querySelector('[data-testid^="topic-card-"][aria-pressed="true"]')).toBeNull();
+    first.unmount();
+
+    // The second child (grade 4) with a remembered grade 4 topic: grade 4, and the topic is kept.
+    localStorage.setItem(`${ACTIVE_CHILD_KEY_PREFIX}u1`, 'k1');
+    writeLastChoices('u1:child:k1', { gradeId: 4, topicId: 'multiplication', activityId: 'basketballMonkey', count: 5, difficulties: {} });
+    renderSignedIn();
+    await screen.findByTestId('topics-picker');
+    expect(screen.getByRole('button', { name: "כיתה ד'" })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByTestId('topic-card-multiplication')).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('ignores a stored choice that no longer exists in the catalog', async () => {
