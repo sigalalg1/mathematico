@@ -188,3 +188,45 @@
 .account-reset-confirm:hover:not(:disabled) {
   background: var(--bg-alt);
 }
+
+/* "or" divider and the Google button under the email form. */
+.account-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 12px;
+  color: var(--text-muted, #6b7280);
+  font-size: 14px;
+}
+
+.account-or::before,
+.account-or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border, #dbe1db);
+}
+
+.account-google {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid #dadce0;
+  border-radius: 11px;
+  background: #fff;
+  color: #1f1f1f;
+  font-weight: 600;
+}
+
+.account-google:hover:not(:disabled) {
+  background: #f8faf9;
+}
+
+.account-google-mark {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}

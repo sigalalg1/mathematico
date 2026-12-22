@@ -37,7 +37,8 @@
         {
           "title": "Where data is stored",
           "paragraphs": [
-            "Account and practice data are stored with our hosting and database provider, Supabase. The server region is: [Please complete: server region]."
+            "Account and practice data are stored with our hosting and database provider, Supabase. The server region is: [Please complete: server region].",
+            "If you sign in with a Google account, the sign-in itself happens at Google, and Google passes us the account's email address and, if present, its name and profile picture. We use them only to identify the account, and we never receive the Google password."
           ]
         },
         {

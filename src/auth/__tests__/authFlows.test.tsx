@@ -14,6 +14,7 @@ type FakeAuth = {
   signOut: ReturnType<typeof vi.fn>;
   resetPasswordForEmail: ReturnType<typeof vi.fn>;
   updateUser: ReturnType<typeof vi.fn>;
+  signInWithOAuth: ReturnType<typeof vi.fn>;
 };
 
 const holder: { client: { auth: FakeAuth; rpc: ReturnType<typeof vi.fn> } | null } = { client: null };
@@ -44,6 +45,7 @@ function configureSupabase(overrides: Partial<FakeAuth> = {}, rpc = vi.fn().mock
     signOut: vi.fn().mockResolvedValue({ error: null }),
     resetPasswordForEmail: vi.fn().mockResolvedValue({ data: {}, error: null }),
     updateUser: vi.fn().mockResolvedValue({ data: { user }, error: null }),
+    signInWithOAuth: vi.fn().mockResolvedValue({ data: {}, error: null }),
     ...overrides,
   };
   holder.client = { auth, rpc };
@@ -98,6 +100,7 @@ beforeEach(() => {
   holder.client = null;
   authStateCallback = null;
   localStorage.clear();
+  sessionStorage.clear();
 });
 
 afterEach(() => {
@@ -340,5 +343,74 @@ describe('scenario 10 — a stored session survives a reload', () => {
     await renderAccountPage();
     expect(screen.getByText('kid@example.com')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: t('auth.signOut') })).toBeInTheDocument();
+  });
+});
+
+describe('Google sign-in', () => {
+  const googleUser = (metadata: Record<string, unknown> = {}) =>
+    ({ id: 'g-1', email: 'parent@gmail.com', app_metadata: { provider: 'google' }, user_metadata: metadata }) as unknown as User;
+  const flush = () => act(async () => new Promise((resolve) => setTimeout(resolve, 0)));
+
+  it('sign-in tab: leaves for Google and comes back to the account page', async () => {
+    const auth = configureSupabase();
+    await renderAccountPage();
+    fireEvent.click(screen.getByTestId('account-google'));
+    await waitFor(() => expect(auth.signInWithOAuth).toHaveBeenCalledTimes(1));
+    expect(auth.signInWithOAuth).toHaveBeenCalledWith({ provider: 'google', options: { redirectTo: `${window.location.origin}/account` } });
+    expect(sessionStorage.getItem('mathematico-google-consent-pending')).toBeNull();
+  });
+
+  it('sign-up tab: Google waits for the consent box, then remembers the consent for the return', async () => {
+    const auth = configureSupabase();
+    await renderAccountPage();
+    fireEvent.click(modeTab(t('auth.signUp')));
+    fireEvent.click(screen.getByTestId('account-google'));
+    expect(await screen.findByText(t('auth.consentRequired'))).toBeInTheDocument();
+    expect(auth.signInWithOAuth).not.toHaveBeenCalled();
+    fireEvent.click(consentBox());
+    fireEvent.click(screen.getByTestId('account-google'));
+    await waitFor(() => expect(auth.signInWithOAuth).toHaveBeenCalledTimes(1));
+    expect(sessionStorage.getItem('mathematico-google-consent-pending')).toBe('1');
+  });
+
+  it('a new Google account back with consent given: the consent is written to the account', async () => {
+    sessionStorage.setItem('mathematico-google-consent-pending', '1');
+    const auth = configureSupabase();
+    await renderAccountPage();
+    await act(async () => authStateCallback?.('SIGNED_IN', { user: googleUser() } as Session));
+    await flush();
+    expect(auth.updateUser).toHaveBeenCalledWith({ data: expect.objectContaining({ consent_version: expect.any(String), consent_at: expect.any(String) }) });
+    expect(auth.signOut).not.toHaveBeenCalled();
+    expect(sessionStorage.getItem('mathematico-google-consent-pending')).toBeNull();
+  });
+
+  it('a new Google account back with no consent: signed out again and asked to sign up with the box', async () => {
+    const auth = configureSupabase();
+    await renderAccountPage();
+    await act(async () => authStateCallback?.('SIGNED_IN', { user: googleUser() } as Session));
+    await flush();
+    expect(auth.signOut).toHaveBeenCalled();
+    expect(auth.updateUser).not.toHaveBeenCalled();
+    expect(await screen.findByTestId('account-google-consent')).toHaveTextContent(t('auth.googleConsentNeeded'));
+    expect(screen.getByLabelText(t('auth.email'))).toBeInTheDocument();
+  });
+
+  it('a returning Google account that already agreed just signs in', async () => {
+    const auth = configureSupabase();
+    await renderAccountPage();
+    await act(async () => authStateCallback?.('SIGNED_IN', { user: googleUser({ consent_version: '2026-12-draft' }) } as Session));
+    await flush();
+    expect(auth.signOut).not.toHaveBeenCalled();
+    expect(auth.updateUser).not.toHaveBeenCalled();
+    expect(screen.getByText('parent@gmail.com')).toBeInTheDocument();
+  });
+
+  it('a password account is never touched by the Google consent check', async () => {
+    const auth = configureSupabase();
+    await renderAccountPage();
+    await act(async () => authStateCallback?.('SIGNED_IN', session));
+    await flush();
+    expect(auth.signOut).not.toHaveBeenCalled();
+    expect(auth.updateUser).not.toHaveBeenCalled();
   });
 });
