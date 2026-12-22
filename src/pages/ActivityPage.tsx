@@ -15,6 +15,7 @@ import { buildTrainingRecords, summarizeTrainingResults, type TrainingRecordCard
 import { accuracyPercent, secondsPerQuestion } from '../training/metrics';
 import type { GameSession } from '../types/activity';
 import type { TrainingSessionResult } from '../types/training';
+import { isNamedActivity } from '../scoreboard/activityName';
 import './ActivityPage.css';
 
 /** Enough to read at a glance without scrolling; "show more" reveals the rest. */
@@ -31,7 +32,7 @@ function useGameName(gameId: string): string {
 }
 
 export function ActivityPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { user, isInitializing } = useAuth();
   const [sessions, setSessions] = useState<GameSession[]>([]);
   const [trainingResults, setTrainingResults] = useState<TrainingSessionResult[]>([]);
@@ -46,8 +47,10 @@ export function ActivityPage() {
     Promise.all([getActivityHistory(userId), getAllTrainingResults(userId)])
       .then(([history, results]) => {
         if (cancelled) return;
-        setSessions(history);
-        setTrainingResults(results);
+        // The primary app shows only activities it can name (see isNamedActivity): no middle-band rows with raw keys.
+        const shown = (id: string) => import.meta.env.VITE_BAND !== 'primary' || isNamedActivity(id, i18n);
+        setSessions(history.filter((session) => shown(session.gameId)));
+        setTrainingResults(results.filter((result) => shown(result.configuration.activityId)));
       })
       .finally(() => {
         if (!cancelled) setLoaded(true);
@@ -55,7 +58,7 @@ export function ActivityPage() {
     return () => {
       cancelled = true;
     };
-  }, [user?.id, isInitializing]);
+  }, [user?.id, isInitializing, i18n]);
 
   // Personal-challenge results (see `TrainingActivityScreen`, only challenge
   // mode ever reaches this store) are aggregated into one card per distinct
