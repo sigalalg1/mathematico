@@ -22,6 +22,8 @@ import { emitCompanionAnswer } from '../../wardrobe/companionReactions';
 import { TrainingPlayScreen, type TrainingQuestionRenderProps } from './TrainingPlayScreen';
 import { TrainingResultsScreen } from './TrainingResultsScreen';
 import { TrainingSetupScreen } from './TrainingSetupScreen';
+import { useLocalProfileId } from '../../profile/useChildProfiles';
+import { initialPracticeSetup, readPracticeSetup, rememberPracticeSetup } from '../practiceSetup';
 import './TrainingActivity.css';
 
 /**
@@ -96,10 +98,16 @@ export function TrainingActivityScreen<TPayload = never>({
   const shouldAutoStart = searchParams.get('start') === '1';
 
   const [mode, setMode] = useState<TrainingMode>(searchParams.get('mode') === 'challenge' ? 'challenge' : 'practice');
+  // Primary band: without a preset in the link, the setup opens on the child's last choice, else 10 questions on the easiest
+  // level (owner's request). Other bands keep the activity's own defaults.
+  const localId = useLocalProfileId();
+  const isPrimary = getActiveBand() === 'primary';
+  // Only for the setup step itself: a link that starts at once (start=1) keeps the activity's own defaults.
+  const [primarySetup] = useState(() => (isPrimary && !shouldAutoStart ? initialPracticeSetup(activity.id, capabilities, readPracticeSetup(localId)) : null));
   const [chosenDifficultyId, setDifficultyId] = useState<string | null>(
     presetDifficultyId && capabilities.difficulties.some((option) => option.id === presetDifficultyId)
       ? presetDifficultyId
-      : capabilities.defaultDifficultyId,
+      : (primarySetup ? primarySetup.difficultyId : capabilities.defaultDifficultyId),
   );
   // Licensing: a level the plan does not include (default, URL preset or stale
   // choice) falls back to the first free one. Derived, so it follows the plan.
@@ -109,7 +117,7 @@ export function TrainingActivityScreen<TPayload = never>({
       ? (capabilities.difficulties.find((option) => !isDifficultyLocked(option.id))?.id ?? chosenDifficultyId)
       : chosenDifficultyId;
   const [questionCount, setQuestionCount] = useState(
-    capabilities.questionCounts.includes(presetQuestionCount) ? presetQuestionCount : capabilities.defaultQuestionCount,
+    capabilities.questionCounts.includes(presetQuestionCount) ? presetQuestionCount : (primarySetup?.count ?? capabilities.defaultQuestionCount),
   );
   const [run, setRun] = useState<{ configuration: TrainingConfiguration; mode: TrainingMode; key: number } | null>(null);
 
@@ -131,6 +139,12 @@ export function TrainingActivityScreen<TPayload = never>({
       key: (previous?.key ?? 0) + 1,
     }));
   }, [activity.id, capabilities, difficultyId, mode, questionCount]);
+
+  // Started by the child from the setup screen: that is the choice to remember (a link that auto-starts is not).
+  const startFromSetup = useCallback(() => {
+    if (isPrimary) rememberPracticeSetup(localId, activity.id, questionCount, difficultyId);
+    start();
+  }, [isPrimary, localId, activity.id, questionCount, difficultyId, start]);
 
   // Jumps straight past the setup screen for a "beat this record" link, so the
   // child doesn't have to re-pick settings they already chose once.
@@ -171,7 +185,7 @@ export function TrainingActivityScreen<TPayload = never>({
           onModeChange={chooseMode}
           onDifficultyChange={setDifficultyId}
           onQuestionCountChange={setQuestionCount}
-          onStart={start}
+          onStart={startFromSetup}
           targetPaceMs={mode === 'challenge' ? (previewBest?.bestAverageMsPerQuestion ?? null) : null}
         />
       ) : (

@@ -71,7 +71,7 @@ describe('primary topics picker', () => {
     expect(panel).toHaveAttribute('data-subject', 'fractions');
   });
 
-  it('selecting a grade, topic and activity shows the summary and a start link with the real count', async () => {
+  it('selecting a grade, topic and activity leads "מתחילים" to the setup step (no options panel here)', async () => {
     await renderPicker();
     fireEvent.click(screen.getByRole('button', { name: "כיתה ד'" }));
     const card = screen.getByTestId('topic-card-multiplication');
@@ -83,20 +83,15 @@ describe('primary topics picker', () => {
     expect(radios).toHaveLength(3);
     expect(radios[0]).toBeChecked();
 
+    expect(screen.queryByTestId('topics-options-toggle')).not.toBeInTheDocument();
     const start = screen.getByTestId('topics-start');
-    expect(start).toHaveAttribute('href', '/grade/4/multiplication/multiplication-tables?count=10&start=1');
-    fireEvent.click(screen.getByTestId('topics-options-toggle'));
-    fireEvent.click(screen.getByRole('button', { name: '20' }));
-    expect(screen.getByTestId('topics-start')).toHaveAttribute('href', '/grade/4/multiplication/multiplication-tables?count=20&start=1');
-    expect(screen.getByTestId('topics-summary')).toHaveTextContent('20 שאלות');
-    // No separate setup screen any more: there is no "more settings" link.
-    expect(screen.queryByTestId('topics-more-settings')).not.toBeInTheDocument();
+    expect(start).toHaveTextContent('מתחילים');
+    // the setup step of the activity: no count, no start=1 (the count and level are chosen there)
+    expect(start).toHaveAttribute('href', '/grade/4/multiplication/multiplication-tables');
 
-    // An activity that sets its own length: no count control, plain route.
+    // An activity that sets its own length: plain route as well.
     fireEvent.click(radios[1]);
-    expect(screen.getByTestId('topics-count-fixed')).toBeInTheDocument();
     expect(screen.getByTestId('topics-start')).toHaveAttribute('href', '/grade/4/multiplication/monkey-balloon-shooter');
-    expect(screen.queryByTestId('topics-more-settings')).not.toBeInTheDocument();
   });
 
   it('searches by topic and by activity name, and shows an empty state that can be cleared', async () => {
@@ -122,16 +117,14 @@ describe('primary topics picker', () => {
     fireEvent.click(screen.getByRole('button', { name: "כיתה ד'" }));
     fireEvent.click(screen.getByTestId('topic-card-multiplication'));
     fireEvent.click(within(screen.getByTestId('topics-activities')).getAllByRole('radio')[2]);
-    fireEvent.click(screen.getByTestId('topics-options-toggle'));
-    fireEvent.click(screen.getByRole('button', { name: '5' }));
-    expect(JSON.parse(localStorage.getItem(lastChoicesKey(null)) ?? '{}')).toMatchObject({ gradeId: 4, topicId: 'multiplication', activityId: 'basketballMonkey', count: 5 });
+    expect(JSON.parse(localStorage.getItem(lastChoicesKey(null)) ?? '{}')).toMatchObject({ gradeId: 4, topicId: 'multiplication', activityId: 'basketballMonkey' });
     first.unmount();
 
     await renderPicker();
     expect(screen.getByRole('button', { name: "כיתה ד'" })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByTestId('topic-card-multiplication')).toHaveAttribute('aria-pressed', 'true');
     expect(within(screen.getByTestId('topics-activities')).getByRole('radio', { name: /כדורסל/ })).toBeChecked();
-    expect(screen.getByTestId('topics-start')).toHaveAttribute('href', '/grade/4/multiplication/basketball-monkey?count=5&start=1');
+    expect(screen.getByTestId('topics-start')).toHaveAttribute('href', '/grade/4/multiplication/basketball-monkey');
   });
 
   it("opens on the signed-in child's grade, keeping a remembered topic only when it is in that grade", async () => {
