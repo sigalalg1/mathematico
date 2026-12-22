@@ -8,6 +8,15 @@
         "scribbleLine1": "Mistakes",
         "scribbleLine2": "allowed here",
         "scribbleBall": "One more try?",
+        "big": {
+          "practiceTitle": "Practice",
+          "practiceBody": "Pick a topic and practise",
+          "examTitle": "Get ready for a test",
+          "examBody": "Build a quiz from several topics",
+          "nameTitle": "What is your name?",
+          "namePlaceholder": "Your name",
+          "nameSave": "That is me"
+        },
         "headingLine1": "What shall we practise today?",
         "subtitle": "Pick a topic. Move at your own pace.",
         "questions": "{{count}} questions",

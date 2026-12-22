@@ -68,12 +68,11 @@ describe('mascot and logo', () => {
 });
 
 describe('primary landing page', () => {
-  it('is the prototype home: three cards, parents link and legal links, no old welcome art', async () => {
+  it('is the simple home: two big choices, parents link and legal links, no old welcome art', async () => {
     setActiveBandOverride('primary');
     renderWithProviders(<HomePage />);
-    expect(await screen.findByTestId('home-card-topic')).toBeInTheDocument();
-    expect(screen.getByTestId('home-card-exam')).toBeInTheDocument();
-    expect(screen.getByTestId('home-card-personal')).toBeInTheDocument();
+    expect(await screen.findByTestId('home-practice')).toBeInTheDocument();
+    expect(screen.getByTestId('home-exam')).toBeInTheDocument();
     expect(screen.queryByTestId('path-start')).not.toBeInTheDocument();
     expect(screen.queryByTestId('path-skills')).not.toBeInTheDocument();
     expect(screen.getByTestId('home-parents-link')).toHaveAttribute('href', '/account');

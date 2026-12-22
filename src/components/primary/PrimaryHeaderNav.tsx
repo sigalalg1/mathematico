@@ -1,8 +1,12 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { PersonIcon, TrophyIcon } from '../icons';
+import { TrophyIcon } from '../icons';
 import { useAuth } from '../../auth/useAuth';
-import { useProfileSettings } from '../../profile/useProfileSettings';
+import { useFox } from '../../wardrobe/useFox';
+import { balanceOf } from '../../wardrobe/foxStore';
+import { TokenJar } from '../../wardrobe/tokenArt';
+import { ProfileMenu } from './ProfileMenu';
+import '../../wardrobe/wardrobe.css';
 
 /**
  * Primary (חשבוניקס) inner-page navigation, as in the owner's prototype: home, practise by topic, test prep and
@@ -34,23 +38,6 @@ export function PrimaryHeaderNav() {
   );
 }
 
-/** Prototype "profile" chip, but for the signed-in user or this device (no child switching). Links to /profile. */
-export function PrimaryUserChip() {
-  const { t } = useTranslation();
-  const { nickname } = useProfileSettings();
-  const initial = Array.from(nickname)[0];
-  const label = nickname ? t('primary.chip.profileLabelNamed', { name: nickname }) : t('primary.chip.profileLabel');
-
-  return (
-    <NavLink className="cx-user-chip" to="/profile" aria-label={label} data-testid="user-chip">
-      <span className="cx-user-avatar" aria-hidden="true">
-        {initial ? initial : <PersonIcon />}
-      </span>
-      <span className="cx-user-name">{nickname || t('primary.chip.guestName')}</span>
-    </NavLink>
-  );
-}
-
 /** Trophy button next to the profile chip: opens the achievements (progress) screen. */
 export function PrimaryTrophyLink() {
   const { t } = useTranslation();
@@ -59,6 +46,33 @@ export function PrimaryTrophyLink() {
       <TrophyIcon />
       <span className="cx-trophy-label">{t('primary.tabs.achievements')}</span>
     </NavLink>
+  );
+}
+
+/** The token balance, next to the trophy: opens "my fox" (accessories and dances). */
+export function PrimaryFoxTokens() {
+  const { t } = useTranslation();
+  const fox = useFox();
+  const tokens = balanceOf(fox.state);
+  const label = `${t('myFox.balanceLabel', { tokens: t('myFox.tokens', { count: tokens }) })}. ${t('myFox.homeLink')}`;
+  return (
+    <NavLink className="cx-fox-tokens" to="/activity?tab=fox" aria-label={label} title={label} data-testid="header-fox-tokens">
+      <TokenJar height={24} />
+      <span className="cx-fox-tokens-count" data-testid="header-token-count">
+        {tokens}
+      </span>
+    </NavLink>
+  );
+}
+
+/** One pill left of the trophy: my fox and name (to the profile), then the token jar and balance (to my fox). */
+export function PrimaryMeChip() {
+  return (
+    <div className="cx-me" data-testid="header-me">
+      <ProfileMenu />
+      <span className="cx-me-divider" aria-hidden="true" />
+      <PrimaryFoxTokens />
+    </div>
   );
 }
 

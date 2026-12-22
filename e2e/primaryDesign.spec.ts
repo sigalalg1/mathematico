@@ -18,10 +18,10 @@ test.describe('primary colorful notebook design', () => {
     const lockup = page.locator('.cx-logo-lockup').first();
     await expect(lockup).toHaveAttribute('role', 'img');
     await expect(lockup).toHaveAttribute('aria-label', 'חשבוניקס');
-    // the header's fox is its own link (to my fox) next to the lockup
-    await expect(page.locator('.cx-brand a.cx-fox-entry img.cx-logo-mark')).toBeVisible();
+    // the fox head is part of the home link again (the "my fox" entry is the fox in the user pill)
+    await expect(page.locator('.cx-brand a.brand-home-link img.cx-logo-mark')).toBeVisible();
     await expect(lockup.locator('.cx-logo-word')).toHaveText('חשבוניקס');
-    await expect(lockup.locator('img')).toHaveCount(0);
+    await expect(page.locator('.cx-brand a[href="/activity?tab=fox"]')).toHaveCount(0);
     const weight = await lockup.locator('.cx-logo-word').evaluate((node) => getComputedStyle(node).fontWeight);
     expect(weight).toBe('800');
   });
@@ -37,14 +37,11 @@ test.describe('primary colorful notebook design', () => {
     const bodyImage = await page.evaluate(() => getComputedStyle(document.body).backgroundImage);
     expect(bodyImage).toBe('none');
     await page.goto('/home');
-    await expect(page.getByTestId('home-card-topic')).toHaveClass(/cx-calm-main/);
-    await expect(page.locator('.cx-calm-card')).toHaveCount(2);
+    await expect(page.locator('.cx-big-choice')).toHaveCount(2);
+    await expect(page.locator('.cx-calm-card')).toHaveCount(0);
     await expect(page.locator('.cx-tennis-scene')).toHaveCount(0);
-    const main = await page.getByTestId('home-card-topic').evaluate((node) => {
-      const style = getComputedStyle(node);
-      return { shadow: style.boxShadow, border: style.borderTopWidth };
-    });
-    expect(main).toEqual({ shadow: 'none', border: '1px' });
+    const main = await page.getByTestId('home-practice').evaluate((node) => getComputedStyle(node).boxShadow);
+    expect(main).toBe('none');
     const tops = await page.evaluate(() => ({ doc: document.scrollingElement!.scrollHeight - innerHeight }));
     expect(tops.doc).toBeLessThanOrEqual(1);
   });
@@ -80,7 +77,7 @@ test.describe('primary colorful notebook design', () => {
   test('the teal palette applies and the subject tones collapse into one calm set', async ({ page }) => {
     await page.goto('/home');
     const colour = await page
-      .getByTestId('home-topic-start')
+      .getByTestId('home-practice')
       .evaluate((node) => getComputedStyle(node).backgroundColor);
     expect(colour).toBe('rgb(57, 115, 110)');
     await page.goto('/topics');

@@ -46,7 +46,10 @@
     "chip": {
       "profileLabel": "הפרופיל שלי",
       "profileLabelNamed": "הפרופיל שלי: {{name}}",
-      "guestName": "הפרופיל שלי"
+      "guestName": "הפרופיל שלי",
+      "signedIn": "מחובר/ת",
+      "menuLabel": "החלפת פרופיל",
+      "manage": "ניהול הפרופילים"
     },
     "home": {
       "pageTitle": "איך מתאמנים היום?",

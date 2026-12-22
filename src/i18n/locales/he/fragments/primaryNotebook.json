@@ -8,6 +8,15 @@
         "scribbleLine1": "טעויות",
         "scribbleLine2": "מותרות פה",
         "scribbleBall": "עוד ניסיון?",
+        "big": {
+          "practiceTitle": "תרגול",
+          "practiceBody": "בוחרים נושא ומתאמנים",
+          "examTitle": "מתכוננים למבחן",
+          "examBody": "בונים מבדק מכמה נושאים",
+          "nameTitle": "איך קוראים לך?",
+          "namePlaceholder": "השם שלך",
+          "nameSave": "זה השם שלי"
+        },
         "headingLine1": "במה מתאמנים היום?",
         "subtitle": "בוחרים נושא. מתקדמים בקצב שלך.",
         "questions": "{{count}} שאלות",
