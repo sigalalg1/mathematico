@@ -746,3 +746,13 @@
     height: 44px;
   }
 }
+
+/* The in-app Back (installed app only): a button that looks like the page's back link. */
+[data-band='primary'] .cx-top-action .cx-app-back {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+[data-band='primary'] .cx-top-action .cx-back-button {
+  gap: 6px;
+}

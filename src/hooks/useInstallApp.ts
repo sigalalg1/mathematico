@@ -94,3 +94,19 @@ export function useInstallApp(): InstallAppState {
     dismiss,
   };
 }
+
+/** True while the app runs installed (its own window, no browser bar and so no browser Back button). */
+export function useStandalone(): boolean {
+  const [standalone, setStandalone] = useState(isStandalone);
+  useEffect(() => {
+    const displayMode = window.matchMedia?.('(display-mode: standalone)');
+    const update = () => setStandalone(isStandalone());
+    displayMode?.addEventListener?.('change', update);
+    window.addEventListener('appinstalled', update);
+    return () => {
+      displayMode?.removeEventListener?.('change', update);
+      window.removeEventListener('appinstalled', update);
+    };
+  }, []);
+  return standalone;
+}

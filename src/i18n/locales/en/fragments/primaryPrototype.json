@@ -43,6 +43,7 @@
       "achievements": "My achievements",
       "soon": "Soon"
     },
+    "appBack": "Back",
     "chip": {
       "profileLabel": "My profile",
       "profileLabelNamed": "My profile: {{name}}",
