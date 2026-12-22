@@ -1,5 +1,6 @@
 import { supabase } from '../lib/supabase';
 import type { ActivityMistake, GameSession } from '../types/activity';
+import { rowIsForChild } from './sessionChild';
 
 interface GameSessionRow {
   id: string;
@@ -10,6 +11,8 @@ interface GameSessionRow {
   questions_count: number;
   correct_count: number;
   mistakes: ActivityMistake[];
+  /** The child profile (null = the first child); absent before migration 0004. */
+  child_id?: string | null;
 }
 
 function fromRow(row: GameSessionRow): GameSession {
@@ -25,11 +28,13 @@ function fromRow(row: GameSessionRow): GameSession {
   };
 }
 
-export async function startSupabaseSession(gameId: string, userId: string): Promise<GameSession | null> {
+export async function startSupabaseSession(gameId: string, userId: string, childId: string | null = null): Promise<GameSession | null> {
   if (!supabase) return null;
+  // The first child writes no child_id (NULL), exactly as before child profiles.
+  const row = { game_id: gameId, user_id: userId, started_at: new Date().toISOString(), ...(childId ? { child_id: childId } : {}) };
   const { data, error } = await supabase
     .from('game_sessions')
-    .insert({ game_id: gameId, user_id: userId, started_at: new Date().toISOString() })
+    .insert(row)
     .select()
     .single();
   if (error || !data) return null;
@@ -52,7 +57,7 @@ export async function completeSupabaseSession(
     .eq('id', sessionId);
 }
 
-export async function getSupabaseActivityHistory(userId: string): Promise<GameSession[]> {
+export async function getSupabaseActivityHistory(userId: string, childId: string | null = null): Promise<GameSession[]> {
   if (!supabase) return [];
   const { data, error } = await supabase
     .from('game_sessions')
@@ -61,5 +66,6 @@ export async function getSupabaseActivityHistory(userId: string): Promise<GameSe
     .not('completed_at', 'is', null)
     .order('completed_at', { ascending: false });
   if (error || !data) return [];
-  return (data as GameSessionRow[]).map(fromRow);
+  // Filtered here rather than in the query, so it also works before the child_id column exists.
+  return (data as GameSessionRow[]).filter((row) => rowIsForChild(row, childId)).map(fromRow);
 }

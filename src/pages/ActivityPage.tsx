@@ -16,6 +16,7 @@ import { accuracyPercent, secondsPerQuestion } from '../training/metrics';
 import type { GameSession } from '../types/activity';
 import type { TrainingSessionResult } from '../types/training';
 import { isNamedActivity } from '../scoreboard/activityName';
+import { useLocalProfileId } from '../profile/useChildProfiles';
 import './ActivityPage.css';
 
 /** Enough to read at a glance without scrolling; "show more" reveals the rest. */
@@ -34,6 +35,8 @@ function useGameName(gameId: string): string {
 export function ActivityPage() {
   const { t, i18n } = useTranslation();
   const { user, isInitializing } = useAuth();
+  // The active child: switching child reloads what the page shows (sessions are kept per child).
+  const profileId = useLocalProfileId();
   const [sessions, setSessions] = useState<GameSession[]>([]);
   const [trainingResults, setTrainingResults] = useState<TrainingSessionResult[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -58,7 +61,7 @@ export function ActivityPage() {
     return () => {
       cancelled = true;
     };
-  }, [user?.id, isInitializing, i18n]);
+  }, [user?.id, isInitializing, i18n, profileId]);
 
   // Personal-challenge results (see `TrainingActivityScreen`, only challenge
   // mode ever reaches this store) are aggregated into one card per distinct

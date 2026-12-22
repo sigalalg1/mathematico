@@ -1,4 +1,5 @@
 import { supabase } from '../lib/supabase';
+import { rowIsForChild } from './sessionChild';
 import type { TrainingMode, TrainingSessionResult } from '../types/training';
 
 /**
@@ -27,10 +28,14 @@ interface TrainingSessionRow {
   total_questions: number;
   correct_count: number;
   longest_streak: number;
+  /** The child profile (null = the first child); absent before migration 0004. */
+  child_id?: string | null;
 }
 
-function toRow(result: TrainingSessionResult, userId: string, configurationKey: string): TrainingSessionRow {
+function toRow(result: TrainingSessionResult, userId: string, configurationKey: string, childId: string | null): TrainingSessionRow {
   return {
+    // The first child writes no child_id (NULL), exactly as before child profiles.
+    ...(childId ? { child_id: childId } : {}),
     id: result.id,
     user_id: userId,
     activity_id: result.configuration.activityId,
@@ -82,9 +87,10 @@ export async function saveSupabaseTrainingResult(
   result: TrainingSessionResult,
   userId: string,
   configurationKey: string,
+  childId: string | null = null,
 ): Promise<boolean> {
   if (!supabase) return false;
-  const { error } = await supabase.from('training_sessions').insert(toRow(result, userId, configurationKey));
+  const { error } = await supabase.from('training_sessions').insert(toRow(result, userId, configurationKey, childId));
   return !error;
 }
 
@@ -97,6 +103,7 @@ const ALL_HISTORY_LIMIT = 1000;
 export async function getSupabaseTrainingResults(
   userId: string,
   configurationKey: string,
+  childId: string | null = null,
 ): Promise<TrainingSessionResult[] | null> {
   if (!supabase) return null;
   const { data, error } = await supabase
@@ -107,11 +114,12 @@ export async function getSupabaseTrainingResults(
     .order('completed_at', { ascending: false })
     .limit(HISTORY_LIMIT);
   if (error || !data) return null;
-  return (data as TrainingSessionRow[]).map(fromRow);
+  // Filtered here rather than in the query, so it also works before the child_id column exists.
+  return (data as TrainingSessionRow[]).filter((row) => rowIsForChild(row, childId)).map(fromRow);
 }
 
 /** Newest-first history across every configuration — for records/progress pages. */
-export async function getAllSupabaseTrainingResults(userId: string): Promise<TrainingSessionResult[] | null> {
+export async function getAllSupabaseTrainingResults(userId: string, childId: string | null = null): Promise<TrainingSessionResult[] | null> {
   if (!supabase) return null;
   const { data, error } = await supabase
     .from('training_sessions')
@@ -120,5 +128,6 @@ export async function getAllSupabaseTrainingResults(userId: string): Promise<Tra
     .order('completed_at', { ascending: false })
     .limit(ALL_HISTORY_LIMIT);
   if (error || !data) return null;
-  return (data as TrainingSessionRow[]).map(fromRow);
+  // Filtered here rather than in the query, so it also works before the child_id column exists.
+  return (data as TrainingSessionRow[]).filter((row) => rowIsForChild(row, childId)).map(fromRow);
 }

@@ -1,6 +1,7 @@
 import type { ActivityMistake, GameSession } from '../types/activity';
 import { completeLocalSession, getLocalActivityHistory, startLocalSession } from './localActivityStore';
 import { completeSupabaseSession, getSupabaseActivityHistory, startSupabaseSession } from './supabaseActivityStore';
+import { sessionChildId } from './sessionChild';
 
 type Backend = 'local' | 'supabase';
 
@@ -16,7 +17,7 @@ const sessionBackends = new Map<string, Backend>();
 export async function startGameSession(gameId: string, userId: string | null): Promise<string> {
   if (userId) {
     try {
-      const session = await startSupabaseSession(gameId, userId);
+      const session = await startSupabaseSession(gameId, userId, sessionChildId(userId));
       if (session) {
         sessionBackends.set(session.id, 'supabase');
         return session.id;
@@ -52,7 +53,7 @@ export async function completeGameSession(
 export async function getActivityHistory(userId: string | null): Promise<GameSession[]> {
   if (userId) {
     try {
-      return await getSupabaseActivityHistory(userId);
+      return await getSupabaseActivityHistory(userId, sessionChildId(userId));
     } catch {
       return [];
     }

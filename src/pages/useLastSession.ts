@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { findGame } from '../data/games';
 import { useAuth } from '../auth/useAuth';
+import { useLocalProfileId } from '../profile/useChildProfiles';
 import { getActivityHistory } from '../tracking/activityTracker';
 import type { GameSession } from '../types/activity';
 
@@ -12,6 +13,8 @@ import type { GameSession } from '../types/activity';
 export function useLastSession(): GameSession | null {
   const { user, isInitializing } = useAuth();
   const [session, setSession] = useState<GameSession | null>(null);
+  // The active child: switching child reloads (sessions are kept per child).
+  const profileId = useLocalProfileId();
 
   useEffect(() => {
     if (isInitializing) return;
@@ -27,7 +30,7 @@ export function useLastSession(): GameSession | null {
     return () => {
       cancelled = true;
     };
-  }, [user?.id, isInitializing]);
+  }, [user?.id, isInitializing, profileId]);
 
   return session;
 }

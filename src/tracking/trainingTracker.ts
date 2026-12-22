@@ -7,6 +7,7 @@ import {
   getSupabaseTrainingResults,
   saveSupabaseTrainingResult,
 } from './supabaseTrainingStore';
+import { sessionChildId } from './sessionChild';
 
 /**
  * The single entry point for training persistence, mirroring
@@ -20,7 +21,7 @@ export async function saveTrainingResult(result: TrainingSessionResult, userId: 
 
   if (userId) {
     try {
-      if (await saveSupabaseTrainingResult(result, userId, key)) return;
+      if (await saveSupabaseTrainingResult(result, userId, key, sessionChildId(userId))) return;
     } catch {
       // Fall through to the local store below.
     }
@@ -36,7 +37,7 @@ export async function getTrainingResults(
 ): Promise<TrainingSessionResult[]> {
   if (userId) {
     try {
-      const remote = await getSupabaseTrainingResults(userId, configKey);
+      const remote = await getSupabaseTrainingResults(userId, configKey, sessionChildId(userId));
       if (remote) return remote;
     } catch {
       // Unreachable backend — show whatever was stored locally instead.
@@ -49,7 +50,7 @@ export async function getTrainingResults(
 export async function getAllTrainingResults(userId: string | null): Promise<TrainingSessionResult[]> {
   if (userId) {
     try {
-      const remote = await getAllSupabaseTrainingResults(userId);
+      const remote = await getAllSupabaseTrainingResults(userId, sessionChildId(userId));
       if (remote) return remote;
     } catch {
       // Unreachable backend — show whatever was stored locally instead.

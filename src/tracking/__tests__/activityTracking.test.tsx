@@ -123,7 +123,7 @@ describe('scenario 8 — a signed-in student’s activity goes to Supabase', () 
     renderWithProviders(<HitTheTargetPage />);
     await act(async () => {});
 
-    expect(startSupabaseSession).toHaveBeenCalledWith('hitTheTarget', user.id);
+    expect(startSupabaseSession).toHaveBeenCalledWith('hitTheTarget', user.id, null);
     playRound();
     await act(async () => {});
     expect(completeSupabaseSession).toHaveBeenCalledWith(
@@ -152,7 +152,7 @@ describe('scenario 8 — a signed-in student’s activity goes to Supabase', () 
       resolveSession({ data: { session } });
     });
     expect(startSupabaseSession).toHaveBeenCalledTimes(1);
-    expect(startSupabaseSession).toHaveBeenCalledWith('hitTheTarget', user.id);
+    expect(startSupabaseSession).toHaveBeenCalledWith('hitTheTarget', user.id, null);
   });
 
   it('falls back to a local session when the Supabase insert fails', async () => {

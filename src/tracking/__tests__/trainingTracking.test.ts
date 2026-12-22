@@ -103,7 +103,7 @@ describe('training persistence — signed in (Supabase)', () => {
 
     await saveTrainingResult(result, 'user-1');
 
-    expect(saveRemote).toHaveBeenCalledWith(result, 'user-1', KEY);
+    expect(saveRemote).toHaveBeenCalledWith(result, 'user-1', KEY, null);
     expect(getLocalTrainingResults(KEY)).toEqual([]);
   });
 
@@ -112,7 +112,7 @@ describe('training persistence — signed in (Supabase)', () => {
 
     const best = await getTrainingPersonalBest(KEY, 'user-1', 1);
 
-    expect(readRemote).toHaveBeenCalledWith('user-1', KEY);
+    expect(readRemote).toHaveBeenCalledWith('user-1', KEY, null);
     expect(best?.attempts).toBe(2);
     expect(best?.bestAccuracy).toBe(1);
   });
