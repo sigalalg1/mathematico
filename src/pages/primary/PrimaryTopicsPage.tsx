@@ -23,7 +23,7 @@ import {
 import { readLastChoices, writeLastChoices } from '../../topicsPicker/lastChoices';
 import { filterTopicActivities } from '../../topicsPicker/search';
 import { subjectToneForTopic } from '../../topicsPicker/subjectTone';
-import { useLocalProfileId } from '../../profile/useChildProfiles';
+import { useActiveProfile, useLocalProfileId } from '../../profile/useChildProfiles';
 
 const PRIMARY_GRADES = [1, 2, 3, 4, 5, 6];
 
@@ -41,7 +41,7 @@ function ActivityOption({ activity, checked, onSelect }: { activity: PickerActiv
 }
 
 /** Practice-by-topic (/topics): grade filter and search, real topic cards, and a side panel with the real activities. */
-function TopicsPicker({ userId }: { userId: string | null }) {
+function TopicsPicker({ userId, childGrade }: { userId: string | null; childGrade: number | null }) {
   const { t } = useTranslation();
   const lastSession = useLastSession();
   const grades = useMemo(() => getPickerGrades(), []);
@@ -58,8 +58,11 @@ function TopicsPicker({ userId }: { userId: string | null }) {
   const storedGrade = stored && grades.includes(stored.gradeId) ? stored.gradeId : null;
   const storedChoice = stored && storedGrade !== null ? findPickerChoice(storedGrade, stored.topicId, stored.activityId) : undefined;
   const requestedValid = requested !== undefined && grades.includes(requested.gradeId);
-  const initialGrade = requestedValid ? requested.gradeId : storedGrade;
-  const initialChoice = requestedValid ? requested : storedChoice;
+  // The page opens on the child's own grade (from the child's profile); the remembered topic is kept only when it is in that
+  // grade. A requested activity (?activity=) still wins. Without a grade on the profile: the remembered grade, as before.
+  const ownGrade = childGrade !== null && grades.includes(childGrade) ? childGrade : null;
+  const initialGrade = requestedValid ? requested.gradeId : (ownGrade ?? storedGrade);
+  const initialChoice = requestedValid ? requested : storedGrade === initialGrade ? storedChoice : undefined;
 
   const [gradeChoice, setGradeChoice] = useState<number | null>(initialGrade);
   const [topicId, setTopicId] = useState<string | null>(initialChoice?.topic.id ?? null);
@@ -370,6 +373,7 @@ export function PrimaryTopicsPage() {
   const { t } = useTranslation();
   const { isInitializing } = useAuth();
   const localId = useLocalProfileId();
+  const childGrade = useActiveProfile().active?.grade ?? null;
   // Wait for the session so "last choices" are read for the right user.
   if (isInitializing) {
     return (
@@ -378,5 +382,5 @@ export function PrimaryTopicsPage() {
       </PageLayout>
     );
   }
-  return <TopicsPicker key={localId ?? 'guest'} userId={localId} />;
+  return <TopicsPicker key={localId ?? 'guest'} userId={localId} childGrade={childGrade} />;
 }
