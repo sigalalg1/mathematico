@@ -1150,7 +1150,8 @@
   },
   "language": {
     "label": "שפה",
-    "switchTo": "English"
+    "switchTo": "English",
+    "switchToShort": "EN"
   },
   "divisionWithRemainderPage": {
     "title": "חילוק עם שארית",
