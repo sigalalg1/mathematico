@@ -28,15 +28,14 @@ test.describe('primary practice by topic (/topics)', () => {
     await page.getByTestId('topic-card-grade1NumbersTo20').click();
     await expect(page.getByTestId('topic-card-grade1NumbersTo20')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByTestId('topics-activities').getByRole('radio')).toHaveCount(1);
-    await expect(page.getByTestId('topics-summary')).toContainText('10 שאלות');
-
-    await page.getByTestId('topics-options-toggle').click();
-
-    await page.getByRole('group', { name: 'כמה שאלות?' }).getByRole('button', { name: '5', exact: true }).click();
-    await expect(page.getByTestId('topics-summary')).toContainText('5 שאלות');
+    // No options button: "מתחילים" leads to the setup step, where the count and the level are chosen.
+    await expect(page.getByTestId('topics-options-toggle')).toHaveCount(0);
+    await expect(page.getByTestId('topics-start')).toHaveText('מתחילים');
     await page.getByTestId('topics-start').click();
 
-    await expect(page).toHaveURL(/\/grade\/1\/numbers-to-20\?count=5&start=1$/);
+    await expect(page).toHaveURL(/\/grade\/1\/numbers-to-20$/);
+    await page.getByTestId('tr-count-5').click();
+    await page.getByTestId('tr-start').click();
     for (const q of seededSession(NUMBERS_TO_20_CONFIG, 'basic', 5, PINNED_SEED)) {
       await expect(page.getByTestId('g1-question')).toBeVisible();
       await page.getByTestId(`tr-option-${q.answer}`).click();
@@ -45,35 +44,29 @@ test.describe('primary practice by topic (/topics)', () => {
     await expect(page.getByTestId('tr-results')).toBeVisible();
   });
 
-  test('a count and activity chosen here reach the real activity page; there is no extra settings screen', async ({ page }) => {
-    await page.goto('/topics');
-    await page.getByRole('button', { name: "כיתה ד'", exact: true }).click();
-    await page.getByRole('searchbox').fill('כדורסל');
-    await page.getByTestId('topic-card-multiplication').click();
-    await expect(page.getByRole('radio', { name: /כדורסל/ })).toBeChecked();
-    await page.getByTestId('topics-options-toggle').click();
-    await page.getByRole('group', { name: 'כמה שאלות?' }).getByRole('button', { name: '20' }).click();
-    await expect(page.getByTestId('topics-more-settings')).toHaveCount(0);
-    await page.getByTestId('topics-start').click();
-    await expect(page).toHaveURL(/\/grade\/4\/multiplication\/basketball-monkey\?count=20(&difficulty=\w+)?&start=1$/);
-    await expect(page.getByTestId('tr-start')).toHaveCount(0);
-  });
-
-  test('the difficulty chosen inline starts the practice at that level, with no setup screen', async ({ page }) => {
+  test('"מתחילים" opens the setup step: 10 questions on the easiest level by default, and the last choice is remembered', async ({ page }) => {
     await page.goto('/topics');
     await page.getByRole('button', { name: "כיתה ד'", exact: true }).click();
     await page.getByTestId('topic-card-geometry4').click();
-    await page.getByTestId('topics-options-toggle').click();
-    const levels = page.getByRole('group', { name: 'רמת קושי' }).getByRole('button');
-    await expect(levels).toHaveCount(3);
-    await levels.nth(2).click();
-    await expect(levels.nth(2)).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByTestId('topics-start')).toHaveAttribute('href', /difficulty=advanced/);
     await page.getByTestId('topics-start').click();
-    await expect(page).toHaveURL(/difficulty=advanced/);
+    await expect(page).toHaveURL(/\/grade\/4\/[^?]+$/);
+    // defaults: 10 | the first (easiest) level
+    await expect(page.getByTestId('tr-count-10')).toHaveAttribute('aria-pressed', 'true');
+    const levels = page.locator('[data-testid^="tr-difficulty-"]');
+    await expect(levels.first()).toHaveAttribute('aria-pressed', 'true');
+    // choose 5 and the hardest level, start: the practice runs at that level
+    await page.getByTestId('tr-count-5').click();
+    await levels.last().click();
+    const hardest = (await levels.last().getAttribute('data-testid'))!;
+    await page.getByTestId('tr-start').click();
     await expect(page.getByTestId('geo4-question')).toBeVisible();
-    await expect(page.getByTestId('tr-start')).toHaveCount(0);
-    await expect(page.getByTestId('tr-difficulty-advanced')).toHaveCount(0);
+    // next time the same choice is preselected
+    await page.goto('/topics');
+    await page.getByRole('button', { name: "כיתה ד'", exact: true }).click();
+    await page.getByTestId('topic-card-geometry4').click();
+    await page.getByTestId('topics-start').click();
+    await expect(page.getByTestId('tr-count-5')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByTestId(hardest)).toHaveAttribute('aria-pressed', 'true');
   });
 
   test('an activity with its own length starts at its page; the existing grade page keeps working', async ({ page }) => {
@@ -81,8 +74,6 @@ test.describe('primary practice by topic (/topics)', () => {
     await page.getByRole('button', { name: "כיתה ד'", exact: true }).click();
     await page.getByTestId('topic-card-multiplication').click();
     await page.getByRole('radio', { name: /קוף ובלוני/ }).check();
-    await page.getByTestId('topics-options-toggle').click();
-    await expect(page.getByTestId('topics-count-fixed')).toBeVisible();
     await page.getByTestId('topics-start').click();
     await expect(page).toHaveURL(/\/grade\/4\/multiplication\/monkey-balloon-shooter$/);
     await page.goto('/grade/4');
@@ -103,8 +94,6 @@ test.describe('primary practice by topic (/topics)', () => {
     await page.getByRole('button', { name: "כיתה ד'", exact: true }).click();
     await page.getByTestId('topic-card-multiplication').click();
     await page.getByRole('radio', { name: /כדורסל/ }).check();
-    await page.getByTestId('topics-options-toggle').click();
-    await page.getByRole('group', { name: 'כמה שאלות?' }).getByRole('button', { name: '5', exact: true }).click();
     await page.getByTestId('nav-home').click();
     await expect(page).toHaveURL(/\/home$/);
     // The home screen has no tab bar (the old page can still be on screen while the home chunk loads): wait for the real home.
@@ -114,7 +103,7 @@ test.describe('primary practice by topic (/topics)', () => {
     await expect(page.getByRole('button', { name: "כיתה ד'", exact: true })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByTestId('topic-card-multiplication')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByRole('radio', { name: /כדורסל/ })).toBeChecked();
-    await expect(page.getByTestId('topics-start')).toHaveAttribute('href', /count=5&start=1/);
+    await expect(page.getByTestId('topics-start')).toHaveAttribute('href', '/grade/4/multiplication/basketball-monkey');
     await page.reload();
     await expect(page.getByTestId('topic-card-multiplication')).toHaveAttribute('aria-pressed', 'true');
   });

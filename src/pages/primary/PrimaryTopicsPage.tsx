@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { PageLayout } from '../../components/PageLayout';
 import { FilterBar, FilterPills, SearchField, SidePanel } from '../../components/primary/proto';
 import { useAuth } from '../../auth/useAuth';
-import { useIsDifficultyLocked, useLockedActivity } from '../../licensing/access';
+import { useLockedActivity } from '../../licensing/access';
 import { LockBadge } from '../../licensing/LockBadge';
 import { NotebookIcon } from '../../components/primary/NotebookIcon';
 import { useLastSession } from '../useLastSession';
@@ -67,11 +67,9 @@ function TopicsPicker({ userId, childGrade }: { userId: string | null; childGrad
   const [gradeChoice, setGradeChoice] = useState<number | null>(initialGrade);
   const [topicId, setTopicId] = useState<string | null>(initialChoice?.topic.id ?? null);
   const [activityId, setActivityId] = useState<string | null>(initialChoice?.activity.id ?? null);
-  const [wantedCount, setWantedCount] = useState<number | null>(stored?.count ?? null);
-  const [difficulties, setDifficulties] = useState<Record<string, string>>(stored?.difficulties ?? {});
-  const [showLockNote, setShowLockNote] = useState(false);
+  const wantedCount = stored?.count ?? null;
+  const difficulties = useMemo(() => stored?.difficulties ?? {}, [stored]);
   const [query, setQuery] = useState('');
-  const [optionsOpen, setOptionsOpen] = useState(false);
 
   // No remembered grade: open on the grade of the last real session, else the first grade with content.
   // Derived (not an effect), so an explicit choice always wins.
@@ -84,19 +82,6 @@ function TopicsPicker({ userId, childGrade }: { userId: string | null; childGrad
   const topics = useMemo(() => getPickerTopics(gradeId), [gradeId]);
   const choice = topicId ? findPickerChoice(gradeId, topicId, activityId) : undefined;
   const activity = choice?.activity;
-  const count = activity ? resolveCount(activity, wantedCount) : null;
-  const isDifficultyLocked = useIsDifficultyLocked();
-  // The remembered level, if it is still offered and the plan includes it; otherwise the engine's own default.
-  const wantedDifficulty = activity ? difficulties[activity.id] : undefined;
-  const difficultyId =
-    activity && wantedDifficulty && activity.difficulties.some((option) => option.id === wantedDifficulty) && !isDifficultyLocked(wantedDifficulty)
-      ? wantedDifficulty
-      : null;
-  const shownDifficultyId =
-    difficultyId ??
-    (activity && activity.defaultDifficultyId !== null && !isDifficultyLocked(activity.defaultDifficultyId)
-      ? activity.defaultDifficultyId
-      : (activity?.difficulties.find((option) => !isDifficultyLocked(option.id))?.id ?? null));
 
   const visible = useMemo(() => {
     const result: { topic: PickerTopic; matching: PickerActivity[] }[] = [];
@@ -146,23 +131,6 @@ function TopicsPicker({ userId, childGrade }: { userId: string | null; childGrad
     remember({ gradeId, topicId, activityId: next.id, count: resolveCount(next, wantedCount) });
   };
 
-  const chooseCount = (next: number) => {
-    setWantedCount(next);
-    remember({ gradeId, topicId, activityId, count: next });
-  };
-
-  const chooseDifficulty = (option: { id: string }) => {
-    if (!activity) return;
-    if (isDifficultyLocked(option.id)) {
-      setShowLockNote(true);
-      return;
-    }
-    setShowLockNote(false);
-    const next = { ...difficulties, [activity.id]: option.id };
-    setDifficulties(next);
-    remember({ gradeId, topicId, activityId, count }, next);
-  };
-
   const gradeOptions = PRIMARY_GRADES.map((id) => ({
     value: id,
     label: t(`primary.start.gradeLetters.${id}`),
@@ -171,82 +139,29 @@ function TopicsPicker({ userId, childGrade }: { userId: string | null; childGrad
   }));
 
   const locked = useLockedActivity(activity?.path) !== undefined;
-  const startPath = activity ? buildStartPath(activity, count, { difficultyId }) : null;
+  const startPath = activity ? buildStartPath(activity, null, { withSetup: true }) : null;
 
   const subject = choice ? subjectToneForTopic(choice.topic.id) : undefined;
   const summary =
     choice && activity
-      ? t(count !== null ? 'primary.notebook.topics.summaryWithCount' : 'primary.notebook.topics.summary', {
+      ? t('primary.notebook.topics.summary', {
           topic: t(choice.topic.nameKey),
           activity: t(activity.nameKey),
           grade: t(`grades.${gradeId}`),
-          count,
         })
       : t('primary.topicsPicker.subtitle');
 
-  const actions = (
-    <>
-      <button
-        type="button"
-        className="btn btn-soft"
-        aria-expanded={optionsOpen}
-        aria-controls="topics-options"
-        data-testid="topics-options-toggle"
-        onClick={() => setOptionsOpen((open) => !open)}
-      >
-        {t(optionsOpen ? 'primary.notebook.optionsClose' : 'primary.notebook.optionsOpen')}
-      </button>
-      {startPath ? (
-        <Link className="btn btn-primary" to={startPath} data-testid="topics-start">
-          {t(count !== null ? 'primary.notebook.topics.startWithCount' : 'primary.notebook.topics.start', { count })}
-        </Link>
-      ) : (
-        <button type="button" className="btn btn-primary" disabled data-testid="topics-start-disabled">
-          {t('primary.notebook.topics.start')}
-        </button>
-      )}
-    </>
+  // "מתחילים" opens the activity's own setup step (question count and difficulty; 10 | easy by default, the child's last
+  // choice remembered there). Activities without a setup screen open directly.
+  const actions = startPath ? (
+    <Link className="btn btn-primary" to={startPath} data-testid="topics-start">
+      {t('primary.notebook.topics.start')}
+    </Link>
+  ) : (
+    <button type="button" className="btn btn-primary" disabled data-testid="topics-start-disabled">
+      {t('primary.notebook.topics.start')}
+    </button>
   );
-
-  const settings = optionsOpen ? (
-    <div className="cx-settings-inline" id="topics-options" data-testid="topics-options">
-      {activity && activity.difficulties.length > 0 && (
-        <FilterPills
-          label={t('training.setup.difficultyLabel')}
-          caption={t('primary.topicsPicker.difficultyCaption')}
-          options={activity.difficulties.map((option) => {
-            const optionLocked = isDifficultyLocked(option.id);
-            return {
-              value: option.id,
-              label: t(option.labelKey),
-              locked: optionLocked,
-              badge: optionLocked ? <LockBadge /> : undefined,
-            };
-          })}
-          selected={shownDifficultyId ? [shownDifficultyId] : []}
-          onToggle={(id) => chooseDifficulty({ id })}
-        />
-      )}
-      {showLockNote && activity && activity.difficulties.length > 0 && (
-        <span className="cxt-note" role="status" data-testid="topics-difficulty-lock-note">
-          {t('licensing.difficultyLocked')}
-        </span>
-      )}
-      {count !== null && activity && activity.counts.length > 0 ? (
-        <FilterPills
-          label={t('primary.topicsPicker.countLabel')}
-          caption={t('primary.topicsPicker.countLabel')}
-          options={activity.counts.map((value) => ({ value, label: String(value) }))}
-          selected={[count]}
-          onToggle={chooseCount}
-        />
-      ) : (
-        <span className="cxt-note" data-testid="topics-count-fixed">
-          {activity ? t('primary.topicsPicker.countFixed') : t('primary.notebook.topics.optionsNeedTopic')}
-        </span>
-      )}
-    </div>
-  ) : null;
 
   return (
     <PageLayout
@@ -255,7 +170,6 @@ function TopicsPicker({ userId, childGrade }: { userId: string | null; childGrad
       backTo="/home"
       backLabel={t('primary.notebook.backHome')}
       actions={actions}
-      settings={settings}
     >
       <p className="cx-defaults-note" data-testid="topics-defaults-note">
         {t(choice ? 'primary.notebook.topics.defaultsNote' : 'primary.notebook.topics.chooseNote')}
