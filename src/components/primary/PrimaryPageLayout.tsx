@@ -5,6 +5,7 @@ import { InstallAppAction } from '../InstallAppAction';
 import { LanguageSwitcher } from '../LanguageSwitcher';
 import { PrimaryHeaderNav, PrimaryMeChip, PrimarySignInLink, PrimaryTrophyLink } from './PrimaryHeaderNav';
 import { useFitToWindow } from './useFitToWindow';
+import { AppBackButton } from './AppBackButton';
 
 export interface PrimaryPageLayoutProps {
   title: string;
@@ -68,10 +69,15 @@ export function PrimaryPageLayout({
         ) : (
           <>
             <section className={`cx-top-action${variant === 'game' ? ' is-game' : ''}`}>
-              {backTo && (
+              {backTo ? (
                 <Link className="back-link cx-back-button" to={backTo}>
+                  <span className="back-link-arrow" aria-hidden="true">
+                    ←
+                  </span>
                   <span className="back-link-text">{backLabel ?? 'Back'}</span>
                 </Link>
+              ) : (
+                <AppBackButton />
               )}
               <div className="cx-top-action-inner">
                 <div className="cx-top-action-text">
