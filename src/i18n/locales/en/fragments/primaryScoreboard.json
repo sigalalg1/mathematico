@@ -20,7 +20,7 @@
     "last": "Last session: {{name}}, {{date}}",
     "progress": {
       "title": "My accuracy by activity",
-      "subtitle": "The bar shows the share of correct answers among all exercises I solved in the activity.",
+      "subtitle": "The pie shows in green the share of correct answers in each activity. Tap an activity name to practise it.",
       "rowMeta": "{{correct}} correct out of {{total}}",
       "barLabel": "{{name}}: {{percent}}% correct answers",
       "noAnswers": "No exercises yet"

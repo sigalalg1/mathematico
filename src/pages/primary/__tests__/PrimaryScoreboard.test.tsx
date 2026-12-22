@@ -42,17 +42,19 @@ describe('scoreboard rows link to practice-by-topic', () => {
     }
   });
 
-  it('a picker activity row is one link; an unknown id stays a plain row', () => {
+  it('each activity is a tile with a pie; its title starts a practice of it; an unknown id has no link', () => {
     renderWithProviders(
       <PrimaryScoreboard sessions={[session('multiplicationTables'), session('no-such-game')]} trainingResults={[]} hasActivity />,
       ['/activity'],
     );
+    const tiles = screen.getAllByTestId('scoreboard-tile');
+    expect(tiles).toHaveLength(2);
     const links = screen.getAllByTestId('scoreboard-row-link');
     expect(links).toHaveLength(1);
-    expect(links[0]).toHaveAttribute('href', '/topics?activity=multiplicationTables');
-    // The bar keeps its accessible label inside the link.
-    expect(within(links[0]).getByRole('img')).toHaveAttribute('aria-label');
-    expect(screen.getAllByRole('listitem').length).toBeGreaterThanOrEqual(2);
+    // the title opens the activity's setup step (count and level), as "מתחילים" does on /topics
+    expect(links[0]).toHaveAttribute('href', '/grade/4/multiplication/multiplication-tables');
+    // the pie has a text alternative
+    for (const tile of tiles) expect(within(tile).getByRole('img')).toHaveAttribute('aria-label');
   });
 });
 

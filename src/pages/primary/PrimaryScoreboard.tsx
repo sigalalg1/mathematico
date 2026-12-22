@@ -6,7 +6,7 @@ import { MascotHero, Mascot } from '../../components/primary/Mascot';
 import { ArrowIcon } from '../../components/primary/PrimaryIcons';
 import { MathText } from '../../components/MathText';
 import { decimalPlaceValueGames, findGame, gameNameKey } from '../../data/games';
-import { topicsPathForActivity } from '../../topicsPicker/catalog';
+import { practicePathFor } from '../../scoreboard/activityName';
 import { getTrainingActivity } from '../../training/registry';
 import { accuracyPercent } from '../../training/metrics';
 import { buildScoreboard, splitDuration } from '../../scoreboard/aggregate';
@@ -17,6 +17,31 @@ interface Props {
   sessions: GameSession[];
   trainingResults: TrainingSessionResult[];
   hasActivity: boolean;
+}
+
+/** A pie of the success share: green for the correct part, the rest empty. Decorative SVG with a text alternative. */
+function AccuracyPie({ percent, label }: { percent: number | null; label: string }) {
+  const share = percent ?? 0;
+  return (
+    <svg className="scb-pie" viewBox="0 0 32 32" role="img" aria-label={label} data-percent={share}>
+      <circle className="scb-pie-empty" cx="16" cy="16" r="15" />
+      {share >= 100 ? (
+        <circle className="scb-pie-full" cx="16" cy="16" r="15" />
+      ) : (
+        share > 0 && (
+          <circle
+            className="scb-pie-slice"
+            cx="16"
+            cy="16"
+            r="7.5"
+            pathLength={100}
+            strokeDasharray={`${share} 100`}
+            transform="rotate(-90 16 16)"
+          />
+        )
+      )}
+    </svg>
+  );
 }
 
 function formatTime(t: TFunction, ms: number, hasData: boolean): string {
@@ -118,38 +143,25 @@ export function PrimaryScoreboard({ sessions, trainingResults, hasActivity }: Pr
             {t('scoreboard.progress.title')}
           </h3>
           <p className="scb-card-sub">{t('scoreboard.progress.subtitle')}</p>
-          <ul className="scb-rows">
+          <ul className="scb-tiles">
             {board.perActivity.map((row) => {
               const percent = row.accuracy === null ? 0 : accuracyPercent(row.accuracy);
               const name = nameOf(row.gameId);
-              const topicsPath = topicsPathForActivity(row.gameId);
-              const body = (
-                <>
-                  <span className="scb-row-name">{name}</span>
-                  <span
-                    className="scb-bar cx-progress"
-                    role="img"
-                    aria-label={t('scoreboard.progress.barLabel', { name, percent })}
-                  >
-                    <span style={{ width: `${percent}%` }} />
-                  </span>
-                  <span className="scb-row-value" dir="ltr">
-                    {row.accuracy === null ? t('scoreboard.progress.noAnswers') : `${percent}%`}
-                  </span>
-                  <span className="scb-row-meta">
-                    {t('scoreboard.progress.rowMeta', { correct: row.correct, total: row.answered })}
-                  </span>
-                </>
-              );
+              const startPath = practicePathFor(row.gameId);
               return (
-                <li className="scb-row" key={row.gameId}>
-                  {topicsPath ? (
-                    <Link className="scb-row-body scb-row-link" to={topicsPath} data-testid="scoreboard-row-link">
-                      {body}
+                <li className="scb-tile" key={row.gameId} data-testid="scoreboard-tile">
+                  {startPath ? (
+                    <Link className="scb-tile-title scb-tile-start" to={startPath} data-testid="scoreboard-row-link">
+                      {name}
                     </Link>
                   ) : (
-                    <div className="scb-row-body">{body}</div>
+                    <span className="scb-tile-title">{name}</span>
                   )}
+                  <AccuracyPie percent={row.accuracy === null ? null : percent} label={t('scoreboard.progress.barLabel', { name, percent })} />
+                  <span className="scb-tile-value" dir="ltr">
+                    {row.accuracy === null ? t('scoreboard.progress.noAnswers') : `${percent}%`}
+                  </span>
+                  <span className="scb-tile-meta">{t('scoreboard.progress.rowMeta', { correct: row.correct, total: row.answered })}</span>
                 </li>
               );
             })}

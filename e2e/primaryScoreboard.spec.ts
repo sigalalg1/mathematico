@@ -78,7 +78,7 @@ test.describe('primary scoreboard (/activity)', () => {
     }
   });
 
-  test('an activity row opens /topics with its grade, topic and activity selected', async ({ page }) => {
+  test('an activity tile: a green pie of the success share, and its title starts a practice of that activity', async ({ page }) => {
     const iso = new Date(Date.now() - 1_800_000).toISOString();
     await page.addInitScript(
       (sessions) => localStorage.setItem('mathematico-guest-activity', sessions),
@@ -90,12 +90,14 @@ test.describe('primary scoreboard (/activity)', () => {
     const link = page.getByTestId('scoreboard-row-link');
     await expect(link).toHaveCount(1);
     expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    const tile = page.getByTestId('scoreboard-tile');
+    await expect(tile.locator('.scb-pie')).toHaveAttribute('data-percent', '60');
+    await expect(tile).toContainText('60%');
+    const box = (await tile.boundingBox())!;
+    expect(Math.abs(box.width - box.height)).toBeLessThanOrEqual(box.width * 0.25);
     await link.click();
-    await expect(page).toHaveURL(/\/topics\?activity=basketballMonkey$/);
-    await expect(page.getByTestId('topic-card-multiplication')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByTestId('topics-activities').locator('input[type=radio]:checked')).toHaveValue('basketballMonkey');
-    await expect(page.getByTestId('topics-start')).toBeVisible();
-    await expect(page.getByRole('button', { name: "כיתה ד'", exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page).toHaveURL(/\/grade\/4\/multiplication\/basketball-monkey$/);
+    await expect(page.getByTestId('tr-start')).toBeVisible();
   });
 
   test('linked rows do not overflow horizontally at 360px', async ({ page }) => {
