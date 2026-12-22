@@ -29,7 +29,7 @@ export function PrimaryWelcomePage() {
         </Link>
         <div className="cx-welcome-tools">
           <InstallAppAction />
-          <LanguageSwitcher />
+          <LanguageSwitcher short />
           <Link className="cx-parents-btn" to="/account">
             <PeopleIcon className="cx-parents-icon" />
             <span>{t('primary.welcome.parentsEntry')}</span>

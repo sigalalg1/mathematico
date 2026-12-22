@@ -1150,7 +1150,8 @@
   },
   "language": {
     "label": "Language",
-    "switchTo": "עברית"
+    "switchTo": "עברית",
+    "switchToShort": "עב"
   },
   "divisionWithRemainderPage": {
     "title": "Division with Remainder",

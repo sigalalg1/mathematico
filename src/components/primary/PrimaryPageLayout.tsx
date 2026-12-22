@@ -56,7 +56,7 @@ export function PrimaryPageLayout({
         {!home && <PrimaryHeaderNav />}
         <div className="cx-header-tools">
           <InstallAppAction />
-          <LanguageSwitcher />
+          <LanguageSwitcher short />
           <PrimarySignInLink />
           <PrimaryTrophyLink />
           <PrimaryMeChip />
