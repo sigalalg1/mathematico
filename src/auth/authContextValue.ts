@@ -24,6 +24,13 @@ export interface AuthContextValue {
   isPasswordRecovery: boolean;
   signUp: (email: string, password: string) => Promise<AuthResult>;
   signIn: (email: string, password: string) => Promise<AuthResult>;
+  /**
+   * Leaves for Google sign-in. `consented` is true when the parent/guardian consent box was checked (sign-up tab):
+   * it is then recorded on a new account when Google sends the user back.
+   */
+  signInWithGoogle: (consented: boolean) => Promise<AuthResult>;
+  /** True after a new Google account came back without consent and was signed out again. */
+  googleConsentMissing: boolean;
   signOut: () => Promise<AuthResult>;
   /**
    * Permanently deletes the signed-in account and all its practice records via

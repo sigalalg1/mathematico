@@ -4,20 +4,42 @@ import { AuthContext, type AuthContextValue, type AuthResult } from './authConte
 import { buildConsentMetadata } from '../legal/consent';
 import { clearUserMockExamHistory } from '../tracking/decimalExamPrepStore';
 import type { User } from '@supabase/supabase-js';
+import { googleConsentAction, rememberGoogleConsent, takeGoogleConsent } from './googleConsent';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [isInitializing, setIsInitializing] = useState(Boolean(supabase));
   const [isPasswordRecovery, setIsPasswordRecovery] = useState(false);
+  const [googleConsentMissing, setGoogleConsentMissing] = useState(false);
 
   useEffect(() => {
     if (!supabase) return;
+    const client = supabase;
     let active = true;
+
+    // A user back from Google: record the consent given before leaving, or sign out a new account that has none.
+    // Deferred: Supabase must not be called from inside its own auth callback.
+    const checkGoogleConsent = (arrived: User | null) => {
+      if (!arrived) return;
+      const action = googleConsentAction(arrived, takeGoogleConsent());
+      if (action === 'none') return;
+      setTimeout(() => {
+        if (action === 'record') {
+          void client.auth.updateUser({ data: buildConsentMetadata() }).catch(() => undefined);
+          return;
+        }
+        setGoogleConsentMissing(true);
+        setUser(null);
+        void client.auth.signOut().catch(() => undefined);
+      }, 0);
+    };
 
     supabase.auth
       .getSession()
       .then(({ data }) => {
-        if (active) setUser(data.session?.user ?? null);
+        if (!active) return;
+        setUser(data.session?.user ?? null);
+        checkGoogleConsent(data.session?.user ?? null);
       })
       .catch(() => {
         // Unreachable/misconfigured backend — stay a guest instead of crashing.
@@ -29,6 +51,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const { data: subscription } = supabase.auth.onAuthStateChange((event, session) => {
       setUser(session?.user ?? null);
+      if (event === 'SIGNED_IN') checkGoogleConsent(session?.user ?? null);
       // A session event also means the initial check is settled.
       setIsInitializing(false);
       // Fired when the student follows the emailed reset link — the session is
@@ -65,6 +88,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!supabase) return { error: 'unavailable' };
     try {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
+      return { error: error?.message ?? null };
+    } catch {
+      return { error: 'unexpected' };
+    }
+  }, []);
+
+  const signInWithGoogle = useCallback(async (consented: boolean): Promise<AuthResult> => {
+    if (!supabase) return { error: 'unavailable' };
+    setGoogleConsentMissing(false);
+    if (consented) rememberGoogleConsent();
+    try {
+      // Leaves for Google; Supabase brings the user back to the account page with a session.
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: `${window.location.origin}/account` },
+      });
       return { error: error?.message ?? null };
     } catch {
       return { error: 'unexpected' };
@@ -144,12 +183,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isPasswordRecovery,
       signUp,
       signIn,
+      signInWithGoogle,
+      googleConsentMissing,
       signOut,
       deleteAccount,
       resetPassword,
       updatePassword,
     }),
-    [user, isInitializing, isPasswordRecovery, signUp, signIn, signOut, deleteAccount, resetPassword, updatePassword],
+    [user, isInitializing, isPasswordRecovery, signUp, signIn, signInWithGoogle, googleConsentMissing, signOut, deleteAccount, resetPassword, updatePassword],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
