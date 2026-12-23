@@ -6,6 +6,8 @@
 }
 
 [data-band='primary'] .cx-shell.has-bottom-bar .cx-container {
+  display: flex;
+  flex-direction: column;
   padding-bottom: 0;
 }
 
@@ -14,7 +16,8 @@
   bottom: 0;
   z-index: 30;
   flex: none;
-  margin-top: 14px;
+  /* A short page still has its bar at the bottom of the window. */
+  margin-top: auto;
   /* Full window width, whatever the container's width. */
   margin-inline: calc(50% - 50vw);
   padding: 12px calc(50vw - 50%) calc(12px + env(safe-area-inset-bottom, 0px));
@@ -22,6 +25,10 @@
   backdrop-filter: blur(6px);
   border-top: 1.5px solid var(--cx-purple-line);
   box-shadow: 0 -6px 18px rgba(35, 59, 57, 0.08);
+}
+
+[data-band='primary'] .cx-shell.has-bottom-bar .cx-container > :nth-last-child(2) {
+  margin-bottom: 14px;
 }
 
 [data-band='primary'] .cx-bottom-bar-inner {
@@ -68,7 +75,11 @@
 }
 
 @media (max-width: 560px) {
-  [data-band='primary'] .cx-bottom-bar-inner {
+  [data-band='primary'] .cx-shell.has-bottom-bar .cx-container > :nth-last-child(2) {
+  margin-bottom: 14px;
+}
+
+[data-band='primary'] .cx-bottom-bar-inner {
     flex-direction: column;
     align-items: stretch;
   }

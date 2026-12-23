@@ -1,0 +1,229 @@
+/*
+ * The activity setup screen of the primary app (#228): two big, colourful, numbered steps (difficulty, then how many
+ * questions); the start button lives in the bottom bar. Every rule is scoped to `.tr-setup.cx-setup`.
+ */
+
+[data-band='primary'] .tr-setup.cx-setup {
+  --lv-soft: var(--cx-lime-soft);
+  --lv-line: var(--cx-lime-line);
+  --lv-strong: var(--cx-lime);
+  --lv-ink: var(--cx-lime-dark);
+  max-width: 760px;
+  gap: 18px;
+}
+
+[data-band='primary'] .cx-setup .tr-group {
+  gap: 14px;
+  padding: 20px 22px 22px;
+  border-radius: 22px;
+  border: 1.5px solid var(--cx-purple-line);
+  box-shadow: 0 4px 0 var(--cx-purple-soft);
+}
+
+[data-band='primary'] .cx-setup .tr-group-difficulty {
+  background: linear-gradient(180deg, #fbfdf3 0%, #fff 70%);
+}
+
+[data-band='primary'] .cx-setup .tr-group-count {
+  background: linear-gradient(180deg, #f3f9fb 0%, #fff 70%);
+}
+
+[data-band='primary'] .cx-setup .tr-group-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  font-weight: 800;
+  color: var(--cx-ink);
+}
+
+[data-band='primary'] .cx-setup .tr-step {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--cx-purple);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+/* ---------------------------------------------------------------- difficulty */
+
+[data-band='primary'] .cx-setup .tr-difficulty-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+[data-band='primary'] .cx-setup .tr-difficulty[data-level='2'] {
+  --lv-soft: var(--cx-orange-soft);
+  --lv-line: var(--cx-orange-line);
+  --lv-strong: var(--cx-orange);
+  --lv-ink: var(--cx-orange-ink);
+}
+
+[data-band='primary'] .cx-setup .tr-difficulty[data-level='3'] {
+  --lv-soft: #fdeae7;
+  --lv-line: #f0c0b8;
+  --lv-strong: #e27d6f;
+  --lv-ink: #8c3a2f;
+}
+
+[data-band='primary'] .cx-setup .tr-difficulty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 6px;
+  min-height: 128px;
+  padding: 16px 18px;
+  text-align: start;
+  background: var(--lv-soft);
+  border: 2px solid var(--lv-line);
+  border-radius: 18px;
+  box-shadow: 0 4px 0 var(--lv-line);
+}
+
+[data-band='primary'] .cx-setup .tr-difficulty:hover {
+  border-color: var(--lv-strong);
+}
+
+[data-band='primary'] .cx-setup .tr-level {
+  display: inline-flex;
+  gap: 5px;
+}
+
+[data-band='primary'] .cx-setup .tr-level-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--lv-strong);
+  background: transparent;
+}
+
+[data-band='primary'] .cx-setup .tr-level-dot.is-on {
+  background: var(--lv-strong);
+}
+
+[data-band='primary'] .cx-setup .tr-difficulty .tr-choice-name {
+  font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+  font-weight: 900;
+  color: var(--lv-ink);
+}
+
+[data-band='primary'] .cx-setup .tr-difficulty .tr-choice-text {
+  font-size: 0.95rem;
+  color: var(--cx-ink-soft);
+}
+
+[data-band='primary'] .cx-setup .tr-difficulty.tr-choice-on {
+  background: var(--lv-soft);
+  border: 3px solid var(--lv-strong);
+  box-shadow:
+    0 4px 0 var(--lv-strong),
+    0 0 0 4px color-mix(in srgb, var(--lv-strong) 22%, transparent);
+}
+
+[data-band='primary'] .cx-setup .tr-difficulty.tr-choice-on .tr-choice-name {
+  color: var(--lv-ink);
+}
+
+[data-band='primary'] .cx-setup :is(.tr-difficulty.tr-choice-on, .tr-count-on)::after {
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
+  width: 28px;
+  height: 28px;
+  font-size: 15px;
+  background: var(--cx-purple);
+}
+
+[data-band='primary'] .cx-setup .tr-difficulty.tr-choice-on::after {
+  background: var(--lv-ink);
+}
+
+[data-band='primary'] .cx-setup .tr-choice-locked {
+  background: #f6f6f3;
+  border-style: dashed;
+  box-shadow: none;
+}
+
+/* -------------------------------------------------------------- question count */
+
+[data-band='primary'] .cx-setup .tr-count-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 12px;
+}
+
+[data-band='primary'] .cx-setup .tr-count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 104px;
+  background: #fff;
+  border: 2px solid var(--cx-sky-line);
+  border-radius: 18px;
+  box-shadow: 0 4px 0 var(--cx-sky-line);
+}
+
+[data-band='primary'] .cx-setup .tr-count:hover {
+  border-color: var(--cx-teal);
+}
+
+[data-band='primary'] .cx-setup .tr-count-number {
+  font-size: clamp(2rem, 4.6vw, 2.6rem);
+  line-height: 1;
+  font-weight: 900;
+  color: var(--cx-ink);
+}
+
+[data-band='primary'] .cx-setup .tr-count-unit {
+  font-size: 0.95rem;
+  color: var(--cx-ink-soft);
+}
+
+[data-band='primary'] .cx-setup .tr-count.tr-count-on {
+  background: var(--cx-purple);
+  border-color: var(--cx-purple-dark);
+  box-shadow: 0 4px 0 var(--cx-purple-dark);
+}
+
+[data-band='primary'] .cx-setup .tr-count.tr-count-on :is(.tr-count-number, .tr-count-unit) {
+  color: #fff;
+}
+
+[data-band='primary'] .cx-setup .tr-count-on::after {
+  inset-block-start: -9px;
+  inset-inline-end: -9px;
+  background: var(--cx-lime);
+  color: var(--cx-ink);
+  border: 2px solid #fff;
+}
+
+@media (max-width: 560px) {
+  [data-band='primary'] .cx-setup .tr-group {
+    padding: 16px;
+  }
+
+  [data-band='primary'] .cx-setup .tr-difficulty-choices {
+    grid-template-columns: 1fr;
+  }
+
+  [data-band='primary'] .cx-setup .tr-difficulty {
+    min-height: 0;
+  }
+
+  [data-band='primary'] .cx-setup .tr-count-choices {
+    grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  }
+
+  [data-band='primary'] .cx-setup .tr-count {
+    min-height: 88px;
+  }
+}

@@ -166,8 +166,25 @@ export function TrainingActivityScreen<TPayload = never>({
     run === null && mode === 'challenge',
   );
 
+  // Primary app: the setup screen's start button sits in the bar held to the bottom of the window (#227, #228).
+  const setupInBar = isPrimary && run === null;
+  const chosenDifficulty = capabilities.difficulties.find((option) => option.id === difficultyId);
+  const bottomBar = setupInBar ? (
+    <>
+      <p className="cx-bottom-bar-text" data-testid="tr-bottom-summary">
+        {[chosenDifficulty ? t(chosenDifficulty.labelKey) : null, t('primary.practice.questionsCount', { count: questionCount })]
+          .filter(Boolean)
+          .join(' · ')}
+      </p>
+      <button type="button" className="btn btn-primary cx-bottom-start" data-testid="tr-start" onClick={startFromSetup}>
+        {t(`primary.practice.${mode === 'challenge' ? 'startChallenge' : 'startPractice'}`)}
+      </button>
+    </>
+  ) : undefined;
+
   return (
     <PageLayout
+      bottomBar={bottomBar}
       title={t(titleKey)}
       context={contextLabel}
       backTo={backTo}
@@ -186,6 +203,7 @@ export function TrainingActivityScreen<TPayload = never>({
           onDifficultyChange={setDifficultyId}
           onQuestionCountChange={setQuestionCount}
           onStart={startFromSetup}
+          startInBar={setupInBar}
           targetPaceMs={mode === 'challenge' ? (previewBest?.bestAverageMsPerQuestion ?? null) : null}
         />
       ) : (

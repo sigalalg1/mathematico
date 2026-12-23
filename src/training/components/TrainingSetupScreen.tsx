@@ -22,6 +22,8 @@ interface TrainingSetupScreenProps<TPayload> {
    * any — shown as a quiet fact, never a live "you're behind" comparison.
    */
   targetPaceMs?: number | null;
+  /** The start button is drawn by the page (the primary app's bottom bar), not here. */
+  startInBar?: boolean;
 }
 
 /**
@@ -42,11 +44,23 @@ export function TrainingSetupScreen<TPayload = never>({
   onQuestionCountChange,
   onStart,
   targetPaceMs,
+  startInBar = false,
 }: TrainingSetupScreenProps<TPayload>) {
   const { t } = useTranslation();
   const { capabilities } = activity;
   const isDifficultyLocked = useIsDifficultyLocked();
   const [showLockNote, setShowLockNote] = useState(false);
+
+  // The primary app (חשבוניקס): the way to practise was already chosen before this screen, so no mode switch here;
+  // just two big, colourful, numbered steps (difficulty, then how many questions).
+  const primary = getActiveBand() === 'primary';
+  const showDifficulty = capabilities.difficulties.length > 0;
+  const step = (n: number) =>
+    primary ? (
+      <span className="tr-step" aria-hidden="true">
+        {n}
+      </span>
+    ) : null;
 
   const counts =
     mode === 'challenge'
@@ -54,8 +68,8 @@ export function TrainingSetupScreen<TPayload = never>({
       : capabilities.questionCounts;
 
   return (
-    <div className="tr-setup">
-      {capabilities.supportsChallenge && (
+    <div className={`tr-setup${primary ? ' cx-setup' : ''}`}>
+      {capabilities.supportsChallenge && !primary && (
         <section className="tr-group" aria-labelledby="tr-mode-label">
           <h2 className="tr-group-title" id="tr-mode-label">
             {t('training.setup.modeLabel')}
@@ -78,13 +92,14 @@ export function TrainingSetupScreen<TPayload = never>({
         </section>
       )}
 
-      {capabilities.difficulties.length > 0 && (
-        <section className="tr-group" aria-labelledby="tr-difficulty-label">
+      {showDifficulty && (
+        <section className="tr-group tr-group-difficulty" aria-labelledby="tr-difficulty-label">
           <h2 className="tr-group-title" id="tr-difficulty-label">
+            {step(1)}
             {t('training.setup.difficultyLabel')}
           </h2>
           <div className="tr-difficulty-choices">
-            {capabilities.difficulties.map((option) => {
+            {capabilities.difficulties.map((option, index) => {
               const locked = isDifficultyLocked(option.id);
               return (
                 <button
@@ -94,6 +109,7 @@ export function TrainingSetupScreen<TPayload = never>({
                   data-testid={`tr-difficulty-${option.id}`}
                   aria-pressed={difficultyId === option.id}
                   data-locked={locked ? 'true' : undefined}
+                  data-level={Math.min(index + 1, 3)}
                   onClick={() => {
                     if (locked) {
                       setShowLockNote(true);
@@ -102,6 +118,13 @@ export function TrainingSetupScreen<TPayload = never>({
                     onDifficultyChange(option.id);
                   }}
                 >
+                  {primary && (
+                    <span className="tr-level" aria-hidden="true">
+                      {[1, 2, 3].map((dot) => (
+                        <span key={dot} className={`tr-level-dot${dot <= index + 1 ? ' is-on' : ''}`} />
+                      ))}
+                    </span>
+                  )}
                   <span className="tr-choice-name">{t(option.labelKey)}</span>
                   <span className="tr-choice-text">{t(option.descriptionKey)}</span>
                   {locked && <LockBadge />}
@@ -117,8 +140,9 @@ export function TrainingSetupScreen<TPayload = never>({
         </section>
       )}
 
-      <section className="tr-group" aria-labelledby="tr-count-label">
+      <section className="tr-group tr-group-count" aria-labelledby="tr-count-label">
         <h2 className="tr-group-title" id="tr-count-label">
+          {step(showDifficulty ? 2 : 1)}
           {t('training.setup.questionCountLabel')}
         </h2>
         <div className="tr-count-choices">
@@ -147,12 +171,14 @@ export function TrainingSetupScreen<TPayload = never>({
         </p>
       )}
 
-      <button type="button" className="btn btn-primary btn-cta tr-start" data-testid="tr-start" onClick={onStart}>
-        {t(
-          // Primary band (חשבוניקס): friendlier start copy. Copy only, behaviour is identical.
-          `${getActiveBand() === 'primary' ? 'primary.practice' : 'training.setup'}.${mode === 'challenge' ? 'startChallenge' : 'startPractice'}`,
-        )}
-      </button>
+      {!startInBar && (
+        <button type="button" className="btn btn-primary btn-cta tr-start" data-testid="tr-start" onClick={onStart}>
+          {t(
+            // Primary band (חשבוניקס): friendlier start copy. Copy only, behaviour is identical.
+            `${primary ? 'primary.practice' : 'training.setup'}.${mode === 'challenge' ? 'startChallenge' : 'startPractice'}`,
+          )}
+        </button>
+      )}
     </div>
   );
 }

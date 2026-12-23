@@ -20,7 +20,10 @@
       "praiseTry": "Every mistake teaches something. One more round and you will see the progress.",
       "again": "Practise again",
       "danceAgain": "Dance again",
-      "mascotAlt": "The Cheshbonix character celebrating"
+      "mascotAlt": "The Cheshbonix character celebrating",
+      "questionsCount_one": "1 question",
+      "questionsCount_other": "{{count}} questions",
+      "questionsCount": "{{count}} questions"
     },
     "auth": {
       "signInHeading": "Welcome back",
