@@ -95,6 +95,11 @@ test.describe('primary test mode (?test=1)', () => {
     await expect(page.getByTestId('testmode-exam-finish-correct')).toBeDisabled();
     await page.getByTestId('testmode-practice-finish-some-wrong').click();
     await expect(page.getByTestId('tr-results')).toBeVisible();
+    // The results actions (#229): a big "again", "review my mistakes", a small "change settings", and no link back to the topic.
+    await expect(page.locator('.cx-again')).toHaveText('עוד אימון');
+    await expect(page.getByTestId('tr-review-toggle')).toBeVisible();
+    await expect(page.getByTestId('tr-change-settings')).toBeVisible();
+    await expect(page.locator('.tr-results-actions .tr-back')).toHaveCount(0);
     await expect(page.getByTestId('testmode-status')).toContainText('5');
 
     const sessions = await page.evaluate(() => JSON.parse(localStorage.getItem('mathematico-guest-activity') ?? '[]') as { questionsCount: number; correctCount: number }[]);
