@@ -20,7 +20,10 @@
       "praiseTry": "כל טעות מלמדת משהו. עוד סבב, ותראו כמה משתפרים.",
       "again": "עוד אימון",
       "danceAgain": "חזור על הריקוד",
-      "mascotAlt": "הדמות של חשבוניקס חוגגת"
+      "mascotAlt": "הדמות של חשבוניקס חוגגת",
+      "questionsCount_one": "שאלה אחת",
+      "questionsCount_other": "{{count}} שאלות",
+      "questionsCount": "{{count}} שאלות"
     },
     "auth": {
       "signInHeading": "ברוכים השבים",

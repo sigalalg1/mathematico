@@ -34,7 +34,11 @@ test.describe('primary practice by topic (/topics)', () => {
     await page.getByTestId('topics-start').click();
 
     await expect(page).toHaveURL(/\/grade\/1\/numbers-to-20$/);
+    // The setup step: no practice/challenge switch, and the start button sits in the bottom bar, in view.
+    await expect(page.getByTestId('tr-mode-practice')).toHaveCount(0);
+    await expect(page.getByTestId('bottom-bar').getByTestId('tr-start')).toBeInViewport();
     await page.getByTestId('tr-count-5').click();
+    await expect(page.getByTestId('tr-bottom-summary')).toContainText('5 שאלות');
     await page.getByTestId('tr-start').click();
     for (const q of seededSession(NUMBERS_TO_20_CONFIG, 'basic', 5, PINNED_SEED)) {
       await expect(page.getByTestId('g1-question')).toBeVisible();
