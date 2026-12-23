@@ -70,10 +70,11 @@
         "start": "Start",
         "startWithCount": "Start · {{count}} questions",
         "optionsNeedTopic": "Pick a topic first, then you can change the length.",
-        "defaultsNote": "We picked a topic to begin with, from last time. Fine with you? The start button is waiting above.",
-        "chooseNote": "Pick a topic from the list and the start button above will be ready.",
+        "defaultsNote": "We picked a topic to begin with, from last time. Fine with you? The start button is waiting below.",
+        "chooseNote": "Pick a topic from the list and the start button below will be ready.",
         "examLink": "Build a personal test",
-        "rememberNote": "Your choices are remembered for next time in this browser."
+        "rememberNote": "Your choices are remembered for next time in this browser.",
+        "bottomHint": "Pick a topic and an activity"
       },
       "exam": {
         "title": "Your test, your way",

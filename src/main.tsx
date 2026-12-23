@@ -47,6 +47,7 @@ if (import.meta.env.VITE_BAND === 'primary') {
     await import('./styles/primary-notebook.css')
     await import('./styles/primary-calm.css')
     await import('./styles/primary-home-simple.css')
+    await import('./styles/primary-bottom-bar.css')
   })()
 }
 
