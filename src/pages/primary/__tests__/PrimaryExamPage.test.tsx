@@ -5,7 +5,9 @@ import { setActiveBandOverride } from '../../../bands/bands';
 import { PrimaryExamPage } from '../PrimaryExamPage';
 import { EntitlementContext } from '../../../licensing/useEntitlement';
 import { FREE_PLAN } from '../../../licensing/policy';
-import { savedListKey } from '../../../exam/examComposer';
+import { savedListKey, writeSavedList } from '../../../exam/examComposer';
+import { AuthContext, type AuthContextValue } from '../../../auth/authContextValue';
+import { CHILDREN_METADATA_KEY, MAIN_CHILD_ID } from '../../../profile/childProfiles';
 import he from '../../../i18n/locales/he/fragments/primaryExam.json';
 import en from '../../../i18n/locales/en/fragments/primaryExam.json';
 
@@ -210,5 +212,47 @@ describe('exam run and summary', () => {
     await screen.findByTestId('exam-composer');
     // Nothing was written for the abandoned exam.
     expect(localStorage.getItem('mathematico-guest-activity')).toBeNull();
+  });
+});
+
+describe("exam composer and the child's grade", () => {
+  const user = {
+    id: 'u1',
+    email: 'parent@example.com',
+    user_metadata: { [CHILDREN_METADATA_KEY]: { v: 1, children: [{ id: MAIN_CHILD_ID, name: 'נועה', grade: 5 }], removed: [] } },
+  } as unknown as NonNullable<AuthContextValue['user']>;
+  const renderSignedIn = async () => {
+    renderWithProviders(
+      <AuthContext.Provider value={{ user, isInitializing: false } as AuthContextValue}>
+        <PrimaryExamPage />
+      </AuthContext.Provider>,
+      ['/exam'],
+    );
+    await screen.findByTestId('exam-composer');
+  };
+  const pressed = (name: string) => screen.getByRole('button', { name }).getAttribute('aria-pressed');
+
+  it("opens on the child's grade, plus the grades of a saved list", async () => {
+    await renderSignedIn();
+    expect(pressed("כיתה ה'")).toBe('true');
+    expect(pressed("כיתה א'")).toBe('false');
+  });
+
+  it("keeps the child's grade on next to a saved list from another grade", async () => {
+    writeSavedList('u1', { activityIds: ['g1Match'], count: 5, deferred: true });
+    await renderSignedIn();
+    expect(pressed("כיתה ה'")).toBe('true');
+    expect(pressed("כיתה א'")).toBe('true');
+  });
+
+  it("a teacher's message with no grade is read for the child's grade and adds what it found", async () => {
+    await renderSignedIn();
+    fireEvent.click(screen.getByTestId('exam-teacher-open'));
+    fireEvent.change(screen.getByTestId('exam-teacher-input'), { target: { value: 'הנושאים למבדק: סדר פעולות חשבון, ממוצע, כתיבה בכתב סתרים.' } });
+    fireEvent.click(screen.getByTestId('exam-teacher-run'));
+    expect(screen.getByTestId('exam-teacher-grade')).toHaveTextContent("כיתה ה'");
+    expect(screen.getByTestId('exam-selected-g5OrderEval')).toBeInTheDocument();
+    expect(screen.getByTestId('exam-selected-g5Mean')).toBeInTheDocument();
+    expect(screen.getByTestId('exam-teacher-unmatched')).toHaveTextContent('כתיבה בכתב סתרים');
   });
 });

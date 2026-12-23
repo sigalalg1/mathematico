@@ -1346,3 +1346,83 @@
 [data-band='primary'] .cxe-group.is-folded {
   padding-block: 0;
 }
+
+/* ------------------------------------------------- teacher's message (/exam) */
+
+[data-band='primary'] .cxe-teacher-open {
+  flex: 0 0 auto;
+  min-height: 48px;
+}
+
+[data-band='primary'] .cxe-teacher {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 16px 18px;
+  border: 1.5px solid var(--cx-purple-line);
+  border-radius: 16px;
+  background: #fbfaf5;
+}
+
+[data-band='primary'] .cxe-teacher-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+[data-band='primary'] .cxe-teacher-title {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+[data-band='primary'] .cxe-teacher-input {
+  width: 100%;
+  min-height: 110px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--cx-purple-line);
+  border-radius: 13px;
+  background: #fff;
+  color: var(--cx-ink);
+  font: inherit;
+  resize: vertical;
+}
+
+[data-band='primary'] .cxe-teacher-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+[data-band='primary'] .cxe-teacher-result {
+  display: grid;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--cx-purple-line);
+}
+
+[data-band='primary'] .cxe-teacher-result p {
+  margin: 0;
+}
+
+[data-band='primary'] .cxe-teacher-grade,
+[data-band='primary'] .cxe-teacher-sub {
+  font-weight: 800;
+}
+
+[data-band='primary'] .cxe-teacher-list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-inline-start: 20px;
+}
+
+[data-band='primary'] .cxe-teacher-line {
+  color: var(--muted);
+}
+
+[data-band='primary'] .cxe-teacher-arrow {
+  margin-inline: 6px;
+  color: var(--muted);
+}
