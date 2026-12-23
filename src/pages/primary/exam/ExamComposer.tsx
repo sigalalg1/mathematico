@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ClipboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PageLayout } from '../../../components/PageLayout';
 import { FilterBar, FilterPills, SearchField, SidePanel } from '../../../components/primary/proto';
@@ -24,6 +24,9 @@ import {
 } from '../../../exam/examCatalog';
 import { filterTopicActivities } from '../../../topicsPicker/search';
 import { subjectToneForTopic } from '../../../topicsPicker/subjectTone';
+import { analyzeTeacherMessage, looksLikeMessage, type TeacherAnalysis } from '../../../exam/teacherMessage';
+import { useActiveProfile } from '../../../profile/useChildProfiles';
+import { TeacherMessagePanel, type TeacherApplyOutcome, type TeacherResult } from './TeacherMessagePanel';
 
 const PRIMARY_GRADES = [1, 2, 3, 4, 5, 6];
 /** The first filter tab: every topic of the listed grades. */
@@ -51,11 +54,25 @@ export function ExamComposer({ userId, config, onChange, onStart, error }: ExamC
   const { t } = useTranslation();
   const plan = useEntitlement();
   const grades = useMemo(() => getExamGrades(), []);
+  const childGrade = useActiveProfile().active?.grade ?? null;
   const [gradeFilter, setGradeFilter] = useState<number[]>(() => {
-    // Open on the grades of an already chosen list, else on the first grade that has content.
-    const chosen = [...new Set(config.activityIds.map((id) => getExamActivity(id)?.gradeId).filter((g): g is number => g !== undefined))];
-    return chosen.length > 0 ? chosen.sort((a, b) => a - b) : grades.slice(0, 1);
+    // Open on the child's grade, plus the grades of an already chosen list; with neither, the first grade that has content.
+    const chosen = config.activityIds.map((id) => getExamActivity(id)?.gradeId).filter((g): g is number => g !== undefined);
+    const own = childGrade !== null && grades.includes(childGrade) ? [childGrade] : [];
+    const open = [...new Set([...own, ...chosen])].sort((a, b) => a - b);
+    return open.length > 0 ? open : grades.slice(0, 1);
   });
+  // The grade a teacher's message is read for when it names none: the one grade chosen in the filter; with several, the last message's grade, the child's grade, else the first.
+  // After a message was read, its grade stays the one to use while it is still in the filter (reading a message opens the grades of what it picked).
+  const [readGrade, setReadGrade] = useState<number | null>(null);
+  const chosenGrade =
+    gradeFilter.length === 1
+      ? gradeFilter[0]
+      : readGrade !== null && gradeFilter.includes(readGrade)
+        ? readGrade
+        : childGrade !== null && gradeFilter.includes(childGrade)
+          ? childGrade
+          : (gradeFilter[0] ?? 1);
   const [query, setQuery] = useState('');
   const [tab, setTab] = useState(ALL_TAB);
   const [message, setMessage] = useState<string | null>(null);
@@ -64,6 +81,8 @@ export function ExamComposer({ userId, config, onChange, onStart, error }: ExamC
   // Topics the child folded away. A search always shows its matches, so folding is ignored while searching.
   const [folded, setFolded] = useState<Set<string>>(() => new Set());
   const [saved, setSaved] = useState(() => readSavedList(userId));
+  // "Paste the teacher's message": null = closed; the text is what was pasted into the search box (empty when opened by the button).
+  const [teacher, setTeacher] = useState<{ text: string; result: TeacherResult | null; key: number } | null>(null);
 
   const selected = config.activityIds;
   const count = resolveExamCount(config.wantedCount, selected.length);
@@ -129,6 +148,43 @@ export function ExamComposer({ userId, config, onChange, onStart, error }: ExamC
     setLimitHit(false);
     setConfig({ activityIds: removeActivity(selected, activityId) });
     setMessage(null);
+  };
+
+  const usableActivity = (id: string) => {
+    const activity = getExamActivity(id);
+    return activity !== undefined && !isExamActivityLocked(activity, plan);
+  };
+  const lockedActivity = (id: string) => {
+    const activity = getExamActivity(id);
+    return activity !== undefined && isExamActivityLocked(activity, plan);
+  };
+
+  const openTeacher = (text: string, result: TeacherResult | null = null) =>
+    setTeacher((current) => ({ text, result, key: (current?.key ?? 0) + 1 }));
+
+  const onSearchPaste = (event: ClipboardEvent<HTMLInputElement>) => {
+    // A whole message pasted into the search box goes to the teacher panel (a search box would flatten its lines).
+    const pasted = event.clipboardData.getData('text');
+    if (!looksLikeMessage(pasted)) return;
+    event.preventDefault();
+    const analysis = analyzeTeacherMessage(pasted, { fallbackGrade: chosenGrade, isUsable: usableActivity, isLocked: lockedActivity });
+    openTeacher(pasted, { analysis, outcome: applyTeacher(analysis) });
+  };
+
+  const applyTeacher = (analysis: TeacherAnalysis): TeacherApplyOutcome => {
+    const fresh = analysis.activityIds.filter((id) => !selected.includes(id));
+    const room = Math.max(0, MAX_EXAM_ACTIVITIES - selected.length);
+    const added = fresh.slice(0, room);
+    if (added.length > 0) setConfig({ activityIds: [...selected, ...added] });
+    // List the grades of what the message picked, so the child sees it ticked in the list.
+    const pickedGrades = [...new Set(analysis.activityIds.map((id) => getExamActivity(id)?.gradeId).filter((g): g is number => g !== undefined))];
+    setGradeFilter([...new Set([analysis.grade, ...pickedGrades])].sort((a, b) => a - b));
+    setReadGrade(analysis.grade);
+    setQuery('');
+    setTab(ALL_TAB);
+    setLimitHit(false);
+    setMessage(null);
+    return { added: added.length, droppedByLimit: fresh.length - added.length };
   };
 
   const save = () => {
@@ -244,7 +300,17 @@ export function ExamComposer({ userId, config, onChange, onStart, error }: ExamC
           onChange={setQuery}
           label={t('primary.exam.searchLabel')}
           placeholder={t('primary.exam.searchPlaceholder')}
+          onPaste={onSearchPaste}
         />
+        <button
+          type="button"
+          className="btn btn-soft cxe-teacher-open"
+          aria-expanded={teacher !== null}
+          data-testid="exam-teacher-open"
+          onClick={() => (teacher ? setTeacher(null) : openTeacher(''))}
+        >
+          {t('primary.exam.teacher.open')}
+        </button>
         <FilterPills
           label={t('primary.exam.gradeFilter')}
           caption={t('primary.notebook.exam.gradeCaption')}
@@ -255,6 +321,18 @@ export function ExamComposer({ userId, config, onChange, onStart, error }: ExamC
       </FilterBar>
       <div className="cx-workspace cxe-workspace" data-testid="exam-composer">
       <section aria-label={t('primary.exam.sectionLabel')}>
+        {teacher && (
+          <TeacherMessagePanel
+            key={teacher.key}
+            initialText={teacher.text}
+            initialResult={teacher.result}
+            chosenGrade={chosenGrade}
+            isUsable={usableActivity}
+            isLocked={lockedActivity}
+            onApply={applyTeacher}
+            onClose={() => setTeacher(null)}
+          />
+        )}
         <p className="cxt-note">{t('primary.exam.filterNote')}</p>
         {anyLocked && (
           <p className="cxt-lock-note" id="exam-lock-note" data-testid="exam-lock-note">

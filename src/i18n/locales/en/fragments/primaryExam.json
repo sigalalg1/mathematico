@@ -6,7 +6,7 @@
       "subtitle": "Choose the topics for the test, even from several grades.",
       "sectionLabel": "Choose topics for the test",
       "searchLabel": "Search by topic or activity",
-      "searchPlaceholder": "Search a topic or activity",
+      "searchPlaceholder": "Search a topic or activity, or paste the teacher's message",
       "gradeFilter": "Filter by grades, you can pick several",
       "filterNote": "You can filter by several grades. Changing the filter never removes topics you already chose.",
       "groupTitle": "{{grade}} · {{topic}}",
@@ -105,7 +105,31 @@
       },
       "foldAll": "Hide all",
       "unfoldAll": "Show all",
-      "foldPicked": "{{picked}} of {{total}} picked"
+      "foldPicked": "{{picked}} of {{total}} picked",
+      "teacher": {
+        "open": "📋 Teacher's message",
+        "title": "Message from the teacher",
+        "close": "Close",
+        "help": "Paste the teacher's message about the test, and we pick the activities that match its topics. You can add or remove activities afterwards. Messages are read in Hebrew.",
+        "inputLabel": "The teacher's message",
+        "placeholder": "Paste the teacher's message here",
+        "run": "Find the topics",
+        "privacy": "The message is read only on this device and is not sent anywhere.",
+        "gradeFromMessage": "The message says the test is for {{grade}}.",
+        "gradeChosen": "The message names no grade, so we looked in the grade you chose: {{grade}}.",
+        "none": "We found no topics in the message that we have activities for. You can pick activities from the list.",
+        "added_one": "One activity was added to the test:",
+        "added_other": "{{count}} activities were added to the test:",
+        "added": "{{count}} activities were added to the test:",
+        "arrow": "→",
+        "alreadyPicked": "already picked by an earlier line",
+        "otherGrade": "{{name}} ({{grade}})",
+        "limit_one": "One activity was not added: a test holds up to 20 activities.",
+        "limit_other": "{{count}} activities were not added: a test holds up to 20 activities.",
+        "limit": "{{count}} activities were not added: a test holds up to 20 activities.",
+        "unmatched": "We found no matching activity for these topics:",
+        "locked": "These topics have activities only in the full version:"
+      }
     }
   }
 }

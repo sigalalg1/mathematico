@@ -24,6 +24,37 @@ test.describe('primary test prep (/exam)', () => {
     await expect(page.getByTestId('exam-pick-g1Match')).toHaveCount(0);
   });
 
+  test("a teacher's message pasted into the search box picks the matching activities", async ({ page }) => {
+    await page.goto('/exam');
+    const message = 'בוקר טוב,\n\nבתאריך 22/12 יתקיים מבדק. הנושאים למבדק: סדר פעולות חשבון, חילוק ארוך, ממוצע, כתיבה בכתב סתרים.\n\nאביבית.';
+    // A whole message pasted into the search box opens the teacher panel instead of searching.
+    await page.locator('#exam-search').evaluate((input, text) => {
+      const data = new DataTransfer();
+      data.setData('text/plain', text);
+      input.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+    }, message);
+    await expect(page.getByTestId('exam-teacher')).toBeVisible();
+    await expect(page.locator('#exam-search')).toHaveValue('');
+    await expect(page.getByTestId('exam-teacher-grade')).toContainText('הכיתה שבחרתם');
+    await expect(page.getByTestId('exam-teacher-unmatched')).toContainText('כתיבה בכתב סתרים');
+    // The grade chosen in the filter (here the first one) decides where a topic is looked for; nothing else is reported as found.
+    await page.getByTestId('exam-teacher-close').click();
+    await expect(page.getByTestId('exam-teacher')).toHaveCount(0);
+
+    // A fresh page, grade 5 chosen in the filter: the same message is read for grade 5.
+    await page.reload();
+    await page.getByRole('button', { name: "כיתה ה'", exact: true }).click();
+    await page.getByRole('button', { name: "כיתה א'", exact: true }).click();
+    await page.getByTestId('exam-teacher-open').click();
+    await page.getByTestId('exam-teacher-input').fill(message);
+    await page.getByTestId('exam-teacher-run').click();
+    await expect(page.getByTestId('exam-teacher-grade')).toContainText("כיתה ה'");
+    for (const id of ['g5OrderEval', 'g5DivOne', 'g5Mean']) {
+      await expect(page.getByTestId(`exam-selected-${id}`)).toBeVisible();
+    }
+    await expect(page.getByTestId('exam-selected-count')).toContainText('3 פעילויות');
+  });
+
   test('compose from two grades, remove, run with feedback at the end, per-topic summary, scoreboard, saved list', async ({ page }) => {
     await page.goto('/exam');
     await expect(page.getByRole('heading', { level: 1, name: 'המבדק שלך, בדרך שלך' })).toBeVisible();
