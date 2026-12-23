@@ -240,23 +240,34 @@ export function TrainingResultsScreen({
       {isPrimary && answers && answers.length > 0 && reviewItems.length === 0 && (
         <p className="sr-praise" data-testid="review-praise">{t('primary.exam.review.praise')}</p>
       )}
-      {isPrimary && reviewItems.length > 0 && (
-        <button
-          type="button"
-          className="btn cx-btn-outline tr-review-toggle"
-          aria-expanded={reviewing}
-          data-testid="tr-review-toggle"
-          onClick={() => setReviewing((v) => !v)}
-        >
-          {t('primary.exam.review.button')}
-        </button>
-      )}
-      {isPrimary && reviewing && reviewItems.length > 0 && (
-        <div className="sr-region" data-testid="tr-review">
-          <MistakesReview items={reviewItems} />
+      {isPrimary ? (
+        // Primary (#229): one big "again", a medium "review my mistakes", and a small "change settings" at the bottom side.
+        // No link back to the topic: the bottom of the page is for going on.
+        <div className="tr-results-actions cx-results-actions">
+          <button type="button" className="btn btn-primary tr-again cx-again" onClick={onRetrySameConfiguration}>
+            {isChallenge ? t('training.actions.tryAgainSame') : t('primary.practice.again')}
+          </button>
+          {reviewItems.length > 0 && (
+            <button
+              type="button"
+              className="btn cx-btn-outline tr-review-toggle cx-review-button"
+              aria-expanded={reviewing}
+              data-testid="tr-review-toggle"
+              onClick={() => setReviewing((v) => !v)}
+            >
+              {t('primary.exam.review.button')}
+            </button>
+          )}
+          {reviewing && reviewItems.length > 0 && (
+            <div className="sr-region" data-testid="tr-review">
+              <MistakesReview items={reviewItems} />
+            </div>
+          )}
+          <button type="button" className="cx-inline-link cx-change-settings" data-testid="tr-change-settings" onClick={onChangeSettings}>
+            {t('training.actions.changeSettings')}
+          </button>
         </div>
-      )}
-
+      ) : (
       <div className="tr-results-actions">
         <button type="button" className="btn btn-primary tr-again" onClick={onRetrySameConfiguration}>
           {isPrimary && !isChallenge
@@ -270,6 +281,7 @@ export function TrainingResultsScreen({
           {backLabel}
         </Link>
       </div>
+      )}
     </div>
   );
 }
