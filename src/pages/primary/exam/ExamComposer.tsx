@@ -239,7 +239,15 @@ export function ExamComposer({ userId, config, onChange, onStart, error }: ExamC
       >
         {t(optionsOpen ? 'primary.notebook.optionsClose' : 'primary.notebook.optionsOpen')}
       </button>
-      <button type="button" className="btn btn-orange" disabled={selected.length === 0} data-testid="exam-start" onClick={onStart}>
+    </>
+  );
+
+  const bottomBar = (
+    <>
+      <p className="cx-bottom-bar-text" data-testid="exam-bottom-summary">
+        {summaryLine}
+      </p>
+      <button type="button" className="btn btn-orange cx-bottom-start" disabled={selected.length === 0} data-testid="exam-start" onClick={onStart}>
         {startLabel}
       </button>
     </>
@@ -288,6 +296,7 @@ export function ExamComposer({ userId, config, onChange, onStart, error }: ExamC
       backLabel={t('primary.notebook.backHome')}
       actions={actions}
       settings={settings}
+      bottomBar={bottomBar}
     >
       <p className="cx-defaults-note" data-testid="exam-defaults-note">
         {t(selected.length > 0 ? 'primary.notebook.exam.defaultsNote' : 'primary.exam.startHint')}

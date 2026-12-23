@@ -29,6 +29,8 @@ interface PageLayoutProps {
   actions?: ReactNode;
   /** Primary band: panel that opens under the top action bar. */
   settings?: ReactNode;
+  /** Primary band: the page's main button ("מתחילים"), in a bar held to the bottom of the window. */
+  bottomBar?: ReactNode;
   /** Primary band: the home screen (no tabs, no top action bar). */
   home?: boolean;
   children: ReactNode;
@@ -48,6 +50,7 @@ export function PageLayout({
   subject,
   actions,
   settings,
+  bottomBar,
   home,
   children,
 }: PageLayoutProps) {
@@ -65,6 +68,7 @@ export function PageLayout({
         subject={subject}
         actions={actions}
         settings={settings}
+        bottomBar={bottomBar}
         home={home}
       >
         {children}
@@ -115,6 +119,7 @@ export function PageLayout({
         {actions && <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-3)', marginBottom: 'var(--space-4)' }}>{actions}</div>}
         {settings}
         {children}
+        {bottomBar}
       </main>
     </div>
   );

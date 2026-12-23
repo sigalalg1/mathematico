@@ -20,6 +20,8 @@ export interface PrimaryPageLayoutProps {
   actions?: ReactNode;
   /** Panel that opens under the top action bar (the "training options"). */
   settings?: ReactNode;
+  /** The page's main button ("מתחילים"), in a bar held to the bottom of the window (always in view, never scrolled away). */
+  bottomBar?: ReactNode;
   /** The home screen: no inner-page tabs and no top action bar (it brings its own heading). */
   home?: boolean;
   children: ReactNode;
@@ -41,6 +43,7 @@ export function PrimaryPageLayout({
   subject,
   actions,
   settings,
+  bottomBar,
   home = false,
   children,
 }: PrimaryPageLayoutProps) {
@@ -49,7 +52,7 @@ export function PrimaryPageLayout({
   // Single-exercise pages and the short account screens never need page scroll on a laptop window.
   useFitToWindow(mainRef, variant === 'game' || pathname === '/account' || pathname === '/profile' || pathname === '/reset-password');
   return (
-    <div className={`cx-shell${variant === 'game' ? ' is-game' : ''}`} data-subject={subject}>
+    <div className={`cx-shell${variant === 'game' ? ' is-game' : ''}${bottomBar ? ' has-bottom-bar' : ''}`} data-subject={subject}>
       <header className="cx-site-header">
         <div className="cx-brand">
           <BrandHomeLink size="md" />
@@ -91,6 +94,11 @@ export function PrimaryPageLayout({
               {settings}
             </section>
             {children}
+            {bottomBar && (
+              <div className="cx-bottom-bar" data-testid="bottom-bar">
+                <div className="cx-bottom-bar-inner">{bottomBar}</div>
+              </div>
+            )}
           </>
         )}
       </main>

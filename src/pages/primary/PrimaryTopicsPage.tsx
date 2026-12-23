@@ -153,14 +153,21 @@ function TopicsPicker({ userId, childGrade }: { userId: string | null; childGrad
 
   // "מתחילים" opens the activity's own setup step (question count and difficulty; 10 | easy by default, the child's last
   // choice remembered there). Activities without a setup screen open directly.
-  const actions = startPath ? (
-    <Link className="btn btn-primary" to={startPath} data-testid="topics-start">
-      {t('primary.notebook.topics.start')}
-    </Link>
-  ) : (
-    <button type="button" className="btn btn-primary" disabled data-testid="topics-start-disabled">
-      {t('primary.notebook.topics.start')}
-    </button>
+  const bottomBar = (
+    <>
+      <p className="cx-bottom-bar-text" data-testid="topics-bottom-summary">
+        {choice && activity ? t(activity.nameKey) : t('primary.notebook.topics.bottomHint')}
+      </p>
+      {startPath ? (
+        <Link className="btn btn-primary cx-bottom-start" to={startPath} data-testid="topics-start">
+          {t('primary.notebook.topics.start')}
+        </Link>
+      ) : (
+        <button type="button" className="btn btn-primary cx-bottom-start" disabled data-testid="topics-start-disabled">
+          {t('primary.notebook.topics.start')}
+        </button>
+      )}
+    </>
   );
 
   return (
@@ -169,7 +176,7 @@ function TopicsPicker({ userId, childGrade }: { userId: string | null; childGrad
       subtitle={<span data-testid="topics-summary">{summary}</span>}
       backTo="/home"
       backLabel={t('primary.notebook.backHome')}
-      actions={actions}
+      bottomBar={bottomBar}
     >
       <p className="cx-defaults-note" data-testid="topics-defaults-note">
         {t(choice ? 'primary.notebook.topics.defaultsNote' : 'primary.notebook.topics.chooseNote')}
